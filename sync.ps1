@@ -59,4 +59,5 @@ Import-Claude
 git push -u origin main
 if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
 Write-Host 'Synced.'
+exit 0
 
