@@ -18,4 +18,5 @@
 - [Dev dashboard needs approval](dev-dashboard-commands-need-approval.md) — never run Renew Storage etc. (esp. all accounts) without the user's OK for that run
 - [Bug error uuid](bug-error-uuid.md) — every bug report includes the failing response's errors[].uuid + request + UTC time
 - [Show TC titles in chat](show-test-case-titles-in-chat.md) — always print every TC title in the reply, not a summary or file link
-- [Multi-device work](multi-device-work.md) — stories are also worked on from another device; check the story folder + Jira state before continuing, never redo finished phases; full-copy sync = zip parts via SendUserFile + JOIN-AND-RESTORE.cmd (11-22)
+- [Multi-device work](multi-device-work.md) — stories are also worked on from another device; check the story folder + Jira state before continuing, never redo finished phases
+- [GitHub sync](github-sync.md) — private repo AbdelrhmanGaberKhamis/PostScanMail-Testing; `.\sync.ps1` (new PC: `-FirstTime`); .env by hand
