@@ -1,0 +1,2 @@
+{"username":"userName_238938","email":"patrick.apowell1992"}
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"e5302290-d92f-11f1-bf20-5d091f257f05"}],"validation":{"email":["The email must be a valid email address."]}}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12361 retry after beta API outage — 2026-10-14",
+  "date": "2026-10-14",
+  "run": {
+    "startedAt": "2026-10-14T17:14:32.360Z",
+    "endedAt": "2026-10-14T17:27:18.583Z",
+    "durationMs": 766223,
+    "mode": "sequential",
+    "environment": "beta",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "retry-201339-5bac",
+        "spec": "test/psm-12361/07-retry-outage.md",
+        "label": "retry"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    }
+  },
+  "summary": {
+    "total": 2,
+    "passed": 0,
+    "failed": 1,
+    "blocked": 1,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that the system should keep the deleted mailbox Zap and usage history in the developer dashboard",
+      "spec": "test/psm-12361/05-devdash.md",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should keep the deleted mailbox Zap and usage history in the developer dashboard",
+          "status": "blocked",
+          "note": "Deleted mailbox 776685 (subscription 1231) never delivered a webhook — nothing to verify; creation request logs are retained"
+        }
+      ],
+      "session": "retry-201339-5bac",
+      "startedAt": "2026-10-14T17:14:32.360Z",
+      "endedAt": "2026-10-14T17:17:37.749Z",
+      "durationMs": 185389,
+      "lastRun": {
+        "dir": "execu_2026-10-14_20-13-39",
+        "at": "2026-10-14T17:17:37.749Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/retry-201339-5bac/screenshots/s15-automation-trigger-logs-sub-1231-empty.png",
+          "caption": "s15-automation-trigger-logs-sub-1231-empty"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should show the Zapier connection as \"Revoked\" for a closed account",
+      "spec": "test/psm-12361/04-remote.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should show the Zapier connection as \"Revoked\" for a closed account",
+          "status": "failed",
+          "note": "Closed account shows green \"Connected\", Details no badge (D18)"
+        }
+      ],
+      "session": "retry-201339-5bac",
+      "startedAt": "2026-10-14T17:17:42.642Z",
+      "endedAt": "2026-10-14T17:22:53.668Z",
+      "durationMs": 311026,
+      "lastRun": {
+        "dir": "execu_2026-10-14_20-13-39",
+        "at": "2026-10-14T17:22:53.668Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/retry-201339-5bac/screenshots/s44-closed-account-zapier-page-connected-badge.png",
+          "caption": "s44-closed-account-zapier-page-connected-badge"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": 18,
+      "title": "Closed account shows the Zapier connection as \"Connected\" instead of \"Revoked\"",
+      "severity": "Medium",
+      "scenario": "check that the system should show the Zapier connection as \"Revoked\" for a closed account",
+      "steps": [
+        "Open https://managerbeta.postscanmail.com/ and log in as the Super Admin \"helmy\"",
+        "Click \"Customers\" (https://managerbeta.postscanmail.com/dashboard/customers)",
+        "In \"Mailbox, Name or Email\" type sp_ashworth@softxpert.com and press Enter",
+        "Click the name \"stephen ashworth\" (customer 178, status Closed); do not click \"Reopen Account\"",
+        "Click the green \"Remote Login\" button; a new tab opens the Mailbox with the banner \"Closed Customer Account | Read-Only Access\" (if it stalls on the login page, wait 30 s and click Remote Login again)",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "Look at the badge next to the \"Zapier\" title",
+        "Click \"Details\" for \"stephen ashworth\" (/settings/integrations/zapier/228) and look at the header"
+      ],
+      "expected": "The connection status shows \"Revoked\" on the Zapier page and on the Details header.",
+      "actual": "The Zapier page shows a green \"Connected\" badge (Active 0 / Disabled 3); Details 228 and 229 show no badge. \"Revoked\" appears nowhere.",
+      "evidence": [
+        "bugs/screenshots/retry-201339-5bac-s44-closed-account-zapier-page-connected-badge.png",
+        "bugs/screenshots/retry-201339-5bac-s44-closed-account-details-228-header.png"
+      ],
+      "shot": "bugs/screenshots/retry-201339-5bac-s44-closed-account-zapier-page-connected-badge.png",
+      "shotCaption": "s44-closed-account-zapier-page-connected-badge.png"
+    },
+    {
+      "id": 19,
+      "title": "Zap Details list is cut off at 1280 and 1366 px: the Usage column is hidden and cannot be scrolled to",
+      "severity": "Medium",
+      "scenario": "check that the system should display the Connected Zaps and Zap Details pages responsively on desktop resolutions",
+      "steps": [
+        "Set the browser window to 1280 × 720",
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "In the \"Zapier Connections\" table click \"Details\" on the \"Abdelrhman Is Testing\" row",
+        "Set \"Status\" to \"All\"",
+        "Look at the right edge of the Connected Zaps list",
+        "Resize the window to 1366 × 768 and look again"
+      ],
+      "expected": "All five columns (Connected Zaps / Created on / Last Triggered / Status / Usage) are visible, or the list scrolls horizontally.",
+      "actual": "1280 × 720: the Usage column is completely hidden (\"2 Usage\", \"4 Usage\" cannot be seen). 1366 × 768: Usage is cut by 57 of 140 px. No horizontal scrollbar.",
+      "evidence": [
+        "bugs/screenshots/retry-201339-5bac-sC-details-577211-all-1280x720.png",
+        "bugs/screenshots/retry-201339-5bac-sC-details-577211-all-1366x768.png",
+        "bugs/screenshots/retry-201339-5bac-sC-usage-column-measurements.log"
+      ],
+      "shot": "bugs/screenshots/retry-201339-5bac-sC-details-577211-all-1280x720.png",
+      "shotCaption": "sC-details-577211-all-1280x720.png"
+    },
+    {
+      "id": 20,
+      "title": "Zap Details page opened by URL loses the mailbox name, email and avatar",
+      "severity": "Medium",
+      "scenario": "Found while checking direct navigation to the Details page (reproduced 3 of 3)",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "Wait until the \"Zapier Connections\" table is shown",
+        "In the address bar enter https://appbeta.postscanmail.com/settings/integrations/zapier/577211 and press Enter",
+        "Wait about 8 seconds and look at the breadcrumb and the header card"
+      ],
+      "expected": "Breadcrumb \"Zapier / Abdelrhman Is Testing\", avatar \"AT\", name \"Abdelrhman Is Testing\" and email abdelrhman@softxpertdev.com — the same as when opened with the \"Details\" button.",
+      "actual": "Breadcrumb \"Zapier /\", avatar \"57\", empty name and email (3 of 3 attempts). Counters 26 / 5 / 21 and the list load normally.",
+      "evidence": [
+        "bugs/screenshots/retry-201339-5bac-sB-attempt1-details-577211-direct-load.png",
+        "bugs/screenshots/retry-201339-5bac-sB-contrast-details-577211-via-details-click.png",
+        "bugs/screenshots/retry-201339-5bac-sB-details-direct-load.log"
+      ],
+      "shot": "bugs/screenshots/retry-201339-5bac-sB-attempt1-details-577211-direct-load.png",
+      "shotCaption": "sB-attempt1-details-577211-direct-load.png"
+    }
+  ]
+}

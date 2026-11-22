@@ -1,0 +1,39 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=perf-171614-ceae run-code --filename=releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/04_Execution/execu_2026-11-04_17-16-14/browser-sessions/perf-171614-ceae/logs/tc63-nav.js
+### Result
+"{\n \"startUTC\": \"2026-11-04T15:54:43.723Z\",\n \"rowWaitTimeout\": true,\n \"url\": \"https://operatorbeta.postscanmail.com/customers\",\n \"status\": 200,\n \"apiUrl\": \"https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?page=1&filter_account_statuses%5B%5D=1&filter_account_statuses%5B%5D=-1&filter_account_statuses%5B%5D=0&filter_account_statuses%5B%5D=3&filter_account_statuses%5B%5D=2&sort_order=desc&sort_by=154&with_latest_account_store_subscription=1&with_plan=1&include_retail_accounts=1&with_all_system_defined_user_aliases=1&with_latest_user_alias_store_subscription=1&_=1793807683770\",\n \"requestDurationMs\": 1838,\n \"clickToResponseMs\": 1888,\n \"clickToRowsVisibleMs\": 61891,\n \"itemsOnPage\": 20,\n \"total\": 11841,\n \"firstAccountNumber\": \"386301\",\n \"firstKeys\": [\n  \"id\",\n  \"account_number\",\n  \"account_status\",\n  \"business_name\",\n  \"account_type\",\n  \"zoho_id\",\n  \"update_zoho\",\n  \"closed_at\",\n  \"total_revenue\",\n  \"created_at\",\n  \"activation_date\",\n  \"receiving_notice_mail_failure_count\",\n  \"deleted_at\",\n  \"allow_reopen\",\n  \"is_delete_account_info\",\n  \"allow_blocked_shipping_addresses\",\n  \"is_fraud\",\n  \"is_retail_account\",\n  \"assigned_admin_id\",\n  \"admin_assigned_date\",\n  \"total_refund\",\n  \"has_payment_dispute\",\n  \"main_user\",\n  \"latest_account_store_subscription\"\n ]\n}"
+### Ran Playwright code
+```js
+await (async (page) => {
+  const r = { startUTC: new Date().toISOString() };
+  const respP = page.waitForResponse(x => /service-sites\/101\/accounts\?/.test(x.url()) && x.request().method() === 'GET', { timeout: 90000 });
+  const t0 = Date.now();
+  await page.getByRole('link', { name: 'Customers', exact: true }).click();
+  const resp = await respP;
+  await resp.finished();
+  const tResp = Date.now();
+  const tm = resp.request().timing();
+  const body = await resp.json();
+  const items = Array.isArray(body.data) ? body.data : (body.data && body.data.data) || [];
+  const first = items[0] || {};
+  const num = String(first.account_number);
+  await page.waitForFunction(n => [...document.querySelectorAll('div,span,a,td')].some(e => e.children.length === 0 && e.textContent.trim() === n && e.offsetParent !== null), num, { timeout: 60000 }).catch(() => { r.rowWaitTimeout = true; });
+  const tRows = Date.now();
+  r.url = page.url();
+  r.status = resp.status();
+  r.apiUrl = resp.url();
+  r.requestDurationMs = Math.round(tm.responseEnd - tm.requestStart);
+  r.clickToResponseMs = tResp - t0;
+  r.clickToRowsVisibleMs = tRows - t0;
+  r.itemsOnPage = items.length;
+  r.total = body.data && body.data.total;
+  r.firstAccountNumber = num;
+  r.firstKeys = Object.keys(first).slice(0, 30);
+  return JSON.stringify(r, null, 1);
+}
+)(page);
+```
+### Page
+- Page URL: https://operatorbeta.postscanmail.com/customers
+- Page Title: PostScan Mail Operator
+- Console: 7 errors, 0 warnings

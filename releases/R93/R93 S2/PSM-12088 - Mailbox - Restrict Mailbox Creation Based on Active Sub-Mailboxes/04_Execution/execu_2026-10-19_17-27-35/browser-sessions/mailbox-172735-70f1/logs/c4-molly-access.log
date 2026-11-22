@@ -1,0 +1,13 @@
+Direct URL https://appbeta.postscanmail.com/settings/manage-mailboxes as mollylgreene@ -> redirected to https://appbeta.postscanmail.com/mail/inbox
+Settings menu links:
+                - /url: /settings/address-book
+                - /url: /settings/automations
+                - /url: /settings/change-of-address
+                - /url: /settings/mailing-addresses
+                - /url: /settings/manage-folders
+                - /url: /settings/notifications
+                - /url: /settings/personal-data
+                - /url: /settings/security
+                - /url: /settings/usps-form
+            - /url: /settings/automations
+users/actions/me: is_admin=0 is_main_user=0 active=1 user_relation_type_id=4

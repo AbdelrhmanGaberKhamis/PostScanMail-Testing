@@ -1,0 +1,7 @@
+- [PSM knowledge base](psm-knowledge-base.md) — path to 01_PSM_System_Overview.md and the facts most used in story analysis
+- [PSM QA cycle rebuild](psm-qa-cycle-rebuild.md) — playbook setup rebuilt on this PC; what exists, what's still missing
+- [Check KB before PSM analysis](check-kb-before-psm-analysis.md)
+- [Questions as multiple choice](questions-as-multiple-choice.md) — always ask questions (incl. PO questions) with clickable options
+- [Show test case titles in chat](show-test-case-titles-in-chat.md) — always print every TC title in the reply, not a summary
+- [Dev dashboard commands need approval](dev-dashboard-commands-need-approval.md) — never run Renew Storage etc. (esp. all accounts) without the user's OK
+- [PSM test account rules](psm-test-account-rules.md) — no mona/nada/"team" accounts; create in Manager without billing when none fit — read the KB first for any PSM story gap analysis / test design

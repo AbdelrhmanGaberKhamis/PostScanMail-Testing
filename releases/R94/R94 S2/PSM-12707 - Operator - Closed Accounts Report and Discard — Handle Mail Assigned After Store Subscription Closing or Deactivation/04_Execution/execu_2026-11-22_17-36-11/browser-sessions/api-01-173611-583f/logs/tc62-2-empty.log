@@ -1,0 +1,21 @@
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items
+
+HTTP_STATUS:422
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-type: application/json
+date: Sun, 22 Nov 2026 15:46:39 GMT
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 206
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"e7f870f0-e68b-11f1-a509-d19a67f1145f"}],"validation":{"account_ids":["The account ids field is required."]}}

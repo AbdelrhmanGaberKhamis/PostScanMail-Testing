@@ -1,0 +1,959 @@
+{
+  "story_id": "PSM-12534",
+  "story_title": "Preserve Mail Items When an Operator Closes or Requests to Close an Account",
+  "module": "PSM-12534 Preserve Mail Items on Operator Closure",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-01",
+      "text": "All existing closure / closure-request validations still apply when an Operator closes or requests to close an account (pending or in-progress requests)",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-02",
+      "text": "If a validation prevents the closure or request, nothing changes on the account, its subscriptions or its items",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-03",
+      "text": "A successful operator closure keeps item statuses and creates / submits no Discard request",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-04",
+      "text": "An operator close request creates no Discard request and keeps item statuses, also after the request is completed",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-06",
+      "text": "For a multi-subscription account each store can access only its own mail items",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-07",
+      "text": "Closing / requesting closure does not change item statuses at other stores",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-08",
+      "text": "Operators can manually discard preserved items from Closed Accounts with the existing rules",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-09",
+      "text": "Manual Discard affects only the selected account's eligible items at the operator's store",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-10",
+      "text": "The existing account closure and manual Discard behavior works in both Web Operator and Mobile Operator (responsive web, per Q8)",
+      "source": "Story AC",
+      "priority": "High",
+      "status": "Partial",
+      "note": "Covered at 1024/768/375 px in the web app only; the native Mobile Operator app is out of scope (tester answer Q8)"
+    },
+    {
+      "id": "AC-G01",
+      "text": "Direct-close mode (store setting 70 = 1): the operator closes immediately",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G02",
+      "text": "Close-request mode (setting 70 ≠ 1): the operator sends a request and the Manager confirms it from the customer profile",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G03",
+      "text": "While a close request is pending or after it is rejected nothing changes; a duplicate request is blocked",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G04",
+      "text": "On operator closure every pending customer request except Discard (Scan, Rescan, Shred, Pickup, Consolidation, Return, manual shipment) is canceled",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G05",
+      "text": "A customer-created pending Discard request is NOT canceled by the closure (stays Recycle Pending); the closure itself creates no Discard request",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G06",
+      "text": "A pending automated shipment blocks the closure (403, code 188); at a manual-shipment store the pending shipment is canceled instead",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G07",
+      "text": "An operator closes only their own store's subscription; the account is Closed only when all subscriptions are closed",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G08",
+      "text": "Total mail items = all items still at the store, whatever their status",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G09",
+      "text": "Responsive web layout for Closed Accounts, customer-profile Close and Discard",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G10",
+      "text": "Closure dialog / email texts are unchanged and must not promise automatic recycling",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G11",
+      "text": "The activity/action log records the operator closure with no Recycle entries",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G12",
+      "text": "Accounts closed before the release keep their existing Discard requests (no migration)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-01",
+      "text": "Authentication: expired / missing session is refused (401) and redirected to login",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-02",
+      "text": "Authorization: other-store operators, customer tokens and foreign subscription IDs cannot close or discard",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-03",
+      "text": "Reopening an operator-closed account returns the items with only their Discard requests still pending",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-04",
+      "text": "Customer self-closure and system auto-closure keep the current automatic Discard behavior (regression)",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-05",
+      "text": "Closing an already-Closed account is rejected and a double submit creates one closure",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-06",
+      "text": "PSM-12437 \"New Items After Closing\" starts at 0 after closure and counts later assignments",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-07",
+      "text": "Both operator roles (Admin and Operator) can close and discard with the same result",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-08",
+      "text": "Regression (was AC-05, removed from the story by the PO on 2026-11-11): the account appears in Operator → Reports → Closed Accounts only after a successful closure, with the correct item count per store (PSM-12419 / PSM-12437 behavior)",
+      "source": "Implied",
+      "priority": "Medium"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T38272",
+      "title": "[Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\"",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T38273",
+      "title": "[Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T38274",
+      "title": "[Operator][Functional] check that the system should cancel the customer's pending Scan request when the operator closes the account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T38275",
+      "title": "[Operator][Functional] check that the system should cancel the customer's pending Shred request when the operator closes the account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T38276",
+      "title": "[Operator][Functional] check that the customer's pending Discard request should stay \"Recycle Pending\" when the operator closes the account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T38277",
+      "title": "[Operator][Functional] check that operator should not be able to close an account with a pending automated shipment and the account and items should stay unchanged",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T38278",
+      "title": "[Operator][Functional] check that operator should not be able to close an account with an in-progress operation and the account and items should stay unchanged",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T38279",
+      "title": "[Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "REQ-08",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T38280",
+      "title": "[Operator][Functional] check that an account whose closure was rejected should not appear in Reports → Closed Accounts",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T38281",
+      "title": "[Operator][Functional] check that Total mail items should count every item still at the store after closure with only Discard requests left pending and exclude recycled, shipped and picked-up items",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "High",
+      "covers": [
+        "AC-G08",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T38282",
+      "title": "[Operator][Functional] check that \"New Items After Closing\" should show 0 right after closure and count only items assigned later",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "REQ-08",
+        "REQ-06"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T38283",
+      "title": "[Operator][Functional] check that operator should send a close request and see \"Your request has been sent successfully.\"",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T38284",
+      "title": "[Operator][Functional] check that the system should create no Discard request and change no item status while the close request is pending",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T38285",
+      "title": "[Manager][Functional] check that Super Admin should confirm the operator's close request from the customer profile and the account should become Closed",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T38286",
+      "title": "[Manager][Functional] check that items should be preserved after the Manager confirms the close request with no system Recycle, pending Scan and Shred canceled and the customer Discard still pending",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-G04",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T38287",
+      "title": "[Operator][Functional] check that operator should not be able to send a second close request while one is pending",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T38288",
+      "title": "[Manager][Functional] check that a rejected close request should leave the account, its subscription and its items unchanged",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T38289",
+      "title": "[Operator][Functional] check that the account should appear in Reports → Closed Accounts only after the Manager confirms the close request",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "REQ-08",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T38290",
+      "title": "[Operator][Functional] check that operator should close only their own store's subscription of a multi-store account while the account stays Active at the other store",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-06",
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T38291",
+      "title": "[Operator][Functional] check that closing at store A should not change the statuses of the account's items at store B",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-07"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T38292",
+      "title": "[Operator][Functional] check that each store's Closed Accounts report should show only its own items and count for a multi-store account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-06",
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T38293",
+      "title": "[Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-08",
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T38294",
+      "title": "[Operator][Functional] check that discarding one closed account should not affect other closed accounts' items",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T38295",
+      "title": "[Operator][Functional] check that discarding a multi-store closed account should not affect its items at the other store",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T38296",
+      "title": "[Operator][Functional] check that \"Discard Selected\" should discard the eligible items of every selected closed account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T38297",
+      "title": "[Operator][Functional] check that cancelling the Discard confirmation should create no Recycle request",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T38298",
+      "title": "[Operator][Functional] check that the activity/action log should record the operator closure with no Recycle entries",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T38299",
+      "title": "[Operator][Functional] check that an account closed before the release should keep its existing Discard requests",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "Medium",
+      "covers": [
+        "AC-G12"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T38300",
+      "title": "[Operator][Functional] check that operator should see \"already closed\" when closing an account that is already Closed",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T38301",
+      "title": "[Operator][Functional] check that double-clicking Close should create only one closure",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T38302",
+      "title": "[Manager][Functional] check that reopening an operator-closed account should return the items with only their Discard requests still pending and remove the account from Closed Accounts",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38303",
+      "title": "[Mailbox][Functional] check that user's self-closure should keep the current automatic Discard behavior",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "Medium",
+      "covers": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38304",
+      "title": "[Manager][Functional] check that the system auto-closure should keep the current automatic Discard behavior",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "Medium",
+      "covers": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T38305",
+      "title": "[Operator][UI] check that operator should see the Close Account dialog with the reason field and the Confirm / Cancel buttons in direct mode",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T38306",
+      "title": "[Operator][UI] check that operator should see the close-request dialog and its labels in request mode",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T38307",
+      "title": "[Operator][UI] check that the closure confirmation text should not promise automatic recycling of mail items",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G10"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T38308",
+      "title": "[Operator][UI] check that the closed account's row in Closed Accounts should show Mailbox, Customer, Closing Date and Total mail items correctly",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Medium",
+      "covers": [
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T38309",
+      "title": "[Operator][Responsiveness] check that Reports → Closed Accounts should display the account and its counts correctly at 1024 and 768 px",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-10",
+        "AC-G09",
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T38310",
+      "title": "[Operator][Mobile view] check that operator should close an account from the customer profile at 375 px width",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-10",
+        "AC-G09"
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T38311",
+      "title": "[Operator][Mobile view] check that operator should discard preserved items from Closed Accounts at 375 px with the same counts as on desktop",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-10",
+        "AC-G09",
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T38312",
+      "title": "[Operator][Authentication] check that an operator whose session expired should be sent to login when clicking Close and the account should stay Active",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T38313",
+      "title": "[Operator][Authentication] check that a logged-out user opening Reports → Closed Accounts by URL should be redirected to login",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T38314",
+      "title": "[Operator][Authorization] check that an operator of another store should not find or close the account in the Customers list",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T38315",
+      "title": "[Operator][Authorization] check that an operator of another store should not see the closed account in their Closed Accounts report",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02",
+        "AC-06",
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T38317",
+      "title": "[Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T38318",
+      "title": "[Operator][API] check that the system should return success for a close request and create a close-request record without changing items",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T38319",
+      "title": "[Operator][API] check that the system should return 403 code 188 when closing with a pending automated shipment",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-48",
+      "key": "PSM-T38320",
+      "title": "[Operator][API] check that the system should reject a duplicate close request with error code 9438",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-49",
+      "key": "PSM-T38321",
+      "title": "[Operator][API] check that the system should reject closing an already-Closed account",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-50",
+      "key": "PSM-T38322",
+      "title": "[Operator][API] check that the system should return 401 for the close endpoint without a token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-51",
+      "key": "PSM-T38323",
+      "title": "[Operator][API] check that the system should reject another store's operator token on the close endpoint and close nothing",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-52",
+      "key": "PSM-T38324",
+      "title": "[Mailbox][API] check that the system should reject a customer token on the operator close and recycle endpoints",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-53",
+      "key": "PSM-T38325",
+      "title": "[Operator][API] check that the system should reject a subscription ID that belongs to another account and close nothing",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-54",
+      "key": "PSM-T38326",
+      "title": "[Operator][API] check that the system should return 422 when account_store_subscription_ids is missing",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-55",
+      "key": "PSM-T38327",
+      "title": "[Operator][API] check that recycle-account-items should create Recycle requests only for the operator's store items of the selected account",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-56",
+      "key": "PSM-T38328",
+      "title": "[Operator][API] check that the Closed Accounts list API should return items_count equal to all of the account's items at the store",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "REQ-08",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-57",
+      "key": "PSM-T38329",
+      "title": "[Operator][API] check that the system should cancel pending customer requests except Discard and create no Recycle request after the Manager confirms a close request",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-G04",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-58",
+      "key": "PSM-T38330",
+      "title": "[Operator][Functional] check that the system should cancel every pending request except Discard when the operator closes an account that has all request types pending",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G04",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-59",
+      "key": "PSM-T38331",
+      "title": "[Manager][Functional] check that the system should cancel every pending request except Discard when the Manager confirms the close request of an account that has all request types pending",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-G04",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-60",
+      "key": "PSM-T38332",
+      "title": "[Operator][API] check that only Discard operations should stay pending for the closed account after closure and no Recycle request should be created",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-61",
+      "key": "PSM-T38333",
+      "title": "[Operator][Functional] check that operator should close an account with a pending shipment at a manual-shipment store and the pending shipment should be canceled",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G04",
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-62",
+      "key": "PSM-T38334",
+      "title": "[Operator][API] check that the system should return 200 for a close with a pending manual shipment and the shipment request should be canceled",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G04",
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-63",
+      "key": "PSM-T38335",
+      "title": "[Operator][Functional] check that an operator with the Operator role should close an account with the same preservation result as an Admin operator",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03",
+        "AC-04",
+        "REQ-07"
+      ]
+    },
+    {
+      "id": "TC-64",
+      "key": "PSM-T38336",
+      "title": "[Operator][Functional] check that an operator with the Operator role should discard preserved items from Closed Accounts only for their own store",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-08",
+        "AC-09",
+        "REQ-07"
+      ]
+    },
+    {
+      "id": "TC-65",
+      "key": "PSM-T38337",
+      "title": "[Operator][UI] check that the closure email sent after an operator closure should not promise automatic recycling of mail items",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G10"
+      ]
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "text": "Developer question: the Operator web app reads setting 70 from the brand store (brand 6 = instore 6), while direct operator closures also happened on brand-6 stores without the setting; confirm whether the API enforces the per-store setting",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-02",
+      "text": "Exact UI labels (Close Account / reject-request action) and some error texts come from the Operator bundle, not the live UI; confirm during execution",
+      "priority": "Low"
+    },
+    {
+      "id": "GAP-03",
+      "text": "Manager-initiated closure is a separate story (not in this scope); only regression of customer / system closures is covered here",
+      "priority": "Low"
+    }
+  ]
+}

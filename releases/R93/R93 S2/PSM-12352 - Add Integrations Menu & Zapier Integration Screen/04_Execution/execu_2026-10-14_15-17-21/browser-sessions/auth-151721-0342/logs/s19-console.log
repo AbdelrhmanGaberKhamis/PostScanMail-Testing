@@ -1,0 +1,55 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=auth-151721-0342 console error
+### Result
+Total messages: 18 (Errors: 17, Warnings: 1)
+Returning 17 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1791980613463:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1791980613463:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.or (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:13245)
+    at v.invokeTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8302)
+    at v.runTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:3361)
+    at v.invokeTask [as invoke] (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:9436)
+    at m (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23029)
+    at C (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23302)
+    at XMLHttpRequest.D (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23581)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho:0
+[ERROR] Failed to initialize Beacon AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.or (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:13245)
+    at v.invokeTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8302)
+    at Object.onInvokeTask (https://appbeta.postscanmail.com/main.1355952263fce617.js:1:1779285)
+    at v.invokeTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8223)
+    at v.runTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:3361)
+    at v.invokeTask [as invoke] (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:9436)
+    at m (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23029)
+    at C (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23302)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.or (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:13245)
+    at v.invokeTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8302)
+    at Object.onInvokeTask (https://appbeta.postscanmail.com/main.1355952263fce617.js:1:1779285)
+    at v.invokeTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8223)
+    at v.runTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:3361)
+    at v.invokeTask [as invoke] (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:9436)
+    at m (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23029)
+    at C (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23302)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/5929922/images/1872188624_6a6142fc81f8a?_=1791980638558:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/5945976/images/498840600_6a67e10743029?_=1791980638557:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/5946100/images/821657716_6a67e1ef82dc3?_=1791980638556:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/5925940/images/899254006_6a5ff1cb0fd80?_=1791980638559:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/5868212/images/905741437_6a4d7d6c933cc?_=1791980638561:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/5925881/images/1656375618_6a5ff14ea7d7b?_=1791980638560:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/5861907/images/1581729578_6a4c2bef63c39?_=1791980638563:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/5862086/images/188579497_6a4c2cd1987dd?_=1791980638562:0

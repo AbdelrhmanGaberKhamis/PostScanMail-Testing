@@ -1,0 +1,3 @@
+1. [POST] https://ml-api-prestage.maillabs.com/api/v2/operations/actions/recycle-account-items?_=1793893133893 => [200] 
+{"account_ids":[105029,201624]}
+{"status":1,"data":true}

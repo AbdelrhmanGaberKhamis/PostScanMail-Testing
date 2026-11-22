@@ -1,0 +1,685 @@
+{
+  "story_id": "PSM-12725",
+  "story_title": "Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation",
+  "module": "Mailbox",
+  "prepared_by": "Abdelrhman Gaber",
+  "requirements": [
+    {
+      "id": "AC-01",
+      "text": "Storage days and fees do not count while the store subscription is closed/deactivated, regardless of the account status.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-02",
+      "text": "Storage counting for mail assigned after closing/deactivation starts from the affected subscription's reactivation/resubscription date, without earlier days.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-03",
+      "text": "Free storage allowance and storage pricing use the plan active at reactivation, not the last plan before closing.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-04",
+      "text": "Applicable free storage days are counted before storage fees begin.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-05",
+      "text": "Storage charging and collection follow the current storage calculation and billing process.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-06",
+      "text": "Customer-initiated repeat deactivation automatically submits Discard requests for items present (current Customer deactivation process).",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-07",
+      "text": "Manager/Operator closure or deactivation preserves item statuses without creating or submitting Discard requests.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-08",
+      "text": "Resubscribing to the same address does not cancel a pending Discard request.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-09",
+      "text": "Cancelling a permitted pending Discard after resubscribing applies the current cancellation behavior and storage calculation, with no new free-day reset.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-10",
+      "text": "Storage eligibility and calculation are evaluated per address/store, without changing the account's other subscriptions.",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G01",
+      "text": "Free storage day 1 is the reactivation date by UTC calendar day.",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G02",
+      "text": "Manager Reopen Account follows the same rule: storage for items assigned while the account was closed starts from the reopen date (covers bug PSM-12635).",
+      "source": "Gap Analysis",
+      "priority": "High",
+      "note": "Positive TC-09 + negative TC-46. Risk: bug PSM-12635 (To Do) described the opposite; beta log on 18 Nov shows the reopen path already uses storage_started_at."
+    },
+    {
+      "id": "AC-G03",
+      "text": "Free days and price come from the plan current when the storage job runs, including after a plan change made after reactivation.",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G04",
+      "text": "No storage while the subscription is Closed, Deactivated or Unsubscribed; Transferred and Suspended keep the existing behavior.",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G05",
+      "text": "After the first reactivation the items follow existing behavior: a second closure is counted, and a second reactivation gives no free-day reset.",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G06",
+      "text": "After resubscribing the Customer can cancel the pending Discard of any item of that subscription; pending-Discard items don't accrue storage; no free-day reset after a cancel.",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G07",
+      "text": "The \"avoid storage\" system rule applies to these items, counting from the reactivation date.",
+      "source": "Gap Analysis",
+      "priority": "High",
+      "note": "Rule ON TC-21 + rule OFF TC-47. Risk: PSM-12734 comment says automations don't run on these items."
+    },
+    {
+      "id": "AC-G08",
+      "text": "Storage counts from reactivation even when the overall account is Suspended.",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G09",
+      "text": "International and domestic stores follow the same rule, each with its own storage settings.",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G10",
+      "text": "Items assigned before closing/deactivation keep their current storage calculation after reactivation.",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G11",
+      "text": "Storage charges for these items appear on the statement and current monthly usage like any other storage charge.",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G12",
+      "text": "Only items on the closed/deactivated subscription stop accruing; items on the account's other Active or Suspended subscriptions keep accruing.",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-01",
+      "text": "International stores & domestic stores are affected (story Affected Areas).",
+      "source": "Implied",
+      "priority": "Medium"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T38727",
+      "title": "[Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-G04",
+        "AC-G12"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T38728",
+      "title": "[Mailbox][Functional] check that the system should not accrue storage on items of the Closed store subscription while items on the account's Suspended subscription keep accruing",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-G12"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T38729",
+      "title": "[Mailbox][Functional] check that the system should not accrue storage on items assigned while the store subscription is Unsubscribed",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G04",
+        "AC-G12"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T38730",
+      "title": "[Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T38731",
+      "title": "[Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "High",
+      "covers": [
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T38732",
+      "title": "[Mailbox][Functional] check that the system should charge the plan's daily storage fee only after the free storage days end",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05",
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T38733",
+      "title": "[Mailbox][Functional] check that the system should charge storage using the plan current when the storage job runs after a plan change post-reactivation",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T38734",
+      "title": "[Mailbox][Functional] check that the system should charge storage from the reactivation day when the current plan has 0 free storage days",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "Medium",
+      "covers": [
+        "AC-04",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T38735",
+      "title": "[Mailbox][Functional] check that the system should start storage from the reopen date for items assigned while the account was Closed after a Manager reopens the account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T38736",
+      "title": "[Mailbox][Functional] check that the system should keep accruing storage during a second closure after reactivation, with no free-day reset on the second reactivation",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T38737",
+      "title": "[Mailbox][Functional] check that the system should submit Discard requests automatically for items present when the Customer deactivates the subscription again after reactivation",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-06"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T38738",
+      "title": "[Operator][Functional] check that the system should keep item statuses without automatic Discard requests when an Operator closes the account after reactivation",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-07"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T38739",
+      "title": "[Manager][Functional] check that the system should keep item statuses without automatic Discard requests when a Manager deactivates the subscription after reactivation",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-07"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T38740",
+      "title": "[Mailbox][Functional] check that the system should keep pending Discard requests after the Customer resubscribes to the same address",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T38741",
+      "title": "[Mailbox][Functional] check that the system should not accrue storage on items with a pending Discard request after reactivation",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T38742",
+      "title": "[Mailbox][Functional] check that the system should resume storage counting without a free-day reset after the Customer cancels a pending Discard post-resubscribe",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-09",
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T38743",
+      "title": "[Mailbox][Functional] check that user should be able to cancel the pending Discard of any item of the resubscribed store subscription, including Operator Closed Account Discards",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T38744",
+      "title": "[Mailbox][Functional] check that the system should keep storage unchanged on the account's other active store subscription while one subscription is deactivated and reactivated",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T38745",
+      "title": "[Mailbox][Functional] check that the system should accrue storage from the reactivation date when the subscription is reactivated while the account is Suspended",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T38746",
+      "title": "[Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G10"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T38747",
+      "title": "[Mailbox][Functional] check that the system should apply the avoid-storage rule to items assigned while closed before fees start, counting from the reactivation date",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T38748",
+      "title": "[Mailbox][Functional] check that the system should apply the same storage rule at an international store using that store's own storage settings",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G09",
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T38749",
+      "title": "[Mailbox][Functional] check that the system should keep the existing storage behavior for items of a Transferred store subscription",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T38750",
+      "title": "[Mailbox][Functional] check that the system should not charge storage for items picked up or shredded before the free storage days end after reactivation",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T38751",
+      "title": "[Mailbox][Functional] check that the system should collect the storage fees of these items with the next scheduled renewal",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T38752",
+      "title": "[Mailbox][UI] check that user should see storage charges for these items on Current Monthly Usage with days counted from reactivation",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G11",
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T38753",
+      "title": "[Mailbox][UI] check that user should see storage charges for these items on the billing statement after renewal",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T38754",
+      "title": "[Mailbox][UI] check that user should see no storage charge for these items on Current Monthly Usage while the subscription is deactivated",
+      "type": "UI",
+      "labels": "UI, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-01",
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T38755",
+      "title": "[Mailbox][Authorization] check that user should see storage charges on Current Monthly Usage and statements only as the account owner or an admin sub-user",
+      "type": "Authorization",
+      "labels": "Authorization, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T38756",
+      "title": "[Mailbox][Authorization] check that user should not access billing statements or Current Monthly Usage as a regular sub-user",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T38757",
+      "title": "[Mailbox][Authorization] check that user should only cancel pending Discards on items their role can access after resubscribing",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38758",
+      "title": "[Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38761",
+      "title": "[Mailbox][API] check that the system should cancel a pending Discard through the API after resubscribing and return 200 with the item status restored",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-09",
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T38762",
+      "title": "[Mailbox][API] check that the system should reject cancelling a pending Discard through the API while the subscription is still deactivated",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T38763",
+      "title": "[Mailbox][API] check that the system should return 403/404 when a token reads another account's usage or cancels its Discard",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T38764",
+      "title": "[Mailbox][API] check that the system should return 401 from the usage and cancel-Discard endpoints without a valid token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Low",
+      "covers": [
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T38765",
+      "title": "[Mailbox][DB] check that the system should set item_mail.storage_started_at to the reactivation date (UTC) for items assigned while deactivated",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T38766",
+      "title": "[Mailbox][DB] check that the system should create no account_item_mail_storage rows for these items in a storage run while the subscription is deactivated",
+      "type": "DB",
+      "labels": "DB, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T38767",
+      "title": "[Mailbox][DB] check that the system should exclude only the first deactivated period from days_in_storage and include the second closure after reactivation",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T38768",
+      "title": "[Mailbox][DB] check that the system should record no new storage days for items with a pending Discard request",
+      "type": "DB",
+      "labels": "DB, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T38769",
+      "title": "[Mailbox][DB] check that the system should keep the storage rows of the account's other store subscription unchanged",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T38770",
+      "title": "[Mailbox][Responsiveness] check that user should read the storage lines on Current Monthly Usage and statements at tablet width (768px) without overlap",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, UI",
+      "priority": "Low",
+      "covers": [
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T38771",
+      "title": "[Mailbox][Mobile view] check that user should read the storage lines on Current Monthly Usage and statements in mobile view (390px)",
+      "type": "Mobile view",
+      "labels": "Mobile view, UI",
+      "priority": "Low",
+      "covers": [
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T38772",
+      "title": "[Mailbox][Performance] check that the system should finish the Renew Storage command within 60 s for an account with 200 items across reactivated and active subscriptions",
+      "type": "Performance",
+      "labels": "Performance",
+      "priority": "Low",
+      "covers": [
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T38773",
+      "title": "[Mailbox][Performance] check that the system should serve the current monthly usage endpoint with p95 < 800 ms and < 1% errors at 50 concurrent users",
+      "type": "Performance",
+      "labels": "Performance",
+      "priority": "Low",
+      "covers": [
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T38774",
+      "title": "[Mailbox][Functional] check that the system should keep counting storage from the assignment date for items assigned before the account was closed after a Manager reopens it",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G02",
+        "AC-G10"
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T38775",
+      "title": "[Mailbox][Functional] check that the system should charge storage after the free days counted from reactivation when the avoid-storage rule is off",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G07"
+      ]
+    }
+  ],
+  "open_gaps": []
+}

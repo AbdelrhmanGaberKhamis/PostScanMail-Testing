@@ -1,0 +1,44 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=mailbox-172735-70f1 request 80
+### Result
+#80 [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/377/users
+
+  General
+    status:    [200] 
+    duration:  3119ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://appbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: mailbox
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Mon, 19 Oct 2026 14:29:37 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    server: nginx
+    x-ratelimit-remaining: 249
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 80` to read the request body.
+Run `response-body 80` to read the response body.
+--- request body
+{"first_name":"QA","email":"qa.psm12088.1@softxpertdev.com","timezone_id":496,"is_admin":0,"user_type_id":0,"last_name":"PSM12088 1"}
+--- response body
+{"status":1,"data":{"user_code_num":801684,"first_name":"QA","middle_name":null,"last_name":"PSM12088 1","full_name":"QA PSM12088 1","username":"qa.psm12088.1@softxpertdev.com","email":"qa.psm12088.1@softxpertdev.com","active":0,"deleted":null,"phone":null,"user_account_number":"22850","is_main_user":0,"is_admin":0,"alternate_phone":null,"user_type":0,"time_zone_id":496,"title_id":null,"user_relation_type_id":4,"change_of_address_status":0,"created_at":"2026-10-19 14:29:37","email_notifications":"11110101101111","is_restorable":0,"parent_user_id":801684,"non_company_managed_acknowledgement":null,"enabled_2fa_types":"00","two_fa_secret":null,"email_automatically_verified_at":null,"is_email_verified":null,"email_last_reverified_at":null,"alternate_phone_country_code":null,"phone_country_code":null,"display_name":"Freedom Insurance Svcs, Inc.","subscribed_to_all_stores":0,"normalized_phone":null,"is_consent_form_required":0,"is_identity_verification_required":0,"user_risk_threshold_id":null,"is_identity_verification_verified":0,"identity_verification_status":"blank","identity_verification_verified_at":null,"identity_verification_updated_by_actor":null,"identity_verification_updated_by_id":null,"account":{"id":377,"account_number":"22850","account_status":1,"business_name":"Freedom Insurance Svcs, Inc.","account_type":1,"zoho_id":"000000000000000000","update_zoho":1,"closed_at":null,"total_revenue":18814.01,"created_at":"2013-11-02 22:05:50","activation_date":"2013-11-02 22:05:50","receiving_notice_mail_failure_count":0,"deleted_at":null,"allow_reopen":1,"is_delete_account_info":null,"allow_blocked_shipping_addresses":0,"is_fraud":0,"is_retail_account":0,"assigned_admin_id":null,"admin_assigned_date":null,"total_refund":152.68,"has_payment_dispute":0},"has_all_user_alias_store_subscriptions_consent_form_required":0}}

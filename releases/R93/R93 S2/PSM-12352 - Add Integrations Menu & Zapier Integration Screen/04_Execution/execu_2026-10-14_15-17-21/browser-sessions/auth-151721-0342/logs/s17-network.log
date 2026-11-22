@@ -1,0 +1,50 @@
+{
+ "final": "https://appbeta.postscanmail.com/login",
+ "storage": {
+  "ls": [
+   "fbapc_1724488054590752"
+  ],
+  "ss": [],
+  "cookie": [
+   "g_state"
+  ],
+  "h": "Email\nPassword\nRemember me\nForgot your password ?\nLog in \nOr log in with\nGoogle\nApple\nFacebook\nDon't have an account ? Sign Up"
+ },
+ "net": [
+  "200 GET document https://appbeta.postscanmail.com/settings/integrations",
+  "NAV https://appbeta.postscanmail.com/settings/integrations",
+  "200 GET script https://appbeta.postscanmail.com/scripts.430b97e0178773bb.js",
+  "200 GET script https://appbeta.postscanmail.com/runtime.cbb139965accfa27.js",
+  "200 GET script https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js",
+  "200 GET script https://appbeta.postscanmail.com/main.1355952263fce617.js",
+  "200 GET script https://appbeta.postscanmail.com/871.59c545126a872921.js",
+  "200 GET script https://appbeta.postscanmail.com/277.a524cba44ae4500e.js",
+  "200 GET script https://appbeta.postscanmail.com/862.80fa8a41a8d52674.js",
+  "200 GET script https://appbeta.postscanmail.com/178.6d3ce57fa6bbfa76.js",
+  "200 GET script https://appbeta.postscanmail.com/309.6210d57efde69052.js",
+  "200 GET script https://appbeta.postscanmail.com/common.c3d7290b1c19fde0.js",
+  "200 GET script https://appbeta.postscanmail.com/437.cefb7c58f32aa36f.js",
+  "200 GET script https://appbeta.postscanmail.com/306.5521c5f2c76df0ea.js",
+  "200 GET xhr https://ml-api-beta.maillabs.com/api/v2/stores?subdomain=appbeta.postscanmail.com&_=1791980563308",
+  "NAV https://appbeta.postscanmail.com/login",
+  "200 GET script https://appbeta.postscanmail.com/18.65ae3640a4791273.js",
+  "200 GET script https://accounts.google.com/gsi/client",
+  "200 GET script https://connect.facebook.net/en_US/sdk.js",
+  "200 GET script https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js",
+  "200 GET script https://www.google.com/recaptcha/enterprise.js?render=6LdZrxwsAAAAALBt_asTv8bDYNaJ_neuUgY8Zn_6",
+  "200 GET script https://connect.facebook.net/en_US/bundle/sdk.js/",
+  "FAILED https://accounts.google.com/gsi/button?type=icon&click_listener=()%3D%3E%7Bthis.token%3D%22%22%2Cthis._login.prototype.socialLogin()%7D&is_fedcm_supported=false&client_id=733257905196-m1e2648skrtulhkojtfkrcbjqldndmfc.apps.googleusercontent.com&iframe_id=gsi_563655_116900&cas=H6qSAxB%2FPUfNgCvk32faFKVAzo3zUVFpbDlqZ8NUvao net::ERR_ABORTED",
+  "200 GET script https://www.gstatic.com/recaptcha/releases/nY0xPItgwtlvjEjk2TqdwOQz/recaptcha__en.js",
+  "200 GET document https://www.google.com/recaptcha/enterprise/anchor?ar=1&k=6LdZrxwsAAAAALBt_asTv8bDYNaJ_neuUgY8Zn_6&co=aHR0cHM6Ly9hcHBiZXRhLnBvc3RzY2FubWFpbC5jb206NDQz&hl=en&v=nY0xPItgwtlvjEjk2TqdwOQz&size=invisible&anchor-ms=20000&execute-ms=30000&cb=lw40ewkmnvzz",
+  "200 GET script https://www.gstatic.com/recaptcha/releases/nY0xPItgwtlvjEjk2TqdwOQz/recaptcha__en.js",
+  "200 GET document https://accounts.google.com/gsi/button?type=icon&click_listener=()%3D%3E%7Bthis.token%3D%22%22%2Cthis._login.prototype.socialLogin()%7D&is_fedcm_supported=false&client_id=733257905196-m1e2648skrtulhkojtfkrcbjqldndmfc.apps.googleusercontent.com&iframe_id=gsi_563660_479152&cas=umeXKURlirl5ol54rbzBcL29as8P4QhvhTFx%2FTz0LiY",
+  "200 GET xhr https://ml-api-beta.maillabs.com/api/v2/brands/6/extra-settings?_=1791980563641",
+  "200 GET script https://www.googletagmanager.com/gtm.js?id=Zoho",
+  "200 GET script https://beacon-v2.helpscout.net/",
+  "200 GET script https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js",
+  "200 GET script https://beacon-v2.helpscout.net/static/js/main.85b79c82.js",
+  "404 GET xhr https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1791980563640",
+  "404 GET xhr https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1791980563640",
+  "404 GET xhr https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho"
+ ]
+}

@@ -1,0 +1,112 @@
+{
+  "portalUrl": "https://app-prestage.postscanmail.com/mail/inbox",
+  "portals": {
+    "mailbox": "https://app-prestage.postscanmail.com/mail/inbox",
+    "operator": "https://operator-prestage.postscanmail.com/",
+    "manager": "https://manager-prestage.postscanmail.com/"
+  },
+  "defaults": {
+    "password": "12345678",
+    "timezone": "UTC",
+    "unauthorizedStatus": 401,
+    "unauthorizedRedirect": "default page (e.g. \"add new store\") when applicable"
+  },
+  "users": {
+    "account_owner": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/mail/inbox",
+      "email": "tj@softxpertdev.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "primary Mailbox account (Manager customer id 377, account number 22850, Thomas Ferguson, business \"Freedom Insurance Svcs, Inc.\", Store 6 Anaheim, Active) | PRESTAGE: verified on prestage 2026-10-21 (old email \"tj\" -> tj@softxpertdev.com, password reset via Manager, login to /mail/inbox OK)"
+    },
+    "admin_user": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/mail/inbox",
+      "email": "testing1@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin",
+      "notes": "PRESTAGE 2026-10-21: NOT READY (pending user decision) — the only Admin sub-user of tj@ (customer 377 / account 22850) on prestage is mailbox \"abdelrhman1 gaber\" testing1@softxpertdev.com, Administrator=Yes, Active=No. Password reset via Manager; login lands on /activate-user (T&C acceptance) instead of /mail/inbox — activation NOT submitted. testingmore@ (beta admin) not present on this account."
+    },
+    "sub_user": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/mail/inbox",
+      "email": "support@softxpertdev.com",
+      "password": "12345678",
+      "role": "regular sub-user",
+      "notes": "Regular sub-user (mailbox \"Freedom Insurance Services, Inc.\", Administrator=No, Active=Yes) of account_owner tj@ (customer 377 / account 22850) | PRESTAGE: verified on prestage 2026-10-21 (old email \"support\" -> support@softxpertdev.com, password reset via Manager, login to /mail/inbox OK)"
+    },
+    "mailbox_user": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/mail/inbox",
+      "email": "abdelrhman@softxpertdev.com",
+      "password": "12345678",
+      "notes": "secondary Mailbox account (\"Abdelrhman Is Testing\", PMB 30677 Anaheim + Atlanta/Albuquerque/Montreal addresses) — other customer for isolation checks | PRESTAGE: verified on prestage 2026-10-21 (login reaches /mail/inbox with identity-verification banner; no changes made)"
+    },
+    "operator_admin": {
+      "app": "operator",
+      "url": "https://operator-prestage.postscanmail.com/",
+      "email": "anaheim-admin@softxpertdev.com",
+      "password": "12345678",
+      "notes": "Operator of store 6 \"PostScan Mail\" (Manager Store List -> 6 -> Edit -> Operators; operator role shown as \"Account Owner\", name anonymised \"Mini Me\") | PRESTAGE: verified on prestage 2026-10-21 (email already anaheim-admin@softxpertdev.com; old password was rejected -> password reset via Manager operator form; login reaches /mail/requests/all)"
+    },
+    "manager_super_admin": {
+      "app": "manager",
+      "url": "https://manager-prestage.postscanmail.com/",
+      "username": "helmy",
+      "password": "1234",
+      "role": "super admin",
+      "notes": "can create users and assign roles | PRESTAGE: not verified — confirm the account exists (setup run) before use"
+    },
+    "zap_user_1": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/login",
+      "email": "testingmore@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user",
+      "notes": "tj@ account 377 — mailbox \"testing zapier\" (Zapier user) | PRESTAGE 2026-10-21: NOT FOUND — Manager customer search for testingmore / connectwithno / \"testing zapier\" returns no results, and account 22850 has no such mailbox on prestage."
+    },
+    "zap_user_2": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/login",
+      "email": "testingmore1@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user (Active = No)",
+      "notes": "tj@ account 377 — mailbox \"testing zapier1\", inactive | PRESTAGE 2026-10-21: NOT FOUND — Manager customer search for testingmore / connectwithno / \"testing zapier\" returns no results, and account 22850 has no such mailbox on prestage."
+    },
+    "connect_no_zaps": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/login",
+      "email": "connectwithno@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user",
+      "notes": "tj@ account 377 — Zapier connection with no Zaps | PRESTAGE 2026-10-21: NOT FOUND — Manager customer search for testingmore / connectwithno / \"testing zapier\" returns no results, and account 22850 has no such mailbox on prestage."
+    },
+    "suspended_owner": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/login",
+      "email": "guyst.victor@softxpertdev.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "Suspended owner-only account (Manager customer id 596879, account number 172162, GUYCHARD St Victor, Individual, Store 1335 Billings MT, mailbox 242, no sub-mailboxes) | PRESTAGE: verified on prestage 2026-10-21 (old email \"guyst.victor\" -> guyst.victor@softxpertdev.com, password reset via Manager, login reaches /mail/inbox with credit-card billing banner). Zaps on prestage not checked."
+    },
+    "closed_owner": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/login",
+      "email": "sp_ashworth@softxpert.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "closed customer account that had Zaps | PRESTAGE: not verified — confirm the account exists (setup run) before use"
+    },
+    "molly_sub_user": {
+      "app": "mailbox",
+      "url": "https://app-prestage.postscanmail.com/mail/inbox",
+      "email": "mollylgreene@softxpertdev.com",
+      "password": "12345678",
+      "role": "regular sub-user",
+      "notes": "Regular sub-user of tj@ | PRESTAGE 2026-10-21: exists on account 22850 with stored email \"mollylgreene\" (no domain), Administrator=No, Active=Yes — NOT updated (spec asked for one regular sub-user; support@ was used). mollylgreene@softxpertdev.com will NOT log in until updated."
+    }
+  },
+  "apiBase": "https://ml-api-prestage.maillabs.com/api/v2",
+  "notes": "Prestage (user 2026-10-21): same credentials as beta. Primary account abdelrhman@softxpertdev.com. Missing accounts: find old ones in Manager by first/full name (or create), set password 12345678 and email <same local part>@softxpertdev.com. Writes allowed (test card 4111…)."
+}

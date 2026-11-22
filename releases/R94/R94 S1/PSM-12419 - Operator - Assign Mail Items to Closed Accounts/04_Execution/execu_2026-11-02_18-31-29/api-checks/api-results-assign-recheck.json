@@ -1,0 +1,72 @@
+[
+  {
+    "tc": "TC-72",
+    "check": "assign to Closed&Deleted 6033 (alias 9349)",
+    "expected": "rejected, status 0",
+    "http": 404,
+    "ms": 3390,
+    "body": "5:User not found",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-73",
+    "check": "assign to other-store-only Closed 599316 (alias 761241, store 1022)",
+    "expected": "rejected, status 0",
+    "http": 403,
+    "ms": 1670,
+    "body": "15:Unauthorized access",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-78",
+    "check": "user_alias_id 74740 (account 77518) with user_id 4194 (account 3915)",
+    "expected": "rejected (alias not owned by user)",
+    "http": 404,
+    "ms": 903,
+    "body": "105:UserAlias not found. ",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-78",
+    "check": "carrier_ids [999] (non-existing carrier)",
+    "expected": "422",
+    "http": 422,
+    "ms": 870,
+    "body": "19:Invalid inputs {\"carrier_ids.0\":[\"The selected carrier_ids.0 is invalid.\"]}",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-70",
+    "check": "lock + complete-assign op 20811045 → alias 6630 (Closed)",
+    "expected": "200 status 1",
+    "http": 200,
+    "ms": 388,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-70",
+    "check": "op 20811045 left the Returned list",
+    "expected": "not listed",
+    "http": 200,
+    "ms": 0,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-77",
+    "check": "lock + two parallel complete-assign op 20811046",
+    "expected": "exactly one success",
+    "http": 200,
+    "ms": 830,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": "second: HTTP 403 91:Operation not allowed; successes=1"
+  }
+]

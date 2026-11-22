@@ -1,0 +1,8 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=stgadmin-143816-31fd run-code async page => { const [r] = await Promise.all([page.waitForResponse(r => ['PUT','PATCH','POST'].includes(r.request().method()) && r.url().includes('api'), {timeout:20000}), page.getByRole('button',{name:'Save'}).click()]); return r.status() + ' ' + r.request().method() + ' ' + r.url() + ' => ' + (await r.text()).replace(/password[^,]*/gi,'password:***').slice(0,300); }
+### Result
+"200 PUT https://ml-api-stage.maillabs.com/api/v2/users/583193?_=1792928587256 => {\"status\":1,\"data\":{\"user_code_num\":583193,\"first_name\":\"QA\",\"middle_name\":null,\"last_name\":\"Stage Admin\",\"full_name\":\"QA Stage Admin\",\"username\":\"qa.stage.admin@softxpertdev.com\",\"email\":\"qa.stage.admin@softxpertdev.com\",\"active\":0,\"deleted\":null,\"phone\":null,\"user_account_number\":\"22850\",\"is_main_"
+### Ran Playwright code
+```js
+await (async page => { const [r] = await Promise.all([page.waitForResponse(r => ['PUT','PATCH','POST'].includes(r.request().method()) && r.url().includes('api'), {timeout:20000}), page.getByRole('button',{name:'Save'}).click()]); return r.status() + ' ' + r.request().method() + ' ' + r.url() + ' => ' + (await r.text()).replace(/password[^,]*/gi,'password:***').slice(0,300); })(page);
+```

@@ -1,0 +1,21 @@
+- [After every execution](after-every-execution.md) — always deliver run summary page + bug reports in the user's template with click-by-click steps
+- [PostScanMail beta facts](postscanmail-beta-env-facts.md) — operatorbeta host (CLAUDE.md fixed), Integrations under SETTINGS, test handles, Figma token goes in .env
+- [PSM-12352 Operator rule](psm-12352-operator-no-zapier.md) — Operators must NOT access the Zapier page (menu or direct URL); D11 now expected
+- [PSM Jira bug filing](psm-jira-bug-filing.md) — PSM-12768 = D60, PSM-12769 = D61 (live); PSM-12630 = D53, PSM-12631 = D51, PSM-12636 = D50 (live); PSM-12630 fixed 11-05; PSM-12603 = D47 (fixed 11-05, status Approved by PO — no Done transition); PSM-12601 = D40, PSM-12602 = D44 (live, no story); required Bug fields (Is Live/Reported By/Caused By), Relates link, nader.hany id; PSM-12488 = D4, PSM-12489 = D14, PSM-12490 = D15 → PSM-12361, PSM-12499 = D28 → PSM-12485, PSM-12504 = D34 → PSM-12088, PSM-12505 = D36 → PSM-12097 (D6 not filed)
+- [Always test the API](always-test-api.md) — every run also tests the story's endpoints directly (authz, server-side rules, codes); beta = test server, any scenario OK
+- [Stop and ask](stop-and-ask.md) — on any question, stop and ask the user (regressions: record it, finish the rest, ask at the end)
+- [Prestage env](prestage-env.md) — prestage URLs/API host, same creds as beta, only abdelrhman@ exists; missing accounts: find in Manager, set pw 12345678 + email @softxpertdev.com
+- [Faster execution](faster-execution.md) — user wants speed: more/smaller parallel executors, prep data first, exact IDs/URLs up front, publish early
+- [Stage env](stage-env.md) — stage URLs/API ml-api-stage, abdelrhman@ 605699 + operator exist, other accounts prepared via Manager; regression folder 'Regression - Stage (6 stories)'
+- [Results-only replies](results-only-replies.md) — give the final result only; no thinking/bash narration, minimal tool calls
+- [QA connectors setup](qa-connectors-setup.md) — Postman full use, main collection "API Documentation - All Endpoints" (plan → OK → write); DB = MySQL via phpMyAdmin (read-only, beta only)
+- [Choosable questions](choosable-questions.md) — always ask questions as pick-an-option choices (AskUserQuestion, ≤4 per batch, blocking first)
+- [Realistic story estimates](realistic-story-estimates.md) — estimate via AgenTeX reads → judgment hours per task, AI vs manual columns; NEVER create sub-tasks on stories
+- [Zephyr cycle per story](zephyr-cycle-per-story.md) — every Zephyr push also creates a test cycle named '<KEY> - <Jira summary>'
+- [XLSX for Jira preview](xlsx-jira-preview.md) — set explicit row heights before attaching xlsx; Jira preview overlaps wrapped text
+- [Reopen fail → add domain](reopen-fail-add-domain.md) — reopen 422 (email without domain): append @softxpertdev.com to owner email, retry; not a Blocked reason
+- [No team accounts](no-team-accounts.md) — never test on Rafik.mclad@, mona/nada or "team" accounts; create missing ones in Manager without billing
+- [Dev dashboard needs approval](dev-dashboard-commands-need-approval.md) — never run Renew Storage etc. (esp. all accounts) without the user's OK for that run
+- [Bug error uuid](bug-error-uuid.md) — every bug report includes the failing response's errors[].uuid + request + UTC time
+- [Show TC titles in chat](show-test-case-titles-in-chat.md) — always print every TC title in the reply, not a summary or file link
+- [Multi-device work](multi-device-work.md) — stories are also worked on from another device; check the story folder + Jira state before continuing, never redo finished phases; full-copy sync = zip parts via SendUserFile + JOIN-AND-RESTORE.cmd (11-22)

@@ -1,0 +1,151 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e6]:
+    - banner [ref=f6e112]:
+      - generic [ref=f6e113]:
+        - generic [ref=f6e114]:
+          - button "Previous banner" [ref=f6e115] [cursor=pointer]:
+            - generic [ref=f6e116]: 
+          - generic [ref=f6e117]: 1/3
+          - button "Next banner" [ref=f6e118] [cursor=pointer]:
+            - generic [ref=f6e119]: 
+        - banner [ref=f6e122]:
+          - generic [ref=f6e124]:
+            - text: Annual plans are now available!
+            - link "Click here" [ref=f6e125] [cursor=pointer]:
+              - /url: /settings/plan-overview
+            - text: to upgrade and get two months free.
+        - button "Close banner" [ref=f6e126] [cursor=pointer]:
+          - generic [ref=f6e127]: 
+    - banner [ref=f6e8]:
+      - text: 
+      - link [ref=f6e9] [cursor=pointer]:
+        - /url: /mail/inbox
+      - generic [ref=f6e11]:
+        - generic: 
+        - textbox "Search by Sender Name or Mail ID" [ref=f6e12]:
+          - /placeholder: "Search by Sender Name or Mail ID "
+        - generic [ref=f6e13] [cursor=pointer]: 
+      - generic: 
+      - generic "QA A5PSM12534" [ref=f6e17] [cursor=pointer]
+      - text: 
+    - generic [ref=f6e18]:
+      - list [ref=f6e24]:
+        - listitem [ref=f6e25]:
+          - generic [ref=f6e26] [cursor=pointer]:
+            - generic [ref=f6e27]: User Settings
+            - generic [ref=f6e28]: 
+          - list [ref=f6e29]:
+            - listitem [ref=f6e30]:
+              - link "Mailing Addresses" [ref=f6e31] [cursor=pointer]:
+                - /url: /settings/mailing-addresses
+            - listitem [ref=f6e33]:
+              - link "Address Book" [ref=f6e34] [cursor=pointer]:
+                - /url: /settings/address-book
+            - listitem [ref=f6e36]:
+              - link "Personal Data" [ref=f6e37] [cursor=pointer]:
+                - /url: /settings/personal-data
+            - listitem [ref=f6e39]:
+              - link "Security" [ref=f6e40] [cursor=pointer]:
+                - /url: /settings/security
+            - listitem [ref=f6e42]:
+              - link "Notifications" [ref=f6e43] [cursor=pointer]:
+                - /url: /settings/notifications
+            - listitem [ref=f6e45]:
+              - link "Manage Folders" [ref=f6e46] [cursor=pointer]:
+                - /url: /settings/manage-folders
+            - listitem [ref=f6e48]:
+              - link "Mail Automations" [ref=f6e49] [cursor=pointer]:
+                - /url: /settings/automations
+        - listitem [ref=f6e51]:
+          - generic [ref=f6e52] [cursor=pointer]:
+            - generic [ref=f6e53]: Account Settings
+            - generic [ref=f6e54]: 
+          - list [ref=f6e55]:
+            - listitem [ref=f6e56]:
+              - link "Manage Addresses" [ref=f6e57] [cursor=pointer]:
+                - /url: /settings/addresses
+            - listitem [ref=f6e59]:
+              - link "Manage Recipients" [ref=f6e60] [cursor=pointer]:
+                - /url: /settings/manage-recipients
+            - listitem [ref=f6e62]:
+              - link "Registered Agent" [ref=f6e63] [cursor=pointer]:
+                - /url: /settings/registered-agent
+            - listitem [ref=f6e65]:
+              - link "Manage Mailboxes" [ref=f6e66] [cursor=pointer]:
+                - /url: /settings/manage-mailboxes
+            - listitem [ref=f6e68]:
+              - link "Billing & Subscription" [ref=f6e69] [cursor=pointer]:
+                - /url: /settings/billing-statements
+            - listitem [ref=f6e71]:
+              - link "USPS Form 1583" [ref=f6e72] [cursor=pointer]:
+                - /url: /settings/usps-form
+            - listitem [ref=f6e74]:
+              - link "Change-of-Address" [ref=f6e75] [cursor=pointer]:
+                - /url: /settings/change-of-address
+        - listitem [ref=f6e77]:
+          - generic [ref=f6e78] [cursor=pointer]:
+            - generic [ref=f6e79]: Integrations
+            - generic [ref=f6e80]: 
+          - list [ref=f6e81]:
+            - listitem [ref=f6e82]:
+              - link "Developer API" [ref=f6e83] [cursor=pointer]:
+                - /url: /settings/developer-api
+            - listitem [ref=f6e85]:
+              - link "Zapier" [ref=f6e86] [cursor=pointer]:
+                - /url: /settings/integrations/zapier
+        - listitem [ref=f6e88]:
+          - listitem [ref=f6e90]:
+            - generic [ref=f6e91]:
+              - paragraph [ref=f6e92]: "Here is your mailing address:"
+              - generic [ref=f6e93] [cursor=pointer]
+            - generic [ref=f6e94]:
+              - generic [ref=f6e129]:
+                - generic [ref=f6e130]:
+                  - paragraph [ref=f6e131]: 1950 W Corporate Way PMB 17926 Anaheim 2
+                  - paragraph [ref=f6e132]: Anaheim, CA 92801
+                - button "Copy" [ref=f6e133] [cursor=pointer]:
+                  - img "Copy"
+              - button "INBOX" [ref=f6e96] [cursor=pointer]
+        - listitem [ref=f6e97]:
+          - generic [ref=f6e98] [cursor=pointer]:
+            - img "Mobile App"
+            - generic [ref=f6e99]: Get the Mobile App
+      - generic [ref=f6e275]:
+        - heading "Payment Information" [level=1] [ref=f6e277]
+        - tablist [ref=f6e281]:
+          - tab "Billing Statements" [ref=f6e282] [cursor=pointer]
+          - tab "Plan Overview" [ref=f6e283] [cursor=pointer]
+          - tab "HIPAA Compliance" [ref=f6e284] [cursor=pointer]
+          - tab "Usage Details" [ref=f6e285] [cursor=pointer]
+          - tab "Payment Information" [ref=f6e286] [cursor=pointer]
+          - tab "Close Account" [ref=f6e287] [cursor=pointer]
+        - generic [ref=f6e288]:
+          - generic [ref=f6e290]:
+            - generic [ref=f6e291]:
+              - heading "Credit Card" [level=2] [ref=f6e292]
+              - button [ref=f6e293] [cursor=pointer]
+              - button "Update Payment Method" [ref=f6e294] [cursor=pointer]
+            - paragraph [ref=f6e295]: By keeping your credit card information up to date, you will enjoy uninterrupted service.
+            - paragraph [ref=f6e296]:
+              - generic [ref=f6e297]: "Name:"
+              - generic [ref=f6e298]: QA A5PSM12534
+            - paragraph [ref=f6e299]:
+              - generic [ref=f6e300]: "Credit Card Number:"
+              - generic [ref=f6e301]: xxxx-xxxx-xxxx-1111
+            - paragraph [ref=f6e302]:
+              - generic [ref=f6e303]: "Last Change Date:"
+              - generic [ref=f6e304]: 11/12/2026
+            - paragraph [ref=f6e305]:
+              - generic [ref=f6e306]: "Last Transaction Date:"
+              - generic [ref=f6e307]: 11/12/2026
+          - generic [ref=f6e309]:
+            - paragraph [ref=f6e310]: Questions?
+            - paragraph [ref=f6e311]:
+              - text: Feel free to email
+              - link "me@softxpertdev.com" [ref=f6e312] [cursor=pointer]:
+                - /url: mailto:me@softxpertdev.com
+              - text: or call
+              - link "1212-1212-1212" [ref=f6e313] [cursor=pointer]:
+                - /url: tel:1212-1212-1212
+              - text: .
+  - generic:  

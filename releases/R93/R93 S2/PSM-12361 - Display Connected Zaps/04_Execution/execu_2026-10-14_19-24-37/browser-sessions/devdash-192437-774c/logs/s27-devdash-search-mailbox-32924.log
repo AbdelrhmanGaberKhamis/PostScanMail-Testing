@@ -1,0 +1,12 @@
+### Result
+"{\n \"pages\": 1,\n \"total\": 0,\n \"out\": {}\n}"
+### Ran Playwright code
+```js
+await (async (page) => { const r={}; const out={}; let url='https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?search_in_request=32924'; let g=0, total=0; while(url && g<40){ g++; await page.goto(url); const x=await page.evaluate(() => ({rows:[...document.querySelectorAll('table tbody tr.header')].map(tr=>{ const c=[...tr.children]; const m=c[2].innerText.match(/trigger_key.: .([a-z_.]+)/); const mb=c[2].innerText.match(/mailbox_number.: .([0-9]+)/); return {sub:c[4].innerText.trim(), key:m?m[1]:'?', mb:mb?mb[1]:'?', st:c[3].innerText.trim(), t:c[0].innerText.trim()}; }), next:(document.querySelector('.pagination a[rel=next]')||{}).href||null})); for(const row of x.rows){ total++; const k=row.sub+' '+row.key+' mb='+row.mb+' http='+row.st; out[k]=(out[k]||0)+1; } url=x.next; } return JSON.stringify({pages:g,total,out},null,1); })(page);
+```
+### Page
+- Page URL: https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?search_in_request=32924
+- Page Title: Automation Trigger Logs
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T16-28-23-408Z.log#L35

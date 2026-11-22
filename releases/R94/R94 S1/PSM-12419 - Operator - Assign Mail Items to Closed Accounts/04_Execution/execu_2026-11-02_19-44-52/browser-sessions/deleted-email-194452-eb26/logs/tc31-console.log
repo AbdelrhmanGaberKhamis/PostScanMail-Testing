@@ -1,0 +1,5 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=deleted-email-194452-eb26 console error
+### Result
+Total messages: 0 (Errors: 0, Warnings: 0)
+

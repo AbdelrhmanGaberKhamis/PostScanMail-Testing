@@ -1,0 +1,79 @@
+{
+ "viewport": [
+  768,
+  1024
+ ],
+ "docScrollW": 768,
+ "leafCount": 297,
+ "overlaps": [],
+ "overlapCount": 0,
+ "offscreen": [],
+ "offscreenCount": 0,
+ "pairs": [
+  {
+   "label": "Total mail items",
+   "labelTag": "LABEL.ng-tns-c41-4",
+   "labelH": 24,
+   "value": "4",
+   "valueColor": "rgb(33, 37, 41)",
+   "valueTopDelta": 4
+  },
+  {
+   "label": "New Items After Closing",
+   "labelTag": "LABEL.ng-tns-c41-4",
+   "labelH": 48,
+   "value": "4",
+   "valueColor": "rgb(0, 123, 255)",
+   "valueTopDelta": 28
+  },
+  {
+   "label": "Total mail items",
+   "labelTag": "LABEL.ng-tns-c41-4",
+   "labelH": 24,
+   "value": "16",
+   "valueColor": "rgb(33, 37, 41)",
+   "valueTopDelta": 4
+  },
+  {
+   "label": "New Items After Closing",
+   "labelTag": "LABEL.ng-tns-c41-4",
+   "labelH": 48,
+   "value": "11",
+   "valueColor": "rgb(0, 123, 255)",
+   "valueTopDelta": 28
+  },
+  {
+   "label": "Total mail items",
+   "labelTag": "LABEL.ng-tns-c41-4",
+   "labelH": 24,
+   "value": "1",
+   "valueColor": "rgb(33, 37, 41)",
+   "valueTopDelta": 4
+  },
+  {
+   "label": "New Items After Closing",
+   "labelTag": "LABEL.ng-tns-c41-4",
+   "labelH": 48,
+   "value": "0",
+   "valueColor": "rgb(33, 37, 41)",
+   "valueTopDelta": 28
+  },
+  {
+   "label": "Total mail items",
+   "labelTag": "LABEL.ng-tns-c41-4",
+   "labelH": 24,
+   "value": "3",
+   "valueColor": "rgb(33, 37, 41)",
+   "valueTopDelta": 4
+  },
+  {
+   "label": "New Items After Closing",
+   "labelTag": "LABEL.ng-tns-c41-4",
+   "labelH": 48,
+   "value": "0",
+   "valueColor": "rgb(33, 37, 41)",
+   "valueTopDelta": 28
+  }
+ ],
+ "pairCount": 40
+}

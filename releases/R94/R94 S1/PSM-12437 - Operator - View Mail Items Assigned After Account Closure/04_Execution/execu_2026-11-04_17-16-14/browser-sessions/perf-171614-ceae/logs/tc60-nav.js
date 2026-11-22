@@ -1,0 +1,32 @@
+async (page) => {
+  const out = {};
+  const rowSel = '.d-desktop-block .row.nohover:has(.discard-col)';
+  await page.getByRole('link', { name: 'Customers', exact: true }).click();
+  await page.waitForURL(/customers/, { timeout: 30000 });
+  await page.waitForTimeout(3000);
+  await page.getByRole('link', { name: 'Reports', exact: true }).click();
+  await page.getByRole('link', { name: /Closed Accounts/ }).first().waitFor({ timeout: 30000 });
+  await page.waitForTimeout(2000);
+  const t0 = Date.now();
+  const respP = page.waitForResponse(r => /service-sites\/101\/accounts\?/.test(r.url()) && r.request().method() === 'GET', { timeout: 60000 });
+  await page.getByRole('link', { name: /Closed Accounts/ }).first().click();
+  const resp = await respP;
+  const tResp = Date.now();
+  await resp.finished();
+  const timing = resp.request().timing();
+  await page.locator(rowSel).first().waitFor({ state: 'visible', timeout: 60000 });
+  const tRows = Date.now();
+  const body = await resp.json();
+  out.url = page.url();
+  out.status = resp.status();
+  out.apiUrl = resp.url();
+  out.clickToResponseHeadersMs = tResp - t0;
+  out.requestStartToResponseEndMs = Math.round(timing.responseEnd - timing.requestStart);
+  out.timing = timing;
+  out.clickToRowsVisibleMs = tRows - t0;
+  out.visibleRows = await page.locator(rowSel).count();
+  out.firstRow = (await page.locator(rowSel).first().innerText()).replace(/\s+/g, ' ');
+  out.bodyKeys = Object.keys(body);
+  out.timeUTC = new Date().toISOString();
+  return JSON.stringify(out, null, 1);
+}

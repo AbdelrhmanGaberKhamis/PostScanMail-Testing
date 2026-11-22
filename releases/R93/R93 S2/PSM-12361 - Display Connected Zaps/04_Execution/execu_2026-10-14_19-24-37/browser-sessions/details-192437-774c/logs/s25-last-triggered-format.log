@@ -1,0 +1,8 @@
+p1 Item Picked Up "Oct 13, 2026 5:20 PM" matches MM/DD/YYYY HH:MM AM/PM: false
+p1 Ship Items Shipped "Oct 12, 2026 2:45 PM" matches MM/DD/YYYY HH:MM AM/PM: false
+p2 Ship Items Canceled "Oct 11, 2026 7:09 PM" matches MM/DD/YYYY HH:MM AM/PM: false
+p2 Ship Items Requested "Oct 12, 2026 2:27 PM" matches MM/DD/YYYY HH:MM AM/PM: false
+p2 AI Summary Completed "Oct 5, 2026 7:16 PM" matches MM/DD/YYYY HH:MM AM/PM: false
+p4 New Mail Received "Oct 5, 2026 7:18 PM" matches MM/DD/YYYY HH:MM AM/PM: false
+Triggered rows: 6 | matching expected: 0 | not matching: 6
+Observed format: "MMM D, YYYY" (date line) + "h:mm AM/PM" (time line, no zero padding), e.g. "Oct 13, 2026" / "5:20 PM"

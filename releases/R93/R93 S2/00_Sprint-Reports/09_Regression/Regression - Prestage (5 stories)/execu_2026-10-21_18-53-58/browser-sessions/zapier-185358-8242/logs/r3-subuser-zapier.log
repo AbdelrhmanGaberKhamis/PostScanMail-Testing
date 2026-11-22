@@ -1,0 +1,4 @@
+### Result
+"{\"menu\":[\"Mailing Addresses\",\"Address Book\",\"Personal Data\",\"Security\",\"Notifications\",\"Manage Folders\",\"Mail Automations\",\"USPS Form 1583\",\"Change-of-Address\"],\"finalUrl\":\"https://app-prestage.postscanmail.com/mail/inbox\",\"st\":{\"heading\":false,\"connectBtn\":false,\"title\":\"Inbox - PostScan Mail\",\"user\":\"Freedom Insurance Svcs, Inc.\"},\"net\":[]}"
+### Result
+"{\"/settings/developer-api\":{\"final\":\"https://app-prestage.postscanmail.com/mail/inbox\",\"title\":\"Inbox - PostScan Mail\"},\"/settings/integrations\":{\"final\":\"https://app-prestage.postscanmail.com/notfound\",\"title\":\"PostScan Mailbox - PostScan Mail\"}}"

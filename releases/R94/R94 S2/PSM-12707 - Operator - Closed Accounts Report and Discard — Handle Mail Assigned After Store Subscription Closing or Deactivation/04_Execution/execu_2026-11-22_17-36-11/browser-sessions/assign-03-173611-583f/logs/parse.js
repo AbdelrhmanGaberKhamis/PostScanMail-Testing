@@ -1,0 +1,1 @@
+const t=require('fs').readFileSync(process.argv[2],'utf8');const j=JSON.parse(t.slice(t.indexOf('{')));console.log('total rows',j.data.total);for(const r of j.data.data)console.log(r.id,r.account_id,r.mailbox_number,'sub',r.subscription_status,r.deactivated_at,'items',r.items_count,'new',r.new_items_after_closing_count,'acct',r.account.account_status)

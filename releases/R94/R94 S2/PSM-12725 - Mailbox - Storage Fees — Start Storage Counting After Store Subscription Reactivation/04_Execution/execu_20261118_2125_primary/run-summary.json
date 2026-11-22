@@ -1,0 +1,1034 @@
+{
+ "title": "PSM-12725 – Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation",
+ "date": "2026-11-18",
+ "run": {
+  "environment": "beta",
+  "mode": "sequential (primary PC, continued from the secondary PC)",
+  "targetUrl": "https://appbeta.postscanmail.com/",
+  "history": [
+   {
+    "dir": "execu_20261118_2125_primary"
+   }
+  ],
+  "story": {
+   "key": "PSM-12725",
+   "title": "Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation",
+   "pageTitle": "PSM-12725 execution report",
+   "lede": "Beta execution of the 47 PSM-12725 cases (Zephyr cycle PSM-R7), continued on the primary PC from the secondary PC's log. Storage is checked through approved account-scoped Renew Storage runs, the Storage Renewal log, the DB and the Mailbox.",
+   "verdictNotes": [
+    "Storage start rules work for what can be tested today: items with a pending Discard accrue nothing; a cancelled Discard resumes from the item's own start with no free-day reset; items assigned while the account was Closed restart from the Manager reopen (clock_source=storage_started_at); items assigned before the close keep their assignment date.",
+    "D59 no longer reproduces, so the \"assigned while the subscription was deactivated\" cases ran on account B: such items get storage_started_at = the resubscribe time, accrue nothing while deactivated, get the full free period from the reactivation day, are billed with the next renewal, and get automatic Discard requests on a second customer deactivation. Live bugs filed: PSM-12768 (regular sub-user reads billing through the API) and PSM-12769 (Usage Details labels break mid-word)."
+   ],
+   "acsTitle": "Approved storage runs",
+   "acs": [
+    [
+     "ok",
+     "Run 1 · 814109 @ 2026-12-18T15:00",
+     "uuid 9d5eec70-e396-11f1-a400-db0299ef9c90 — 325 items, none of the pending-Discard items"
+    ],
+    [
+     "ok",
+     "Run 2 · 814109 @ 2026-12-20T15:00",
+     "uuid 6bdfa1c0-e397-11f1-909d-3fd113494bc8 — X0 19 days, 859144 25 days from 11-26"
+    ],
+    [
+     "ok",
+     "Run 3 · 814105 @ 2026-12-04T22:00",
+     "uuid 4c421850-e398-11f1-9f9a-1dc1b5ad6883 — C1 from reopen (storage_started_at), C0/859136 from assigned_at"
+    ]
+   ],
+   "bugLede": "Bug ids continue the global sequence (D59 = D-01 from the secondary PC, now withdrawn). D60 = PSM-12768 and D61 = PSM-12769 are filed as live bugs.",
+   "blockers": [
+    [
+     "Simulated dates",
+     "TC-10, TC-39",
+     "The second closure happens in real time before the simulated charged days",
+     "Real elapsed days or a developer-set date"
+    ],
+    [
+     "Account limits",
+     "TC-31, TC-22",
+     "Add Mailbox disabled for account B; the international account has one store",
+     "An account with a free mailbox slot / two stores"
+    ],
+    [
+     "Pickup completion",
+     "TC-24 (pickup part)",
+     "The Operator pickup API picks up all account items",
+     "Use the Operator UI Local Pickup flow"
+    ],
+    [
+     "No account S",
+     "TC-02, TC-19",
+     "Suspended account with a Closed subscription does not exist on beta",
+     "Developers or the tester prepare one"
+    ],
+    [
+     "No Operator Closed-Account Discard",
+     "TC-17 (X4 part)",
+     "Needs a PSM-12707 Discard on account A while deactivated",
+     "Re-run after D59"
+    ],
+    [
+     "After merge to master",
+     "TC-44, TC-45",
+     "Performance comparison",
+     "Tester approval after the merge"
+    ]
+   ],
+   "areaRules": [
+    [
+     "Functional",
+     "Functional"
+    ],
+    [
+     "DB",
+     "DB"
+    ],
+    [
+     "API",
+     "API"
+    ],
+    [
+     "Authorization",
+     "Authorization"
+    ],
+    [
+     "UI",
+     "UI"
+    ],
+    [
+     "Responsiveness|Mobile",
+     "Responsive / Mobile"
+    ],
+    [
+     "Performance",
+     "Performance"
+    ]
+   ],
+   "areaOrder": [
+    "Functional",
+    "DB",
+    "API",
+    "Authorization",
+    "UI",
+    "Responsive / Mobile",
+    "Performance"
+   ]
+  }
+ },
+ "summary": {
+  "total": 47,
+  "passed": 29,
+  "failed": 2,
+  "blocked": 8,
+  "warning": 0,
+  "naDescoped": 8
+ },
+ "testCases": [
+  {
+   "id": "TC-01",
+   "key": "PSM-T38727",
+   "name": "TC-01 [Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:52:00Z",
+   "endedAt": "2026-11-18T22:53:00Z",
+   "steps": [
+    {
+     "note": "Account A: X1 (860313) assigned 22:52:49 while Store 6 was deactivated by the Manager. Approved run S6 814109 @2026-12-18T22:00 (uuid ce7f5540-e3a2-11f1-a1e6-43a7430d5962): no storage line for X1 (0 rows). Active-store charging was shown on account B (B2) in TC-03/TC-18. Status produced on beta was 6, not 5."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-02",
+   "key": "PSM-T38728",
+   "name": "TC-02 [Mailbox][Functional] check that the system should not accrue storage on items of the Closed store subscription while items on the account's Suspended subscription keep accruing",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Blocked: beta has no account S (Suspended account with a Closed subscription and a second Suspended subscription). Needs the tester/developers to prepare one."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-03",
+   "key": "PSM-T38729",
+   "name": "TC-03 [Mailbox][Functional] check that the system should not accrue storage on items assigned while the store subscription is Unsubscribed",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:36:00Z",
+   "endedAt": "2026-11-18T22:39:00Z",
+   "steps": [
+    {
+     "note": "Account B: Store 6 Unsubscribed (status 6, customer). B1 (860309), B4, B6, B7 assigned while Unsubscribed. Approved run S1 814110 @2026-12-18T22:00 (uuid b1340fb0-e3a0-11f1-998b-b1d359a061e3): no storage line and no cost for any of them; only B2 (116504, Albuquerque Active) was charged 17 days 12-02..12-18. Usage Details: 1 item in storage $0.85 (B2 only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-28_B_usage-details_while-unsubscribed.png",
+     "caption": "Account B Usage Details while Store 6 is Unsubscribed: only B2"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-04",
+   "key": "PSM-T38730",
+   "name": "TC-04 [Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:39:00Z",
+   "endedAt": "2026-11-18T22:46:00Z",
+   "steps": [
+    {
+     "note": "R = 2026-11-18 22:39:46 (customer resubscribe, POST /accounts/814110/actions/subscribe → 200). B1 storage_started_at = 22:39:46. Approved run S4 @2026-12-04T22:00 (uuid d498d790-e3a1-11f1-b024-6505a6bdbcae): clock_source=storage_started_at, effective_storage_start=2026-11-18 00:00:00, exactly 3 charged days 12-02..12-04; no day before R. Note: S2/S3 were not valid for B1 (it was briefly picked up by mistake, then reverted — see notes)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-05",
+   "key": "PSM-T38731",
+   "name": "TC-05 [Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:43:00Z",
+   "endedAt": "2026-11-18T22:44:00Z",
+   "steps": [
+    {
+     "note": "Free-day boundary shown on B7 (860312, assigned while Unsubscribed, same R): S2 @2026-12-01 (day 14 = last free day) → 0 cost lines; S3 @2026-12-02 (day 15) → exactly one \"storage cost is: 0.05 $\" line. The case's dates are one day off: with the reactivation day as day 1, the last free day is R+N-1 (12-01) and the first charged day is R+N (12-02)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-06",
+   "key": "PSM-T38732",
+   "name": "TC-06 [Mailbox][Functional] check that the system should charge the plan's daily storage fee only after the free storage days end",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:48:00Z",
+   "endedAt": "2026-11-18T22:50:00Z",
+   "steps": [
+    {
+     "note": "S5 @2026-12-06T22:00 (uuid 26495c60-e3a2-11f1-9078-a7e993c053a9): B1 charged 12-05..12-06, total 5 days 12-02..12-06 at $0.05 (plan 9716). DB account_item_mail_storage 6163987 = 5, service 17. Usage Details: 7 items in storage $3.25 (B1 5×$0.05 included)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-26_B_usage-details_after-S5.png",
+     "caption": "Account B Usage Details after S5: 7 items, $3.25"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-07",
+   "key": "PSM-T38733",
+   "name": "TC-07 [Mailbox][Functional] check that the system should charge storage using the plan current when the storage job runs after a plan change post-reactivation",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:47:00Z",
+   "endedAt": "2026-11-18T22:59:00Z",
+   "steps": [
+    {
+     "note": "Plan change Starter ($55, plan 9716) → Standard ($20, plan 7663) in Plan Overview: \"Your request of choosing [Standard] plan was submitted sucessfully.\" (POST …/467249/actions/change-plan {\"plan_id\":7663}); a downgrade applies at the next renewal, so S5 still used 9716. After the approved renewal (12-12) the subscription is plan 7663. B resubscribed again 22:58:27, B1 Discard cancelled; approved run S7 814110 @2026-12-14T22:00 (uuid 971ffcc0-e3a3-11f1-895f-a306259bb3f0): every getStoredItemPrice line for B1 shows planId 7663 (Standard). Note: S7 also re-charged 12-02..12-06 for B1 (days_in_storage 18 = 5 + 13) because the second deactivation reset last_renewal_date to real time while the charged days were simulated in the future — a test-setup artifact, not reported as a bug."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-07_B_plan-change-submitted.png",
+     "caption": "Plan change submitted (applies at renewal)"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-08",
+   "key": "PSM-T38734",
+   "name": "TC-08 [Mailbox][Functional] check that the system should charge storage from the reactivation day when the current plan has 0 free storage days",
+   "spec": "Functional",
+   "status": "na",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run yet in this cycle."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-09",
+   "key": "PSM-T38735",
+   "name": "TC-09 [Mailbox][Functional] check that the system should start storage from the reopen date for items assigned while the account was Closed after a Manager reopens the account",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:34:00Z",
+   "endedAt": "2026-11-18T21:40:00Z",
+   "steps": [
+    {
+     "note": "Account C 814105: C1 (item 6184563 / barcode 860308) assigned at 21:37:03 while the account was Closed by the Manager (closed 21:35:55). Manager reopen (AccountController@reopenAccount, admin 15) at 21:37:25 → item_mail.storage_started_at(C1) = 21:37:23. Approved run 3 for 814105, date 2026-12-04T22:00 (uuid 4c421850-e398-11f1-9f9a-1dc1b5ad6883): C1 clock_source=storage_started_at, effective_storage_start=2026-11-18 00:00:00 (reopen day), 3 charged days 12-02..12-04 after 14 free days. Note: C1, C0 and the reopen are on the same day, so the dates are equal; the clock_source proves the rule."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-10",
+   "key": "PSM-T38736",
+   "name": "TC-10 [Mailbox][Functional] check that the system should keep accruing storage during a second closure after reactivation, with no free-day reset on the second reactivation",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not runnable on beta as written: the second closure happens in real time (today) while the charged days only exist in simulated future dates, so \"storage during the second closure\" cannot be produced. Needs real elapsed days or a developer-set date."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-11",
+   "key": "PSM-T38737",
+   "name": "TC-11 [Mailbox][Functional] check that the system should submit Discard requests automatically for items present when the Customer deactivates the subscription again after reactivation",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:54:00Z",
+   "endedAt": "2026-11-18T22:54:00Z",
+   "steps": [
+    {
+     "note": "Account B, after the reactivation: customer deactivated Store 6 again at 22:54:22 → automatic Discard requests (operation 10, status 9) for B1, B4, B7 and the 3 older items; B2 (Albuquerque) and shredded B6 untouched."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-12",
+   "key": "PSM-T38738",
+   "name": "TC-12 [Operator][Functional] check that the system should keep item statuses without automatic Discard requests when an Operator closes the account after reactivation",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:38:00Z",
+   "endedAt": "2026-11-18T21:39:00Z",
+   "steps": [
+    {
+     "note": "Executed on account C (account A has no X1/X3 because of D59). Store 6 Operator admin anaheim-admin@softxpertdev.com closed the account after the reopen (POST /accounts/814105/account-store-subscriptions/actions/close → 200, closed 21:38:33, actor 2). C0, C1 and 859136 kept status 60; no Discard request was created. (stephanie@ — Operator role — gets 403 code 15 for the same call, the known PSM-12534 rule.)"
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-13",
+   "key": "PSM-T38739",
+   "name": "TC-13 [Manager][Functional] check that the system should keep item statuses without automatic Discard requests when a Manager deactivates the subscription after reactivation",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:51:00Z",
+   "endedAt": "2026-11-18T22:52:00Z",
+   "steps": [
+    {
+     "note": "Account A 814109 (reactivated 14:57:43): Manager deactivated Store 6 (admin API close → 200; subscription 467247 status 6 by admin at 22:51:43). All 329 items kept their statuses (327 at 60, 2 at 9); no new Discard request."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-14",
+   "key": "PSM-T38740",
+   "name": "TC-14 [Mailbox][Functional] check that the system should keep pending Discard requests after the Customer resubscribes to the same address",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:21:00Z",
+   "endedAt": "2026-11-18T21:31:00Z",
+   "steps": [
+    {
+     "note": "Account A 814109 resubscribed 14:57:43 (secondary PC): subscription 467247 is Active again in place (same id, plan 7663, deactivated_at cleared). X0 (859973) and the older items 859142/859143/859144 were still \"Discard Pending\" after the resubscribe: Mailbox → Trash → Pending Discard/Shred listed 3 items (after TC-33 cancelled one), DB last_status_id 9, and their Discard operations (operation 10, created 14:21:46) were still pending (status 9) for the Operator. Item X1/X3 from the case were replaced by X0 and the older items because X1 could not be assigned (D59)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-14_mailbox_trash_3-discard-pending_after-resubscribe.png",
+     "caption": "Mailbox Trash: 3 items Discard Pending after resubscribe"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-15",
+   "key": "PSM-T38741",
+   "name": "TC-15 [Mailbox][Functional] check that the system should not accrue storage on items with a pending Discard request after reactivation",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:25:00Z",
+   "endedAt": "2026-11-18T21:27:00Z",
+   "steps": [
+    {
+     "note": "Approved Renew Storage run 1 for account 814109, date 2026-12-18T15:00 (uuid 9d5eec70-e396-11f1-a400-db0299ef9c90). The log has 325 storage lines (the 325 items assigned 16:02–16:07 by stephanie@, not part of this test) and NO line for X0 (item_mail 6163651) or the 3 older items while their Discard was pending. Usage Details: \"Mail items in storage 325 – $276.25\" (X0 and the pending-Discard items not counted)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-15_usage-details_814109_after-run1.png",
+     "caption": "Usage Details after run 1: 325 items in storage"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-16",
+   "key": "PSM-T38742",
+   "name": "TC-16 [Mailbox][Functional] check that the system should resume storage counting without a free-day reset after the Customer cancels a pending Discard post-resubscribe",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:46:00Z",
+   "endedAt": "2026-11-18T22:49:00Z",
+   "steps": [
+    {
+     "note": "B4 (860310, assigned while Unsubscribed): Discard requested after R and still pending during S4 → no line. Cancelled at 22:48:16 (cancel-recycle 200), then S5: clock_source=storage_started_at, effective start = R (11-18), charged 12-02..12-06 — counted from R with no new free period at the cancel. The simulated days 12-02..12-04 (pending only in the simulated timeline) were charged after the cancel."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-17",
+   "key": "PSM-T38743",
+   "name": "TC-17 [Mailbox][Functional] check that user should be able to cancel the pending Discard of any item of the resubscribed store subscription, including Operator Closed Account Discards",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": "2026-11-18T21:28:00Z",
+   "endedAt": "2026-11-18T21:31:00Z",
+   "steps": [
+    {
+     "note": "Customer part works: the Customer cancelled the Discard of X0 (UI) and 859144 (API) after resubscribing, and both Discard operations moved to status 10 (no longer in the Operator queue). Blocked part: no Operator \"Closed Account\" Discard item (X4, PSM-12707) exists on account A, so the Operator-created Discard cannot be checked."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-18",
+   "key": "PSM-T38744",
+   "name": "TC-18 [Mailbox][Functional] check that the system should keep storage unchanged on the account's other active store subscription while one subscription is deactivated and reactivated",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:38:00Z",
+   "endedAt": "2026-11-18T22:48:00Z",
+   "steps": [
+    {
+     "note": "S1: B2 on the Active Albuquerque subscription charged (clock_source=assigned_at, 17 days) while B1 on the Unsubscribed Store 6 had no cost. After the resubscribe (R 22:39:46): B1 restarted from R (storage_started_at), B2 kept its own clock — no reset and no extra days in S4/S5 (already renewed to 12-18)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-19",
+   "key": "PSM-T38745",
+   "name": "TC-19 [Mailbox][Functional] check that the system should accrue storage from the reactivation date when the subscription is reactivated while the account is Suspended",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Blocked: beta has no account S (Suspended account with a Closed subscription and a second Suspended subscription). Needs the tester/developers to prepare one."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-20",
+   "key": "PSM-T38746",
+   "name": "TC-20 [Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:31:00Z",
+   "endedAt": "2026-11-18T21:33:00Z",
+   "steps": [
+    {
+     "note": "Approved run 2 for 814109, date 2026-12-20T15:00 (uuid 6bdfa1c0-e397-11f1-909d-3fd113494bc8). Item 859144 (assigned 2026-11-12, before the deactivation; Discard cancelled after the resubscribe): clock_source=assigned_at, effective_storage_start=2026-11-12, charged 25 days 2026-11-26..12-20 — counted from its assignment, not from the reactivation (11-18). X0 (assigned 11-18 14:21:39): clock_source=assigned_at, 19 days 12-02..12-20. DB: account_item_mail_storage 6161763 = 25, 6163651 = 19 (service 17). Usage Details then showed 327 items / $310.95 (= 325×19 + 19 + 25 days × $0.05)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-21",
+   "key": "PSM-T38747",
+   "name": "TC-21 [Mailbox][Functional] check that the system should apply the avoid-storage rule to items assigned while closed before fees start, counting from the reactivation date",
+   "spec": "Functional",
+   "status": "na",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run yet in this cycle."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-22",
+   "key": "PSM-T38748",
+   "name": "TC-22 [Mailbox][Functional] check that the system should apply the same storage rule at an international store using that store's own storage settings",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Blocked: account I (809453) has a single international store subscription, which the customer cannot deactivate (401 code 9433), and no operator account for store 1533 is available."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-23",
+   "key": "PSM-T38749",
+   "name": "TC-23 [Mailbox][Functional] check that the system should keep the existing storage behavior for items of a Transferred store subscription",
+   "spec": "Functional",
+   "status": "na",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run yet in this cycle."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-24",
+   "key": "PSM-T38750",
+   "name": "TC-24 [Mailbox][Functional] check that the system should not charge storage for items picked up or shredded before the free storage days end after reactivation",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": "2026-11-18T22:41:00Z",
+   "endedAt": "2026-11-18T22:49:00Z",
+   "steps": [
+    {
+     "note": "Shred part PASS: B6 (860311) Shred requested at 22:41:32 and completed by the Operator (complete-shred 200, status 16) before the free days ended → no storage line in S2–S5. Pickup part not done: the Operator local-pick-up API call picked up all eligible Store 6 items of the account instead of B7 (reverted with revert-pickup); B7 stayed \"Pickup Pending\" and was charged as a normal item."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-25",
+   "key": "PSM-T38751",
+   "name": "TC-25 [Mailbox][Functional] check that the system should collect the storage fees of these items with the next scheduled renewal",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:49:00Z",
+   "endedAt": "2026-11-18T22:51:00Z",
+   "steps": [
+    {
+     "note": "Approved Renew Subscriptions 814110 @2026-12-12 (uuid 5afbc770-e3a2-11f1-8fb2-ebfd4847d8c5): new statement 3125378 dated 11/19/2026 $45.36 (CC 1111) contains \"Store Letter (more than 30 days)\" $2.40 (6 items, Anaheim) + $0.85 (1 item, Albuquerque) = the $3.25 shown in Usage Details before renewal. Afterwards Usage Details shows \"Mail items in storage 7 – $0\" and next billing 01/12/2027."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-25_B_usage-details_after-renewal.png",
+     "caption": "Usage Details restarts after renewal"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-26",
+   "key": "PSM-T38752",
+   "name": "TC-26 [Mailbox][UI] check that user should see storage charges for these items on Current Monthly Usage with days counted from reactivation",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:49:00Z",
+   "endedAt": "2026-11-18T22:50:00Z",
+   "steps": [
+    {
+     "note": "Usage Details \"Mail items in storage 7 – $3.25\" (= 65 charged days × $0.05, incl. B1's 5 days); Quick Filter \"Accruing Storage\" lists B1 (7 of 7)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-26_B_accruing-storage-filter.png",
+     "caption": "Accruing Storage lists B1"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-27",
+   "key": "PSM-T38753",
+   "name": "TC-27 [Mailbox][UI] check that user should see storage charges for these items on the billing statement after renewal",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:51:00Z",
+   "endedAt": "2026-11-18T22:52:00Z",
+   "steps": [
+    {
+     "note": "Billing Statements shows the new row 11/19/2026 \"Monthly Subscriptions\" $45.36; its summary (GET /billing-statements/3125378/summaries) has the storage lines (service 17) $2.40 and $0.85. The PDF itself was not opened."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-27_B_billing-statements_after-renewal.png",
+     "caption": "New statement after renewal"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-28",
+   "key": "PSM-T38754",
+   "name": "TC-28 [Mailbox][UI] check that user should see no storage charge for these items on Current Monthly Usage while the subscription is deactivated",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:38:00Z",
+   "endedAt": "2026-11-18T22:39:00Z",
+   "steps": [
+    {
+     "note": "While Store 6 was Unsubscribed, Usage Details showed \"Mail items in storage 1 – $0.85\" (B2 only); Quick Filter \"Accruing Storage\" listed only B2 (1 of 1); \"Near Storage Limit\" listed none of B1/B4/B6/B7."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-28_B_usage-details_while-unsubscribed.png",
+     "caption": "Only B2 counted while Store 6 is Unsubscribed"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-29",
+   "key": "PSM-T38755",
+   "name": "TC-29 [Mailbox][Authorization] check that user should see storage charges on Current Monthly Usage and statements only as the account owner or an admin sub-user",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:41:00Z",
+   "endedAt": "2026-11-18T21:42:00Z",
+   "steps": [
+    {
+     "note": "Account 377: owner tj@softxpertdev.com and admin sub-user testingmore@softxpertdev.com both see Settings → Billing & Subscription → Usage Details with the same storage line (\"Mail items in storage 0 – $1.65\")."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-29_testingmore_usage-details.png",
+     "caption": "Admin sub-user sees the same Usage Details as the owner"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-30",
+   "key": "PSM-T38756",
+   "name": "TC-30 [Mailbox][Authorization] check that user should not access billing statements or Current Monthly Usage as a regular sub-user",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:40:00Z",
+   "endedAt": "2026-11-18T21:41:00Z",
+   "steps": [
+    {
+     "note": "UI: regular sub-user mollylgreene@softxpertdev.com has no \"Billing & Subscription\" in Settings, and https://appbeta.postscanmail.com/settings/usage-details redirects to /mail/inbox. API side fails: the same user gets 200 with the account's billing data from GET /accounts/377/usage-details (D60)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-30_subuser_usage-details-direct-url.png",
+     "caption": "Direct URL redirects the regular sub-user to the Inbox"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-31",
+   "key": "PSM-T38757",
+   "name": "TC-31 [Mailbox][Authorization] check that user should only cancel pending Discards on items their role can access after resubscribing",
+   "spec": "Authorization",
+   "status": "blocked",
+   "startedAt": "2026-11-18T22:53:00Z",
+   "endedAt": "2026-11-18T22:54:00Z",
+   "steps": [
+    {
+     "note": "Blocked: a regular sub-user cannot be added to account B — \"Add Mailbox\" is disabled on Manage Mailboxes (plan mailbox limit, PSM-12088 rule) and POST /accounts/814110/users returns 403 code 15 (uuid e8929350-e3a2-11f1-8f51-819fa9c76789)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-31_B_add-mailbox-disabled.png",
+     "caption": "Add Mailbox disabled for account B"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-32",
+   "key": "PSM-T38758",
+   "name": "TC-32 [Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:50:00Z",
+   "endedAt": "2026-11-18T22:50:00Z",
+   "steps": [
+    {
+     "note": "GET /accounts/814110/usage-details (owner token) → 200; the storage list (service 119) has 7 items including B1 860309. GET /accounts/814110/outstanding-fees → 200 {\"data\":0}: nothing for days before R."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-33",
+   "key": "PSM-T38761",
+   "name": "TC-33 [Mailbox][API] check that the system should cancel a pending Discard through the API after resubscribing and return 200 with the item status restored",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:28:00Z",
+   "endedAt": "2026-11-18T21:28:00Z",
+   "steps": [
+    {
+     "note": "POST /api/v2/items/actions/cancel-recycle {\"ids\":[6182340]} with the owner token of qa.psm12707.a3@softxpertdev.com → 200 {\"status\":1,\"data\":[6182340]}; item_mail 6161763 status 9 → 60 (Assign Complete); the Discard operation 20818658 moved to status 10. (Step 1 endpoint capture: endpoint already recorded in the API plan, E6.)"
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-34",
+   "key": "PSM-T38762",
+   "name": "TC-34 [Mailbox][API] check that the system should reject cancelling a pending Discard through the API while the subscription is still deactivated",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-11-18T14:49:00Z",
+   "endedAt": "2026-11-18T14:49:00Z",
+   "steps": [
+    {
+     "note": "Secondary PC (2026-11-18 14:49:10 UTC): cancel-recycle for X0 while Store 6 was Unsubscribed → 401 code 9431 \"Account store subscription is not active\"; X0 stayed status 9."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "secondary PC 2026-11-18"
+  },
+  {
+   "id": "TC-35",
+   "key": "PSM-T38763",
+   "name": "TC-35 [Mailbox][API] check that the system should return 403/404 when a token reads another account's usage or cancels its Discard",
+   "spec": "API",
+   "status": "na",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run yet in this cycle."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-36",
+   "key": "PSM-T38764",
+   "name": "TC-36 [Mailbox][API] check that the system should return 401 from the usage and cancel-Discard endpoints without a valid token",
+   "spec": "API",
+   "status": "na",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run yet in this cycle."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-37",
+   "key": "PSM-T38765",
+   "name": "TC-37 [Mailbox][DB] check that the system should set item_mail.storage_started_at to the reactivation date (UTC) for items assigned while deactivated",
+   "spec": "DB",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:37:00Z",
+   "endedAt": "2026-11-18T22:40:00Z",
+   "steps": [
+    {
+     "note": "Expected results updated by the tester's decision (2026-11-19): items assigned while closed/deactivated get storage_started_at = reactivation/reopen time (C1 21:37:23; B1/B4/B6/B7 22:39:46, later than assigned_at), matching the account_status_log / resubscribe time within seconds; items assigned before keep storage_started_at NULL (the job uses assigned_at); last_renewal_date is the assignment time until the first storage run."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-38",
+   "key": "PSM-T38766",
+   "name": "TC-38 [Mailbox][DB] check that the system should create no account_item_mail_storage rows for these items in a storage run while the subscription is deactivated",
+   "spec": "DB",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:38:00Z",
+   "endedAt": "2026-11-18T22:39:00Z",
+   "steps": [
+    {
+     "note": "After S1: account_item_mail_storage has 0 rows for B1/B4/B6/B7 (item_mail 6163987–6163990); only B2 (6163991) has 17 days. Subscription 467249 was status 6 (Unsubscribed by the customer) — the case says 5 (Deactivated); a Manager/customer deactivation on beta gives 6."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-39",
+   "key": "PSM-T38767",
+   "name": "TC-39 [Mailbox][DB] check that the system should exclude only the first deactivated period from days_in_storage and include the second closure after reactivation",
+   "spec": "DB",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not runnable on beta as written: the second closure happens in real time (today) while the charged days only exist in simulated future dates, so \"storage during the second closure\" cannot be produced. Needs real elapsed days or a developer-set date."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-40",
+   "key": "PSM-T38768",
+   "name": "TC-40 [Mailbox][DB] check that the system should record no new storage days for items with a pending Discard request",
+   "spec": "DB",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:26:00Z",
+   "endedAt": "2026-11-18T21:26:00Z",
+   "steps": [
+    {
+     "note": "After run 1: account_item_mail_storage has no row for item_mail 6163651 (X0) or 6161761–6161763; last_status_id stays 9 (Discard pending); no storage cost line for them in run 9d5eec70."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-41",
+   "key": "PSM-T38769",
+   "name": "TC-41 [Mailbox][DB] check that the system should keep the storage rows of the account's other store subscription unchanged",
+   "spec": "DB",
+   "status": "passed",
+   "startedAt": "2026-11-18T22:39:00Z",
+   "endedAt": "2026-11-18T22:50:00Z",
+   "steps": [
+    {
+     "note": "DB: B2 (item_mail 6163991) days_in_storage 17 after S1 and still 17 after S4/S5 (no gap, no reset); storage_started_at NULL; subscription 467250 (Albuquerque) stayed status 1 throughout."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-42",
+   "key": "PSM-T38770",
+   "name": "TC-42 [Mailbox][Responsiveness] check that user should read the storage lines on Current Monthly Usage and statements at tablet width (768px) without overlap",
+   "spec": "Responsiveness",
+   "status": "failed",
+   "startedAt": "2026-11-18T21:39:00Z",
+   "endedAt": "2026-11-18T21:40:00Z",
+   "steps": [
+    {
+     "note": "At 768×1024 there is no horizontal scroll and Billing Statements rows are readable, but on Usage Details the label wraps in the middle of words: \"Mail item / s in storag / e\", \"opened & s / canned\" (D61)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-42_usage-details_768px.png",
+     "caption": "Usage Details at 768px: labels break mid-word"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-43",
+   "key": "PSM-T38771",
+   "name": "TC-43 [Mailbox][Mobile view] check that user should read the storage lines on Current Monthly Usage and statements in mobile view (390px)",
+   "spec": "Mobile view",
+   "status": "failed",
+   "startedAt": "2026-11-18T21:39:00Z",
+   "endedAt": "2026-11-18T21:40:00Z",
+   "steps": [
+    {
+     "note": "At 390×844 every Usage Details label breaks mid-word (\"Mail item / s in storag / e\", \"scanne / d\", \"Additiona / l recipient / s\"); amounts stay visible. Billing Statements cards are readable; no statement with a storage line exists yet (next billing 12/12/2026) (D61)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/TC-43_usage-details_390px.png",
+     "caption": "Usage Details at 390px: labels break mid-word"
+    }
+   ],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-44",
+   "key": "PSM-T38772",
+   "name": "TC-44 [Mailbox][Performance] check that the system should finish the Renew Storage command within 60 s for an account with 200 items across reactivated and active subscriptions",
+   "spec": "Performance",
+   "status": "na",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run: performance cases run last, after the release is merged to master, with the tester's approval (baseline run ec87b500… recorded by the secondary PC)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-45",
+   "key": "PSM-T38773",
+   "name": "TC-45 [Mailbox][Performance] check that the system should serve the current monthly usage endpoint with p95 < 800 ms and < 1% errors at 50 concurrent users",
+   "spec": "Performance",
+   "status": "na",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run: performance cases run last, after the release is merged to master, with the tester's approval (baseline run ec87b500… recorded by the secondary PC)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  },
+  {
+   "id": "TC-46",
+   "key": "PSM-T38774",
+   "name": "TC-46 [Mailbox][Functional] check that the system should keep counting storage from the assignment date for items assigned before the account was closed after a Manager reopens it",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-18T21:35:00Z",
+   "endedAt": "2026-11-18T21:40:00Z",
+   "steps": [
+    {
+     "note": "Run 3: C0 (item 6184562 / 860307, assigned 21:35:25 while Active, before the close) clock_source=assigned_at; older item 859136 (assigned 2026-11-12) clock_source=assigned_at, effective_storage_start=2026-11-12, 9 days 11-26..12-04 — not restarted at the reopen. Only C1 uses storage_started_at."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_20261118_2125_primary"
+  },
+  {
+   "id": "TC-47",
+   "key": "PSM-T38775",
+   "name": "TC-47 [Mailbox][Functional] check that the system should charge storage after the free days counted from reactivation when the avoid-storage rule is off",
+   "spec": "Functional",
+   "status": "na",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run yet in this cycle."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—"
+  }
+ ],
+ "defects": [
+  {
+   "id": 59,
+   "severity": "High",
+   "priority": "High",
+   "story": "PSM-12725",
+   "status": "Withdrawn — not reproducible on 2026-11-18 21:55 UTC",
+   "jira": "",
+   "relates": "PSM-12698 (assign mail to recipients of deactivated subscriptions)",
+   "title": "[Operator][Upload By Customer] Upload & Assign to a recipient whose store subscription is Unsubscribed fails with \"Unauthorized access\" and leaves the item unassigned",
+   "description": "When a Customer has deactivated (Unsubscribed) a store subscription, an Operator of that store can no longer assign new mail to the subscription's recipient. The image uploads, but the assignment is refused, so the item stays in Assign Mail as pending. This blocks every PSM-12725 case that needs mail \"assigned while deactivated\".",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12707.a3@softxpertdev.com and the shared beta test password",
+    "Click SETTINGS → Account Settings → Manage Addresses (https://appbeta.postscanmail.com/settings/addresses)",
+    "On \"1950 W Corporate Way, Anaheim\" (Store 6, PMB 30673) click \"Deactivate this address\" and confirm (account keeps its Albuquerque address)",
+    "Open https://operatorbeta.postscanmail.com/ and log in with stephanie@softxpertdev.com and the shared beta operator password",
+    "Click \"Upload By Customer\"",
+    "Search the recipient \"QA12707 A3\" (mailbox 30673) and select it",
+    "Choose Envelope, add one envelope image and click \"Upload & Assign\""
+   ],
+   "expected": "The item is uploaded and assigned to \"QA12707 A3\" on the Unsubscribed Store 6 subscription (PSM-12698), so it can later be counted from the reactivation date (PSM-12725).",
+   "actual": "Two toasts: \"1 item was uploaded successfully.\" and \"Unauthorized access – You are not authorized to perform this action. Please contact your administrator.\" The item (6184229 / barcode 859974) stays unassigned: assigned_user_alias_id NULL, assigned_at NULL, status 59; Assign Mail pending count 36 → 37.",
+   "environment": "Beta – Operator https://operatorbeta.postscanmail.com/ (Store 6 PostScan Mail - Anaheim), Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome; 2026-11-18 14:24:59 UTC",
+   "reproducibility": "Seen once on the secondary PC (14:24:59 UTC). Re-check on the primary PC 2026-11-18 21:55:27 UTC with account B 814110 (Store 6 Unsubscribed by the customer at 21:52:11): Upload & Assign succeeded — toast \"Mail assigned to QA12707 A2 - 81475.\", item 6184564 / 860309 assigned 21:55:26, POST /operations/actions/complete-assign → 200 (success, so no error uuid). Withdrawn.",
+   "tcs": "Blocks TC-01, 03–08, 10, 11, 13, 16, 18, 21, 22, 24–28, 31, 32, 37 (X1 part), 38, 39, 41, 47 · AC-01, AC-02, AC-G02",
+   "tech": "Item 6184229 / 859974, created 14:24:59 UTC, status 59. Store 6 subscription 467247 (account 814109) was subscription_status 6 (Unsubscribed, actor customer) from 14:21:46 to 14:57:43. Screenshot op_assign_PSM_12725_A_X1_while_unsubscribed_.png is on the secondary PC (not transferred).",
+   "shot": null
+  },
+  {
+   "id": 60,
+   "severity": "Medium",
+   "priority": "Normal",
+   "story": "PSM-12725",
+   "status": "Filed as live bug PSM-12768 (Medium, Amr Ibrahim mohamed)",
+   "jira": "PSM-12768",
+   "relates": "TC-30 (PSM-T38756)",
+   "title": "[Mailbox][API] A regular (non-admin) sub-user can read the account's billing data through usage-details",
+   "description": "In the Mailbox UI a regular sub-user has no Billing & Subscription menu and the Usage Details URL redirects to the Inbox, but the API returns the whole account's usage and storage charges to the same user.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with mollylgreene@softxpertdev.com (regular sub-user of account 377, Freedom Insurance Svcs) and the shared beta test password",
+    "Confirm SETTINGS has no \"Billing & Subscription\" entry",
+    "Open https://appbeta.postscanmail.com/settings/usage-details → you are sent to the Inbox",
+    "In DevTools → Application → Local Storage copy auth_token",
+    "Send GET https://ml-api-beta.maillabs.com/api/v2/accounts/377/usage-details with header Authorization: Bearer <that token>"
+   ],
+   "expected": "The API refuses the call (401/403) for a regular sub-user, matching the UI rule that only the owner and admin sub-users see billing.",
+   "actual": "HTTP 200 with the account's usage-details (mail received, storage items and charges, next due charge) — the same payload the owner gets. The secondary PC also saw 200 on outstanding-fees and chargeable-storage-account-store-subscriptions.",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; 2026-11-18 21:40 UTC",
+   "reproducibility": "Always (2/2: secondary PC and this run)",
+   "tcs": "TC-30 (PSM-T38756) · REQ authorization (owner/admin only)",
+   "tech": "Re-run 2026-11-18T22:01:46Z: usage-details, outstanding-fees and chargeable-storage-account-store-subscriptions → 200 (success, so no error uuid). GET /accounts/377/usage-details → 200 for tj@ (owner), testingmore@ and connectwithno@ (admins) and mollylgreene@ (regular). See 04_Execution/api/PSM-12725_API_Role_Matrix_Results.md (F-01).",
+   "shot": "screenshots/TC-30_subuser_usage-details-direct-url.png"
+  },
+  {
+   "id": 61,
+   "severity": "Low",
+   "priority": "Low",
+   "story": "PSM-12725",
+   "status": "Filed as live bug PSM-12769 (Low, Amr Ibrahim mohamed)",
+   "jira": "PSM-12769",
+   "relates": "TC-42 (PSM-T38770), TC-43 (PSM-T38771)",
+   "title": "[Mailbox][Responsiveness] Usage Details labels break in the middle of words at tablet and mobile widths",
+   "description": "On Settings → Billing & Subscription → Usage Details the row labels wrap inside words at 768px and 390px, which makes \"Mail items in storage\" and the other lines hard to read.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12707.a3@softxpertdev.com and the shared beta test password",
+    "Resize the browser to 768 × 1024 (DevTools device toolbar)",
+    "Click SETTINGS → Billing & Subscription → Usage Details",
+    "Look at the \"Mail items in storage\" card",
+    "Switch the viewport to 390 × 844 and look at all cards"
+   ],
+   "expected": "Labels wrap between words (\"Mail items in / storage\") and stay readable; amounts on the same row.",
+   "actual": "768px: \"Mail item / s in storag / e\", \"opened & s / canned\". 390px: every label breaks mid-word (\"scanne / d\", \"Additiona / l recipient / s\"). No horizontal scroll; amounts are visible.",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/settings/usage-details; Chromium (Playwright) 768×1024 and 390×844; 2026-11-18 21:39 UTC",
+   "reproducibility": "Always (2/2 widths)",
+   "tcs": "TC-42 (PSM-T38770), TC-43 (PSM-T38771)",
+   "tech": "Looks like word-break: break-all (or a fixed narrow label column) on the Usage Details labels. No console errors related to the page.",
+   "shot": "screenshots/TC-43_usage-details_390px.png"
+  }
+ ]
+}

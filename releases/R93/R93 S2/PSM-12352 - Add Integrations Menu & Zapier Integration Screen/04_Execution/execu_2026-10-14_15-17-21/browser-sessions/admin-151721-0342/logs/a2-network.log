@@ -1,0 +1,12 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=admin-151721-0342 run-code async (page) => { const r=[]; const h=q=>{ if(q.status()>=400) r.push(q.status()+' '+q.request().method()+' '+q.url()); }; page.on('response',h); const ff=[]; const g=q=>ff.push('FAILED '+q.url()+' '+(q.failure()&&q.failure().errorText)); page.on('requestfailed',g); await page.getByRole('link',{name:'Zapier',exact:true}).click(); await page.waitForTimeout(5000); page.off('response',h); page.off('requestfailed',g); return JSON.stringify({url:page.url(), title: await page.title(), bad:r, failed:ff}); }
+### Result
+"{\"url\":\"https://appbeta.postscanmail.com/settings/integrations/zapier\",\"title\":\"Zapier Integration - PostScan Mail\",\"bad\":[],\"failed\":[]}"
+### Ran Playwright code
+```js
+await (async (page) => { const r=[]; const h=q=>{ if(q.status()>=400) r.push(q.status()+' '+q.request().method()+' '+q.url()); }; page.on('response',h); const ff=[]; const g=q=>ff.push('FAILED '+q.url()+' '+(q.failure()&&q.failure().errorText)); page.on('requestfailed',g); await page.getByRole('link',{name:'Zapier',exact:true}).click(); await page.waitForTimeout(5000); page.off('response',h); page.off('requestfailed',g); return JSON.stringify({url:page.url(), title: await page.title(), bad:r, failed:ff}); })(page);
+```
+### Page
+- Page URL: https://appbeta.postscanmail.com/settings/integrations/zapier
+- Page Title: Zapier Integration - PostScan Mail
+- Console: 14 errors, 1 warnings

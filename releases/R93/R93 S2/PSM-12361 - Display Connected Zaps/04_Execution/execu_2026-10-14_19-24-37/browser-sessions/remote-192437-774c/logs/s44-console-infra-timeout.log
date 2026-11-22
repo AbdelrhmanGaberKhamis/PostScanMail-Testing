@@ -1,0 +1,14 @@
+### Result
+Total messages: 1 (Errors: 1, Warnings: 0)
+
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-beta.maillabs.com/api/v2/stores?subdomain=appbeta.postscanmail.com&_=1791995973187:0
+### Open tabs
+- 0: [PostScan Mail Manager](https://managerbeta.postscanmail.com/dashboard/customers/178)
+- 1: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+- 2: [PostScan Mail Operator](https://operatorbeta.postscanmail.com/customers)
+- 3: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+- 4: (current) [PostScan Mailbox - Please Wait...](https://appbeta.postscanmail.com/settings/integrations/zapier)
+### Page
+- Page URL: https://appbeta.postscanmail.com/settings/integrations/zapier
+- Page Title: PostScan Mailbox - Please Wait...
+- Console: 1 errors, 0 warnings

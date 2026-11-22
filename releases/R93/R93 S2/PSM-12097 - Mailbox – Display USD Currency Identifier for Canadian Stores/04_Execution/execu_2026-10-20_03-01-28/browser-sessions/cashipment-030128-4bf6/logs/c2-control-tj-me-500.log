@@ -1,0 +1,10 @@
+### Result
+#55 [GET] https://ml-api-beta.maillabs.com/api/v2/users/actions/me?with_extra_data=1&with_account_store_subscription_international_stores_count=1&with_account_store_subscriptions_count=1&with_enabled_registered_agent_stores_count=1&_=1792454876359
+
+  General
+    status:    [500] 
+    duration:  322ms
+    type:      xhr
+    mimeType:  application/json
+=== body
+{"status":0,"errors":[{"code":10,"msg":"Unknown error","uuid":"4d7d6d10-cc1a-11f1-a635-4768fe228d7d"}]}

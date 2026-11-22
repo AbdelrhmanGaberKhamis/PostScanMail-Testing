@@ -1,0 +1,4 @@
+### Result
+"https://ml-api-prestage.maillabs.com/developer-dashboard/logs/events/queued-event-logs?from_date=2026-11-05T14%3A02&to_date=2026-11-05T14%3A12&request_id=&issuer_id=&issuer_type=&url=&event_name=PushNotificationEvent&data=\nTime\tEvent Name\tEvent Message\tIssuer\n2026-11-05 02:07:12 PM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #d786c18ed1\n2026-11-05 02:06:01 PM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #1695f9dd59\n"
+### Ran Playwright code
+```js

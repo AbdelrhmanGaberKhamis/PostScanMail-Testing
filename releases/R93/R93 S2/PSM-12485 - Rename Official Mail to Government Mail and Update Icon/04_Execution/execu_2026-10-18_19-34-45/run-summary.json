@@ -1,0 +1,1139 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12485 Government Mail rename — beta — 2026-10-18",
+  "date": "2026-10-18",
+  "run": {
+    "startedAt": "2026-10-18T16:34:45.000Z",
+    "endedAt": "2026-10-18T17:25:00.000Z",
+    "durationMs": 3015000,
+    "mode": "parallel",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/mail/inbox",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "mbcore-193445-61f2",
+        "spec": "test/psm-12485/01-mailbox-core.md",
+        "label": "mbcore"
+      },
+      {
+        "session": "mbops-193445-61f2",
+        "spec": "test/psm-12485/02-mailbox-ops-responsive.md",
+        "label": "mbops"
+      },
+      {
+        "session": "operator-193445-61f2",
+        "spec": "test/psm-12485/03-operator.md",
+        "label": "operator"
+      },
+      {
+        "session": "uicheck-202146-9db8",
+        "spec": "ui-check (image baseline)",
+        "label": "uicheck"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "story": {
+      "key": "PSM-12485",
+      "title": "Rename “Official Mail” to “Government Mail” and update icon",
+      "pageTitle": "PSM-12485 Government Mail Run",
+      "sourceCsv": "zephyr/PSM-12485_Government_Mail_Rename_Zephyr.csv",
+      "lede": "Execution of the 31 Zephyr test cases for renaming the mail classification across Mailbox and Operator: label, icon (and its opened state), existing items, a full sweep for the old term, mail operations, Operator classification and filters, remote login, layout, design conformance and the mobile apps.",
+      "hero": "browser-sessions/mbcore-193445-61f2/screenshots/s4-details-100509.png",
+      "heroCaption": "Mailbox item details — “You received a new Government Mail” (abdelrhman@)",
+      "verdictNotes": [
+        "<strong>Not ready to close — 3 bugs open.</strong> The icon does not match the Jira attachment (D27, accepted; design to confirm — the Operator Figma sheet shows the live drawing), the Operator upload tooltip still says “an official mail” (D28, filed as PSM-12499), and the Operator QC list truncates the name at 1024 px (D30, accepted). Everything else that could be executed works.",
+        "Closed: D29 (existing pattern for opened/scanned copies), D32 (each app matches its own design colour; Operator #70BBFD = Figma). Only the label changed — stored value weighted_envelope_type = 2 — so the API, Zapier and saved rules are unaffected. Figma rate-limited; mobile apps need builds/devices."
+      ],
+      "bugLede": "3 open bugs (D27 and D30 accepted, D28 filed as PSM-12499). Closed as not a bug: D29, D32.",
+      "areaRules": [
+        [
+          "01-mailbox-core",
+          "Mailbox — label, icon & items"
+        ],
+        [
+          "02-mailbox-ops",
+          "Mailbox — operations & layout"
+        ],
+        [
+          "03-operator",
+          "Operator"
+        ],
+        [
+          "ui-check",
+          "Design conformance"
+        ],
+        [
+          "mobile apps",
+          "Mobile apps"
+        ]
+      ],
+      "areaOrder": [
+        "Mailbox — label, icon & items",
+        "Mailbox — operations & layout",
+        "Operator",
+        "Design conformance",
+        "Mobile apps"
+      ],
+      "acs": [
+        [
+          "ok",
+          "Name changed from Official Mail to Government Mail across Mailbox and Operator",
+          "Tooltips, details, tabs, QC list, Search Mail, dropdowns. 0 “official” hits in Mailbox; Operator has one leftover (below)."
+        ],
+        [
+          "bad",
+          "Uses the attached government building icon",
+          "Live drawing differs from the Jira attachment (D27, accepted). Colours match each app's design (Operator #70BBFD = Figma); D32 closed."
+        ],
+        [
+          "warn",
+          "Name and icon consistent wherever the classification appears",
+          "Consistent across lists (generic icon on opened/scanned copies is the existing pattern); Operator QC list truncates the name at 1024 px (D30)."
+        ],
+        [
+          "ok",
+          "Existing Official Mail items show as Government Mail without losing classification",
+          "27 pre-release items keep weighted_envelope_type = 2 and display Government Mail in both apps."
+        ],
+        [
+          "bad",
+          "No “Official Mail” anywhere",
+          "Operator upload help tooltip still says “an official mail” (PSM-12499)."
+        ],
+        [
+          "ok",
+          "Mail details and existing operations work",
+          "Favorite, move to folder, Scan/Forward/Shred/Pickup dialogs, remote login, Operator upload as Government Mail (test item 858248)."
+        ],
+        [
+          "ok",
+          "Standard Mail and Service of Process unaffected",
+          "Envelope / Large Envelope / Service of Process names and icons unchanged in both apps."
+        ],
+        [
+          "block",
+          "Mobile apps (iOS / Android) work after the update",
+          "Not executed: no app builds or devices configured."
+        ],
+        [
+          "block",
+          "Matches the Figma designs (Mailbox 9809-57601, Operator 1224-582)",
+          "Figma API rate-limited (HTTP 429)."
+        ]
+      ],
+      "blockers": [
+        [
+          "Mobile apps",
+          4,
+          "Mailbox and Operator iOS/Android apps need builds and devices/emulators for the Appium runner.",
+          "Not run.",
+          "Provide the builds (APK/IPA) and a device or emulator, or test manually."
+        ],
+        [
+          "Figma API rate limit",
+          2,
+          "Both design files returned HTTP 429 with Retry-After ≈ 39,210 s (≈ 10.9 h) at 16:40 UTC.",
+          "Not retried.",
+          "Re-run after the limit resets, use another token, or export the frames as PNG."
+        ],
+        [
+          "No classification filter in Mailbox",
+          1,
+          "The Mailbox has no filter by classification; search covers sender name and barcode only.",
+          "—",
+          "PO: confirm whether a classification filter is expected."
+        ]
+      ]
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-18_19-34-45",
+        "what": "Parallel run, 3 executors (Mailbox core, Mailbox operations & layout, Operator) as abdelrhman@",
+        "at": "16:35–17:20",
+        "cases": 23
+      },
+      {
+        "dir": "execu_2026-10-18_20-21-46",
+        "what": "/agentex:ui-check — live icons vs the Jira icon (8× derived baseline)",
+        "at": "17:21–17:25",
+        "cases": 2
+      }
+    ]
+  },
+  "summary": {
+    "total": 31,
+    "passed": 19,
+    "failed": 4,
+    "blocked": 7,
+    "flaky": 1,
+    "warnings": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that user should see \"Government Mail\" instead of \"Official Mail\" for government mail items in the Inbox",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should see \"Government Mail\" instead of \"Official Mail\" for government mail items in the Inbox",
+          "status": "passed",
+          "note": "Tooltip title=\"Government Mail\" on the list icon (abdelrhman@)"
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T16:42:35.139Z",
+      "endedAt": "2026-10-18T16:47:25.285Z",
+      "durationMs": 290146,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:47:25.285Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s1-crop-inbox-row-100509.png",
+          "caption": "s1-crop-inbox-row-100509"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the new government building icon for Government Mail items in the Inbox",
+      "spec": "ui-check (image baseline)",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should display the new government building icon for Government Mail items in the Inbox",
+          "status": "failed",
+          "note": "ui-check vs Jira attachment: different drawing (3 classical columns + stepped base vs 4 plain bars + rounded base; blue vs black) — D27"
+        }
+      ],
+      "session": "uicheck-202146-9db8",
+      "startedAt": "2026-10-18T17:21:46.000Z",
+      "endedAt": "2026-10-18T17:25:00.000Z",
+      "durationMs": 194000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_20-21-46",
+        "at": "2026-10-18T17:25:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/uicheck-202146-9db8/screenshots/icon-mailbox-closed-8x-actual.png",
+          "caption": "icon-mailbox-closed-8x-actual"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the opened state of the government building icon after a Government Mail item is opened",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the opened state of the government building icon after a Government Mail item is opened",
+          "status": "passed",
+          "note": "government-mail-opened.svg shown once scanned (opened state follows scan status, not read state)"
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T16:47:59.722Z",
+      "endedAt": "2026-10-18T16:48:59.577Z",
+      "durationMs": 59855,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:48:59.577Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s3-crop-government-mail-opened-icon-857554.png",
+          "caption": "s3-crop-government-mail-opened-icon-857554"
+        }
+      ]
+    },
+    {
+      "name": "check that user should see \"Government Mail\" in the mail item details",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should see \"Government Mail\" in the mail item details",
+          "status": "passed",
+          "note": "Details: \"You received a new Government Mail\", tab \"Government Mail\", Info \"Sender: Government Mail\""
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T16:49:01.300Z",
+      "endedAt": "2026-10-18T16:49:51.546Z",
+      "durationMs": 50246,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:49:51.546Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s4-details-100509.png",
+          "caption": "s4-details-100509"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display existing Official Mail items as Government Mail without losing their classification",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display existing Official Mail items as Government Mail without losing their classification",
+          "status": "passed",
+          "note": "All 27 pre-release items keep weighted_envelope_type=2 and show Government Mail"
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T16:49:51.546Z",
+      "endedAt": "2026-10-18T16:52:52.524Z",
+      "durationMs": 180978,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:52:52.524Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s5-allmail-page5-government-items.png",
+          "caption": "s5-allmail-page5-government-items"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not display \"Official Mail\" anywhere in the Mailbox application",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display \"Official Mail\" anywhere in the Mailbox application",
+          "status": "passed",
+          "note": "\"official\" sweep: 0 hits across 20+ Mailbox pages, menus and tooltips"
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T16:53:00.367Z",
+      "endedAt": "2026-10-18T16:58:40.370Z",
+      "durationMs": 340003,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:58:40.370Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s6-scan-archive-details-857574.png",
+          "caption": "s6-scan-archive-details-857574"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Government Mail name and icon consistently in all mail lists",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the Government Mail name and icon consistently in all mail lists",
+          "status": "passed",
+          "note": "Consistent in all lists; the generic icon on shipped/picked-up items is the existing pattern for opened/scanned copies (D29 closed as not a bug)"
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T16:58:48.715Z",
+      "endedAt": "2026-10-18T17:00:00.730Z",
+      "durationMs": 72015,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:00:00.730Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s7-crop-allmail-row-857574.png",
+          "caption": "s7-crop-allmail-row-857574"
+        }
+      ]
+    },
+    {
+      "name": "check that user should filter or search mail items by the Government Mail classification",
+      "spec": "test/psm-12485/02-mailbox-ops-responsive.md",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "user should filter or search mail items by the Government Mail classification",
+          "status": "blocked",
+          "note": "No classification filter exists in the Mailbox UI; search matches sender/barcode only"
+        }
+      ],
+      "session": "mbops-193445-61f2",
+      "startedAt": "2026-10-18T16:41:10.489Z",
+      "endedAt": "2026-10-18T16:42:52.903Z",
+      "durationMs": 102414,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:42:52.903Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbops-193445-61f2/screenshots/s8-search-dropdown-options.png",
+          "caption": "s8-search-dropdown-options"
+        }
+      ]
+    },
+    {
+      "name": "check that user should perform existing mail operations on a Government Mail item and keep its classification",
+      "spec": "test/psm-12485/02-mailbox-ops-responsive.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should perform existing mail operations on a Government Mail item and keep its classification",
+          "status": "passed",
+          "note": "Favorite/unfavorite and move/move-back keep Government Mail (all reverted); dialogs open without errors"
+        }
+      ],
+      "session": "mbops-193445-61f2",
+      "startedAt": "2026-10-18T16:42:59.144Z",
+      "endedAt": "2026-10-18T16:53:32.021Z",
+      "durationMs": 632877,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:53:32.021Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbops-193445-61f2/screenshots/s9-10-back-in-inbox.png",
+          "caption": "s9-10-back-in-inbox"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not change Standard Mail items after the rename",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not change Standard Mail items after the rename",
+          "status": "passed",
+          "note": "Large Envelope / Envelope unchanged (no \"Standard Mail\" label exists)"
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T17:00:09.065Z",
+      "endedAt": "2026-10-18T17:00:46.265Z",
+      "durationMs": 37200,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:00:46.265Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s10-crop-inbox-row-100508.png",
+          "caption": "s10-crop-inbox-row-100508"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not change Service of Process items after the rename",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not change Service of Process items after the rename",
+          "status": "passed",
+          "note": "Service of Process unchanged"
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T17:00:46.282Z",
+      "endedAt": "2026-10-18T17:01:10.470Z",
+      "durationMs": 24188,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:01:10.470Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s11-crop-inbox-row-100510.png",
+          "caption": "s11-crop-inbox-row-100510"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should show \"Government Mail\" as the tooltip and alternative text of the new icon",
+      "spec": "test/psm-12485/01-mailbox-core.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should show \"Government Mail\" as the tooltip and alternative text of the new icon",
+          "status": "passed",
+          "note": "List icons title=\"Government Mail\" (div background; no alt/aria). Details-header icon has no title"
+        }
+      ],
+      "session": "mbcore-193445-61f2",
+      "startedAt": "2026-10-18T17:01:21.913Z",
+      "endedAt": "2026-10-18T17:01:33.492Z",
+      "durationMs": 11579,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:01:33.492Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbcore-193445-61f2/screenshots/s12-inbox-page6-government-icons.png",
+          "caption": "s12-inbox-page6-government-icons"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should keep Government Mail displayed correctly after refreshing the page",
+      "spec": "test/psm-12485/02-mailbox-ops-responsive.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should keep Government Mail displayed correctly after refreshing the page",
+          "status": "passed",
+          "note": "Unchanged after reload; 0 \"official\" hits"
+        }
+      ],
+      "session": "mbops-193445-61f2",
+      "startedAt": "2026-10-18T16:53:40.114Z",
+      "endedAt": "2026-10-18T16:54:00.938Z",
+      "durationMs": 20824,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:54:00.938Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbops-193445-61f2/screenshots/s13-after-reload-TEST-folder.png",
+          "caption": "s13-after-reload-TEST-folder"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should see \"Government Mail\" instead of \"Official Mail\" in the Operator mail lists",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "operator should see \"Government Mail\" instead of \"Official Mail\" in the Operator mail lists",
+          "status": "passed",
+          "note": "Quality Control list \"Item Type\" = Government Mail"
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T16:36:08.000Z",
+      "endedAt": "2026-10-18T16:47:48.000Z",
+      "durationMs": 700000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:47:48.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s14-qc-list-government-mail-857571.png",
+          "caption": "s14-qc-list-government-mail-857571"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should see the government building icon for Government Mail in the Operator app",
+      "spec": "ui-check (image baseline)",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "operator should see the government building icon for Government Mail in the Operator app",
+          "status": "failed",
+          "note": "Icon drawing differs from the Jira attachment (D27, accepted, design to confirm). Colour #70BBFD matches the Operator Figma design (D32 closed)"
+        }
+      ],
+      "session": "uicheck-202146-9db8",
+      "startedAt": "2026-10-18T17:21:46.000Z",
+      "endedAt": "2026-10-18T17:25:00.000Z",
+      "durationMs": 194000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_20-21-46",
+        "at": "2026-10-18T17:25:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/uicheck-202146-9db8/screenshots/icon-operator-closed-8x-actual.png",
+          "caption": "icon-operator-closed-8x-actual"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should see \"Government Mail\" in the Operator mail item details",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "operator should see \"Government Mail\" in the Operator mail item details",
+          "status": "passed",
+          "note": "Search Mail details: icon + \"Government Mail\"; edit dropdown has no \"Official\""
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T16:49:13.000Z",
+      "endedAt": "2026-10-18T16:50:12.000Z",
+      "durationMs": 59000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:50:12.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s16-search-mail-details-857571.png",
+          "caption": "s16-search-mail-details-857571"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should select \"Government Mail\" as the classification when processing a new mail item",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "operator should select \"Government Mail\" as the classification when processing a new mail item",
+          "status": "passed",
+          "note": "Created test item 858248 as Government Mail for abdelrhman@; shows correctly in Operator and Mailbox"
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T16:50:16.000Z",
+      "endedAt": "2026-10-18T16:56:15.000Z",
+      "durationMs": 359000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:56:15.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s17-mailbox-search-858248.png",
+          "caption": "s17-mailbox-search-858248"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display existing Official Mail items as Government Mail in the Operator app",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display existing Official Mail items as Government Mail in the Operator app",
+          "status": "passed",
+          "note": "Pre-release items (08/25–09/28) show Government Mail"
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T16:56:24.000Z",
+      "endedAt": "2026-10-18T16:57:07.000Z",
+      "durationMs": 43000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:57:07.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s18-existing-gov-item-856519.png",
+          "caption": "s18-existing-gov-item-856519"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not display \"Official Mail\" anywhere in the Operator application",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should not display \"Official Mail\" anywhere in the Operator application",
+          "status": "failed",
+          "note": "Upload help tooltip still says \"an official mail\" — PSM-12499 (D28)"
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T16:57:07.000Z",
+      "endedAt": "2026-10-18T17:00:31.000Z",
+      "durationMs": 204000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:00:31.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s19-upload-photo-tooltip-official-mail.png",
+          "caption": "s19-upload-photo-tooltip-official-mail"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should filter mail items by the Government Mail classification",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "flaky",
+      "steps": [
+        {
+          "desc": "operator should filter mail items by the Government Mail classification",
+          "status": "flaky",
+          "note": "Attempt 1: beta API unresponsive (operators/actions/me ERR_ABORTED, splash > 3 min); retry: Item Type filter \"Government Mail\" returns only government items"
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T17:00:31.000Z",
+      "endedAt": "2026-10-18T17:12:27.000Z",
+      "durationMs": 716000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:12:27.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s20-assigned-mail-filter-government-mail.png",
+          "caption": "s20-assigned-mail-filter-government-mail"
+        }
+      ],
+      "flaky": {
+        "attempt1Symptom": "FAILED https://ml-api-beta.maillabs.com/api/v2/operators/actions/me net::ERR_ABORTED; app stuck on the splash loader > 3 min; curl ml-api-beta 000 after 15 s",
+        "attempt1Evidence": [
+          "browser-sessions/operator-193445-61f2/screenshots/s20-assigned-mail-after-reload.png"
+        ],
+        "attempt2Evidence": [
+          "browser-sessions/operator-193445-61f2/screenshots/s20-assigned-mail-filter-government-mail.png"
+        ]
+      }
+    },
+    {
+      "name": "check that the system should keep Standard Mail and Service of Process unchanged in the Operator app",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should keep Standard Mail and Service of Process unchanged in the Operator app",
+          "status": "passed",
+          "note": "Envelope, Large Envelope, Service of Process unchanged"
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T17:12:38.000Z",
+      "endedAt": "2026-10-18T17:14:09.000Z",
+      "durationMs": 91000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:14:09.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s21-details-sop-857591.png",
+          "caption": "s21-details-sop-857591"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should see Government Mail in the customer Mailbox during remote login",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "operator should see Government Mail in the customer Mailbox during remote login",
+          "status": "passed",
+          "note": "Remote login (after the known 30 s stall + retry): Government Mail in customer Mailbox"
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T17:14:09.000Z",
+      "endedAt": "2026-10-18T17:18:41.000Z",
+      "durationMs": 272000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:18:41.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s22-remote-login-mailbox-gov-item-857571.png",
+          "caption": "s22-remote-login-mailbox-gov-item-857571"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Government Mail icon and label matching the Mailbox Figma design",
+      "spec": "ui-check (figma)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should display the Government Mail icon and label matching the Mailbox Figma design",
+          "status": "blocked",
+          "note": "Figma API rate-limited (HTTP 429, Retry-After ≈ 10.9 h at 16:40 UTC)"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Government Mail icon and label matching the Operator Figma design",
+      "spec": "ui-check (figma)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should display the Government Mail icon and label matching the Operator Figma design",
+          "status": "blocked",
+          "note": "Figma API rate-limited (HTTP 429, Retry-After ≈ 10.9 h at 16:40 UTC)"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Government Mail icon and label correctly at desktop resolutions",
+      "spec": "test/psm-12485/02-mailbox-ops-responsive.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the Government Mail icon and label correctly at desktop resolutions",
+          "status": "passed",
+          "note": "24×24 icon centred, not clipped at 1920 / 1366 / 1280"
+        }
+      ],
+      "session": "mbops-193445-61f2",
+      "startedAt": "2026-10-18T16:54:12.588Z",
+      "endedAt": "2026-10-18T16:54:53.694Z",
+      "durationMs": 41106,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:54:53.694Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbops-193445-61f2/screenshots/s25-row-857616-1366x768.png",
+          "caption": "s25-row-857616-1366x768"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display Government Mail correctly in the Mailbox mobile web view",
+      "spec": "test/psm-12485/02-mailbox-ops-responsive.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display Government Mail correctly in the Mailbox mobile web view",
+          "status": "passed",
+          "note": "Mobile 390×844 list and details render correctly"
+        }
+      ],
+      "session": "mbops-193445-61f2",
+      "startedAt": "2026-10-18T16:55:03.374Z",
+      "endedAt": "2026-10-18T16:56:21.407Z",
+      "durationMs": 78033,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T16:56:21.407Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/mbops-193445-61f2/screenshots/s26-mobile-item-details-857571.png",
+          "caption": "s26-mobile-item-details-857571"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display Government Mail correctly in the Operator web at tablet width",
+      "spec": "test/psm-12485/03-operator.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should display Government Mail correctly in the Operator web at tablet width",
+          "status": "failed",
+          "note": "QC list shows \"Government …\" truncated at 1024 px, no tooltip (D30)"
+        }
+      ],
+      "session": "operator-193445-61f2",
+      "startedAt": "2026-10-18T17:18:51.000Z",
+      "endedAt": "2026-10-18T17:19:55.000Z",
+      "durationMs": 64000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_19-34-45",
+        "at": "2026-10-18T17:19:55.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-193445-61f2/screenshots/s27-1024x768-qc-list-government-mail.png",
+          "caption": "s27-1024x768-qc-list-government-mail"
+        }
+      ]
+    },
+    {
+      "name": "check that user should see Government Mail and the new icon in the Mailbox iOS app without errors or crashes",
+      "spec": "mobile apps (not run)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "user should see Government Mail and the new icon in the Mailbox iOS app without errors or crashes",
+          "status": "blocked",
+          "note": "Native app: no Mailbox iOS build/device configured for the Appium runner"
+        }
+      ]
+    },
+    {
+      "name": "check that user should see Government Mail and the new icon in the Mailbox Android app without errors or crashes",
+      "spec": "mobile apps (not run)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "user should see Government Mail and the new icon in the Mailbox Android app without errors or crashes",
+          "status": "blocked",
+          "note": "Native app: no Mailbox Android build/device configured"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should see Government Mail and the new icon in the Operator iOS app without errors or crashes",
+      "spec": "mobile apps (not run)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "operator should see Government Mail and the new icon in the Operator iOS app without errors or crashes",
+          "status": "blocked",
+          "note": "Native app: no Operator iOS build/device configured"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should see Government Mail and the new icon in the Operator Android app without errors or crashes",
+      "spec": "mobile apps (not run)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "operator should see Government Mail and the new icon in the Operator Android app without errors or crashes",
+          "status": "blocked",
+          "note": "Native app: no Operator Android build/device configured"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": 27,
+      "title": "Government Mail icon is not the attached government building icon (different drawing and colour)",
+      "severity": "Medium",
+      "scenario": "check that the system should display the new government building icon for Government Mail items in the Inbox",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Open the \"TEST\" folder (https://appbeta.postscanmail.com/mail/610327) or Inbox page 7",
+        "Look at the classification icon on a Government Mail row (e.g. Mail ID 858248 or 100509) and zoom in (Ctrl +)",
+        "Open https://appbeta.postscanmail.com/assets/images/icons/items/government-mail.svg in a new tab",
+        "Compare it with the attachment \"image (102).png\" on PSM-12485",
+        "Repeat with the Operator asset https://operatorbeta.postscanmail.com/assets/img/icons/government-mail.svg"
+      ],
+      "expected": "The icon is the attached government building icon: 4 plain columns, small pediment, single rounded base, dark colour (or as confirmed by design).",
+      "actual": "A different building icon: 3 classical columns, wide pediment, stepped base, blue (Mailbox) / light blue (Operator).",
+      "evidence": [
+        "bugs/screenshots/uicheck-202146-9db8-icon-ui-check-baseline.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-mailbox-closed-8x-actual.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-operator-closed-8x-actual.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-closed-in-row-actual.png"
+      ],
+      "shot": "bugs/screenshots/uicheck-202146-9db8-icon-ui-check-baseline.png",
+      "shotCaption": "icon-ui-check-baseline.png",
+      "decision": "Accepted",
+      "decisionNote": "Open — design to confirm the source of truth: the Operator Figma design sheet shows the same classical-column drawing that is live; only the Jira attachment differs"
+    },
+    {
+      "id": 28,
+      "title": "Operator upload help tooltip still says \"an official mail\"",
+      "severity": "Low",
+      "scenario": "check that the system should not display \"Official Mail\" anywhere in the Operator application",
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Log in as anaheim-admin@softxpertdev.com with the Operator password",
+        "Click \"Mail\" → \"Upload New Mail\" → \"Upload By Customer\"",
+        "Search 32924 and click the upload icon on the \"Abdelrhman Is Testing\" row (or use \"Bulk Upload\")",
+        "Under \"1. Choose Mail Type\" click \"Select Item Type\" and choose \"Government Mail\"",
+        "Under \"3. Upload Photo\" hover the \"?\" icon next to \"Select Image\""
+      ],
+      "expected": "No \"Official Mail\" wording, e.g. \"…a government mail image cannot be larger than 30 MB…\".",
+      "actual": "\"You are permitted to upload PNG, JPEG and PDF images. Please note that an official mail image cannot be larger than 30 MB…\" (Upload By Customer and Bulk Upload).",
+      "evidence": [
+        "bugs/screenshots/operator-193445-61f2-s19-upload-photo-tooltip-official-mail.png",
+        "bugs/screenshots/operator-193445-61f2-s19-bulk-upload-tooltip-official-mail.png",
+        "bugs/screenshots/operator-193445-61f2-s19-js-chunks-official-scan.log"
+      ],
+      "shot": "bugs/screenshots/operator-193445-61f2-s19-upload-photo-tooltip-official-mail.png",
+      "shotCaption": "s19-upload-photo-tooltip-official-mail.png",
+      "decision": "Filed",
+      "decisionNote": "PSM-12499 — assignee mostafa ahmed, Caused By mostafa ahmed, priority Low, severity Low, relates to PSM-12485",
+      "jira": "PSM-12499"
+    },
+    {
+      "id": 30,
+      "title": "\"Government Mail\" is cut to \"Government …\" in the Operator Quality Control list at 1024 px, with no tooltip",
+      "severity": "Low",
+      "scenario": "check that the system should display Government Mail correctly in the Operator web at tablet width",
+      "steps": [
+        "Set the browser window to 1024 × 768",
+        "Open https://operatorbeta.postscanmail.com/",
+        "Log in as anaheim-admin@softxpertdev.com with the Operator password",
+        "Click \"Mail\" → \"Quality Control\"",
+        "Search 857571 (or 858248)",
+        "Look at the \"Item Type\" column and hover the cell"
+      ],
+      "expected": "The full label is visible, or a tooltip shows it.",
+      "actual": "\"Government …\" with no tooltip.",
+      "evidence": [
+        "bugs/screenshots/operator-193445-61f2-s27-1024x768-qc-list-government-mail.png",
+        "bugs/screenshots/operator-193445-61f2-s27-1024x768-qc-list-hover-no-tooltip.png"
+      ],
+      "shot": "bugs/screenshots/operator-193445-61f2-s27-1024x768-qc-list-government-mail.png",
+      "shotCaption": "s27-1024x768-qc-list-government-mail.png",
+      "decision": "Accepted",
+      "decisionNote": "Open"
+    }
+  ],
+  "allDefects": [
+    {
+      "id": 27,
+      "title": "Government Mail icon is not the attached government building icon (different drawing and colour)",
+      "severity": "Medium",
+      "scenario": "check that the system should display the new government building icon for Government Mail items in the Inbox",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Open the \"TEST\" folder (https://appbeta.postscanmail.com/mail/610327) or Inbox page 7",
+        "Look at the classification icon on a Government Mail row (e.g. Mail ID 858248 or 100509) and zoom in (Ctrl +)",
+        "Open https://appbeta.postscanmail.com/assets/images/icons/items/government-mail.svg in a new tab",
+        "Compare it with the attachment \"image (102).png\" on PSM-12485",
+        "Repeat with the Operator asset https://operatorbeta.postscanmail.com/assets/img/icons/government-mail.svg"
+      ],
+      "expected": "The icon is the attached government building icon: 4 plain columns, small pediment, single rounded base, dark colour (or as confirmed by design).",
+      "actual": "A different building icon: 3 classical columns, wide pediment, stepped base, blue (Mailbox) / light blue (Operator).",
+      "evidence": [
+        "bugs/screenshots/uicheck-202146-9db8-icon-ui-check-baseline.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-mailbox-closed-8x-actual.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-operator-closed-8x-actual.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-closed-in-row-actual.png"
+      ],
+      "shot": "bugs/screenshots/uicheck-202146-9db8-icon-ui-check-baseline.png",
+      "shotCaption": "icon-ui-check-baseline.png",
+      "decision": "Accepted",
+      "decisionNote": "Open — design to confirm the source of truth: the Operator Figma design sheet shows the same classical-column drawing that is live; only the Jira attachment differs"
+    },
+    {
+      "id": 28,
+      "title": "Operator upload help tooltip still says \"an official mail\"",
+      "severity": "Low",
+      "scenario": "check that the system should not display \"Official Mail\" anywhere in the Operator application",
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Log in as anaheim-admin@softxpertdev.com with the Operator password",
+        "Click \"Mail\" → \"Upload New Mail\" → \"Upload By Customer\"",
+        "Search 32924 and click the upload icon on the \"Abdelrhman Is Testing\" row (or use \"Bulk Upload\")",
+        "Under \"1. Choose Mail Type\" click \"Select Item Type\" and choose \"Government Mail\"",
+        "Under \"3. Upload Photo\" hover the \"?\" icon next to \"Select Image\""
+      ],
+      "expected": "No \"Official Mail\" wording, e.g. \"…a government mail image cannot be larger than 30 MB…\".",
+      "actual": "\"You are permitted to upload PNG, JPEG and PDF images. Please note that an official mail image cannot be larger than 30 MB…\" (Upload By Customer and Bulk Upload).",
+      "evidence": [
+        "bugs/screenshots/operator-193445-61f2-s19-upload-photo-tooltip-official-mail.png",
+        "bugs/screenshots/operator-193445-61f2-s19-bulk-upload-tooltip-official-mail.png",
+        "bugs/screenshots/operator-193445-61f2-s19-js-chunks-official-scan.log"
+      ],
+      "shot": "bugs/screenshots/operator-193445-61f2-s19-upload-photo-tooltip-official-mail.png",
+      "shotCaption": "s19-upload-photo-tooltip-official-mail.png",
+      "decision": "Filed",
+      "decisionNote": "PSM-12499 — assignee mostafa ahmed, Caused By mostafa ahmed, priority Low, severity Low, relates to PSM-12485",
+      "jira": "PSM-12499"
+    },
+    {
+      "id": 29,
+      "title": "Shipped or picked-up Government Mail items show a generic document icon while labelled \"Government Mail\"",
+      "severity": "Low",
+      "scenario": "check that the system should display the Government Mail name and icon consistently in all mail lists",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"All Mail Items\" and go to page 6",
+        "Find Mail ID 857574 (Shipment Complete) and 857572 (Pickup Complete)",
+        "Hover the item-type icon",
+        "Click \"Scan Archive\" and open 857574"
+      ],
+      "expected": "The government building icon (outline or opened), matching the \"Government Mail\" label.",
+      "actual": "Generic document icon (envelope-scanned.png) with tooltip \"Government Mail\".",
+      "evidence": [
+        "bugs/screenshots/mbcore-193445-61f2-s7-crop-allmail-row-857574.png",
+        "bugs/screenshots/mbcore-193445-61f2-s7-crop-allmail-row-857572.png",
+        "bugs/screenshots/mbcore-193445-61f2-s6-scan-archive-details-857574.png"
+      ],
+      "shot": "bugs/screenshots/mbcore-193445-61f2-s7-crop-allmail-row-857574.png",
+      "shotCaption": "s7-crop-allmail-row-857574.png",
+      "decision": "Not a bug",
+      "decisionNote": "Existing pattern: opened and scanned copies use this icon (user, 2026-10-18)"
+    },
+    {
+      "id": 30,
+      "title": "\"Government Mail\" is cut to \"Government …\" in the Operator Quality Control list at 1024 px, with no tooltip",
+      "severity": "Low",
+      "scenario": "check that the system should display Government Mail correctly in the Operator web at tablet width",
+      "steps": [
+        "Set the browser window to 1024 × 768",
+        "Open https://operatorbeta.postscanmail.com/",
+        "Log in as anaheim-admin@softxpertdev.com with the Operator password",
+        "Click \"Mail\" → \"Quality Control\"",
+        "Search 857571 (or 858248)",
+        "Look at the \"Item Type\" column and hover the cell"
+      ],
+      "expected": "The full label is visible, or a tooltip shows it.",
+      "actual": "\"Government …\" with no tooltip.",
+      "evidence": [
+        "bugs/screenshots/operator-193445-61f2-s27-1024x768-qc-list-government-mail.png",
+        "bugs/screenshots/operator-193445-61f2-s27-1024x768-qc-list-hover-no-tooltip.png"
+      ],
+      "shot": "bugs/screenshots/operator-193445-61f2-s27-1024x768-qc-list-government-mail.png",
+      "shotCaption": "s27-1024x768-qc-list-government-mail.png",
+      "decision": "Accepted",
+      "decisionNote": "Open"
+    },
+    {
+      "id": 32,
+      "title": "Government Mail icon colour differs between Mailbox and Operator",
+      "severity": "Low",
+      "scenario": "check that operator should see the government building icon for Government Mail in the Operator app",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/assets/images/icons/items/government-mail.svg",
+        "Open https://operatorbeta.postscanmail.com/assets/img/icons/government-mail.svg",
+        "Compare the colours side by side"
+      ],
+      "expected": "Same colour in both apps (per design).",
+      "actual": "Mailbox mid blue vs Operator light blue.",
+      "evidence": [
+        "bugs/screenshots/uicheck-202146-9db8-icon-mailbox-closed-8x-actual.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-operator-closed-8x-actual.png"
+      ],
+      "shot": "bugs/screenshots/uicheck-202146-9db8-icon-mailbox-closed-8x-actual.png",
+      "shotCaption": "icon-mailbox-closed-8x-actual.png",
+      "decision": "Not a bug",
+      "decisionNote": "Operator colour #70BBFD matches the Operator Figma design sheet exactly; Mailbox #3A93CC matches the other Mailbox item icons"
+    }
+  ]
+}

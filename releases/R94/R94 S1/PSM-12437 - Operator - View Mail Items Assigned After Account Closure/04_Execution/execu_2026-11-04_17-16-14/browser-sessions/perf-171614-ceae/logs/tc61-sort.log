@@ -1,0 +1,45 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=perf-171614-ceae run-code --filename=releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/04_Execution/execu_2026-11-04_17-16-14/browser-sessions/perf-171614-ceae/logs/tc61-sort.js
+### Result
+"{\n \"headerBox\": {\n  \"x\": 1001.109375,\n  \"y\": 303.765625,\n  \"width\": 95.984375,\n  \"height\": 35.390625\n },\n \"runs\": [\n  {\n   \"click\": 1,\n   \"startUTC\": \"2026-11-04T15:53:53.312Z\",\n   \"status\": 200,\n   \"sort_by\": \"183\",\n   \"sort_order\": \"asc\",\n   \"page\": \"1\",\n   \"requestDurationMs\": 4001,\n   \"clickToResponseMs\": 4057,\n   \"clickToSortedGridMs\": 4159,\n   \"visibleRows\": 20,\n   \"first5\": [\n    \"69018 Muhammad Hammad Shafiq - 2026-02-11 04:01:01 3 0 Discard\",\n    \"64117 A4 Maksym Salikov - 2026-01-14 04:01:13 3 0 Discard\",\n    \"22370 Andrew Levine Levine & Associates, PC 2026-04-07 04:01:02 16 0 Discard\",\n    \"33919 B1 Russel Fletcher - 2026-06-30 04:00:34 7 0 Discard\",\n    \"20941 Karizza Tatum Resora Health 2026-02-03 04:00:51 3 0 Discard\"\n   ],\n   \"newCounts\": [\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0\n   ],\n   \"itemKeys\": [\n    \"id\",\n    \"account_number\",\n    \"account_status\",\n    \"business_name\",\n    \"account_type\",\n    \"zoho_id\",\n    \"update_zoho\",\n    \"closed_at\",\n    \"total_revenue\",\n    \"created_at\",\n    \"activation_date\",\n    \"receiving_notice_mail_failure_count\",\n    \"deleted_at\",\n    \"allow_reopen\",\n    \"is_delete_account_info\",\n    \"allow_blocked_shipping_addresses\",\n    \"is_fraud\",\n    \"is_retail_account\",\n    \"assigned_admin_id\",\n    \"admin_assigned_date\",\n    \"total_refund\",\n    \"has_payment_dispute\",\n    \"items_count\",\n    \"new_items_after_closing_count\",\n    \"latest_account_store_subscription\",\n    \"main_user\"\n   ]\n  },\n  {\n   \"click\": 2,\n   \"startUTC\": \"2026-11-04T15:53:59.480Z\",\n   \"status\": 200,\n   \"sort_by\": \"183\",\n   \"sort_order\": \"desc\",\n   \"page\": \"1\",\n   \"requestDurationMs\": 3911,\n   \"clickToResponseMs\": 3973,\n   \"clickToSortedGridMs\": 4075,\n   \"visibleRows\": 20,\n   \"first5\": [\n    \"16436 Nada Rabea1 BUSINESS NADA 2026-11-04 13:50:58 11 11 Discard\",\n    \"20666 B4 Samir Chehade Multiple Sister Businesses 2024-06-18 08:30:23 16 11 Discard\",\n    \"29590 `Nicola Tewhare Tewhare Publishing 2016-12-27 23:15:37 4 4 Discard\",\n    \"32262 mona free trial - 2026-11-04 10:00:05 1 1 Discard\",\n    \"18943 mona mohamed - 2026-11-04 09:01:42 1 1 Discard\"\n   ],\n   \"newCounts\": [\n    11,\n    11,\n    4,\n    1,\n    1,\n    1,\n    1,\n    1,\n    1,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0\n   ],\n   \"itemKeys\": [\n    \"id\",\n    \"account_number\",\n    \"account_status\",\n    \"business_name\",\n    \"account_type\",\n    \"zoho_id\",\n    \"update_zoho\",\n    \"closed_at\",\n    \"total_revenue\",\n    \"created_at\",\n    \"activation_date\",\n    \"receiving_notice_mail_failure_count\",\n    \"deleted_at\",\n    \"allow_reopen\",\n    \"is_delete_account_info\",\n    \"allow_blocked_shipping_addresses\",\n    \"is_fraud\",\n    \"is_retail_account\",\n    \"assigned_admin_id\",\n    \"admin_assigned_date\",\n    \"total_refund\",\n    \"has_payment_dispute\",\n    \"items_count\",\n    \"new_items_after_closing_count\",\n    \"latest_account_store_subscription\",\n    \"main_user\"\n   ]\n  }\n ]\n}"
+### Ran Playwright code
+```js
+await (async (page) => {
+  const rowSel = '.d-desktop-block .row.nohover:has(.discard-col)';
+  const hdr = page.locator('a:visible', { hasText: 'New Items After Closing' }).first();
+  const box = await hdr.boundingBox();
+  const runs = [];
+  for (let i = 1; i <= 2; i++) {
+    const r = { click: i, startUTC: new Date().toISOString() };
+    const before = (await page.locator(rowSel).first().innerText()).replace(/\s+/g, ' ');
+    const respP = page.waitForResponse(x => /service-sites\/101\/accounts\?/.test(x.url()) && x.request().method() === 'GET', { timeout: 60000 });
+    const t0 = Date.now();
+    await hdr.click({ position: { x: 8, y: 6 } });
+    const resp = await respP;
+    await resp.finished();
+    const tResp = Date.now();
+    const tm = resp.request().timing();
+    const body = await resp.json();
+    const items = Array.isArray(body.data) ? body.data : (body.data && body.data.data) || [];
+    await page.waitForFunction(([sel, b]) => { const e = document.querySelector(sel); return e && e.innerText.replace(/\s+/g, ' ') !== b; }, [rowSel, before], { timeout: 60000 }).catch(() => { r.rowChangeTimeout = true; });
+    const tRows = Date.now();
+    const u = new URL(resp.url());
+    r.status = resp.status();
+    r.sort_by = u.searchParams.get('sort_by');
+    r.sort_order = u.searchParams.get('sort_order');
+    r.page = u.searchParams.get('page');
+    r.requestDurationMs = Math.round(tm.responseEnd - tm.requestStart);
+    r.clickToResponseMs = tResp - t0;
+    r.clickToSortedGridMs = tRows - t0;
+    const rows = await page.locator(rowSel).allInnerTexts();
+    r.visibleRows = rows.length;
+    r.first5 = rows.slice(0, 5).map(t => t.replace(/\s+/g, ' '));
+    r.newCounts = items.map(it => it.new_items_after_closing_count);
+    r.itemKeys = items[0] ? Object.keys(items[0]).slice(0, 40) : null;
+    runs.push(r);
+    await page.waitForTimeout(2000);
+  }
+  return JSON.stringify({ headerBox: box, runs }, null, 1);
+}
+)(page);
+```

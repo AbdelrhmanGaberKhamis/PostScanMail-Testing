@@ -1,0 +1,32 @@
+[
+  {
+    "id": "TC-64",
+    "key": "PSM-T38039",
+    "result": "PASS",
+    "ev": "search 24888 filter [1,0,2,3] → 200, 2 rows, account_status 0,0"
+  },
+  {
+    "id": "TC-67",
+    "key": "PSM-T38042",
+    "result": "PASS",
+    "ev": "default filter → 200, 0 rows (no Closed expected)"
+  },
+  {
+    "id": "TC-74",
+    "key": "PSM-T38049",
+    "result": "PASS",
+    "ev": "no token → 401"
+  },
+  {
+    "id": "TC-75",
+    "key": "PSM-T38050",
+    "result": "FAIL",
+    "ev": "invalid token → 404 {\"status\":0,\"errors\":[{\"code\":12,\"msg\":\"Invalid token\",\"uuid\":\"67d6ea00-d921-11f1-8351-832 (known: beta returns 404 \"Invalid token\")"
+  },
+  {
+    "id": "37-TC-45/48",
+    "key": "PSM-T38248",
+    "result": "PASS",
+    "ev": "/service-sites/101/accounts → 200, 20 rows, field present: true, new > items: 0"
+  }
+]

@@ -1,0 +1,4 @@
+REQ: 1. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?per_page=20&page=1&search=Nada%20Rabea1&..._=1793638818393 => [200] 
+SEARCH: Nada Rabea1
+16436 Nada Rabea1 Closed | /mail/upload-mail/customer/577208?user_alias_id=762293 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+ROWS 1

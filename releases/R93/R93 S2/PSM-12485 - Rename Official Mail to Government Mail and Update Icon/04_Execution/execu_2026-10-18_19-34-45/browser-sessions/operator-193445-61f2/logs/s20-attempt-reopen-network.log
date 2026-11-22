@@ -1,0 +1,10 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=operator-193445-61f2 run-code async (page) => { const r=[]; page.on('request', q => { if (/ml-api/.test(q.url())) r.push('REQ '+q.url().slice(0,140)); }); page.on('response', res => { if (/ml-api/.test(res.url())) r.push(res.status()+' '+res.url().slice(0,140)); }); page.on('requestfailed', q => r.push('FAILED '+q.url().slice(0,140)+' '+(q.failure()&&q.failure().errorText))); await page.goto('https://operatorbeta.postscanmail.com/mail/manage/assigned-mail'); await page.waitForTimeout(25000); const t = await page.evaluate(()=>document.querySelector('app-root').innerText.replace(/\n/g,' | ').slice(0,200)); return t+' @@@ '+r.join(' @@@ '); }
+### Result
+" @@@ FAILED https://ml-api-beta.maillabs.com/api/v2/operators/actions/me?_=1792342968727 net::ERR_ABORTED @@@ REQ https://ml-api-beta.maillabs.com/api/v2/operators/actions/me?_=1792343074057"
+### Ran Playwright code
+```js
+await (async (page) => { const r=[]; page.on('request', q => { if (/ml-api/.test(q.url())) r.push('REQ '+q.url().slice(0,140)); }); page.on('response', res => { if (/ml-api/.test(res.url())) r.push(res.status()+' '+res.url().slice(0,140)); }); page.on('requestfailed', q => r.push('FAILED '+q.url().slice(0,140)+' '+(q.failure()&&q.failure().errorText))); await page.goto('https://operatorbeta.postscanmail.com/mail/manage/assigned-mail'); await page.waitForTimeout(25000); const t = await page.evaluate(()=>document.querySelector('app-root').innerText.replace(/\n/g,' | ').slice(0,200)); return t+' @@@ '+r.join(' @@@ '); })(page);
+```
+### Events
+- New console entries: .playwright-cli\console-2026-10-18T17-02-15-976Z.log#L53-L65

@@ -1,0 +1,42 @@
+### Result
+Total messages: 7 (Errors: 7, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.We (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:11499)
+    at v.invokeTask (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:7175)
+    at M.runTask (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:2570)
+    at m.invokeTask [as invoke] (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:8226)
+    at Z (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:20834)
+    at N (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:21127)
+    at XMLHttpRequest.B (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:21393)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231:0
+[ERROR] Failed to initialize Beacon AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.We (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:11499)
+    at v.invokeTask (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:7175)
+    at Object.onInvokeTask (https://operatorbeta.postscanmail.com/main.8a98ba30d4a1a581.js:101:255103)
+    at v.invokeTask (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:7096)
+    at M.runTask (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:2570)
+    at m.invokeTask [as invoke] (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:8226)
+    at Z (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:20834)
+    at N (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:21127)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.We (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:11499)
+    at v.invokeTask (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:7175)
+    at Object.onInvokeTask (https://operatorbeta.postscanmail.com/main.8a98ba30d4a1a581.js:101:255103)
+    at v.invokeTask (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:7096)
+    at M.runTask (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:2570)
+    at m.invokeTask [as invoke] (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:8226)
+    at Z (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:20834)
+    at N (https://operatorbeta.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:21127)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0

@@ -1,0 +1,8 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=stgadmin-143816-31fd run-code async page => { const [r] = await Promise.all([page.waitForResponse(r => ['PUT','PATCH','POST'].includes(r.request().method()) && r.url().includes('maillabs'), {timeout:20000}), page.getByRole('button',{name:'Submit'}).click()]); return r.status() + ' ' + r.request().method() + ' ' + r.url().split('?')[0] + ' => ' + (await r.text()).slice(0,200); }
+### Result
+"200 POST https://ml-api-stage.maillabs.com/api/v2/users/actions/activate => {\"status\":1,\"data\":true}"
+### Ran Playwright code
+```js
+await (async page => { const [r] = await Promise.all([page.waitForResponse(r => ['PUT','PATCH','POST'].includes(r.request().method()) && r.url().includes('maillabs'), {timeout:20000}), page.getByRole('button',{name:'Submit'}).click()]); return r.status() + ' ' + r.request().method() + ' ' + r.url().split('?')[0] + ' => ' + (await r.text()).slice(0,200); })(page);
+```

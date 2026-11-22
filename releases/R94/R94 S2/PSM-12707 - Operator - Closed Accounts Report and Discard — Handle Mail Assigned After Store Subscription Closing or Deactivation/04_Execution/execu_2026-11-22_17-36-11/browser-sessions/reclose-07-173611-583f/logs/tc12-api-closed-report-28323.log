@@ -1,0 +1,23 @@
+GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/account-store-subscriptions?page=1&filter_full_name_or_mailbox_number=28323
+
+HTTP_STATUS:200
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-encoding: gzip
+content-type: application/json
+date: Sun, 22 Nov 2026 16:04:17 GMT
+etag: W/"a556e5379d64a67de950b9ab47425ac6"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 217
+x-xss-protection: 1; mode=block
+
+{"status":1,"data":{"current_page":1,"data":[{"id":467273,"account_id":814124,"plan_id":9716,"instore_id":6,"address_id":1004,"created_at":"2026-11-22 15:21:57","created_by_id":806745,"created_by_actor":3,"functional_at":"2026-11-22 15:21:57","license_fee_group":1,"deactivated_at":"2026-11-22 15:22:47","subscription_status":6,"mailbox_number":"28323","monthly_failure_count":0,"previous_subscription_monthly_failure_count":0,"allow_reopen":1,"account_area":null,"exempt_sales_tax":0,"font_color":null,"background_color":"#a48c79","deactivated_by_id":806745,"deactivated_by_actor":3,"items_count":2,"new_items_after_closing_count":1,"account":{"id":814124,"account_number":"135619","account_status":0,"business_name":null,"account_type":0,"zoho_id":null,"update_zoho":1,"closed_at":"2026-11-22 15:23:54","total_revenue":10.76,"created_at":"2026-11-22 15:21:57","activation_date":"2026-11-22 15:22:14","receiving_notice_mail_failure_count":0,"deleted_at":null,"allow_reopen":1,"is_delete_account_info":0,"allow_blocked_shipping_addresses":0,"is_fraud":0,"is_retail_account":0,"assigned_admin_id":null,"admin_assigned_date":null,"total_refund":0,"has_payment_dispute":0,"main_user":{"user_code_num":806745,"first_name":"QA12707","middle_name":null,"last_name":"B5","full_name":"QA12707 B5","username":"qa.psm12707.b5@softxpertdev.com","email":"qa.psm12707.b5@softxpertdev.com","active":1,"deleted":1,"phone":"2015550101","user_account_number":"135619","is_main_user":1,"is_admin":1,"alternate_phone":null,"user_type":0,"time_zone_id":1,"title_id":null,"user_relation_type_id":4,"change_of_address_status":0,"created_at":"2026-11-22 15:22:12","email_notifications":"11110101101111","is_restorable":1,"parent_user_id":806745,"non_company_managed_acknowledgement":null,"enabled_2fa_types":"00","two_fa_secret":null,"email_automatically_verified_at":null,"is_email_verified":1,"email_last_reverified_at":null,"alternate_phone_country_code":null,"phone_country_code":"US","display_name":null,"subscribed_to_all_stores":1,"normalized_phone":"12015550101","is_consent_form_required":0,"is_identity_verification_required":0,"user_risk_threshold_id":null,"is_identity_verification_verified":0,"identity_verification_status":"blank","identity_verification_verified_at":null,"identity_verification_updated_by_actor":null,"identity_verification_updated_by_id":null}}}],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/account-store-subscriptions?page=1","from":1,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/account-store-subscriptions?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/account-store-subscriptions?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/account-store-subscriptions","per_page":20,"prev_page_url":null,"to":1,"total":1}}

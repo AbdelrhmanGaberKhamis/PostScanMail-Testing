@@ -1,0 +1,37 @@
+### Result
+#54 [GET] https://ml-api-beta.maillabs.com/api/v2/users/actions/me?with_extra_data=1&with_account_store_subscription_international_stores_count=1&with_account_store_subscriptions_count=1&with_enabled_registered_agent_stores_count=1&_=1792454758898
+
+  General
+    status:    [500] 
+    duration:  320ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://appbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: mailbox
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Tue, 20 Oct 2026 00:05:59 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    server: nginx
+    etag: "8751f55a552193c7a523b627b915c9e7"
+    access-control-max-age: 86400
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH
+    content-type: application/json
+    access-control-allow-origin: *
+    cache-control: no-cache, private
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `response-body 54` to read the response body.
+=== body
+{"status":0,"errors":[{"code":10,"msg":"Unknown error","uuid":"0779ee30-cc1a-11f1-a2d8-3b279400390a"}]}

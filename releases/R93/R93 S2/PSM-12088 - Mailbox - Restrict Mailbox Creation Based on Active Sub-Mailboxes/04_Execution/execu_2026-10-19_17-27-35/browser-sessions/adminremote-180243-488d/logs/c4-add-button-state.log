@@ -1,0 +1,6 @@
+### Result
+"{\"cls\":\"pr-2 pl-2 btn-blue ng-tns-c158-9\",\"disabled\":false,\"aria\":null,\"title\":null,\"tooltip\":null,\"display\":\"inline-block\",\"visibility\":\"visible\",\"opacity\":\"1\",\"pe\":\"auto\",\"parentCls\":\"buttons ml-auto ng-tns-c158-9 ng-star-inserted\"}"
+### Ran Playwright code
+```js
+await (async (page) => { const b = page.getByRole('button', { name: /Add Mailbox/ }).first(); const info = await b.evaluate(e => { const cs = getComputedStyle(e); return { cls: e.className, disabled: e.disabled, aria: e.getAttribute('aria-disabled'), title: e.getAttribute('title'), tooltip: e.getAttribute('ngbtooltip') || e.getAttribute('data-original-title') || e.parentElement.getAttribute('title'), display: cs.display, visibility: cs.visibility, opacity: cs.opacity, pe: cs.pointerEvents, parentCls: e.parentElement.className }; }); return JSON.stringify(info); })(page);
+```

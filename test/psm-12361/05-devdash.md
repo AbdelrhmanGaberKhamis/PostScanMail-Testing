@@ -1,0 +1,20 @@
+Target: https://ml-api-beta.maillabs.com/developer-dashboard
+Type: Zephyr PSM-12361 — Display Connected Zaps
+env: beta
+Source: zephyr/PSM-12361_Display_Connected_Zaps_Zephyr.csv (scenario names = Zephyr case names, keep them verbatim in the report)
+
+> App facts (verified 2026-10-14): Mailbox login https://appbeta.postscanmail.com/login (Email + Password, "Log in"); after login an "Account Security" 2FA popup (click Cancel — never enable 2FA) and a "Share Your Feedback" popup (close with X) may appear. Zapier page: SETTINGS → Integrations → Zapier = https://appbeta.postscanmail.com/settings/integrations/zapier . Connected state shows counters (Total Zaps / Zapier Connections / Active Zaps / "Disable Zaps") and a "Zapier Connections" table (Mailboxes / Connected Zaps / Last Connected On / Details). "Details" opens /settings/integrations/zapier/{userId}: breadcrumb "Zapier / <name>", counters, a "Status" <select> filter (All / Active / Disabled, default Active), and a Connected Zaps list (Connected Zaps / Created on / Last Triggered / Status / Usage), 5 rows per page with numbered pages. Zap rows are NOT HTML <table> rows — read them from page text or by role. Data API: GET ml-api-beta.maillabs.com/api/v2/accounts/{accountId}/automation-trigger-subscriptions[...]/summary|users/{userId}.
+> Accounts (all Mailbox passwords 12345678 — never print them): abdelrhman@softxpertdev.com = account 600811, user 577211, 1 Zapier user with 26 Zaps (5 Active / 21 Disabled). tj@softxpertdev.com = account 377 (owner): Zapier users listed = "testing zapier" testingmore@ (user 776684, 1 Zap), Molly Greene mollylgreene@ (user 155852, 2 Zaps), Thomas Ferguson tj@ (user 465, 1 Zap); totals 4 / 3 connections / 3 active / 1 disabled. Same account: connectwithno@ ("connect no zaps", a Zapier connection with NO Zaps), support@ (Regular Sub-user, no connection), testingmore1@ ("testing zapier1", mailbox Active = No). Manage Mailboxes page: SETTINGS → Account Settings → Manage Mailboxes.
+> Known bugs already filed (if a scenario hits them, the verdict is still FAIL, but cite the key instead of raising a new defect): PSM-12489 (Details URL for a user outside the account renders a broken empty page instead of not-found), PSM-12490 ("Disable Zaps" label and "4 Usage" values), D1 (Remote Login sometimes stalls on the Mailbox login page — if it stalls, wait 30 s, then try Remote Login once more before calling it). Displayed times follow the account's time zone (not a defect by itself).
+> Known console noise (record, do not raise): 404s on ml-api-beta …/stores/6/actions/logo|favicon, …/items/<id>/images/…, cloudfront …/v1/Zoho, HelpScout Beacon init failure.
+> SAFETY: read-only. Never click "Connect with Zapier", never sign in to Zapier, never turn Zaps on/off, never add/edit/delete mailboxes, users, roles or account settings, never close or reopen accounts.
+> Developer dashboard: https://ml-api-beta.maillabs.com/developer-dashboard — log in with the dev_dashboard handle (username and password in TEST_DATA). Read-only: never edit or delete anything there. The user says usage can be checked by clicking "details" on the page.
+
+## Scenario 27: check that the system should display the Usage value as the number of webhook deliveries for each Zap
+1. Log in to the Mailbox as abdelrhman@softxpertdev.com, open Zapier → Details (577211), Status "All"; record each Zap's Usage with its identity (name + created on).
+2. Log in to the developer dashboard, find the automation-trigger subscriptions (Zaps) of account 600811 / user 577211 and open their "details"; record the webhook delivery counts.
+3. Verify each Zap's Usage equals its webhook delivery count.
+
+## Scenario 15: check that the system should keep the deleted mailbox Zap and usage history in the developer dashboard
+1. In the developer dashboard find the subscriptions of account 377 (tj@softxpertdev.com), including any that belong to a mailbox no longer in Manage Mailboxes (or the inactive testingmore1@).
+2. Verify the deleted mailbox's Zap and usage history is still available there. Record which mailbox it is.

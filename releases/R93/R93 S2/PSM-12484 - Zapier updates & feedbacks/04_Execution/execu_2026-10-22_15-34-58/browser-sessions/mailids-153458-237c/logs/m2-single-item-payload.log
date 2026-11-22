@@ -1,0 +1,45 @@
+# M2 single-item shipment 353297 (mail 858089) — ship_items.requested delivery
+# captured 2026-10-22T12:42:59.174Z from https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers (dashboard times are UTC). Zapier hook path + URL signatures redacted.
+
+## 2026-10-22 12:41:31 PM | ship_items.requested | subscription 970 | HTTP 200
+# mail_ids JSON type: array, length 1, elements: [{"type":"object","keys":["mail_id"],"mail_id_type":"string"}]
+# mail_ids exact snippet: "mail_ids": [{"mail_id":"858089"}]
+{
+  "automation_trigger_subscription_id": 970,
+  "trigger_key": "ship_items.requested",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "tracking_number": null,
+    "address_id": 1004,
+    "shipment_address_line1": "1950 W Corporate Way",
+    "shipment_address_line2": "Anaheim 2",
+    "shipment_address_city": "Anaheim",
+    "shipment_address_state": "CA",
+    "shipment_address_zip_code": "92801",
+    "shipment_address_country_code": "US",
+    "shipment_destination_address_line1": "2418 California Ave",
+    "shipment_destination_address_line2": "Address Line 2a",
+    "shipment_destination_city": "Kenai",
+    "shipment_destination_state": "AK",
+    "shipment_destination_zip_code": "99611",
+    "shipment_destination_country_code": "US",
+    "shipment_carrier": "USPS",
+    "shipping_method": "USPS First Class Mail",
+    "duties_and_taxes_paid": "N/A",
+    "duties_and_taxes_amount": null,
+    "shipment_total_cost": 3.47,
+    "shipping_cost": 3.47,
+    "requested_at": "2026-10-22T12:41:27+00:00",
+    "requested_by": "Abdelrhman Is Testing",
+    "shipping_label": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/353297/shipping-label?signature=[REDACTED]",
+    "commercial_invoice": null,
+    "user": "Abdelrhman Is Testing",
+    "mailbox_number": "32924",
+    "mail_ids": [
+      {
+        "mail_id": "858089"
+      }
+    ]
+  }
+}
+# response: {"http_status":200,"body":{"attempt":"01a163a1-83e3-4a02-7fb0-9bd50b3a0b0a","id":"01a163a1-83e3-4a02-7fb0-9bd50b3a0b0a","request_id":"01a163a1-83e3-4a02-7fb0-9bd50b3a0b0a","status":"success"}}

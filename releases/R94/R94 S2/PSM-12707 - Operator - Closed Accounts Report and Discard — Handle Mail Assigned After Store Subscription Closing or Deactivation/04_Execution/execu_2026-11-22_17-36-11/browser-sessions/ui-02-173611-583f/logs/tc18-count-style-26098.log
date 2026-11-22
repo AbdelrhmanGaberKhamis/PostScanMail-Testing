@@ -1,0 +1,16 @@
+### Result
+"[[{\"text\":\"3\",\"tag\":\"DIV\",\"cls\":\"col-auto pr-0 count-col num font-weight-bold ng-tns-c117-10\",\"color\":\"rgb(33, 37, 41)\",\"cursor\":\"auto\",\"textDecoration\":\"none\",\"href\":null,\"onclickAttr\":null},{\"text\":\"0\",\"tag\":\"DIV\",\"cls\":\"col-auto pr-0 count-col num ng-tns-c117-10 new-items-after-closing-zero\",\"color\":\"rgb(197, 197, 197)\",\"cursor\":\"auto\",\"textDecoration\":\"none\",\"href\":null,\"onclickAttr\":null}],[]]"
+### Ran Playwright code
+```js
+await (async (page) => {
+  return await page.evaluate(() => {
+    const btns = [...document.querySelectorAll('button')].filter(b => b.textContent.trim() === 'Discard');
+    return JSON.stringify(btns.map(b => {
+      const row = b.closest('[class*=row], tr') || b.parentElement.parentElement;
+      const leafs = [...row.querySelectorAll('*')].filter(e => e.children.length === 0 && /^\d+$/.test(e.textContent.trim()));
+      return leafs.slice(-2).map(e => { const s = getComputedStyle(e); return { text: e.textContent.trim(), tag: e.tagName, cls: e.className, color: s.color, cursor: s.cursor, textDecoration: s.textDecorationLine, href: e.closest('a') ? e.closest('a').href : null, onclickAttr: e.getAttribute('onclick') }; });
+    }));
+  });
+}
+)(page);
+```

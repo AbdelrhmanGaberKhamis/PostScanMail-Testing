@@ -1,0 +1,25 @@
+{
+ "url": "https://appbeta.postscanmail.com/login",
+ "st": {
+  "ls": [
+   "persist:hs-beacon-message-Zoho",
+   "persist:hs-beacon-Zoho",
+   "pusherTransportTLS",
+   "fbapc_1724488054590752"
+  ],
+  "ss": [
+   "persist:hs-beacon-session-Zoho"
+  ],
+  "ck": [
+   "showStorageBanner",
+   "g_state"
+  ]
+ },
+ "net": [
+  "200 POST https://ml-api-beta.maillabs.com/api/v2/users/actions/logout",
+  "200 GET https://connect.facebook.net/app_config/json/1724488054590752/",
+  "200 GET https://accounts.google.com/gsi/button?type=icon&click_listener=()%3D%3E%7Bthis.token%3D%22%22%2Cthis._login.prototype.socialLogin()%7D&is_f",
+  "200 GET https://www.google.com/recaptcha/enterprise/anchor?ar=1&k=6LdZrxwsAAAAALBt_asTv8bDYNaJ_neuUgY8Zn_6&co=aHR0cHM6Ly9hcHBiZXRhLnBvc3RzY2FubWFpbC",
+  "404 GET https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho"
+ ]
+}

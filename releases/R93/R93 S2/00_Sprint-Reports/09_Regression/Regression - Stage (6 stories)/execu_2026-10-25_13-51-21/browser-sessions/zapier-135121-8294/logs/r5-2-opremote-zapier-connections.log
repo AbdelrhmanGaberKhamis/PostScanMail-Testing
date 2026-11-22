@@ -1,0 +1,23 @@
+GET https://ml-api-stage.maillabs.com/api/v2/accounts/605699/automation-trigger-subscriptions?integration_id=1&page=1&per_page=50
+
+HTTP_STATUS:200
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-encoding: gzip
+content-type: application/json
+date: Sun, 25 Oct 2026 11:01:24 GMT
+etag: W/"6c6172cd9d9f50b6a1304f1d6edd5cc6"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 99
+x-xss-protection: 1; mode=block
+
+{"status":1,"data":{"current_page":1,"data":[],"first_page_url":"https:\/\/ml-api-stage.maillabs.com\/api\/v2\/accounts\/605699\/automation-trigger-subscriptions?page=1","from":null,"last_page":1,"last_page_url":"https:\/\/ml-api-stage.maillabs.com\/api\/v2\/accounts\/605699\/automation-trigger-subscriptions?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-stage.maillabs.com\/api\/v2\/accounts\/605699\/automation-trigger-subscriptions?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"https:\/\/ml-api-stage.maillabs.com\/api\/v2\/accounts\/605699\/automation-trigger-subscriptions","per_page":50,"prev_page_url":null,"to":null,"total":0}}

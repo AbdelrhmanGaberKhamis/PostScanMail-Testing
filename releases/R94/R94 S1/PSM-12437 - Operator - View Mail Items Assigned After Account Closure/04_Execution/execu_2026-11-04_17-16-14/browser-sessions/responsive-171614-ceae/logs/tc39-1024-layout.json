@@ -1,0 +1,107 @@
+{
+ "viewport": [
+  1024,
+  768
+ ],
+ "docScrollW": 1024,
+ "docClientW": 1024,
+ "horizontalScroll": false,
+ "header": {
+  "visible": false,
+  "display": "none",
+  "rect": {
+   "x": 0,
+   "r": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0
+  },
+  "cells": [],
+  "overlaps": [],
+  "overflow": []
+ },
+ "newHdr": {
+  "visible": false,
+  "rect": {
+   "x": 0,
+   "r": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0
+  },
+  "inViewport": true
+ },
+ "discardButtons": 40,
+ "visibleDiscard": 20,
+ "discardInViewport": 20,
+ "firstDiscard": {
+  "x": 392,
+  "r": 511,
+  "y": 509,
+  "w": 119,
+  "h": 48
+ },
+ "rowsWithDiscard": 20,
+ "totalRowOverlaps": 0,
+ "totalRowOverflowCells": 0,
+ "rowsOffRight": 0,
+ "overflowList": [],
+ "sampleRows": [
+  {
+   "text": "check this account Discard",
+   "cls": "row pl-3 ng-tns-c41-4",
+   "rect": {
+    "x": 240,
+    "r": 516,
+    "y": 509,
+    "w": 276,
+    "h": 48
+   },
+   "cellCount": 2,
+   "overlaps": [],
+   "overflowCells": []
+  },
+  {
+   "text": "check this account Discard",
+   "cls": "row pl-3 ng-tns-c41-4",
+   "rect": {
+    "x": 240,
+    "r": 549,
+    "y": 743,
+    "w": 309,
+    "h": 48
+   },
+   "cellCount": 2,
+   "overlaps": [],
+   "overflowCells": []
+  },
+  {
+   "text": "check this account Discard",
+   "cls": "row pl-3 ng-tns-c41-4",
+   "rect": {
+    "x": 240,
+    "r": 516,
+    "y": 976,
+    "w": 276,
+    "h": 48
+   },
+   "cellCount": 2,
+   "overlaps": [],
+   "overflowCells": []
+  },
+  {
+   "text": "check this account Discard",
+   "cls": "row pl-3 ng-tns-c41-4",
+   "rect": {
+    "x": 240,
+    "r": 516,
+    "y": 1209,
+    "w": 276,
+    "h": 48
+   },
+   "cellCount": 2,
+   "overlaps": [],
+   "overflowCells": []
+  }
+ ]
+}

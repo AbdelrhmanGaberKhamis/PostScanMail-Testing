@@ -1,0 +1,2 @@
+### Result
+"Data :\n{\n    \"socket\": null,\n    \"storeId\": 6,\n    \"userIdArr\": [\n        465\n    ],\n    \"notificationType\": 1,\n    \"storeName\": \"PostScan Mail\",\n    \"mailboxNumber\": \"22850\",\n    \"dataArr\": {\n        \"type\": 1,\n        \"item_ids\": \"6332739\",\n        \"item_barcodes\": \"870394\",\n        \"item_type\": \"1\",\n        \"weighted_envelope_type\": \"\",\n        \"item_sender_name\": \"QA R2 Active\"\n    }\n}"

@@ -1,0 +1,18 @@
+### Result
+"{\"url\":\"https://ml-api-beta.maillabs.com/api/v2/service-sites/101/account-store-subscriptions?sort_order=asc&sort_by=125&page=1&filter_full_name_or_mailbox_number=1034&_=1795362415872\",\"status\":200,\"seconds\":4.282,\"at\":\"2026-11-22T15:46:59.646Z\",\"total\":1,\"rows\":[{\"id\":89994,\"account_id\":151200,\"mailbox\":\"1034\",\"sub_status\":6,\"deactivated_at\":\"2026-05-15 19:10:58\",\"items\":2,\"new_after\":2,\"acct_status\":1}]}"
+### Ran Playwright code
+```js
+await (async (page) => {
+  const t0 = Date.now();
+  const box = page.getByRole('textbox', { name: 'Search' });
+  const respP = page.waitForResponse(r => r.url().includes('account-store-subscriptions') && decodeURIComponent(r.url().replace(/\+/g,' ')).includes('filter_full_name_or_mailbox_number=1034'), { timeout: 280000 });
+  await box.fill('1034');
+  const r = await respP;
+  let body = null; try { body = await r.json(); } catch (e) {}
+  await page.waitForTimeout(1000);
+  const d = body && body.data;
+  const rows = d && d.data ? d.data.map(x => ({ id: x.id, account_id: x.account_id, mailbox: x.mailbox_number, sub_status: x.subscription_status, deactivated_at: x.deactivated_at, items: x.items_count, new_after: x.new_items_after_closing_count, acct_status: x.account && x.account.account_status, name: x.account && (x.account.full_name || x.account.name) })) : body;
+  return JSON.stringify({ url: r.url(), status: r.status(), seconds: (Date.now() - t0) / 1000, at: new Date().toISOString(), total: d && d.total, rows });
+}
+)(page);
+```

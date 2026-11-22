@@ -1,0 +1,7 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=zapier-135121-8294 console
+### Result
+Total messages: 2 (Errors: 1, Warnings: 0)
+
+[LOG] et @ https://managerstage.postscanmail.com/main.ed1cc0c7a13af651.js:0
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-stage.maillabs.com/api/v2/admins/actions/auth?_=1792926132709:0

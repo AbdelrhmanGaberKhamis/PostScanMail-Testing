@@ -1,0 +1,46 @@
+{
+  "name": "psm12534-cust_a1",
+  "description": "PSM-12534 — customer token qa.psm12534.a1@softxpertdev.com (for authz negatives on operator endpoints)",
+  "baseUrl": "https://ml-api-beta.maillabs.com/api/v2",
+  "auth": {
+    "type": "bearer",
+    "tokenEnv": "PSM_TOKEN_CUST_A1_12534"
+  },
+  "requests": [
+    {
+      "name": "close",
+      "description": "Close (direct mode) or request closure (request mode) of account store subscriptions",
+      "method": "POST",
+      "path": "/accounts/{account_id}/account-store-subscriptions/actions/close",
+      "params": [
+        "account_id",
+        "subscription_ids",
+        "reason"
+      ],
+      "body": {
+        "account_store_subscription_ids": {
+          "$param": "subscription_ids",
+          "type": "json"
+        },
+        "close_account_store_subscription_reason": {
+          "$param": "reason"
+        }
+      }
+    },
+    {
+      "name": "recycle-account-items",
+      "description": "Discard (recycle) all remaining items of closed accounts at the operator store; DESTRUCTIVE",
+      "method": "POST",
+      "path": "/operations/actions/recycle-account-items",
+      "params": [
+        "account_ids"
+      ],
+      "body": {
+        "account_ids": {
+          "$param": "account_ids",
+          "type": "json"
+        }
+      }
+    }
+  ]
+}

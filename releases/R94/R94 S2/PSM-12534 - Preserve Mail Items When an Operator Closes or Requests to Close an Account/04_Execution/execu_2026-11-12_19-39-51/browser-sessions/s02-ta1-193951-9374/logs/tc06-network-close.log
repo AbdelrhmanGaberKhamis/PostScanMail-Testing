@@ -1,0 +1,43 @@
+### Result
+#2 [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/814095/account-store-subscriptions/actions/close?_=1794505365721
+
+  General
+    status:    [403] 
+    duration:  406ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL21sLWFwaS1iZXRhLm1haWxsYWJzLmNvbS9hcGkvdjIvb3BlcmF0b3JzL2FjdGlvbnMvYXV0aCIsImlhdCI6MTc5NDUwNTMwMiwiZXhwIjoxNzk0NTA4OTAyLCJuYmYiOjE3OTQ1MDUzMDIsImp0aSI6IldEd2Y0STI3QUNWeWF3V3AiLCJzdWIiOjE4OCwicHJ2IjoiMmMxMDYxNjJhOWU2ZWQ4YjY0OTdmZWI3NzhlM2UwMDc3MzRmOThiNCIsInByb3ZpZGVyIjoib3BlcmF0b3JzIn0.c2s-keOFJ9xZLEAS_oTwB8FX5F0fa7l9YcqzZ2538lw
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Thu, 12 Nov 2026 17:42:40 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    server: nginx
+    x-ratelimit-remaining: 217
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 2` to read the request body.
+Run `response-body 2` to read the response body.
+{"status":0,"errors":[{"code":188,"msg":"Account has pending automated shipments","uuid":"754ad7a0-dec0-11f1-87b2-61a1485561c5"}],"validation":{"automated shipment stores count":1},"extra_data":{"mailbox_numbers":["33885"]}}
+{"account_store_subscription_ids":[467229],"close_account_store_subscription_reason":""}

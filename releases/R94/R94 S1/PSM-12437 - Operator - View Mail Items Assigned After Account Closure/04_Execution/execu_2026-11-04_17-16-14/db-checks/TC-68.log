@@ -1,0 +1,10 @@
+2026-11-04T15:41:36Z
+SQL: SELECT s.subscription_status, COUNT(*) AS n, SUM(ABS(TIMESTAMPDIFF(SECOND, s.deactivated_at, a.closed_at)) > 60) AS different FROM psm_beta_db.account a JOIN psm_beta_db.account_instore_subscription s ON s.account_id = a.id JOIN psm_beta_db.instore ins ON ins.id = s.instore_id WHERE a.account_status = 0 AND ins.main_service_site_id = 101 AND s.id = (SELECT MAX(s2.id) FROM psm_beta_db.account_instore_subscription s2 JOIN psm_beta_db.instore i2 ON i2.id = s2.instore_id WHERE s2.account_id = a.id AND i2.main_service_site_id = 101) GROUP BY s.subscription_status
+subscription_status | n | different
+0 | 10476 | 0
+4 | 95 | 95
+1 | 12 | 0
+6 | 5 | 4
+SQL: SELECT a.closed_at, s.deactivated_at, s.subscription_status FROM psm_beta_db.account a JOIN psm_beta_db.account_instore_subscription s ON s.account_id = a.id WHERE a.id = 575510 ORDER BY s.id DESC LIMIT 1
+closed_at | deactivated_at | subscription_status
+2026-11-04 15:34:39 | 2026-11-04 15:34:39 | 0

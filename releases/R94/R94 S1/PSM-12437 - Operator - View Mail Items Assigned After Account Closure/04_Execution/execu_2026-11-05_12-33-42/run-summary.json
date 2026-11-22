@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12437 re-check (beta) — PSM-12630, TC-14, TC-51, TC-32/33",
+  "date": "2026-11-05",
+  "run": {
+    "startedAt": "2026-11-05T10:33:42.000Z",
+    "endedAt": "2026-11-05T11:02:00.000Z",
+    "durationMs": 1458000,
+    "mode": "sequential",
+    "environment": "beta",
+    "targetUrl": "https://operatorbeta.postscanmail.com/",
+    "loginMode": "fresh",
+    "sessions": {
+      "recheck-123342-ef11": {
+        "label": "recheck"
+      }
+    },
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true
+      },
+      "curl": {
+        "ok": true
+      }
+    }
+  },
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "blocked": 0,
+    "warnings": 0,
+    "viewMismatch": 0,
+    "flaky": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "id": "TC-14",
+      "key": "PSM-T38217",
+      "name": "PSM-T38217 [Operator][Functional] check that the system should not count items assigned before the account closed date (boundary)",
+      "spec": "re-check 2026-11-05",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should not count items assigned before the account closed date (boundary)",
+          "status": "passed",
+          "note": "Re-check 2026-11-05 (one attempt): 20666 Closing Date 2024-06-18 08:30:23, Total 16 / New 11; API items_count − new = 5 (items before closing not counted). (First run: FLAKY — API aborted once.)"
+        }
+      ],
+      "session": "recheck-123342-ef11",
+      "startedAt": "2026-11-05T10:40:00.000Z",
+      "endedAt": "2026-11-05T10:47:00.000Z",
+      "durationMs": 420000,
+      "lastRun": {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T10:47:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/recheck-123342-ef11/screenshots/tc14-recheck-search-20666.png",
+          "caption": "tc14-recheck-search-20666"
+        }
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38235",
+      "name": "PSM-T38235 [Operator][Functional] check that for a multi-store account the count should include only the logged-in store's items",
+      "spec": "07-auth-authz",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that for a multi-store account the count should include only the logged-in store's items",
+          "status": "passed",
+          "note": "Multi-store account 178: store-101 report shows only mailbox 13973 with 1 / 1. Re-check 2026-11-05: with 1 more item at store 1022 (mailbox 91) the store-101 count stays 1 and the store-1022 report shows its own 1 / 1 — items of other stores are not counted."
+        }
+      ],
+      "session": "authz-171614-ceae",
+      "startedAt": "2026-11-04T15:47:26.000Z",
+      "endedAt": "2026-11-04T15:48:41.000Z",
+      "durationMs": 75000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:48:41.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/authz-171614-ceae/screenshots/tc32-1-search-13973.png",
+          "caption": "tc32-1-search-13973"
+        }
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38236",
+      "name": "PSM-T38236 [Operator][Functional] check that Discard on a multi-store account should recycle only the logged-in store's items",
+      "spec": "re-check 2026-11-05",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that Discard on a multi-store account should recycle only the logged-in store's items",
+          "status": "passed",
+          "note": "Re-check 2026-11-05: account 178 got 1 item at store 1022 (operator albuquerque-admin@, mailbox 91) and has 1 at store 101 (13973). Discard from the store-101 UI → recycle-account-items [178] 200; store 101: not listed (item status 12); store 1022: still 1 / 1 (item status 60). Only the logged-in store was discarded."
+        }
+      ],
+      "session": "recheck-123342-ef11",
+      "startedAt": "2026-11-05T10:50:16.000Z",
+      "endedAt": "2026-11-05T11:02:00.000Z",
+      "durationMs": 704000,
+      "lastRun": {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T11:02:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/recheck-123342-ef11/screenshots/tc33-1-store101-13973-before.png",
+          "caption": "tc33-1-store101-13973-before"
+        }
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T38247",
+      "name": "PSM-T38247 [Operator][Figma] check that the count style should match Figma (blue when above 0, grey 0)",
+      "spec": "re-check 2026-11-05",
+      "type": "Figma",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Figma] check that the count style should match Figma (blue when above 0, grey 0)",
+          "status": "passed",
+          "note": "PSM-12630 verified fixed 2026-11-05: the 0 is #C5C5C5 at opacity 1 (system neutral grey, close to Figma) on desktop 1440 and mobile 375; blue 11 not clickable. (First run: FAIL, #9B9D9F.)"
+        }
+      ],
+      "session": "recheck-123342-ef11",
+      "startedAt": "2026-11-05T10:40:00.000Z",
+      "endedAt": "2026-11-05T10:47:00.000Z",
+      "durationMs": 420000,
+      "lastRun": {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T10:47:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/recheck-123342-ef11/screenshots/psm12630-desktop-22446-zero.png",
+          "caption": "psm12630-desktop-22446-zero"
+        }
+      ]
+    },
+    {
+      "id": "TC-51",
+      "key": "PSM-T38254",
+      "name": "PSM-T38254 [Operator][API] check that the system should return 403 for a Mailbox user token",
+      "spec": "re-check 2026-11-05",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return 403 for a Mailbox user token",
+          "status": "passed",
+          "note": "Valid Mailbox owner, suspended owner, Operator-remote and (re-check 2026-11-05) Manager-remote tokens → 403 \"Unauthorized access\"; recycle with a Mailbox / Manager-remote token → 403; no data returned."
+        }
+      ],
+      "session": "recheck-123342-ef11",
+      "startedAt": "2026-11-05T10:55:00.000Z",
+      "endedAt": "2026-11-05T10:56:00.000Z",
+      "durationMs": 60000,
+      "lastRun": {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T10:56:00.000Z"
+      },
+      "screenshots": []
+    }
+  ],
+  "defects": [
+    {
+      "id": 53,
+      "title": "[Operator][Reports] The 0 in \"New Items After Closing\" is darker than the Figma and system grey",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12437",
+      "scenario": "PSM-T38247 TC-44",
+      "status": "Filed — verified FIXED on beta 2026-11-05",
+      "jira": "PSM-12630",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu (https://operatorbeta.postscanmail.com/reports/closed-accounts)",
+        "Type 22446 in \"Mailbox or Name\" (row \"Mina Kim\", New Items After Closing = 0)",
+        "Compare the 0 with Figma 1965-1010 (https://www.figma.com/design/oyfuaFqDlZ72OASHFyjsXu/PSM-Operator-web?node-id=1965-1010) and with \"N/A\" in Customers (https://operatorbeta.postscanmail.com/customers)"
+      ],
+      "expected": "The 0 uses the light grey from Figma / the system neutral grey (~#BDC1C6 / #C5C5C5).",
+      "actual": "The 0 shows as #9B9D9F (color rgb(33,37,41), opacity 0.45).",
+      "evidence": [
+        "browser-sessions/ui-171614-ceae/screenshots/tc44-22446-zero-grey.png",
+        "browser-sessions/ui-171614-ceae/screenshots/tc43-ui-check-baseline.png",
+        "browser-sessions/orchestrator-retest/screenshots/tc44-retest-customers.png",
+        "browser-sessions/orchestrator-retest/logs/tc44-grey-survey.log"
+      ],
+      "shot": "browser-sessions/ui-171614-ceae/screenshots/tc44-22446-zero-grey.png"
+    },
+    {
+      "id": 50,
+      "title": "[Operator][Reports] Closed Accounts search is not applied after clearing with the \"×\" button (the grid stays unfiltered)",
+      "severity": "Medium",
+      "priority": "Medium",
+      "story": "PSM-12437",
+      "scenario": "PSM-T38245 TC-42",
+      "status": "Filed (live bug, Low) — Ctrl+V paste after × not applied",
+      "jira": "PSM-12636",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu (https://operatorbeta.postscanmail.com/reports/closed-accounts)",
+        "Type 20666 in \"Mailbox or Name\" → the grid shows only 20666",
+        "Click the \"×\" in the search box → the full list loads",
+        "Type 20666 again (or paste \"Mina Kim\")"
+      ],
+      "expected": "A new request with filter_full_name_or_mailbox_number=20666 is sent and only 20666 is shown.",
+      "actual": "No request is sent; the grid stays unfiltered (20 rows, \"1 - 20 of 76\") while the box shows \"20666\". Typing a different term key by key works.",
+      "evidence": [
+        "browser-sessions/responsive-171614-ceae/screenshots/tc42-375-search-after-X-clear-not-applied.png",
+        "browser-sessions/responsive-171614-ceae/screenshots/tc42-375-search-20666-not-applied.png",
+        "browser-sessions/responsive-171614-ceae/logs/tc42-search-requests-timeline.log",
+        "browser-sessions/counts-171614-ceae/screenshots/defect-search-after-clear-not-applied-repro2.png",
+        "browser-sessions/counts-171614-ceae/logs/defect-search-after-clear-requests.log"
+      ],
+      "shot": "browser-sessions/responsive-171614-ceae/screenshots/tc42-375-search-after-X-clear-not-applied.png"
+    }
+  ]
+}

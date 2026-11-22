@@ -1,0 +1,4 @@
+2026-11-04T15:19:48Z
+SQL: SELECT COUNT(*) AS new_items FROM psm_beta_db.item i JOIN psm_beta_db.user_alias ua ON ua.id = i.assigned_user_alias_id JOIN psm_beta_db.user u ON u.user_code_num = ua.user_id JOIN psm_beta_db.account a ON a.account_number = u.user_account_number WHERE a.id = 4044 AND i.assigned_at > a.closed_at AND COALESCE(i.is_deleted,0) = 0 AND COALESCE(i.is_trashed,0) = 0
+new_items
+11

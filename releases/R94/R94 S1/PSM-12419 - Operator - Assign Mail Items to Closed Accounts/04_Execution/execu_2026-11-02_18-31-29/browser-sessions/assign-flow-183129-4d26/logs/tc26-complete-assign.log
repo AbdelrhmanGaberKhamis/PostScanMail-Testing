@@ -1,0 +1,20 @@
+===== TC-26 complete-assign Flagged op 20810384 item 6181316 (2026-11-02T16:44:09.054Z) =====
+### Result
+#1 [POST] https://ml-api-beta.maillabs.com/api/v2/operations/actions/complete-assign?_=1793637832800
+    status:    [200] 
+    duration:  458ms
+--- request body:
+{"user_id":4194,"ids":[20810384],"user_alias_id":6630,"sender_names":["QA PSM-12419"],"carrier_ids":[1]}
+--- response body:
+{"status":1,"data":true}
+
+===== TC-26 auto lock of next item after assign (2026-11-02T16:44:12.222Z) =====
+### Result
+#3 [POST] https://ml-api-beta.maillabs.com/api/v2/operations/actions/lock?apply_measurement_conversion=1&_=1793637833259
+    status:    [200] 
+    duration:  321ms
+--- request body:
+{"ids":[20810385],"paginate":true}
+--- response body:
+{"status":1,"data":[]}
+

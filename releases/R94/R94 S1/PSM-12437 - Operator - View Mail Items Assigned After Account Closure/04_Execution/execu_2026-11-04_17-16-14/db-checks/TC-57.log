@@ -1,0 +1,7 @@
+2026-11-04T15:19:49Z
+SQL: SELECT SUM(i.assigned_at <= a.closed_at) AS before_closing, SUM(i.assigned_at > a.closed_at) AS after_closing, COUNT(*) AS total FROM psm_beta_db.item i JOIN psm_beta_db.user_alias ua ON ua.id = i.assigned_user_alias_id JOIN psm_beta_db.user u ON u.user_code_num = ua.user_id JOIN psm_beta_db.account a ON a.account_number = u.user_account_number WHERE a.id = 4044 AND COALESCE(i.is_deleted,0) = 0 AND COALESCE(i.is_trashed,0) = 0
+before_closing | after_closing | total
+0 | 11 | 11
+SQL (report filters, via user_item): SELECT COUNT(DISTINCT i.id) AS total, COUNT(DISTINCT CASE WHEN i.assigned_at <= a.closed_at OR i.assigned_at IS NULL THEN i.id END) AS before_or_null, COUNT(DISTINCT CASE WHEN i.assigned_at > a.closed_at THEN i.id END) AS after_closing FROM psm_beta_db.account a JOIN psm_beta_db.user u ON u.user_account_number = a.account_number JOIN psm_beta_db.user_item ui ON ui.user_id = u.user_code_num JOIN psm_beta_db.item i ON i.id = ui.item_id JOIN psm_beta_db.mail_operation mo ON mo.id = i.last_mail_operation_id WHERE a.id = 4044 AND mo.service_site_id = 101 AND mo.last_status_id IN (60,4,8,70) AND COALESCE(i.is_deleted,0) = 0 AND COALESCE(i.is_trashed,0) = 0
+total | before_or_null | after_closing
+16 | 5 | 11

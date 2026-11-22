@@ -1,0 +1,3 @@
+23. [GET] https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792420434265 => [404] 
+24. [GET] https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1792420434266 => [404] 
+70. [POST] https://ml-api-beta.maillabs.com/api/broadcasting/auth => [200] 

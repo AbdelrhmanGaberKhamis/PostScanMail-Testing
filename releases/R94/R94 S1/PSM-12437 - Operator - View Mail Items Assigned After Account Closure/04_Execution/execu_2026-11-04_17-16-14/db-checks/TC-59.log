@@ -1,0 +1,9 @@
+2026-11-04T15:41:51Z
+SQL: SELECT i.id, i.assigned_at, a.closed_at, a.account_status FROM psm_beta_db.item i JOIN psm_beta_db.user_alias ua ON ua.id = i.assigned_user_alias_id JOIN psm_beta_db.user u ON u.user_code_num = ua.user_id JOIN psm_beta_db.account a ON a.account_number = u.user_account_number WHERE a.id = 3915 ORDER BY i.assigned_at DESC LIMIT 3
+id | assigned_at 1 | closed_at | account_status
+6181408 | 2026-11-04 15:31:33 | 2016-12-27 23:15:37 | 0
+6181315 | 2026-11-04 15:29:02 | 2016-12-27 23:15:37 | 0
+6181643 | 2026-11-04 12:52:39 | 2016-12-27 23:15:37 | 0
+SQL: SELECT COUNT(*) AS new_items FROM psm_beta_db.item i JOIN psm_beta_db.user_alias ua ON ua.id = i.assigned_user_alias_id JOIN psm_beta_db.user u ON u.user_code_num = ua.user_id JOIN psm_beta_db.account a ON a.account_number = u.user_account_number JOIN psm_beta_db.mail_operation mo ON mo.id = i.last_mail_operation_id WHERE a.id = 3915 AND i.assigned_at > a.closed_at AND mo.last_status_id IN (60,4,8,70) AND COALESCE(i.is_deleted,0) = 0 AND COALESCE(i.is_trashed,0) = 0
+new_items
+4

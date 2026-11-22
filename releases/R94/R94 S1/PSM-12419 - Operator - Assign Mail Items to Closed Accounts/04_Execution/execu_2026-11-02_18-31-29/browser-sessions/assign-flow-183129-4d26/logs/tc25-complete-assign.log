@@ -1,0 +1,10 @@
+===== TC-25 complete-assign op 20810356 item 6181299 (2026-11-02T16:42:07.560Z) =====
+### Result
+#1 [POST] https://ml-api-beta.maillabs.com/api/v2/operations/actions/complete-assign?_=1793637701661
+    status:    [200] 
+    duration:  634ms
+--- request body:
+{"user_id":4194,"ids":[20810356],"user_alias_id":6630,"sender_names":["QA PSM-12419"],"carrier_ids":[1]}
+--- response body:
+{"status":1,"data":true}
+

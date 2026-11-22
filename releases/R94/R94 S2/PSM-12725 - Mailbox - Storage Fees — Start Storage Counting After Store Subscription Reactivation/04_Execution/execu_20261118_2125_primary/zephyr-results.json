@@ -1,0 +1,197 @@
+[
+ {
+  "key": "PSM-T38727",
+  "status": "Pass",
+  "comment": "Account A: X1 (860313) assigned 22:52:49 while Store 6 was deactivated by the Manager. Approved run S6 814109 @2026-12-18T22:00 (uuid ce7f5540-e3a2-11f1-a1e6-43a7430d5962): no storage line for X1 (0 rows). Active-store charging was shown on account B (B2) in TC-03/TC-18. Status produced on beta was 6, not 5."
+ },
+ {
+  "key": "PSM-T38728",
+  "status": "Blocked",
+  "comment": "Blocked: beta has no account S (Suspended account with a Closed subscription and a second Suspended subscription). Needs the tester/developers to prepare one."
+ },
+ {
+  "key": "PSM-T38729",
+  "status": "Pass",
+  "comment": "Account B: Store 6 Unsubscribed (status 6, customer). B1 (860309), B4, B6, B7 assigned while Unsubscribed. Approved run S1 814110 @2026-12-18T22:00 (uuid b1340fb0-e3a0-11f1-998b-b1d359a061e3): no storage line and no cost for any of them; only B2 (116504, Albuquerque Active) was charged 17 days 12-02..12-18. Usage Details: 1 item in storage $0.85 (B2 only)."
+ },
+ {
+  "key": "PSM-T38730",
+  "status": "Pass",
+  "comment": "R = 2026-11-18 22:39:46 (customer resubscribe, POST /accounts/814110/actions/subscribe → 200). B1 storage_started_at = 22:39:46. Approved run S4 @2026-12-04T22:00 (uuid d498d790-e3a1-11f1-b024-6505a6bdbcae): clock_source=storage_started_at, effective_storage_start=2026-11-18 00:00:00, exactly 3 charged days 12-02..12-04; no day before R. Note: S2/S3 were not valid for B1 (it was briefly picked up by mistake, then reverted — see notes)."
+ },
+ {
+  "key": "PSM-T38731",
+  "status": "Pass",
+  "comment": "Free-day boundary shown on B7 (860312, assigned while Unsubscribed, same R): S2 @2026-12-01 (day 14 = last free day) → 0 cost lines; S3 @2026-12-02 (day 15) → exactly one \"storage cost is: 0.05 $\" line. The case's dates are one day off: with the reactivation day as day 1, the last free day is R+N-1 (12-01) and the first charged day is R+N (12-02)."
+ },
+ {
+  "key": "PSM-T38732",
+  "status": "Pass",
+  "comment": "S5 @2026-12-06T22:00 (uuid 26495c60-e3a2-11f1-9078-a7e993c053a9): B1 charged 12-05..12-06, total 5 days 12-02..12-06 at $0.05 (plan 9716). DB account_item_mail_storage 6163987 = 5, service 17. Usage Details: 7 items in storage $3.25 (B1 5×$0.05 included)."
+ },
+ {
+  "key": "PSM-T38733",
+  "status": "Pass",
+  "comment": "Plan change Starter ($55, plan 9716) → Standard ($20, plan 7663) in Plan Overview: \"Your request of choosing [Standard] plan was submitted sucessfully.\" (POST …/467249/actions/change-plan {\"plan_id\":7663}); a downgrade applies at the next renewal, so S5 still used 9716. After the approved renewal (12-12) the subscription is plan 7663. B resubscribed again 22:58:27, B1 Discard cancelled; approved run S7 814110 @2026-12-14T22:00 (uuid 971ffcc0-e3a3-11f1-895f-a306259bb3f0): every getStoredItemPrice line for B1 shows planId 7663 (Standard). Note: S7 also re-charged 12-02..12-06 for B1 (days_in_storage 18 = 5 + 13) because the second deactivation reset last_renewal_date to real time while the charged days were simulated in the future — a test-setup artifact, not reported as a bug."
+ },
+ {
+  "key": "PSM-T38735",
+  "status": "Pass",
+  "comment": "Account C 814105: C1 (item 6184563 / barcode 860308) assigned at 21:37:03 while the account was Closed by the Manager (closed 21:35:55). Manager reopen (AccountController@reopenAccount, admin 15) at 21:37:25 → item_mail.storage_started_at(C1) = 21:37:23. Approved run 3 for 814105, date 2026-12-04T22:00 (uuid 4c421850-e398-11f1-9f9a-1dc1b5ad6883): C1 clock_source=storage_started_at, effective_storage_start=2026-11-18 00:00:00 (reopen day), 3 charged days 12-02..12-04 after 14 free days. Note: C1, C0 and the reopen are on the same day, so the dates are equal; the clock_source proves the rule."
+ },
+ {
+  "key": "PSM-T38736",
+  "status": "Blocked",
+  "comment": "Not runnable on beta as written: the second closure happens in real time (today) while the charged days only exist in simulated future dates, so \"storage during the second closure\" cannot be produced. Needs real elapsed days or a developer-set date."
+ },
+ {
+  "key": "PSM-T38737",
+  "status": "Pass",
+  "comment": "Account B, after the reactivation: customer deactivated Store 6 again at 22:54:22 → automatic Discard requests (operation 10, status 9) for B1, B4, B7 and the 3 older items; B2 (Albuquerque) and shredded B6 untouched."
+ },
+ {
+  "key": "PSM-T38738",
+  "status": "Pass",
+  "comment": "Executed on account C (account A has no X1/X3 because of D59). Store 6 Operator admin anaheim-admin@softxpertdev.com closed the account after the reopen (POST /accounts/814105/account-store-subscriptions/actions/close → 200, closed 21:38:33, actor 2). C0, C1 and 859136 kept status 60; no Discard request was created. (stephanie@ — Operator role — gets 403 code 15 for the same call, the known PSM-12534 rule.)"
+ },
+ {
+  "key": "PSM-T38739",
+  "status": "Pass",
+  "comment": "Account A 814109 (reactivated 14:57:43): Manager deactivated Store 6 (admin API close → 200; subscription 467247 status 6 by admin at 22:51:43). All 329 items kept their statuses (327 at 60, 2 at 9); no new Discard request."
+ },
+ {
+  "key": "PSM-T38740",
+  "status": "Pass",
+  "comment": "Account A 814109 resubscribed 14:57:43 (secondary PC): subscription 467247 is Active again in place (same id, plan 7663, deactivated_at cleared). X0 (859973) and the older items 859142/859143/859144 were still \"Discard Pending\" after the resubscribe: Mailbox → Trash → Pending Discard/Shred listed 3 items (after TC-33 cancelled one), DB last_status_id 9, and their Discard operations (operation 10, created 14:21:46) were still pending (status 9) for the Operator. Item X1/X3 from the case were replaced by X0 and the older items because X1 could not be assigned (D59)."
+ },
+ {
+  "key": "PSM-T38741",
+  "status": "Pass",
+  "comment": "Approved Renew Storage run 1 for account 814109, date 2026-12-18T15:00 (uuid 9d5eec70-e396-11f1-a400-db0299ef9c90). The log has 325 storage lines (the 325 items assigned 16:02–16:07 by stephanie@, not part of this test) and NO line for X0 (item_mail 6163651) or the 3 older items while their Discard was pending. Usage Details: \"Mail items in storage 325 – $276.25\" (X0 and the pending-Discard items not counted)."
+ },
+ {
+  "key": "PSM-T38742",
+  "status": "Pass",
+  "comment": "B4 (860310, assigned while Unsubscribed): Discard requested after R and still pending during S4 → no line. Cancelled at 22:48:16 (cancel-recycle 200), then S5: clock_source=storage_started_at, effective start = R (11-18), charged 12-02..12-06 — counted from R with no new free period at the cancel. The simulated days 12-02..12-04 (pending only in the simulated timeline) were charged after the cancel."
+ },
+ {
+  "key": "PSM-T38743",
+  "status": "Blocked",
+  "comment": "Customer part works: the Customer cancelled the Discard of X0 (UI) and 859144 (API) after resubscribing, and both Discard operations moved to status 10 (no longer in the Operator queue). Blocked part: no Operator \"Closed Account\" Discard item (X4, PSM-12707) exists on account A, so the Operator-created Discard cannot be checked."
+ },
+ {
+  "key": "PSM-T38744",
+  "status": "Pass",
+  "comment": "S1: B2 on the Active Albuquerque subscription charged (clock_source=assigned_at, 17 days) while B1 on the Unsubscribed Store 6 had no cost. After the resubscribe (R 22:39:46): B1 restarted from R (storage_started_at), B2 kept its own clock — no reset and no extra days in S4/S5 (already renewed to 12-18)."
+ },
+ {
+  "key": "PSM-T38745",
+  "status": "Blocked",
+  "comment": "Blocked: beta has no account S (Suspended account with a Closed subscription and a second Suspended subscription). Needs the tester/developers to prepare one."
+ },
+ {
+  "key": "PSM-T38746",
+  "status": "Pass",
+  "comment": "Approved run 2 for 814109, date 2026-12-20T15:00 (uuid 6bdfa1c0-e397-11f1-909d-3fd113494bc8). Item 859144 (assigned 2026-11-12, before the deactivation; Discard cancelled after the resubscribe): clock_source=assigned_at, effective_storage_start=2026-11-12, charged 25 days 2026-11-26..12-20 — counted from its assignment, not from the reactivation (11-18). X0 (assigned 11-18 14:21:39): clock_source=assigned_at, 19 days 12-02..12-20. DB: account_item_mail_storage 6161763 = 25, 6163651 = 19 (service 17). Usage Details then showed 327 items / $310.95 (= 325×19 + 19 + 25 days × $0.05)."
+ },
+ {
+  "key": "PSM-T38748",
+  "status": "Blocked",
+  "comment": "Blocked: account I (809453) has a single international store subscription, which the customer cannot deactivate (401 code 9433), and no operator account for store 1533 is available."
+ },
+ {
+  "key": "PSM-T38750",
+  "status": "Blocked",
+  "comment": "Shred part PASS: B6 (860311) Shred requested at 22:41:32 and completed by the Operator (complete-shred 200, status 16) before the free days ended → no storage line in S2–S5. Pickup part not done: the Operator local-pick-up API call picked up all eligible Store 6 items of the account instead of B7 (reverted with revert-pickup); B7 stayed \"Pickup Pending\" and was charged as a normal item."
+ },
+ {
+  "key": "PSM-T38751",
+  "status": "Pass",
+  "comment": "Approved Renew Subscriptions 814110 @2026-12-12 (uuid 5afbc770-e3a2-11f1-8fb2-ebfd4847d8c5): new statement 3125378 dated 11/19/2026 $45.36 (CC 1111) contains \"Store Letter (more than 30 days)\" $2.40 (6 items, Anaheim) + $0.85 (1 item, Albuquerque) = the $3.25 shown in Usage Details before renewal. Afterwards Usage Details shows \"Mail items in storage 7 – $0\" and next billing 01/12/2027."
+ },
+ {
+  "key": "PSM-T38752",
+  "status": "Pass",
+  "comment": "Usage Details \"Mail items in storage 7 – $3.25\" (= 65 charged days × $0.05, incl. B1's 5 days); Quick Filter \"Accruing Storage\" lists B1 (7 of 7)."
+ },
+ {
+  "key": "PSM-T38753",
+  "status": "Pass",
+  "comment": "Billing Statements shows the new row 11/19/2026 \"Monthly Subscriptions\" $45.36; its summary (GET /billing-statements/3125378/summaries) has the storage lines (service 17) $2.40 and $0.85. The PDF itself was not opened."
+ },
+ {
+  "key": "PSM-T38754",
+  "status": "Pass",
+  "comment": "While Store 6 was Unsubscribed, Usage Details showed \"Mail items in storage 1 – $0.85\" (B2 only); Quick Filter \"Accruing Storage\" listed only B2 (1 of 1); \"Near Storage Limit\" listed none of B1/B4/B6/B7."
+ },
+ {
+  "key": "PSM-T38755",
+  "status": "Pass",
+  "comment": "Account 377: owner tj@softxpertdev.com and admin sub-user testingmore@softxpertdev.com both see Settings → Billing & Subscription → Usage Details with the same storage line (\"Mail items in storage 0 – $1.65\")."
+ },
+ {
+  "key": "PSM-T38756",
+  "status": "Pass",
+  "comment": "UI: regular sub-user mollylgreene@softxpertdev.com has no \"Billing & Subscription\" in Settings, and https://appbeta.postscanmail.com/settings/usage-details redirects to /mail/inbox. API side fails: the same user gets 200 with the account's billing data from GET /accounts/377/usage-details (D60)."
+ },
+ {
+  "key": "PSM-T38757",
+  "status": "Blocked",
+  "comment": "Blocked: a regular sub-user cannot be added to account B — \"Add Mailbox\" is disabled on Manage Mailboxes (plan mailbox limit, PSM-12088 rule) and POST /accounts/814110/users returns 403 code 15 (uuid e8929350-e3a2-11f1-8f51-819fa9c76789)."
+ },
+ {
+  "key": "PSM-T38758",
+  "status": "Pass",
+  "comment": "GET /accounts/814110/usage-details (owner token) → 200; the storage list (service 119) has 7 items including B1 860309. GET /accounts/814110/outstanding-fees → 200 {\"data\":0}: nothing for days before R."
+ },
+ {
+  "key": "PSM-T38761",
+  "status": "Pass",
+  "comment": "POST /api/v2/items/actions/cancel-recycle {\"ids\":[6182340]} with the owner token of qa.psm12707.a3@softxpertdev.com → 200 {\"status\":1,\"data\":[6182340]}; item_mail 6161763 status 9 → 60 (Assign Complete); the Discard operation 20818658 moved to status 10. (Step 1 endpoint capture: endpoint already recorded in the API plan, E6.)"
+ },
+ {
+  "key": "PSM-T38762",
+  "status": "Pass",
+  "comment": "Secondary PC (2026-11-18 14:49:10 UTC): cancel-recycle for X0 while Store 6 was Unsubscribed → 401 code 9431 \"Account store subscription is not active\"; X0 stayed status 9."
+ },
+ {
+  "key": "PSM-T38765",
+  "status": "Pass",
+  "comment": "Expected results updated by the tester's decision (2026-11-19): items assigned while closed/deactivated get storage_started_at = reactivation/reopen time (C1 21:37:23; B1/B4/B6/B7 22:39:46, later than assigned_at), matching the account_status_log / resubscribe time within seconds; items assigned before keep storage_started_at NULL (the job uses assigned_at); last_renewal_date is the assignment time until the first storage run."
+ },
+ {
+  "key": "PSM-T38766",
+  "status": "Pass",
+  "comment": "After S1: account_item_mail_storage has 0 rows for B1/B4/B6/B7 (item_mail 6163987–6163990); only B2 (6163991) has 17 days. Subscription 467249 was status 6 (Unsubscribed by the customer) — the case says 5 (Deactivated); a Manager/customer deactivation on beta gives 6."
+ },
+ {
+  "key": "PSM-T38767",
+  "status": "Blocked",
+  "comment": "Not runnable on beta as written: the second closure happens in real time (today) while the charged days only exist in simulated future dates, so \"storage during the second closure\" cannot be produced. Needs real elapsed days or a developer-set date."
+ },
+ {
+  "key": "PSM-T38768",
+  "status": "Pass",
+  "comment": "After run 1: account_item_mail_storage has no row for item_mail 6163651 (X0) or 6161761–6161763; last_status_id stays 9 (Discard pending); no storage cost line for them in run 9d5eec70."
+ },
+ {
+  "key": "PSM-T38769",
+  "status": "Pass",
+  "comment": "DB: B2 (item_mail 6163991) days_in_storage 17 after S1 and still 17 after S4/S5 (no gap, no reset); storage_started_at NULL; subscription 467250 (Albuquerque) stayed status 1 throughout."
+ },
+ {
+  "key": "PSM-T38770",
+  "status": "Fail",
+  "comment": "D61 = PSM-12769. At 768×1024 there is no horizontal scroll and Billing Statements rows are readable, but on Usage Details the label wraps in the middle of words: \"Mail item / s in storag / e\", \"opened & s / canned\" (D61)."
+ },
+ {
+  "key": "PSM-T38771",
+  "status": "Fail",
+  "comment": "D61 = PSM-12769. At 390×844 every Usage Details label breaks mid-word (\"Mail item / s in storag / e\", \"scanne / d\", \"Additiona / l recipient / s\"); amounts stay visible. Billing Statements cards are readable; no statement with a storage line exists yet (next billing 12/12/2026) (D61)."
+ },
+ {
+  "key": "PSM-T38774",
+  "status": "Pass",
+  "comment": "Run 3: C0 (item 6184562 / 860307, assigned 21:35:25 while Active, before the close) clock_source=assigned_at; older item 859136 (assigned 2026-11-12) clock_source=assigned_at, effective_storage_start=2026-11-12, 9 days 11-26..12-04 — not restarted at the reopen. Only C1 uses storage_started_at."
+ }
+]

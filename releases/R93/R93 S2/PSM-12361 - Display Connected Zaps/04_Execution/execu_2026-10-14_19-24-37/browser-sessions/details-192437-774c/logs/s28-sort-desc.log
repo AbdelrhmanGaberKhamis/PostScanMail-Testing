@@ -1,0 +1,27 @@
+ 1 p1 Item Picked Up             Oct 13, 2026 4:40 PM   api created_at 2026-10-13 13:40:30 id 1146
+ 2 p1 New Mail Received          Oct 13, 2026 2:33 PM   api created_at 2026-10-13 11:33:45 id 1142
+ 3 p1 New Mail Received          Oct 13, 2026 2:32 PM   api created_at 2026-10-13 11:32:49 id 1141
+ 4 p1 New Mail Received          Oct 13, 2026 2:26 PM   api created_at 2026-10-13 11:26:21 id 1140
+ 5 p1 Ship Items Shipped         Oct 12, 2026 1:33 PM   api created_at 2026-10-12 10:33:05 id 1056
+ 6 p2 Ship Items Canceled        Oct 11, 2026 5:21 PM   api created_at 2026-10-11 14:21:03 id 971
+ 7 p2 Ship Items Requested       Oct 11, 2026 2:08 PM   api created_at 2026-10-11 11:08:45 id 970
+ 8 p2 Ship Items Requested       Oct 11, 2026 1:05 PM   api created_at 2026-10-11 10:05:12 id 968
+ 9 p2 AI Summary Completed       Oct 5, 2026 12:44 PM   api created_at 2026-10-05 09:44:18 id 518
+10 p2 Shred Mail Canceled        Sep 30, 2026 4:58 PM   api created_at 2026-09-30 13:58:07 id 451
+11 p3 Shred Mail Completed       Sep 30, 2026 4:28 PM   api created_at 2026-09-30 13:28:05 id 450
+12 p3 Shred Mail Requested       Sep 30, 2026 4:08 PM   api created_at 2026-09-30 13:08:40 id 449
+13 p3 Mail Item Moved To Folder  Sep 30, 2026 3:03 PM   api created_at 2026-09-30 12:03:37 id 446
+14 p3 New Mail Starred           Sep 30, 2026 3:03 PM   api created_at 2026-09-30 12:03:36 id 444
+15 p3 Discard Mail Requested     Sep 30, 2026 3:03 PM   api created_at 2026-09-30 12:03:36 id 445
+16 p4 New Mail Received          Sep 30, 2026 3:03 PM   api created_at 2026-09-30 12:03:35 id 443
+17 p4 Discard Mail Requested     Sep 27, 2026 12:16 PM  api created_at 2026-09-27 09:16:41 id 438
+18 p4 Shred Mail Requested       Sep 27, 2026 12:14 PM  api created_at 2026-09-27 09:14:31 id 437
+19 p4 Mail Item Moved To Folder  Sep 27, 2026 12:09 PM  api created_at 2026-09-27 09:09:29 id 436
+20 p4 New Mail Starred           Sep 24, 2026 12:39 PM  api created_at 2026-09-24 09:39:05 id 280
+21 p5 Mail Item Moved To Folder  Sep 23, 2026 5:06 PM   api created_at 2026-09-23 14:06:01 id 226
+22 p5 New Mail Received          Sep 22, 2026 7:40 PM   api created_at 2026-09-22 16:40:25 id 180
+23 p5 New Mail Starred           Sep 22, 2026 7:39 PM   api created_at 2026-09-22 16:39:45 id 178
+24 p5 New Mail Starred           Sep 22, 2026 7:16 PM   api created_at 2026-09-22 16:16:44 id 177
+25 p5 New Mail Received          Sep 22, 2026 6:00 PM   api created_at 2026-09-22 15:00:11 id 174
+26 p6 New Mail Received          Sep 22, 2026 12:42 PM  api created_at 2026-09-22 09:42:42 id 171
+UI Created On order violations (ascending steps): 0 | API created_at (seconds) violations: 0 | ties at minute level: rows 13-16 (Sep 30, 2026 3:03 PM) ordered 12:03:37 > 12:03:36 = 12:03:36 > 12:03:35

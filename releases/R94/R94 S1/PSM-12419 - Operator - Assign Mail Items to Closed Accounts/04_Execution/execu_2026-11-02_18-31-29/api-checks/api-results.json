@@ -1,0 +1,412 @@
+[
+  {
+    "tc": "TC-64",
+    "check": "operator search 29590, filter 1,0,2,3 returns alias 6630 Closed with mailbox 29590",
+    "expected": "200 + alias 6630, status 0, mailbox 29590",
+    "http": 200,
+    "ms": 3851,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-65",
+    "check": "Closed&Deleted 6033 hidden (filter 0)",
+    "expected": "no account 6033",
+    "http": 200,
+    "ms": 3551,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-65",
+    "check": "Closed&Deleted 6033 hidden (filter 1,0,2,3)",
+    "expected": "no account 6033",
+    "http": 200,
+    "ms": 3371,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-66",
+    "check": "Inactive 1220 hidden (filter 1,0,2,3)",
+    "expected": "no account 1220",
+    "http": 200,
+    "ms": 2538,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-66",
+    "check": "explicit filter -1 (server-side guard)",
+    "expected": "observation: Inactive returned only if requested",
+    "http": 200,
+    "ms": 375,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": "returned 2 rows of account 1220"
+  },
+  {
+    "tc": "TC-67",
+    "check": "default/[1,2,3] filter (none) hides Closed",
+    "expected": "no status-0 rows",
+    "http": 200,
+    "ms": 316,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-67",
+    "check": "default/[1,2,3] filter (1,2,3) hides Closed",
+    "expected": "no status-0 rows",
+    "http": 200,
+    "ms": 378,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-68",
+    "check": "mobile client headers, no filter",
+    "expected": "no Closed rows",
+    "http": 200,
+    "ms": 339,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-68",
+    "check": "mobile client headers + filter 0",
+    "expected": "observation (server honours filter?)",
+    "http": 200,
+    "ms": 2765,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": "Closed rows returned: 2"
+  },
+  {
+    "tc": "TC-69",
+    "check": "A→Z order page 1",
+    "expected": "names ascending",
+    "http": 200,
+    "ms": 10295,
+    "body": "status=1",
+    "verdict": "FAIL",
+    "note": "[\"`nicola tewhare\",\"-\",\"-- year --\",\"??sammy dean\"]"
+  },
+  {
+    "tc": "TC-69",
+    "check": "A→Z order page 2",
+    "expected": "names ascending",
+    "http": 200,
+    "ms": 24069,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": "[\"1 american payday\",\"1 pure radio network\",\"10 degrees media\",\"10 degrees media\"]"
+  },
+  {
+    "tc": "TC-78",
+    "check": "per_page=21",
+    "expected": "422 per_page validation",
+    "http": 422,
+    "ms": 183,
+    "body": "19:Invalid inputs",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-78",
+    "check": "filter_account_status=9 (invalid value)",
+    "expected": "422 or ignored, never 500",
+    "http": 422,
+    "ms": 170,
+    "body": "19:Invalid inputs",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-73",
+    "check": "operator (site 101) lists recipients of service site 1022",
+    "expected": "403/404, no data",
+    "http": 403,
+    "ms": 182,
+    "body": "15:Unauthorized access",
+    "verdict": "PASS",
+    "note": "rows=0"
+  },
+  {
+    "tc": "TC-73",
+    "check": "other-store Closed 600808 not in site-101 search",
+    "expected": "no account 600808",
+    "http": 200,
+    "ms": 6234,
+    "body": "status=1",
+    "verdict": "FAIL",
+    "note": ""
+  },
+  {
+    "tc": "TC-70",
+    "check": "complete-assign op 20811045 → alias 6630 (Closed)",
+    "expected": "200 status 1",
+    "http": 422,
+    "ms": 576,
+    "body": "19:Invalid inputs",
+    "verdict": "FAIL",
+    "note": ""
+  },
+  {
+    "tc": "TC-70",
+    "check": "op 20811045 left the Returned list",
+    "expected": "not listed",
+    "http": 200,
+    "ms": 1120,
+    "body": "status=1",
+    "verdict": "FAIL",
+    "note": ""
+  },
+  {
+    "tc": "TC-71",
+    "check": "account 3915 after assign",
+    "expected": "status 0, closed_at 2016-12-27 23:15:37, allow_reopen 1, subscription_status 0, deactivated_at unchanged",
+    "http": 200,
+    "ms": 8805,
+    "body": "status=1",
+    "verdict": "PASS",
+    "note": "{\"st\":0,\"closed\":\"2016-12-27 23:15:37\",\"reopen\":1,\"sub\":0,\"deact\":\"2016-12-27 23:15:37\"}"
+  },
+  {
+    "tc": "TC-72",
+    "check": "assign to Closed&Deleted 6033 (alias 9349)",
+    "expected": "4xx status 0",
+    "http": 422,
+    "ms": 2420,
+    "body": "19:Invalid inputs",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-73",
+    "check": "assign to other-store Closed 600808 (alias 762293)",
+    "expected": "4xx status 0",
+    "http": 422,
+    "ms": 182,
+    "body": "19:Invalid inputs",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-74",
+    "check": "search with none token",
+    "expected": "401",
+    "http": 401,
+    "ms": 159,
+    "body": "32:User not authenticated",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-74",
+    "check": "complete-assign with none token",
+    "expected": "401",
+    "http": 401,
+    "ms": 2399,
+    "body": "32:User not authenticated",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-75",
+    "check": "search with invalid token",
+    "expected": "401",
+    "http": 404,
+    "ms": 156,
+    "body": "12:Invalid token",
+    "verdict": "FAIL",
+    "note": ""
+  },
+  {
+    "tc": "TC-75",
+    "check": "complete-assign with invalid token",
+    "expected": "401",
+    "http": 404,
+    "ms": 155,
+    "body": "12:Invalid token",
+    "verdict": "FAIL",
+    "note": ""
+  },
+  {
+    "tc": "TC-75",
+    "check": "search with forged token",
+    "expected": "401",
+    "http": 404,
+    "ms": 2482,
+    "body": "12:Invalid token",
+    "verdict": "FAIL",
+    "note": ""
+  },
+  {
+    "tc": "TC-75",
+    "check": "complete-assign with forged token",
+    "expected": "401",
+    "http": 404,
+    "ms": 2011,
+    "body": "12:Invalid token",
+    "verdict": "FAIL",
+    "note": ""
+  },
+  {
+    "tc": "TC-76",
+    "check": "search with Mailbox owner token",
+    "expected": "401/403, no store data",
+    "http": 404,
+    "ms": 176,
+    "body": "34:Operator not found",
+    "verdict": "FAIL",
+    "note": "rows=0"
+  },
+  {
+    "tc": "TC-76",
+    "check": "complete-assign with Mailbox owner token (op 20811052)",
+    "expected": "401/403, nothing assigned",
+    "http": 403,
+    "ms": 6511,
+    "body": "15:Unauthorized access",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-76",
+    "check": "search with Mailbox admin token",
+    "expected": "401/403, no store data",
+    "http": 404,
+    "ms": 2151,
+    "body": "34:Operator not found",
+    "verdict": "FAIL",
+    "note": "rows=0"
+  },
+  {
+    "tc": "TC-76",
+    "check": "complete-assign with Mailbox admin token (op 20811054)",
+    "expected": "401/403, nothing assigned",
+    "http": 403,
+    "ms": 4423,
+    "body": "15:Unauthorized access",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-76",
+    "check": "search with Mailbox subuser token",
+    "expected": "401/403, no store data",
+    "http": 404,
+    "ms": 1328,
+    "body": "34:Operator not found",
+    "verdict": "FAIL",
+    "note": "rows=0"
+  },
+  {
+    "tc": "TC-76",
+    "check": "complete-assign with Mailbox subuser token (op 20811055)",
+    "expected": "401/403, nothing assigned",
+    "http": 403,
+    "ms": 5471,
+    "body": "15:Unauthorized access",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-76",
+    "check": "search with Mailbox notelig token",
+    "expected": "401/403, no store data",
+    "http": 404,
+    "ms": 5200,
+    "body": "34:Operator not found",
+    "verdict": "FAIL",
+    "note": "rows=0"
+  },
+  {
+    "tc": "TC-76",
+    "check": "complete-assign with Mailbox notelig token (op 20811056)",
+    "expected": "401/403, nothing assigned",
+    "http": 403,
+    "ms": 6499,
+    "body": "15:Unauthorized access",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-76",
+    "check": "search with Mailbox suspended token",
+    "expected": "401/403, no store data",
+    "http": 404,
+    "ms": 3475,
+    "body": "34:Operator not found",
+    "verdict": "FAIL",
+    "note": "rows=0"
+  },
+  {
+    "tc": "TC-76",
+    "check": "complete-assign with Mailbox suspended token (op 20810387)",
+    "expected": "401/403, nothing assigned",
+    "http": 403,
+    "ms": 1951,
+    "body": "15:Unauthorized access",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-77",
+    "check": "two parallel complete-assign op 20811046",
+    "expected": "exactly one success",
+    "http": 422,
+    "ms": 3227,
+    "body": "19:Invalid inputs",
+    "verdict": "FAIL",
+    "note": "second: HTTP 422 Invalid inputs; successes=0"
+  },
+  {
+    "tc": "TC-78",
+    "check": "complete-assign without user_id/user_alias_id",
+    "expected": "422 validation",
+    "http": 422,
+    "ms": 10266,
+    "body": "19:Invalid inputs",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-78",
+    "check": "complete-assign non-existing op id",
+    "expected": "existing error, no 5xx",
+    "http": 422,
+    "ms": 221,
+    "body": "19:Invalid inputs",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-78",
+    "check": "complete-assign user_alias_id = \"abc\"",
+    "expected": "422, no 5xx",
+    "http": 422,
+    "ms": 173,
+    "body": "19:Invalid inputs",
+    "verdict": "PASS",
+    "note": ""
+  },
+  {
+    "tc": "TC-78",
+    "check": "user_alias_id of another user (alias 74740 with user 4194)",
+    "expected": "rejected (alias not owned by user)",
+    "http": 422,
+    "ms": 552,
+    "body": "19:Invalid inputs",
+    "verdict": "PASS",
+    "note": ""
+  }
+]

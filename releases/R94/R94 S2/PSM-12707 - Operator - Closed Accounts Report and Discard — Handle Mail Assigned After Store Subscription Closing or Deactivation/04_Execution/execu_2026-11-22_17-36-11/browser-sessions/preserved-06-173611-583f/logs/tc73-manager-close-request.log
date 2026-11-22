@@ -1,0 +1,6 @@
+POST https://ml-api-beta.maillabs.com/api/v2/accounts/814123/account-store-subscriptions/actions/close (Manager, helmy) => 200
+REQUEST BODY:
+{"account_store_subscription_ids":[467272]}
+RESPONSE BODY:
+{"status":1,"data":{"success":true,"mailbox_numbers":["10251"]}}
+    date: Sun, 22 Nov 2026 16:14:44 GMT

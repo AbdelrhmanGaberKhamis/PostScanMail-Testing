@@ -1,0 +1,41 @@
+### Result
+#1 [POST] https://ml-api-stage.maillabs.com/api/v2/accounts/194790/actions/reopen-account?_=1794141771439
+
+  General
+    status:    [422] 
+    duration:  300ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    authorization: Bearer [REDACTED]
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://managerstage.postscanmail.com/
+    x-client-type: web
+    x-client-name: manager
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Sun, 08 Nov 2026 12:42:51 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    server: nginx
+    x-ratelimit-remaining: 248
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 1` to read the request body.
+Run `response-body 1` to read the response body.
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"e91bb6d0-db71-11f1-948d-0bee51fc1f88"}],"validation":{"email":["The email must be a valid email address."]}}

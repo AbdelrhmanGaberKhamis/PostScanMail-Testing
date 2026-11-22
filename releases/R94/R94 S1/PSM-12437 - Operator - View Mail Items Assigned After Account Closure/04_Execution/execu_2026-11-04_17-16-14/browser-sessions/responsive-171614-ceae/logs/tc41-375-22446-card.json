@@ -1,0 +1,65 @@
+{
+ "cards": 1,
+ "title": [
+  "",
+  "22446",
+  "Mina Kim"
+ ],
+ "fields": [
+  {
+   "label": "Area ID",
+   "value": "",
+   "cls": "data",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "1",
+   "fontWeight": "400",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": false
+  },
+  {
+   "label": "Business Name",
+   "value": "Callytally",
+   "cls": "data",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "1",
+   "fontWeight": "400",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": true
+  },
+  {
+   "label": "Closing Date",
+   "value": "2024-07-30 05:30:17",
+   "cls": "data",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "1",
+   "fontWeight": "400",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": false
+  },
+  {
+   "label": "Total mail items",
+   "value": "1",
+   "cls": "data font-weight-bold",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "1",
+   "fontWeight": "700",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": false
+  },
+  {
+   "label": "New Items After Closing",
+   "value": "0",
+   "cls": "data  new-items-after-closi",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "0.45",
+   "fontWeight": "400",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": false
+  }
+ ]
+}

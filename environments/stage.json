@@ -1,0 +1,112 @@
+{
+  "portalUrl": "https://appstage.postscanmail.com/mail/inbox",
+  "portals": {
+    "mailbox": "https://appstage.postscanmail.com/mail/inbox",
+    "operator": "https://operatorstage.postscanmail.com/",
+    "manager": "https://managerstage.postscanmail.com/"
+  },
+  "defaults": {
+    "password": "12345678",
+    "timezone": "UTC",
+    "unauthorizedStatus": 401,
+    "unauthorizedRedirect": "default page (e.g. \"add new store\") when applicable"
+  },
+  "users": {
+    "account_owner": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/mail/inbox",
+      "email": "tj@softxpertdev.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "verified on stage 2026-10-25 — customer 377 / account 22850 (Thomas Ferguson, Freedom Insurance Svcs, Inc., Store 6 Anaheim), user 465, is_admin=1 main=1, active; email changed tj → tj@softxpertdev.com + pw reset in Manager. NOTE: mailbox UI login is reCAPTCHA-gated in headless (\"reCAPTCHA Timeout\"); verified via API auth 200 + token injected to reach /mail/inbox"
+    },
+    "admin_user": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/mail/inbox",
+      "email": "qa.stage.admin@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin",
+      "notes": "verified on stage 2026-10-25 (stgadmin-143816-31fd) - created by owner tj@ via Mailbox Add Mailbox (Administrator=Yes, TZ UTC): account 377 / acct no 22850 (Manager customer URL id 377), user 583193 QA Stage Admin, is_admin=1; password set in Manager, activated via /activate-user 2026-10-25 (API auth 200: is_admin=1, active=1) | beta: Admin sub-user of account_owner (tj@, account 377) verified 2026-10-19"
+    },
+    "sub_user": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/mail/inbox",
+      "email": "support@softxpertdev.com",
+      "password": "12345678",
+      "role": "regular sub-user",
+      "notes": "verified on stage 2026-10-25 — regular sub-user (is_admin=0, active) of tj@ customer 377 / account 22850, user 18026 (\"Freedom Insurance Services, Inc.\"); email support → support@softxpertdev.com + pw reset in Manager; verified via API auth 200 + /mail/inbox (UI login reCAPTCHA-gated headless)"
+    },
+    "mailbox_user": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/mail/inbox",
+      "email": "abdelrhman@softxpertdev.com",
+      "password": "12345678",
+      "notes": "verified on stage 2026-10-25 — account 605699, user 583189"
+    },
+    "operator_admin": {
+      "app": "operator",
+      "url": "https://operatorstage.postscanmail.com/",
+      "email": "anaheim-admin@softxpertdev.com",
+      "password": "12345678",
+      "notes": "verified on stage 2026-10-25 (operator auth 200)"
+    },
+    "manager_super_admin": {
+      "app": "manager",
+      "url": "https://managerstage.postscanmail.com/",
+      "username": "helmy",
+      "password": "1234",
+      "role": "super admin",
+      "notes": "verified on stage 2026-10-25 (Manager UI login → Super Admin \"Helmy El-Mangoury\") | beta: can create users and assign roles"
+    },
+    "zap_user_1": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/login",
+      "email": "testingmore@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user",
+      "notes": "NOT AVAILABLE on stage (checked 2026-10-25 setup-135121-8294): account 377 (tj@) has NO Admin sub-user (users: tj owner, support@/mollylgreene@ regular, qa.psm12088.s3/s4 inactive regular). testing1 on stage is the owner of CLOSED account 15743/76390 (closed 2020-06-15), not a sub-user of 377 — not touched (no reopen). testingmore/testingmore1/connectwithno not found. | beta: tj@ account 377 — mailbox \"testing zapier\" (Zapier user)"
+    },
+    "zap_user_2": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/login",
+      "email": "testingmore1@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user (Active = No)",
+      "notes": "NOT AVAILABLE on stage (checked 2026-10-25 setup-135121-8294): account 377 (tj@) has NO Admin sub-user (users: tj owner, support@/mollylgreene@ regular, qa.psm12088.s3/s4 inactive regular). testing1 on stage is the owner of CLOSED account 15743/76390 (closed 2020-06-15), not a sub-user of 377 — not touched (no reopen). testingmore/testingmore1/connectwithno not found. | beta: tj@ account 377 — mailbox \"testing zapier1\", inactive"
+    },
+    "connect_no_zaps": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/login",
+      "email": "connectwithno@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user",
+      "notes": "NOT AVAILABLE on stage (checked 2026-10-25 setup-135121-8294): account 377 (tj@) has NO Admin sub-user (users: tj owner, support@/mollylgreene@ regular, qa.psm12088.s3/s4 inactive regular). testing1 on stage is the owner of CLOSED account 15743/76390 (closed 2020-06-15), not a sub-user of 377 — not touched (no reopen). testingmore/testingmore1/connectwithno not found. | beta: tj@ account 377 — Zapier connection with no Zaps"
+    },
+    "suspended_owner": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/login",
+      "email": "guyst.victor@softxpertdev.com",
+      "password": "12345678",
+      "role": "account owner (suspended)",
+      "notes": "verified on stage 2026-10-25 — customer 596879 / account 172162 (GUYCHARD St Victor, Individual, Store 1335 Billings MT), user 574270, account_status=2 Suspended, owner only (no sub-users); email guyst.victor → guyst.victor@softxpertdev.com + pw reset in Manager; API auth 200 + /mail/inbox reached (billing-issue banner shown)"
+    },
+    "closed_owner": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/login",
+      "email": "sp_ashworth@softxpert.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "STAGE: not verified — confirm before use | beta: closed customer account that had Zaps"
+    },
+    "molly_sub_user": {
+      "app": "mailbox",
+      "url": "https://appstage.postscanmail.com/mail/inbox",
+      "email": "mollylgreene@softxpertdev.com",
+      "password": "12345678",
+      "role": "regular sub-user",
+      "notes": "verified on stage 2026-10-25 — regular sub-user (is_admin=0, active) of tj@ customer 377 / account 22850, user 155852 (Molly Greene); email mollylgreene → mollylgreene@softxpertdev.com + pw reset in Manager; verified via API auth 200 + /mail/inbox"
+    }
+  },
+  "apiBase": "https://ml-api-stage.maillabs.com/api/v2",
+  "notes": "Stage (user 2026-10-25): same credentials as beta; primary abdelrhman@softxpertdev.com. Missing accounts: find old ones in Manager by first/full name (or create), set password 12345678 and email <local part>@softxpertdev.com. Writes allowed."
+}

@@ -1,0 +1,7 @@
+### Result
+20. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+22. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+28. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231 => [404] 
+29. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+
+Note: 25 static requests not shown, run with --static option to see them.

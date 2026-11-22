@@ -1,0 +1,17 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=operator-193445-61f2 run-code async (page) => { const out=[]; for (const u of ['/mail/manage/shipments','/mail/manage/assigned-mail','/mail/manage/pickups','/mail/manage/local-pickup','/mail/returned-mail','/mail/assign-mail','/mail/quality-control','/mail/requests/all']) { await page.goto('https://operatorbeta.postscanmail.com'+u); await page.waitForTimeout(4500); const f = await page.evaluate(()=>{ const main=document.querySelector('app-root'); const btns=[...main.querySelectorAll('button.dropdown-toggle, [ngbdropdowntoggle], button[aria-haspopup], select')].map(b=>{ const lab=b.closest('[title]'); return (lab&&lab.getAttribute('title')||'')+':'+(b.tagName==='SELECT'?[...b.options].map(o=>o.text).join('/'):b.innerText.trim()); }); const ph=[...main.querySelectorAll('input[placeholder]')].map(i=>'input:'+i.placeholder); const hdr=[...main.querySelectorAll('.row-header, .table-header, thead')].map(h=>h.innerText.replace(/\s+/g,' ').trim()).slice(0,1); return JSON.stringify({btns,ph,hdr}); }); out.push(u+' => '+f); await page.waitForTimeout(2500); } return out.join(' @@@ '); }
+### Result
+"/mail/manage/shipments => {\"btns\":[\":anaheim admin\"],\"ph\":[\"input:Mailbox, Name or Tracking Number\"],\"hdr\":[]} @@@ /mail/manage/assigned-mail => {\"btns\":[\":anaheim admin\",\":All\",\":All\"],\"ph\":[\"input:Name, Mailbox, or Mail ID\"],\"hdr\":[]} @@@ /mail/manage/pickups => {\"btns\":[\":anaheim admin\"],\"ph\":[\"input:Mailbox, Account Number or User Full Name\"],\"hdr\":[]} @@@ /mail/manage/local-pickup => {\"btns\":[\":anaheim admin\"],\"ph\":[\"input:Mailbox or Name\"],\"hdr\":[]} @@@ /mail/returned-mail => {\"btns\":[\":anaheim admin\"],\"ph\":[],\"hdr\":[]} @@@ /mail/assign-mail => {\"btns\":[],\"ph\":[],\"hdr\":[]} @@@ /mail/quality-control => {\"btns\":[],\"ph\":[],\"hdr\":[]} @@@ /mail/requests/all => {\"btns\":[],\"ph\":[],\"hdr\":[]}"
+### Ran Playwright code
+```js
+await (async (page) => { const out=[]; for (const u of ['/mail/manage/shipments','/mail/manage/assigned-mail','/mail/manage/pickups','/mail/manage/local-pickup','/mail/returned-mail','/mail/assign-mail','/mail/quality-control','/mail/requests/all']) { await page.goto('https://operatorbeta.postscanmail.com'+u); await page.waitForTimeout(4500); const f = await page.evaluate(()=>{ const main=document.querySelector('app-root'); const btns=[...main.querySelectorAll('button.dropdown-toggle, [ngbdropdowntoggle], button[aria-haspopup], select')].map(b=>{ const lab=b.closest('[title]'); return (lab&&lab.getAttribute('title')||'')+':'+(b.tagName==='SELECT'?[...b.options].map(o=>o.text).join('/'):b.innerText.trim()); }); const ph=[...main.querySelectorAll('input[placeholder]')].map(i=>'input:'+i.placeholder); const hdr=[...main.querySelectorAll('.row-header, .table-header, thead')].map(h=>h.innerText.replace(/\s+/g,' ').trim()).slice(0,1); return JSON.stringify({btns,ph,hdr}); }); out.push(u+' => '+f); await page.waitForTimeout(2500); } return out.join(' @@@ '); })(page);
+```
+### Open tabs
+- 0: (current) [PostScan Mail Operator](https://operatorbeta.postscanmail.com/mail/requests/all)
+- 1: [Search - PostScan Mail](https://appbeta.postscanmail.com/mail/search)
+### Page
+- Page URL: https://operatorbeta.postscanmail.com/mail/requests/all
+- Page Title: PostScan Mail Operator
+- Console: 7 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-18T17-00-34-451Z.log#L40-L325

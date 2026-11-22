@@ -1,0 +1,26 @@
+### Result
+7. [GET] https://ml-api-beta.maillabs.com/api/v2/operators/actions/me?_=1793637323556 => [200] 
+12. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+20. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231 => [404] 
+21. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+25. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/quality-control-count?received_at_from=2026-10-02%2015%3A35%3A23&received_at_to=2026-11-02%2016%3A35%3A23&_=1793637323893 => [FAILED] net::ERR_ABORTED
+26. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/pending-operations-counts?_=1793637323894 => [200] 
+27. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/quality-control-count?received_at_from=2026-10-02%2015%3A35%3A23&received_at_to=2026-11-02%2016%3A35%3A23&_=1793637323895 => [200] 
+31. [GET] https://ml-api-beta.maillabs.com/api/v2/notifications/count?_=1793637323898 => [200] 
+35. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?per_page=20&page=1&filter_account_status%5B%5D=1&filter_account_status%5B%5D=0&filter_account_status%5B%5D=2&filter_account_status%5B%5D=3&_=1793637323909 => [200] 
+37. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231 => [404] 
+38. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+40. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+41. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+42. [POST] https://ml-api-beta.maillabs.com/api/broadcasting/auth => [200] 
+43. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+44. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+45. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+46. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+47. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+48. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+49. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+50. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+51. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?per_page=20&page=1&search=29590&filter_account_status%5B%5D=1&filter_account_status%5B%5D=0&filter_account_status%5B%5D=2&filter_account_status%5B%5D=3&_=1793637368546 => [200] 
+
+Note: 28 static requests not shown, run with --static option to see them.

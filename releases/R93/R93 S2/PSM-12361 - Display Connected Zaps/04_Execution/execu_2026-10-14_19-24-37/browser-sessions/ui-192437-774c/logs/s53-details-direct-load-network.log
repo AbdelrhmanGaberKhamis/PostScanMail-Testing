@@ -1,0 +1,10 @@
+200 /api/v2/users/577211/folders ["current_page","data","first_page_url","from","last_page","last_page_url","links","next_page_url","path","per_page","prev_page_url","to","total"]
+200 /api/v2/users/577211/user-defined-rule ["current_page","data","first_page_url","from","last_page","last_page_url","links","next_page_url","path","per_page","prev_page_url","to","total"]
+200 /api/v2/accounts/600811/automation-trigger-subscriptions/summary ["automation_trigger_subscriptions","automation_trigger_subscriptions_users_count","automation_trigger_subscriptions_active_count","automation_trigger_subscriptions_inactive_count"]
+200 /api/v2/accounts/600811/automation-trigger-subscriptions/users/577211 ["current_page","data","first_page_url","from","last_page","last_page_url","links","next_page_url","path","per_page","prev_page_url","to","total"]
+200 /api/v2/users/577211/user-banners {"arrayLen":1,"firstKeys":["id","user_id","banner_type_id","close_duration","closed_at","created_at","updated_at"]}
+200 /api/v2/users/577211/user-defined-rule/actions/system-user-defined-rule {"arrayLen":4,"firstKeys":["id","user_id","alias","filter_priority","mark_mails","has_text","all_mails","matching_type","sender_name","sender_address","created_by","created_at","updated_by","updated_at","is_active","item_types","user_defined_rule_move","user_defined_rule_operation"]}
+200 /api/v2/users/577211/user-banners {"arrayLen":1,"firstKeys":["id","user_id","banner_type_id","close_duration","closed_at","created_at","updated_at"]}
+200 /api/v2/users/577211/user-defined-rule/actions/system-user-defined-rule {"arrayLen":4,"firstKeys":["id","user_id","alias","filter_priority","mark_mails","has_text","all_mails","matching_type","sender_name","sender_address","created_by","created_at","updated_by","updated_at","is_active","item_types","user_defined_rule_move","user_defined_rule_operation"]}
+200 /api/v2/users/577211/actions/consent-form-status-notifications ["current_page","data","first_page_url","from","last_page","last_page_url","links","next_page_url","path","per_page","prev_page_url","to","total"]
+BREADCRUMB: Zapier/

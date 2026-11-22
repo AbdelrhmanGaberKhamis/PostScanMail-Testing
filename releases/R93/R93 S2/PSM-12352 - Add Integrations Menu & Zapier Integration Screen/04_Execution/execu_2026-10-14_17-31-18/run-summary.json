@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12352 — D4 re-check before Jira update — 2026-10-14",
+  "date": "2026-10-14",
+  "run": {
+    "startedAt": "2026-10-14T14:31:29.525Z",
+    "endedAt": "2026-10-14T14:31:39.445Z",
+    "durationMs": 9920,
+    "mode": "Sequential",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/mail/inbox",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "d4verify-173118-ca83",
+        "spec": "test/psm-12352",
+        "label": "d4verify"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-14_15-02-19",
+        "what": "Case 1, sequential (Account Owner sees Integrations)",
+        "at": "12:02–12:03",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_15-17-21",
+        "what": "Full parallel run, 9 executors (all runnable cases)",
+        "at": "12:17–12:28",
+        "cases": 37
+      },
+      {
+        "dir": "execu_2026-10-14_16-22-04",
+        "what": "Re-run: Operator remote login (correct host) + Figma (token fixed)",
+        "at": "13:22–13:31",
+        "cases": 4
+      },
+      {
+        "dir": "execu_2026-10-14_17-02-50",
+        "what": "Operator rule update: Zapier menu + direct-URL check",
+        "at": "14:02–14:04",
+        "cases": 2
+      },
+      {
+        "dir": "execu_2026-10-14_17-31-18",
+        "what": "D4 re-check before Jira update (PSM-12488)",
+        "at": "14:31",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_18-14-28",
+        "what": "Connected state with abdelrhman@ (already connected to Zapier) + cross-account isolation",
+        "at": "15:14–15:20",
+        "cases": 5
+      },
+      {
+        "dir": "execu_2026-10-14_18-35-03",
+        "what": "D15 re-check before Jira filing (PSM-12490)",
+        "at": "15:35",
+        "cases": 1
+      }
+    ],
+    "scope": "run",
+    "label": "D4 re-check before Jira update",
+    "description": "Re-verification of D4 (run-on bullet on the Zapier page) before switching Jira bug PSM-12488 from D6 to D4.",
+    "note": "<strong>D4 confirmed.</strong> The fifth bullet still reads “No custom development connect in minutes, no code required.” PSM-12488 now tracks D4.",
+    "hero": "browser-sessions/d4verify-173118-ca83/screenshots/D4-bullet-highlighted.png",
+    "heroCaption": "Zapier page, fifth bullet outlined (14:31 UTC)"
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "blocked": 0,
+    "warnings": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that the system should display correct English text on the Integrations and Zapier pages",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "failed",
+      "session": "d4verify-173118-ca83",
+      "startedAt": "2026-10-14T14:31:29.525Z",
+      "endedAt": "2026-10-14T14:31:39.445Z",
+      "durationMs": 9920,
+      "screenshots": [
+        {
+          "path": "browser-sessions/d4verify-173118-ca83/screenshots/D4-bullet-highlighted.png",
+          "caption": "D4-bullet-highlighted (re-check)"
+        },
+        {
+          "path": "browser-sessions/uifigma-151721-0342/screenshots/s27-zapier-text.png",
+          "caption": "s27-zapier-text"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display correct English text on the Integrations and Zapier pages",
+          "status": "failed",
+          "note": "Re-checked 14:31 UTC: still “No custom development connect in minutes, no code required.” (D4, PSM-12488)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_17-31-18",
+        "at": "2026-10-14T14:31:39.445Z"
+      }
+    }
+  ],
+  "defects": [
+    {
+      "id": 4,
+      "title": "Zapier page bullet is a run-on sentence: \"No custom development connect in minutes, no code required.\"",
+      "severity": "Low",
+      "scenario": "check that the system should display correct English text on the Integrations and Zapier pages",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Read the fifth bullet in the benefits list under the page description"
+      ],
+      "expected": "\"No custom development — connect in minutes, no code required.\" (punctuated)",
+      "actual": "\"No custom development connect in minutes, no code required.\"",
+      "evidence": [
+        "bugs/screenshots/d4verify-173118-ca83-D4-bullet-highlighted.png",
+        "bugs/screenshots/d4verify-173118-ca83-D4-zapier-page-full.png",
+        "bugs/screenshots/uifigma-151721-0342-s27-zapier-text.png"
+      ],
+      "jira": "PSM-12488",
+      "shot": "bugs/screenshots/d4verify-173118-ca83-D4-bullet-highlighted.png",
+      "shotCaption": "Fifth bullet outlined in red (re-checked 14:31 UTC)"
+    }
+  ]
+}

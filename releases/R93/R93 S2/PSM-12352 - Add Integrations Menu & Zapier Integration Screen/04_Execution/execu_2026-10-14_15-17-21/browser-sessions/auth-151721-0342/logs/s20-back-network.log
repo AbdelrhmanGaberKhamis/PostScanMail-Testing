@@ -1,0 +1,33 @@
+{
+ "final": "https://appbeta.postscanmail.com/login",
+ "snaps": [
+  {
+   "t": 1791980722199,
+   "url": "https://appbeta.postscanmail.com/login",
+   "zapierVisible": 0,
+   "loginForm": true
+  },
+  {
+   "t": 1791980722901,
+   "url": "https://appbeta.postscanmail.com/login",
+   "zapierVisible": 0,
+   "loginForm": true
+  },
+  {
+   "t": 1791980724903,
+   "url": "https://appbeta.postscanmail.com/login",
+   "zapierVisible": 0,
+   "loginForm": true
+  },
+  {
+   "t": 1791980727906,
+   "url": "https://appbeta.postscanmail.com/login",
+   "zapierVisible": 0,
+   "loginForm": true
+  }
+ ],
+ "net": [
+  "NAV https://appbeta.postscanmail.com/settings/integrations/zapier",
+  "NAV https://appbeta.postscanmail.com/login"
+ ]
+}

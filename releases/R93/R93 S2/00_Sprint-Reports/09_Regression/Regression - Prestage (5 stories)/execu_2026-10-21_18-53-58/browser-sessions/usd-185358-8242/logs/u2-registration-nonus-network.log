@@ -1,0 +1,3 @@
+### Result
+"200 https://ml-api-prestage.maillabs.com/api/v2/stores?is_brand=0&allowed_for_multi_address=1&store_status=1&with_main_address=1&with_cheapest_plan=1&paginate=1&per_page=3&page=1&card_based_payment_gateway_account_id=2&account_based_payment_gateway_account_id=10&state=non_us_states&execluded_stores_ids%5B%5D=1533&include_brand_store_ids%5B%5D=6&brand_id=6&_=1792598322299 :: [\"867|Chasseurs Courrier|Montreal|CA|1956|14895|25.00\",\"1595|PostScan Mail|Vancouver|CA|2683|21033|10.00\",\"1521|ZEOH GmbH Baar|Baar|CH|2609|20469|30.00\"] total=11"
+### Ran Playwright code

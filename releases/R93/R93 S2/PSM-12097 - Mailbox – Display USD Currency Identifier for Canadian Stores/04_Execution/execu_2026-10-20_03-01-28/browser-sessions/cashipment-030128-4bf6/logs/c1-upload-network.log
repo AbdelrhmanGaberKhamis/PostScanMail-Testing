@@ -1,0 +1,116 @@
+=== 70
+### Result
+#70 [POST] https://ml-api-beta.maillabs.com/api/v2/service-sites/1634/items/actions/upload?_=1792454675034
+
+  General
+    status:    [200] 
+    duration:  510ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: multipart/form-data; boundary=----WebKitFormBoundary8oY3xWXdzkhKG4A8
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Tue, 20 Oct 2026 00:04:35 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    server: nginx
+    x-ratelimit-remaining: 249
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `response-body 70` to read the response body.
+=== 71
+### Result
+#71 [POST] https://ml-api-beta.maillabs.com/api/v2/operations/actions/lock?apply_measurement_conversion=1&_=1792454675546
+
+  General
+    status:    [200] 
+    duration:  373ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Tue, 20 Oct 2026 00:04:35 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    server: nginx
+    x-ratelimit-remaining: 248
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 71` to read the request body.
+Run `response-body 71` to read the response body.
+=== 72
+### Result
+#72 [POST] https://ml-api-beta.maillabs.com/api/v2/operations/actions/complete-assign?_=1792454675920
+
+  General
+    status:    [200] 
+    duration:  462ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Tue, 20 Oct 2026 00:04:36 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    server: nginx
+    x-ratelimit-remaining: 247
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 72` to read the request body.
+Run `response-body 72` to read the response body.

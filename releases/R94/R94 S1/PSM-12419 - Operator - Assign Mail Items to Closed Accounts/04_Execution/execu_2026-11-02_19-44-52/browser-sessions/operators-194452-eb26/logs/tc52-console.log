@@ -1,0 +1,10 @@
+      2 [ERROR] AxiosError: Request failed with status code 404
+      1 [ERROR] Failed to initialize Beacon AxiosError: Request failed with status code 404
+      2 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231:0
+      1 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/6026750/images/70765029_6a838bd686891:0
+      1 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/6040419/images/441549778_6a877871a8f43:0
+      1 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/6044705/images/1444453705_6a88cb7e98d8e:0
+      1 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/6044706/images/1993576556_6a88cbb43f1c8:0
+      1 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/6044708/images/87094319_6a88cbe49bad1:0
+      1 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/items/6044727/images/1858833474_6a88cd521a643:0
+      2 [ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0

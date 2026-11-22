@@ -1,0 +1,15 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=stgadmin-143816-31fd run-code async page => { const bad=[]; page.on('response', r => { if (r.status()>=400) bad.push(r.status()+' '+r.url().split('?')[0]); }); await page.locator('a[href="/settings/integrations/zapier"]').first().click(); await page.waitForTimeout(6000); const u1=page.url(); const t1=(await page.locator('body').innerText()).match(/Get the Mobile App\n([\s\S]{0,700})/)?.[1]; return JSON.stringify({u1, t1, bad}); }
+### Result
+"{\"u1\":\"https://appstage.postscanmail.com/settings/integrations/zapier\",\"t1\":\"Zapier\\n\\nConnect PostScan Mail with Zapier to automate workflows and get notified about events in your account.\\n\\nAutomatically trigger actions when new mail or packages arrive.\\nRoute completed scan documents to cloud storage, CRM, or task tools.\\nGet notified in Slack, Teams, or email when important mail events occur.\\nSync shipment tracking and billing data to your business workflows.\\nNo custom development. Connect in minutes, no code required.\\nReady to connect?\\nConnect your PostScan Mail account to Zapier in just a few steps.\\nConnect with Zapier\",\"bad\":[]}"
+### Ran Playwright code
+```js
+await (async page => { const bad=[]; page.on('response', r => { if (r.status()>=400) bad.push(r.status()+' '+r.url().split('?')[0]); }); await page.locator('a[href="/settings/integrations/zapier"]').first().click(); await page.waitForTimeout(6000); const u1=page.url(); const t1=(await page.locator('body').innerText()).match(/Get the Mobile App\n([\s\S]{0,700})/)?.[1]; return JSON.stringify({u1, t1, bad}); })(page);
+```
+### Open tabs
+- 0: (current) [Zapier Integration - PostScan Mail](https://appstage.postscanmail.com/settings/integrations/zapier)
+- 1: [PostScan Mail Manager](https://managerstage.postscanmail.com/dashboard/customers/377)
+### Page
+- Page URL: https://appstage.postscanmail.com/settings/integrations/zapier
+- Page Title: Zapier Integration - PostScan Mail
+- Console: 2 errors, 0 warnings

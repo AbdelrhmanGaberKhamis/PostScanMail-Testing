@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": 2,
+  "title": "Prestage regression — 5 stories — 2026-10-21",
+  "date": "2026-10-21",
+  "run": {
+    "startedAt": "2026-10-21T15:54:35.000Z",
+    "endedAt": "2026-10-21T16:30:00.000Z",
+    "durationMs": 0,
+    "mode": "parallel",
+    "environment": "prestage",
+    "targetUrl": "https://app-prestage.postscanmail.com/",
+    "loginMode": "fresh",
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "story": {
+      "key": "Prestage regression",
+      "title": "5 stories — PSM-12352, 12361, 12485, 12088, 12097",
+      "pageTitle": "Prestage Regression Run",
+      "sourceCsv": "test/regression-prestage (focused regression)",
+      "lede": "Focused regression on PRESTAGE (app-prestage / operator-prestage / manager-prestage) of the five stories tested on beta: every AC re-checked and every beta bug re-verified, UI + API, 5 parallel executors. Accounts prepared in Manager per user rule (old accounts, email @softxpertdev.com, password reset).",
+      "hero": "browser-sessions/eligibility-185358-8242/screenshots/E4-2-opremote-settings-menu.png",
+      "heroCaption": "Operator remote session: Manage Mailboxes hidden in the UI, yet the API lets the Operator add a mailbox (D34)",
+      "verdictNotes": [
+        "<strong>Most stories hold on prestage; 10 bugs remain.</strong> Fixed since beta: D4, D7, D13, D14, D33, D36 (and D15's Details label). Also fixed: D28 (PSM-12499). Still present: D34 (High, PSM-12504), D35 PDFs without USD, D2/D3/D6/D12 Zapier connect + menu, D27 icon, D30 QC label at 1024, D8 WebSocket console error. New: D37 aria-hidden on the disabled Add Mailbox.",
+        "Not verifiable on prestage: PSM-12361 connected-Zaps checks (no Zapier-connected account; user: leave not run). Canadian shipment re-checked 2026-10-22 after approving identity verification: total shows USD, PDFs do not (D35). User decisions: nothing filed in Jira; Info-tab \"Governm…\" at 1024 and the empty own-Details page are observations."
+      ],
+      "bugLede": "10 bugs found or still present on prestage, with click-by-click steps; template reports in bugs/reports/.",
+      "areaRules": [
+        [
+          "Setup:",
+          "Setup"
+        ],
+        [
+          "PSM-12352|PSM-12361",
+          "PSM-12352 / 12361 Zapier"
+        ],
+        [
+          "PSM-12485",
+          "PSM-12485 Government Mail"
+        ],
+        [
+          "PSM-12088",
+          "PSM-12088 Eligibility"
+        ],
+        [
+          "PSM-12097",
+          "PSM-12097 Canadian USD"
+        ]
+      ],
+      "areaOrder": [
+        "Setup",
+        "PSM-12352 / 12361 Zapier",
+        "PSM-12485 Government Mail",
+        "PSM-12088 Eligibility",
+        "PSM-12097 Canadian USD"
+      ],
+      "acs": [
+        [
+          "ok",
+          "PSM-12352 D4 (PSM-12488) run-on bullet",
+          "Fixed"
+        ],
+        [
+          "ok",
+          "PSM-12352 D7 orphan \"about\" line",
+          "Fixed"
+        ],
+        [
+          "ok",
+          "PSM-12352 D13 Operator opens Zapier by URL",
+          "Fixed"
+        ],
+        [
+          "ok",
+          "PSM-12361 D14 (PSM-12489) outside-account Details",
+          "Fixed"
+        ],
+        [
+          "warn",
+          "PSM-12352 D1 remote login falls back to login",
+          "Not reproduced (Manager + Operator)"
+        ],
+        [
+          "warn",
+          "PSM-12361 D15 (PSM-12490) \"Disable Zaps\"",
+          "Details card fixed; main label / Usage not verifiable"
+        ],
+        [
+          "bad",
+          "PSM-12352 D2 / D3 / D6 / D12",
+          "Still present"
+        ],
+        [
+          "block",
+          "PSM-12361 D16, D18–D23",
+          "Not verifiable — no Zapier-connected account on prestage"
+        ],
+        [
+          "bad",
+          "PSM-12352 D8 WebSocket console error",
+          "Still present (after logout/login in one tab)"
+        ],
+        [
+          "bad",
+          "PSM-12485 D27 icon drawing",
+          "Still present (accepted, design to confirm)"
+        ],
+        [
+          "ok",
+          "PSM-12485 D28 (PSM-12499) \"an official mail\" tooltip",
+          "Fixed"
+        ],
+        [
+          "bad",
+          "PSM-12485 D30 QC list truncation at 1024",
+          "Still present"
+        ],
+        [
+          "ok",
+          "PSM-12088 D33 CSS-only disabled button",
+          "Fixed (native disabled) — new aria-hidden issue D37"
+        ],
+        [
+          "bad",
+          "PSM-12088 D34 (PSM-12504) Operator token creates mailbox",
+          "Still present"
+        ],
+        [
+          "ok",
+          "PSM-12097 D36 (PSM-12505) USD price truncated",
+          "Fixed"
+        ],
+        [
+          "bad",
+          "PSM-12097 D35 PDFs without USD",
+          "Still present"
+        ]
+      ],
+      "blockers": [
+        [
+          "No Zapier connection on prestage",
+          1,
+          "abdelrhman@ is not connected; testingmore@ / connectwithno@ do not exist",
+          "—",
+          "Provide a Zapier-connected prestage account"
+        ]
+      ]
+    },
+    "sessions": [
+      {
+        "session": "setup-185358-8242",
+        "spec": "test/regression-prestage/00-setup-accounts.md",
+        "label": "setup"
+      },
+      {
+        "session": "zapier-185358-8242",
+        "spec": "test/regression-prestage/01-integrations-zapier.md",
+        "label": "zapier"
+      },
+      {
+        "session": "govmail-185358-8242",
+        "spec": "test/regression-prestage/02-government-mail.md",
+        "label": "govmail"
+      },
+      {
+        "session": "eligibility-185358-8242",
+        "spec": "test/regression-prestage/03-mailbox-eligibility.md",
+        "label": "eligibility"
+      },
+      {
+        "session": "usd-185358-8242",
+        "spec": "test/regression-prestage/04-canadian-usd.md",
+        "label": "usd"
+      },
+      {
+        "session": "cashipping-121842-310e",
+        "spec": "test/regression-prestage/05-canadian-shipment-recheck.md",
+        "label": "cashipping"
+      }
+    ],
+    "history": [
+      {
+        "dir": "execu_2026-10-21_18-53-58",
+        "what": "5 parallel executors (setup, Zapier, Government Mail, eligibility, Canadian USD) + Operator re-runs",
+        "at": "15:54–16:30",
+        "cases": 24
+      },
+      {
+        "dir": "execu_2026-10-22_12-18-42",
+        "what": "Re-check: identity approved + address added, Canadian shipment total and PDFs",
+        "at": "09:19–09:30 (10/22)",
+        "cases": 2
+      }
+    ]
+  },
+  "summary": {
+    "total": 25,
+    "passed": 17,
+    "failed": 7,
+    "blocked": 0,
+    "warnings": 0,
+    "naDescoped": 1,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "Setup: check that the regression accounts should be prepared on prestage (owner, sub-users, suspended owner, Operator)",
+      "spec": "test/regression-prestage/00-setup-accounts.md",
+      "status": "passed",
+      "session": "setup-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/setup-185358-8242/screenshots/s1-owner-manage-mailboxes.png",
+          "caption": "s1-owner-manage-mailboxes"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the regression accounts should be prepared on prestage (owner, sub-users, suspended owner, Operator)",
+          "status": "passed",
+          "note": "tj@ (22850), support@, guyst.victor@ prepared (email @softxpertdev.com, password reset); anaheim-admin@ Operator password reset; Admin testing1@ was inactive → activated in E3. testingmore@ / connectwithno@ do not exist"
+        }
+      ],
+      "startedAt": "2026-10-21T15:54:41.000Z",
+      "endedAt": "2026-10-21T16:17:02.000Z",
+      "durationMs": 1341000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:17:02.000Z"
+      }
+    },
+    {
+      "name": "PSM-12352 R1.1: check that the Integrations menu and Zapier screen should render (owner)",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "failed",
+      "session": "zapier-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapier-185358-8242/screenshots/r1-settings-integrations-menu.png",
+          "caption": "r1-settings-integrations-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the Integrations menu and Zapier screen should render (owner)",
+          "status": "failed",
+          "note": "Not-connected Zapier page OK; D4 and D7 fixed; D12 \"Developer API\" still in Integrations"
+        }
+      ],
+      "startedAt": "2026-10-21T15:55:29.000Z",
+      "endedAt": "2026-10-21T15:56:51.000Z",
+      "durationMs": 82000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T15:56:51.000Z"
+      }
+    },
+    {
+      "name": "PSM-12352 R1.2: check that \"Connect with Zapier\" should start the PostScan Mail connection in one safe tab",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "failed",
+      "session": "zapier-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapier-185358-8242/screenshots/r1-connect-popup-zapier-home.png",
+          "caption": "r1-connect-popup-zapier-home"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "\"Connect with Zapier\" should start the PostScan Mail connection in one safe tab",
+          "status": "failed",
+          "note": "Opens zapier.com home (D2), window.opener present (D6), double click → 2 tabs (D3)"
+        }
+      ],
+      "startedAt": "2026-10-21T15:56:51.000Z",
+      "endedAt": "2026-10-21T15:57:21.000Z",
+      "durationMs": 30000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T15:57:21.000Z"
+      }
+    },
+    {
+      "name": "PSM-12361 R2.1: check that connected Zaps list and Details should render for a connected mailbox",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "na",
+      "session": "zapier-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapier-185358-8242/screenshots/r2-details-own-583118.png",
+          "caption": "r2-details-own-583118"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "connected Zaps list and Details should render for a connected mailbox",
+          "status": "na",
+          "note": "NOT RUN — no Zapier-connected account on prestage (D15 main label, D16, D18–D23 not verifiable). Own empty Details card reads \"Disabled Zaps\""
+        }
+      ]
+    },
+    {
+      "name": "PSM-12361 R2.2: check that the Details page of a user outside the account should not render",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "passed",
+      "session": "zapier-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapier-185358-8242/screenshots/r2-details-outside-465.png",
+          "caption": "r2-details-outside-465"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the Details page of a user outside the account should not render",
+          "status": "passed",
+          "note": "API 404 \"User not found\" → redirect to Zapier page — D14 (PSM-12489) fixed"
+        }
+      ],
+      "startedAt": "2026-10-21T15:57:31.000Z",
+      "endedAt": "2026-10-21T15:58:12.000Z",
+      "durationMs": 41000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T15:58:12.000Z"
+      }
+    },
+    {
+      "name": "PSM-12352 R3.1: check that operator should not access Zapier in a remote session (menu or direct URL)",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "passed",
+      "session": "zapier-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapier-185358-8242/screenshots/r3-operator-remote-zapier-direct-url.png",
+          "caption": "r3-operator-remote-zapier-direct-url"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "operator should not access Zapier in a remote session (menu or direct URL)",
+          "status": "passed",
+          "note": "Menu hides Zapier; direct URL redirects to /mail/inbox — D13 fixed; remote login landed logged in (D1 not reproduced)"
+        }
+      ],
+      "startedAt": "2026-10-21T16:15:34.000Z",
+      "endedAt": "2026-10-21T16:17:41.000Z",
+      "durationMs": 127000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:17:41.000Z"
+      }
+    },
+    {
+      "name": "PSM-12352 R3.2: check that a Manager remote session should open the Zapier page",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "passed",
+      "session": "zapier-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapier-185358-8242/screenshots/r3-manager-remote-zapier.png",
+          "caption": "r3-manager-remote-zapier"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a Manager remote session should open the Zapier page",
+          "status": "passed",
+          "note": "Lands logged in (D1 not reproduced); Zapier page with Connect button"
+        }
+      ],
+      "startedAt": "2026-10-21T16:00:09.000Z",
+      "endedAt": "2026-10-21T16:02:24.000Z",
+      "durationMs": 135000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:02:24.000Z"
+      }
+    },
+    {
+      "name": "PSM-12352 R4.1: check that a logged-out user should be redirected to login from the Zapier URL",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "passed",
+      "session": "zapier-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapier-185358-8242/screenshots/r4-logged-out-direct-url.png",
+          "caption": "r4-logged-out-direct-url"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a logged-out user should be redirected to login from the Zapier URL",
+          "status": "passed",
+          "note": "Redirect to /login"
+        }
+      ],
+      "startedAt": "2026-10-21T15:58:25.000Z",
+      "endedAt": "2026-10-21T15:58:47.000Z",
+      "durationMs": 22000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T15:58:47.000Z"
+      }
+    },
+    {
+      "name": "PSM-12352 R3.3: check that Admin and regular sub-users should see Zapier as on beta",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "passed",
+      "session": "zapier-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapier-185358-8242/screenshots/r3-subuser-settings-menu.png",
+          "caption": "r3-subuser-settings-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "Admin and regular sub-users should see Zapier as on beta",
+          "status": "passed",
+          "note": "Regular sub-user support@: no Integrations, Zapier URL → inbox (as beta); Admin testing1@ and owner tj@: Zapier visible, not connected"
+        }
+      ],
+      "startedAt": "2026-10-21T16:18:57.000Z",
+      "endedAt": "2026-10-21T16:22:47.000Z",
+      "durationMs": 230000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:22:47.000Z"
+      }
+    },
+    {
+      "name": "PSM-12352 R4.2: check that the API should require a valid token",
+      "spec": "test/regression-prestage/01-integrations-zapier.md",
+      "status": "passed",
+      "session": "zapier-185358-8242",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the API should require a valid token",
+          "status": "passed",
+          "note": "me 200; no token 401; forged token 404 \"Invalid token\" (accepted out of scope by the user)"
+        }
+      ],
+      "startedAt": "2026-10-21T15:58:59.000Z",
+      "endedAt": "2026-10-21T15:59:00.000Z",
+      "durationMs": 1000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T15:59:00.000Z"
+      }
+    },
+    {
+      "name": "PSM-12485 G1: check that the Mailbox should show \"Government Mail\" and never \"Official Mail\"",
+      "spec": "test/regression-prestage/02-government-mail.md",
+      "status": "passed",
+      "session": "govmail-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/govmail-185358-8242/screenshots/g1-details-1440.png",
+          "caption": "g1-details-1440"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the Mailbox should show \"Government Mail\" and never \"Official Mail\"",
+          "status": "passed",
+          "note": "Icon title, tooltip, details header/tab, Info sender = \"Government Mail\"; 0 \"official\" hits; 1024/768/375 OK (Info sender cut \"Governm…\" at 1024 — candidate)"
+        }
+      ],
+      "startedAt": "2026-10-21T15:54:58.000Z",
+      "endedAt": "2026-10-21T15:59:04.000Z",
+      "durationMs": 246000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T15:59:04.000Z"
+      }
+    },
+    {
+      "name": "PSM-12485 G3: check that the Government Mail icon should match the Jira icon",
+      "spec": "test/regression-prestage/02-government-mail.md",
+      "status": "failed",
+      "session": "govmail-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/govmail-185358-8242/screenshots/g3-ui-check-actual.png",
+          "caption": "g3-ui-check-actual"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the Government Mail icon should match the Jira icon",
+          "status": "failed",
+          "note": "Same drawing as beta (byte-identical), differs from the Jira image — D27 still present (accepted, design to confirm)"
+        }
+      ],
+      "startedAt": "2026-10-21T16:00:36.000Z",
+      "endedAt": "2026-10-21T16:02:00.000Z",
+      "durationMs": 84000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:02:00.000Z"
+      }
+    },
+    {
+      "name": "PSM-12485 G2: check that the Operator should show \"Government Mail\" (dropdowns, tooltip, QC list, filters)",
+      "spec": "test/regression-prestage/02-government-mail.md",
+      "status": "failed",
+      "session": "govmail-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/govmail-185358-8242/screenshots/g2-qc-row-867049-1024.png",
+          "caption": "g2-qc-row-867049-1024"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the Operator should show \"Government Mail\" (dropdowns, tooltip, QC list, filters)",
+          "status": "failed",
+          "note": "Dropdowns, filter, Search Mail = \"Government Mail\"; upload tooltip \"a government document\" (D28 / PSM-12499 fixed); 0 \"official\"; QC list cuts \"Government …\" at 1024 (D30 still present)"
+        }
+      ],
+      "startedAt": "2026-10-21T16:17:50.000Z",
+      "endedAt": "2026-10-21T16:22:31.000Z",
+      "durationMs": 281000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:22:31.000Z"
+      }
+    },
+    {
+      "name": "PSM-12485 G4: check that the stored type should be unchanged at the API",
+      "spec": "test/regression-prestage/02-government-mail.md",
+      "status": "passed",
+      "session": "govmail-185358-8242",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the stored type should be unchanged at the API",
+          "status": "passed",
+          "note": "weighted_envelope_type = 2; no label field"
+        }
+      ],
+      "startedAt": "2026-10-21T15:55:50.000Z",
+      "endedAt": "2026-10-21T15:56:50.000Z",
+      "durationMs": 60000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T15:56:50.000Z"
+      }
+    },
+    {
+      "name": "PSM-12088 E1: check that a not-eligible account should not add a mailbox (UI)",
+      "spec": "test/regression-prestage/03-mailbox-eligibility.md",
+      "status": "passed",
+      "session": "eligibility-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/eligibility-185358-8242/screenshots/E1-notelig-add-mailbox-hover-tooltip.png",
+          "caption": "E1-notelig-add-mailbox-hover-tooltip"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a not-eligible account should not add a mailbox (UI)",
+          "status": "passed",
+          "note": "Exact tooltip; button now natively disabled — D33 fixed; but aria-hidden=\"true\" (D37)"
+        }
+      ],
+      "startedAt": "2026-10-21T15:55:11.000Z",
+      "endedAt": "2026-10-21T15:57:13.000Z",
+      "durationMs": 122000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T15:57:13.000Z"
+      }
+    },
+    {
+      "name": "PSM-12088 E2: check that the server should reject not-eligible, cross-account and unauthenticated creation",
+      "spec": "test/regression-prestage/03-mailbox-eligibility.md",
+      "status": "passed",
+      "session": "eligibility-185358-8242",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should reject not-eligible, cross-account and unauthenticated creation",
+          "status": "passed",
+          "note": "403 own/cross-account, 401 no token"
+        }
+      ],
+      "startedAt": "2026-10-21T15:57:20.000Z",
+      "endedAt": "2026-10-21T16:00:41.000Z",
+      "durationMs": 201000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:00:41.000Z"
+      }
+    },
+    {
+      "name": "PSM-12088 E3: check that the eligible owner and Admin sub-user should add mailboxes and a regular sub-user should not",
+      "spec": "test/regression-prestage/03-mailbox-eligibility.md",
+      "status": "passed",
+      "session": "eligibility-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/eligibility-185358-8242/screenshots/E3-owner-add-mailbox-p2-result.png",
+          "caption": "E3-owner-add-mailbox-p2-result"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the eligible owner and Admin sub-user should add mailboxes and a regular sub-user should not",
+          "status": "passed",
+          "note": "tj@ and testing1@ create (UI + API 200, Active = No); support@ 403"
+        }
+      ],
+      "startedAt": "2026-10-21T16:00:47.000Z",
+      "endedAt": "2026-10-21T16:20:00.000Z",
+      "durationMs": 1153000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:20:00.000Z"
+      }
+    },
+    {
+      "name": "PSM-12088 E4.1: check that a Manager remote session into a not-eligible customer should be blocked",
+      "spec": "test/regression-prestage/03-mailbox-eligibility.md",
+      "status": "passed",
+      "session": "eligibility-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/eligibility-185358-8242/screenshots/E4-1-mgrremote-notelig-add-mailbox-tooltip.png",
+          "caption": "E4-1-mgrremote-notelig-add-mailbox-tooltip"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a Manager remote session into a not-eligible customer should be blocked",
+          "status": "passed",
+          "note": "UI disabled + tooltip; API 403"
+        }
+      ],
+      "startedAt": "2026-10-21T15:57:49.000Z",
+      "endedAt": "2026-10-21T16:00:17.000Z",
+      "durationMs": 148000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:00:17.000Z"
+      }
+    },
+    {
+      "name": "PSM-12088 E4.2: check that operator should not be able to add a mailbox from a remote session (API)",
+      "spec": "test/regression-prestage/03-mailbox-eligibility.md",
+      "status": "failed",
+      "session": "eligibility-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/eligibility-185358-8242/screenshots/E4-2-opremote-settings-menu.png",
+          "caption": "E4-2-opremote-settings-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "operator should not be able to add a mailbox from a remote session (API)",
+          "status": "failed",
+          "note": "UI hides Manage Mailboxes, but Operator token → POST /accounts/377/users 200 (p7 created) — D34 / PSM-12504 still present"
+        }
+      ],
+      "startedAt": "2026-10-21T16:15:42.000Z",
+      "endedAt": "2026-10-21T16:17:54.000Z",
+      "durationMs": 132000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:17:54.000Z"
+      }
+    },
+    {
+      "name": "PSM-12097 U1: check that Add Address should show USD for Canadian stores only",
+      "spec": "test/regression-prestage/04-canadian-usd.md",
+      "status": "passed",
+      "session": "usd-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/usd-185358-8242/screenshots/u1-pre1-addaddress-vancouver-plans-monthly.png",
+          "caption": "u1-pre1-addaddress-vancouver-plans-monthly"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "Add Address should show USD for Canadian stores only",
+          "status": "passed",
+          "note": "Canadian \"$25 USD/month\", plan step \"$10.00 USD / mo\"; others \"$\"; D36 (PSM-12505) fixed at 375/768/1280"
+        }
+      ],
+      "startedAt": "2026-10-21T15:55:58.000Z",
+      "endedAt": "2026-10-21T16:09:00.000Z",
+      "durationMs": 782000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:09:00.000Z"
+      }
+    },
+    {
+      "name": "PSM-12097 U2: check that registration should show USD for Canadian stores and receipts should carry it",
+      "spec": "test/regression-prestage/04-canadian-usd.md",
+      "status": "failed",
+      "session": "usd-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/usd-185358-8242/screenshots/u2-pre1-billing-statements.png",
+          "caption": "u2-pre1-billing-statements"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "registration should show USD for Canadian stores and receipts should carry it",
+          "status": "failed",
+          "note": "Screens OK; Toronto registration charged $10.00 = displayed; receipt + invoice PDFs \"$10.00\" without USD — D35 still present"
+        }
+      ],
+      "startedAt": "2026-10-21T15:58:11.000Z",
+      "endedAt": "2026-10-21T16:04:30.000Z",
+      "durationMs": 379000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:04:30.000Z"
+      }
+    },
+    {
+      "name": "PSM-12097 U3: check that Plan Overview and Change Plan should show USD for Canadian subscriptions only",
+      "spec": "test/regression-prestage/04-canadian-usd.md",
+      "status": "passed",
+      "session": "usd-185358-8242",
+      "screenshots": [
+        {
+          "path": "browser-sessions/usd-185358-8242/screenshots/u3-abdelrhman-plan-overview.png",
+          "caption": "u3-abdelrhman-plan-overview"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "Plan Overview and Change Plan should show USD for Canadian subscriptions only",
+          "status": "passed",
+          "note": "Montreal/Toronto/Vancouver with USD; US without"
+        }
+      ],
+      "startedAt": "2026-10-21T16:06:26.000Z",
+      "endedAt": "2026-10-21T16:07:49.000Z",
+      "durationMs": 83000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:07:49.000Z"
+      }
+    },
+    {
+      "name": "PSM-12097 U4: check that a Canadian shipment total should show USD",
+      "spec": "test/regression-prestage/05-canadian-shipment-recheck.md",
+      "status": "passed",
+      "session": "cashipping-121842-310e",
+      "startedAt": "2026-10-22T09:19:22.000Z",
+      "endedAt": "2026-10-22T09:27:59.000Z",
+      "durationMs": 517000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_12-18-42",
+        "at": "2026-10-22T09:27:59.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/cashipping-121842-310e/screenshots/v3-toronto-carrier-summary-usd.png",
+          "caption": "v3-toronto-carrier-summary-usd"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "PSM-12097 U4: check that a Canadian shipment total should show USD",
+          "status": "passed",
+          "note": "Identity approved in Manager + address added (user-authorised); Toronto item → \"Shipping Cost: $14.14 USD\", charged $14.14 (statement 3187938). US control \"$26.25\" without USD"
+        }
+      ]
+    },
+    {
+      "name": "PSM-12097 U4b: check that the receipt and statement PDF of a Canadian shipment should show USD",
+      "spec": "test/regression-prestage/05-canadian-shipment-recheck.md",
+      "status": "failed",
+      "session": "cashipping-121842-310e",
+      "startedAt": "2026-10-22T09:29:17.000Z",
+      "endedAt": "2026-10-22T09:29:48.000Z",
+      "durationMs": 31000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_12-18-42",
+        "at": "2026-10-22T09:29:48.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/cashipping-121842-310e/screenshots/v4-billing-statements-receipt-pdf-row.png",
+          "caption": "v4-billing-statements-receipt-pdf-row"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "PSM-12097 U4b: check that the receipt and statement PDF of a Canadian shipment should show USD",
+          "status": "failed",
+          "note": "Receipt \"Amount Paid $14.14\", statement \"Total Paid | Card $14.14\" — no USD (D35 still present)"
+        }
+      ]
+    },
+    {
+      "name": "PSM-12097 U5: check that store prices should be unchanged at the API and receipts protected",
+      "spec": "test/regression-prestage/04-canadian-usd.md",
+      "status": "passed",
+      "session": "usd-185358-8242",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "store prices should be unchanged at the API and receipts protected",
+          "status": "passed",
+          "note": "Numeric prices, no currency field; receipt download without token 401"
+        }
+      ],
+      "startedAt": "2026-10-21T15:54:53.000Z",
+      "endedAt": "2026-10-21T16:16:14.000Z",
+      "durationMs": 1281000,
+      "lastRun": {
+        "dir": "execu_2026-10-21_18-53-58",
+        "at": "2026-10-21T16:16:14.000Z"
+      }
+    }
+  ],
+  "defects": [
+    {
+      "id": 34,
+      "severity": "High",
+      "story": "PSM-12088",
+      "jira": "PSM-12504",
+      "status": "Still present (filed on beta)",
+      "title": "Operator remote-login session can add a mailbox through the API (only Managers should)",
+      "steps": [
+        "Open https://operator-prestage.postscanmail.com/ and log in as anaheim-admin@softxpertdev.com",
+        "Click \"Customers\", search tj@softxpertdev.com and press Enter",
+        "Click the Remote Login icon in row 22850 (Thomas Ferguson) — a new tab opens https://app-prestage.postscanmail.com/mail/inbox",
+        "In that tab press F12 → Application → Local Storage → copy \"auth_token\" (JWT \"original_provider\": \"operators\")",
+        "Send POST https://ml-api-prestage.maillabs.com/api/v2/accounts/377/users with \"Authorization: Bearer <token>\" and body {\"first_name\":\"QA\",\"last_name\":\"PSM12088 P7\",\"email\":\"qa.psm12088.p7@softxpertdev.com\",\"timezone_id\":496,\"is_admin\":0,\"user_type_id\":0}"
+      ],
+      "expected": "403 — Operators must not add mailboxes (the Operator remote UI already hides Manage Mailboxes).",
+      "actual": "HTTP 200; mailbox qa.psm12088.p7@softxpertdev.com created (Active = No) in tj@'s account. Same as beta (PSM-12504).",
+      "evidence": [
+        "bugs/screenshots/eligibility-185358-8242-E4-2-opremote-settings-menu.png",
+        "bugs/screenshots/eligibility-185358-8242-E4-2-operator-customers-tj.png",
+        "bugs/screenshots/eligibility-185358-8242-E4-2-opremote-create-user-377.log",
+        "bugs/screenshots/eligibility-185358-8242-E4-2-opremote-me.log"
+      ],
+      "shot": "bugs/screenshots/eligibility-185358-8242-E4-2-opremote-settings-menu.png",
+      "shotCaption": "Operator remote-login session can add a mailbox through the API (only Managers should)",
+      "scenario": "PSM-12088",
+      "decision": "Still present (filed on beta)"
+    },
+    {
+      "id": 35,
+      "severity": "Medium",
+      "story": "PSM-12097",
+      "status": "Still present (not filed)",
+      "title": "Receipt and billing-statement PDFs for a Canadian store show totals without \"USD\"",
+      "steps": [
+        "Open https://app-prestage.postscanmail.com/login and log in as qa.psm12097.pre1@softxpertdev.com (Toronto store — Manager Country = Canada)",
+        "Click SETTINGS → \"Billing & Subscription\" (https://app-prestage.postscanmail.com/settings/billing-statements)",
+        "On the row \"10/21/2026 Monthly Subscription $10.00\" click \"Receipt\" and then \"PDF\"",
+        "Open both PDFs"
+      ],
+      "expected": "Totals read \"$10.00 USD\" (AC: downloaded statements and receipts show the identifier of the associated store).",
+      "actual": "Receipt: \"Amount Paid $10.00\", \"Amount Charged $10.00\"; Invoice # 160248734: \"Total Paid | Card $10.00\" — no USD, though the invoice prints \"Toronto, ON M5H 2L3\". Re-confirmed 2026-10-22 on a Toronto shipment: Forward dialog shows \"Shipping Cost: $14.14 USD\", but Receipt # 160248769 (\"Amount Paid $14.14\", \"Amount Charged $14.14\") and the statement PDF (\"Current Charges $14.14\", \"Total Paid | Card $14.14\") have no USD.",
+      "evidence": [
+        "bugs/screenshots/usd-185358-8242-u2-pre1-billing-statements.png",
+        "bugs/screenshots/usd-185358-8242-u2-pre1-plan-overview.png",
+        "bugs/screenshots/usd-185358-8242-u2-pre1-signup-Receipt.pdf",
+        "bugs/screenshots/usd-185358-8242-u2-pre1-signup-PDF.pdf",
+        "bugs/screenshots/usd-185358-8242-u2-pre1-signup-Receipt.txt",
+        "bugs/screenshots/usd-185358-8242-u2-pre1-signup-PDF.txt",
+        "bugs/screenshots/cashipping-121842-310e-v3-toronto-carrier-summary-usd.png",
+        "bugs/screenshots/cashipping-121842-310e-v4-billing-statements-receipt-pdf-row.png",
+        "bugs/screenshots/cashipping-121842-310e-v4-receipt-160248769.pdf",
+        "bugs/screenshots/cashipping-121842-310e-v4-receipt-160248769.txt",
+        "bugs/screenshots/cashipping-121842-310e-v4-statement-pdf-160248769.pdf",
+        "bugs/screenshots/cashipping-121842-310e-v4-statement-pdf-160248769.txt"
+      ],
+      "shot": "bugs/screenshots/usd-185358-8242-u2-pre1-billing-statements.png",
+      "shotCaption": "Receipt and billing-statement PDFs for a Canadian store show totals without \"USD\"",
+      "scenario": "PSM-12097",
+      "decision": "Still present (not filed)"
+    },
+    {
+      "id": 2,
+      "severity": "Medium",
+      "story": "PSM-12352",
+      "status": "Still present (not filed)",
+      "title": "\"Connect with Zapier\" opens the generic zapier.com home page instead of starting the PostScan Mail connection",
+      "steps": [
+        "Open https://app-prestage.postscanmail.com/login and log in as abdelrhman@softxpertdev.com",
+        "Click SETTINGS → Integrations → \"Zapier\" (https://app-prestage.postscanmail.com/settings/integrations/zapier)",
+        "Click \"Connect with Zapier\""
+      ],
+      "expected": "A new tab opens the PostScan Mail app / invite page on Zapier so the connection can start.",
+      "actual": "The new tab opens https://zapier.com/ (\"Zapier: Automate AI Workflows, Agents, and Apps\").",
+      "evidence": [
+        "bugs/screenshots/zapier-185358-8242-r1-connect-popup-zapier-home.png",
+        "bugs/screenshots/zapier-185358-8242-r1-connect-single-click.log"
+      ],
+      "shot": "bugs/screenshots/zapier-185358-8242-r1-connect-popup-zapier-home.png",
+      "shotCaption": "\"Connect with Zapier\" opens the generic zapier.com home page instead of starting the PostScan Mail connection",
+      "scenario": "PSM-12352",
+      "decision": "Still present (not filed)"
+    },
+    {
+      "id": 27,
+      "severity": "Medium",
+      "story": "PSM-12485",
+      "status": "Still present (accepted on beta, design to confirm)",
+      "title": "Government Mail icon is not the attached government building icon (different drawing)",
+      "steps": [
+        "Open https://app-prestage.postscanmail.com/login and log in as abdelrhman@softxpertdev.com",
+        "Open Inbox and look at the icon of mail 867049 (Government Mail)",
+        "Compare with the icon attached to PSM-12485"
+      ],
+      "expected": "The attached government building icon (thin columns, single rounded base).",
+      "actual": "Live icon: 3 classical columns with capitals and a two-step base (identical files to beta, Mailbox and Operator).",
+      "evidence": [
+        "bugs/screenshots/govmail-185358-8242-g3-ui-check-actual.png",
+        "bugs/screenshots/govmail-185358-8242-g1-inbox-icon-crop.png",
+        "bugs/screenshots/govmail-185358-8242-g3-icon-asset-hashes.log"
+      ],
+      "shot": "bugs/screenshots/govmail-185358-8242-g3-ui-check-actual.png",
+      "shotCaption": "Government Mail icon is not the attached government building icon (different drawing)",
+      "scenario": "PSM-12485",
+      "decision": "Still present (accepted on beta, design to confirm)"
+    },
+    {
+      "id": 3,
+      "severity": "Low",
+      "story": "PSM-12352",
+      "status": "Still present (not filed)",
+      "title": "Double-clicking \"Connect with Zapier\" opens several Zapier tabs",
+      "steps": [
+        "Open https://app-prestage.postscanmail.com/login and log in as abdelrhman@softxpertdev.com",
+        "Click SETTINGS → Integrations → \"Zapier\" (https://app-prestage.postscanmail.com/settings/integrations/zapier)",
+        "Double-click \"Connect with Zapier\""
+      ],
+      "expected": "One tab opens (button debounced/disabled while opening).",
+      "actual": "Two new https://zapier.com/ tabs open.",
+      "evidence": [
+        "bugs/screenshots/zapier-185358-8242-r1-after-double-click.png",
+        "bugs/screenshots/zapier-185358-8242-r1-connect-double-click.log"
+      ],
+      "shot": "bugs/screenshots/zapier-185358-8242-r1-after-double-click.png",
+      "shotCaption": "Double-clicking \"Connect with Zapier\" opens several Zapier tabs",
+      "scenario": "PSM-12352",
+      "decision": "Still present (not filed)"
+    },
+    {
+      "id": 6,
+      "severity": "Low",
+      "story": "PSM-12352",
+      "status": "Still present (not filed)",
+      "title": "Zapier tab is opened without noopener (window.opener exposed to zapier.com)",
+      "steps": [
+        "Open https://app-prestage.postscanmail.com/login and log in as abdelrhman@softxpertdev.com",
+        "Click SETTINGS → Integrations → \"Zapier\" (https://app-prestage.postscanmail.com/settings/integrations/zapier)",
+        "Click \"Connect with Zapier\"",
+        "In the new tab open DevTools (F12) → Console and type window.opener"
+      ],
+      "expected": "window.opener is null (opened with noopener/noreferrer).",
+      "actual": "window.opener is present (button uses JS window.open without noopener).",
+      "evidence": [
+        "bugs/screenshots/zapier-185358-8242-r1-connect-popup-zapier-home.png",
+        "bugs/screenshots/zapier-185358-8242-r1-connect-single-click.log"
+      ],
+      "shot": "bugs/screenshots/zapier-185358-8242-r1-connect-popup-zapier-home.png",
+      "shotCaption": "Zapier tab is opened without noopener (window.opener exposed to zapier.com)",
+      "scenario": "PSM-12352",
+      "decision": "Still present (not filed)"
+    },
+    {
+      "id": 12,
+      "severity": "Low",
+      "story": "PSM-12352",
+      "status": "Still present (not filed)",
+      "title": "Integrations menu shows \"Developer API\", which the Figma design does not include",
+      "steps": [
+        "Open https://app-prestage.postscanmail.com/login and log in as abdelrhman@softxpertdev.com",
+        "Click SETTINGS and scroll the left menu to \"Integrations\""
+      ],
+      "expected": "Integrations contains Zapier only (Figma).",
+      "actual": "Integrations shows \"Developer API\" and \"Zapier\" (also in Manager and Operator remote sessions).",
+      "evidence": [
+        "bugs/screenshots/zapier-185358-8242-r1-settings-integrations-menu.png",
+        "bugs/screenshots/zapier-185358-8242-r3-operator-remote-settings-menu.png"
+      ],
+      "shot": "bugs/screenshots/zapier-185358-8242-r1-settings-integrations-menu.png",
+      "shotCaption": "Integrations menu shows \"Developer API\", which the Figma design does not include",
+      "scenario": "PSM-12352",
+      "decision": "Still present (not filed)"
+    },
+    {
+      "id": 37,
+      "severity": "Low",
+      "story": "PSM-12088",
+      "status": "New on prestage (not filed)",
+      "title": "Disabled \"Add Mailbox\" button has aria-hidden=\"true\", hiding it and the not-eligible message from screen readers",
+      "steps": [
+        "Open https://app-prestage.postscanmail.com/login and log in as abdelrhman@softxpertdev.com",
+        "Click SETTINGS → Account Settings → \"Manage Mailboxes\" (https://app-prestage.postscanmail.com/settings/manage-mailboxes)",
+        "Inspect the \"Add Mailbox\" button (F12 → Elements)"
+      ],
+      "expected": "A disabled button that assistive technology still exposes, with the not-eligible reason available.",
+      "actual": "<button class=\"… disabledButton\" disabled aria-hidden=\"true\"> — removed from the accessibility tree; screen-reader users never hear \"Sorry, the account is not eligible to add a new mailbox at this time.\"",
+      "evidence": [
+        "bugs/screenshots/eligibility-185358-8242-E1-notelig-add-mailbox-hover-tooltip.png",
+        "bugs/screenshots/eligibility-185358-8242-E1-notelig-add-mailbox-dom.log"
+      ],
+      "shot": "bugs/screenshots/eligibility-185358-8242-E1-notelig-add-mailbox-hover-tooltip.png",
+      "shotCaption": "Disabled \"Add Mailbox\" button has aria-hidden=\"true\", hiding it and the not-eligible message from screen readers",
+      "scenario": "PSM-12088",
+      "decision": "New on prestage (not filed)"
+    },
+    {
+      "id": 30,
+      "severity": "Low",
+      "story": "PSM-12485",
+      "status": "Still present (accepted on beta, not filed)",
+      "title": "\"Government Mail\" is cut to \"Government …\" in the Operator Quality Control list at 1024 px, with no tooltip",
+      "steps": [
+        "Open https://operator-prestage.postscanmail.com/ and log in as anaheim-admin@softxpertdev.com",
+        "Resize the browser window to 1024 × 768",
+        "Click \"Quality Control\" in the left menu (/mail/quality-control)",
+        "Look at the Item Type column for Mail ID 867049"
+      ],
+      "expected": "\"Government Mail\" is shown in full, or the full text appears on hover.",
+      "actual": "\"Government …\" (text needs 106 px, column 99 px, ellipsis, no tooltip). \"Service of Process\" is cut to \"Service of Pr…\" too. Full label at 1440.",
+      "evidence": [],
+      "shotCaption": "\"Government Mail\" is cut to \"Government …\" in the Operator Quality Control list at 1024 px, with no tooltip",
+      "scenario": "PSM-12485",
+      "decision": "Still present (accepted on beta, not filed)"
+    },
+    {
+      "id": 8,
+      "severity": "Low",
+      "story": "PSM-12352",
+      "status": "Still present (not filed)",
+      "title": "Console error \"WebSocket is already in CLOSING or CLOSED state\" after logging out and in again",
+      "steps": [
+        "Open https://app-prestage.postscanmail.com/login and log in as abdelrhman@softxpertdev.com, then log out",
+        "In the same tab log in as tj@softxpertdev.com",
+        "Click SETTINGS → Integrations → \"Zapier\" and open DevTools (F12) → Console"
+      ],
+      "expected": "No console errors beyond the known store logo/favicon 404s.",
+      "actual": "[ERROR] WebSocket is already in CLOSING or CLOSED state. (672.ea7d918c0ddcb99f.js). Not seen on fresh logins.",
+      "evidence": [],
+      "shotCaption": "Console error \"WebSocket is already in CLOSING or CLOSED state\" after logging out and in again",
+      "scenario": "PSM-12352",
+      "decision": "Still present (not filed)"
+    }
+  ]
+}

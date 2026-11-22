@@ -1,0 +1,8 @@
+10. [GET] https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792420196736 => [404] 
+11. [GET] https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1792420196737 => [404] 
+111. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho => [404] 
+112. [POST] https://play.google.com/log?hasfast=true&authuser=0&format=json
+118. [POST] https://ml-api-beta.maillabs.com/api/broadcasting/auth => [200] 
+168. [GET] https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792420218077 => [404] 
+169. [GET] https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1792420218078 => [404] 
+212. [POST] https://ml-api-beta.maillabs.com/api/broadcasting/auth => [200] 

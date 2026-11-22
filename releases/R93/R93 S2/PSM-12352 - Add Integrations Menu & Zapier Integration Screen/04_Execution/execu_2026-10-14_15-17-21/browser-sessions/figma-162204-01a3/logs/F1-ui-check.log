@@ -1,0 +1,10 @@
+SOURCE figma file=u3jJviqKhCntT2uNoNXRJg node=9034:112265
+GET https://api.figma.com/v1/files/u3jJviqKhCntT2uNoNXRJg/nodes?ids=9034%3A112265
+HTTP_STATUS:200
+node: 9034:112265 "Zapier" FRAME 1440x744
+GET https://api.figma.com/v1/images/u3jJviqKhCntT2uNoNXRJg?ids=9034%3A112265&format=png&scale=2
+HTTP_STATUS:200
+render URL received (short-lived) — downloading immediately
+DOWNLOAD HTTP_STATUS:200
+saved: executions/execu_2026-10-14_16-22-04/browser-sessions/figma-162204-01a3/screenshots/F1-ui-check-baseline.png (294784 bytes, render 2880x1488)
+cached baseline -> test\.ui-baselines\u3jJviqKhCntT2uNoNXRJg-9034-112265-s2.png

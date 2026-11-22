@@ -1,0 +1,23 @@
+GET https://ml-api-stage.maillabs.com/api/v2/items/actions/barcode?barcode=867241
+
+HTTP_STATUS:403
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-encoding: gzip
+content-type: application/json
+date: Sun, 25 Oct 2026 11:35:41 GMT
+etag: W/"1868b68e43d0f3d43915fcd4d73c4302"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 249
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"353839c0-d068-11f1-b802-275788595e9f"}]}

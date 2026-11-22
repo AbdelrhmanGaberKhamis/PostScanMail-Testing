@@ -1,0 +1,23 @@
+GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?page=1&filter_full_name_or_mailbox_number=33885
+
+HTTP_STATUS:403
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-encoding: gzip
+content-type: application/json
+date: Thu, 12 Nov 2026 17:53:11 GMT
+etag: W/"d7460246ba73f94f3044f9698fa206ab"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 248
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"ed323ec0-dec1-11f1-9136-9f14ff9e27f4"}]}

@@ -1,0 +1,12 @@
+### Result
+"=== logs/request/api url~zapier\n=== logs/request url~zapier\n=== logs/request/api url~automation\n2026-10-14 04:16:50 PM | api/v2/webhooks/automation | 43.66\n2026-10-14 04:16:29 PM | api/v2/webhooks/automation | 44.98\n2026-10-14 04:09:54 PM | api/v2/webhooks/automation | 50.103\n2026-10-14 03:59:13 PM | api/v2/webhooks/automation | 52.753\n2026-10-14 03:58:22 PM | api/v2/webhooks/automation | 44.064\n2026-10-14 03:58:09 PM | api/v2/webhooks/automation | 39.523\n2026-10-14 03:55:29 PM | api/v2/webhooks/automation | 44.795\n2026-10-14 03:55:05 PM | api/v2/webhooks/automation | 46.249\n2026-10-14 03:52:34 PM | api/v2/webhooks/automation | 40.48\n2026-10-14 03:52:25 PM | api/v2/webhooks/automation | 46.543\n2026-10-14 03:51:42 PM | api/v2/webhooks/automation | 48.548\n2026-10-14 03:50:29 PM | api/v2/webhooks/automation | 57.288\n2026-10-14 03:49:48 PM | api/v2/webhooks/automation | 99.568\n2026-10-14 03:49:40 PM | api/v2/webhooks/automation | 155.319\n2026-10-14 03:49:35 PM | api/v2/webhooks/automation | 96.328\n2026-10-14 03:49:31 PM | api/v2/webhooks/automation | 245.529\n2026-10-14 03:48:48 PM | api/v2/webhooks/automation | 85.051\n2026-10-14 03:48:10 PM | api/v2/webhooks/automation | 92.063\n2026-10-14 03:48:04 PM | api/v2/webhooks/automation | 88.031\n2026-10-14 03:47:55 PM | api/v2/webhooks/automation | 86.79\n=== logs/request url~automation"
+### Ran Playwright code
+```js
+await (async (page) => { const out=[]; for (const q of ['zapier','automation']){ for (const u of ['logs/request/api','logs/request']){ let url='https://ml-api-beta.maillabs.com/developer-dashboard/'+u+'?from_date=2026-10-14T15:40&to_date=2026-10-14T16:40&url='+q; let g=0; out.push('=== '+u+' url~'+q); while(url && g<10){ g++; await page.goto(url); const x=await page.evaluate(()=>({rows:[...document.querySelectorAll('table tbody tr')].filter(tr=>tr.children.length>2).map(tr=>[...tr.children].map(td=>td.innerText.trim().replace(/\s+/g,' ').slice(0,200)).join(' | ')), links:[...document.querySelectorAll('table tbody tr a')].map(a=>a.href).slice(0,40), next:(document.querySelector('.pagination a[rel=next]')||{}).href||null})); out.push(...x.rows); url=x.next; } } } return out.join('\n'); })(page);
+```
+### Page
+- Page URL: https://ml-api-beta.maillabs.com/developer-dashboard/logs/request?from_date=2026-10-14T15:40&to_date=2026-10-14T16:40&url=automation
+- Page Title: Request Logs
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T16-34-56-090Z.log#L87-L91

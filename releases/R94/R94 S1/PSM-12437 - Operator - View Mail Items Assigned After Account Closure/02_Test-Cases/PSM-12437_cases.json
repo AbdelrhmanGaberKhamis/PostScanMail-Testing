@@ -1,0 +1,2834 @@
+[
+  {
+    "id": "TC-01",
+    "covers": [
+      "AC-01",
+      "AC-G08"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that operator should see a \"New Items After Closing\" column in Reports → Closed Accounts",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Check the grid header",
+        "data": "N/A",
+        "expected": "A column header with the exact text \"New Items After Closing\" is displayed"
+      },
+      {
+        "action": "Check the first page of rows",
+        "data": "N/A",
+        "expected": "Every row shows a whole number (0 or more) in the \"New Items After Closing\" column; no row is empty, \"null\" or \"undefined\""
+      }
+    ],
+    "key": "PSM-T38204"
+  },
+  {
+    "id": "TC-02",
+    "covers": [
+      "AC-01",
+      "AC-14"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that operator should see \"New Items After Closing\" right after \"Total mail items\" and before the Discard button",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Read the grid header from left to right",
+        "data": "N/A",
+        "expected": "Order: checkbox, Mailbox, Area ID, Customer, Business Name, Closing Date, Total mail items, New Items After Closing, then the per-row Discard button column"
+      },
+      {
+        "action": "Check one row",
+        "data": "N/A",
+        "expected": "The new count sits between the Total mail items value and the blue Discard button of the same row"
+      }
+    ],
+    "key": "PSM-T38205"
+  },
+  {
+    "id": "TC-03",
+    "covers": [
+      "AC-03",
+      "AC-G08"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that operator should still see the \"Total mail items\" header unchanged",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Check the Total mail items header",
+        "data": "N/A",
+        "expected": "The header text is exactly \"Total mail items\" (not renamed to \"Mail Items\") and is still sortable"
+      },
+      {
+        "action": "Check that the two counts are separate columns",
+        "data": "N/A",
+        "expected": "\"Total mail items\" and \"New Items After Closing\" are two different columns with their own values per row"
+      }
+    ],
+    "key": "PSM-T38206"
+  },
+  {
+    "id": "TC-04",
+    "covers": [
+      "AC-06",
+      "AC-G08"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that operator should see a 0 count in grey and not as a link",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 161149, mailbox 22446 \"Mina Kim\", closed 2024-07-30 05:30:17, Total 1 / New 0.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 22446",
+        "expected": "Only the row of mailbox 22446 \"Mina Kim\" is displayed with New Items After Closing = 0"
+      },
+      {
+        "action": "Check the style of the 0 value",
+        "data": "N/A",
+        "expected": "The 0 is shown in grey (as in Figma 1965-1010), not blue, and is not underlined"
+      },
+      {
+        "action": "Hover over and click the 0 value",
+        "data": "N/A",
+        "expected": "The cursor does not change to a pointer and nothing opens; the page stays the same"
+      }
+    ],
+    "key": "PSM-T38207"
+  },
+  {
+    "id": "TC-05",
+    "covers": [
+      "AC-02"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that operator should see each row's count aligned under the new header",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11.",
+    "priority": "Low",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Check the column alignment on the first page",
+        "data": "N/A",
+        "expected": "Every count is aligned under the \"New Items After Closing\" header in the same row as its account"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "The row of mailbox 20666 \"Samir Chehade\" shows Total mail items 16 and New Items After Closing 11 in their own columns"
+      }
+    ],
+    "key": "PSM-T38208"
+  },
+  {
+    "id": "TC-06",
+    "covers": [
+      "REQ-03"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that the \"New Items After Closing\" header should not wrap and 3-digit counts should fit",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 25894, mailbox 31013 \"Aldrin Clement\", closed 2024-08-10 05:30:26, Total 186 / New 0 (Total has 3 digits).",
+    "priority": "Low",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "UI, Boundary",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Check the header at 1440 px browser width",
+        "data": "viewport: 1440 x 900",
+        "expected": "\"New Items After Closing\" is shown on one line, not cut off and not overlapping the Total mail items header"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 31013",
+        "expected": "The row of mailbox 31013 shows Total mail items 186 in full (3 digits) without wrapping or overlapping the next column"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header twice and check the sort icon",
+        "data": "N/A",
+        "expected": "The sort icon fits next to the header text without wrapping the header"
+      }
+    ],
+    "key": "PSM-T38209"
+  },
+  {
+    "id": "TC-07",
+    "covers": [
+      "AC-08",
+      "AC-G06"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that operator should see the sort indicator on the new header when it is sorted",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header",
+        "data": "N/A",
+        "expected": "The header shows the same sort arrow style as the other sortable columns (ascending on the first click, as on every column); the Closing Date arrow disappears"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header again",
+        "data": "N/A",
+        "expected": "The arrow flips to descending"
+      },
+      {
+        "action": "Click the \"Closing Date\" header",
+        "data": "N/A",
+        "expected": "The arrow moves to Closing Date; \"New Items After Closing\" no longer shows an arrow"
+      }
+    ],
+    "key": "PSM-T38210"
+  },
+  {
+    "id": "TC-08",
+    "covers": [
+      "AC-02",
+      "AC-G02",
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should show the number of items assigned after the account closed date",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11. 5 of its 16 items were assigned before the closed date.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "The row of mailbox 20666 \"Samir Chehade\" is displayed with Closing Date 2024-06-18 08:30:23"
+      },
+      {
+        "action": "Read the New Items After Closing value",
+        "data": "N/A",
+        "expected": "New Items After Closing = 11, the number of items assigned after 2024-06-18 08:30:23 that were not discarded"
+      },
+      {
+        "action": "Click the mailbox number 20666 and open the customer's mail list (or Mail → Search by mailbox 20666)",
+        "data": "N/A",
+        "expected": "The mail list shows the same 11 items with an assigned date after 2024-06-18 08:30:23"
+      }
+    ],
+    "key": "PSM-T38211"
+  },
+  {
+    "id": "TC-09",
+    "covers": [
+      "AC-03"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should show New Items After Closing separately from Total mail items",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "The row of mailbox 20666 is displayed"
+      },
+      {
+        "action": "Compare the two counts",
+        "data": "N/A",
+        "expected": "Total mail items = 16 and New Items After Closing = 11 are two different values in two columns; the new count does not replace the total"
+      }
+    ],
+    "key": "PSM-T38212"
+  },
+  {
+    "id": "TC-10",
+    "covers": [
+      "AC-04",
+      "AC-G04"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that Total mail items should equal items before closing plus items assigned after closing",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11; account 3915, mailbox 29590 \"`Nicola Tewhare\", closed 2016-12-27 23:15:37, Total 2 / New 2.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "Mailbox 20666 shows Total mail items 16 and New Items After Closing 11"
+      },
+      {
+        "action": "Calculate the items from before closing",
+        "data": "Total 16 − New 11",
+        "expected": "5 items are from before closing; Total mail items (16) = 5 before + 11 after"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 29590",
+        "expected": "Mailbox 29590 shows Total mail items 2 and New Items After Closing 2 (all items arrived after closing), so New ≤ Total"
+      }
+    ],
+    "key": "PSM-T38213"
+  },
+  {
+    "id": "TC-11",
+    "covers": [
+      "AC-05",
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the count should go up by 1 after an item is assigned to the closed account and the page is refreshed",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). At least 1 pending item exists in Assign Mail → Pending. Counts as read on 2026-11-05 — re-read them before execution: account 3915, mailbox 29590 \"`Nicola Tewhare\", closed 2016-12-27 23:15:37, Total 2 / New 2.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 29590",
+        "expected": "Mailbox 29590 shows Total mail items = T and New Items After Closing = N (note both; 2026-11-05: T = 2, N = 2)"
+      },
+      {
+        "action": "Click \"Mail\" in the top menu, then \"Assign Mail\" in the left menu",
+        "data": "N/A",
+        "expected": "Assign Mail (/mail/assign-mail) opens on the Pending tab with the pending item cards"
+      },
+      {
+        "action": "Click the first pending item card to open the assign popup",
+        "data": "N/A",
+        "expected": "The item popup opens with the envelope image and the \"Mailbox or Recipient Name\" field"
+      },
+      {
+        "action": "Search the Closed account in the \"Mailbox or Recipient Name\" field, select it and click Assign",
+        "data": "search: 29590",
+        "expected": "The recipient shows the red \"Closed\" label; the assignment succeeds with the existing success message and the item leaves the Pending list"
+      },
+      {
+        "action": "Open Reports → Closed Accounts again and refresh the page (F5)",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The report reloads"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 29590",
+        "expected": "Mailbox 29590 shows Total mail items = T + 1 and New Items After Closing = N + 1"
+      }
+    ],
+    "key": "PSM-T38214"
+  },
+  {
+    "id": "TC-12",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the count should update after leaving the report and returning to it",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). At least 1 pending item exists. Counts as read on 2026-11-05 — re-read them before execution: account 3915, mailbox 29590 \"`Nicola Tewhare\", closed 2016-12-27 23:15:37, Total 2 / New 2.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 29590",
+        "expected": "Note New Items After Closing = N for mailbox 29590"
+      },
+      {
+        "action": "Click \"Mail\" in the top menu, then \"Assign Mail\" in the left menu",
+        "data": "N/A",
+        "expected": "Assign Mail (/mail/assign-mail) opens on the Pending tab with the pending item cards"
+      },
+      {
+        "action": "Click the first pending item card to open the assign popup",
+        "data": "N/A",
+        "expected": "The item popup opens with the envelope image and the \"Mailbox or Recipient Name\" field"
+      },
+      {
+        "action": "Search the Closed account in the \"Mailbox or Recipient Name\" field, select it and click Assign",
+        "data": "search: 29590",
+        "expected": "The recipient shows the red \"Closed\" label; the assignment succeeds with the existing success message and the item leaves the Pending list"
+      },
+      {
+        "action": "Without refreshing the browser, click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "N/A",
+        "expected": "The report opens again through in-app navigation"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 29590",
+        "expected": "New Items After Closing = N + 1 without a manual page refresh"
+      }
+    ],
+    "key": "PSM-T38215"
+  },
+  {
+    "id": "TC-13",
+    "covers": [
+      "AC-06"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should show 0 for a closed account with no items assigned after closing",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 161149, mailbox 22446 \"Mina Kim\", closed 2024-07-30 05:30:17, Total 1 / New 0.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 22446",
+        "expected": "The row of mailbox 22446 \"Mina Kim\" is displayed"
+      },
+      {
+        "action": "Read both counts",
+        "data": "N/A",
+        "expected": "Total mail items = 1 and New Items After Closing = 0 (displayed as \"0\", not blank)"
+      }
+    ],
+    "key": "PSM-T38216"
+  },
+  {
+    "id": "TC-14",
+    "covers": [
+      "AC-02",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should not count items assigned before the account closed date (boundary)",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11. The 5 items assigned before 2024-06-18 08:30:23 must not be counted.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Boundary",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "Mailbox 20666 shows Closing Date 2024-06-18 08:30:23, Total 16, New 11"
+      },
+      {
+        "action": "Open Mail → Search, search mailbox 20666 and sort the items by assigned date",
+        "data": "search: 20666",
+        "expected": "The item list shows each item's assigned date"
+      },
+      {
+        "action": "Count the items assigned on or before 2024-06-18 08:30:23",
+        "data": "N/A",
+        "expected": "Exactly 5 items are on or before the closed date; none of them is included in the New count"
+      },
+      {
+        "action": "Count the items assigned after 2024-06-18 08:30:23",
+        "data": "N/A",
+        "expected": "Exactly 11 items, equal to New Items After Closing"
+      }
+    ],
+    "key": "PSM-T38217"
+  },
+  {
+    "id": "TC-15",
+    "covers": [
+      "AC-07",
+      "AC-G01",
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should discard all remaining items of a row and both counts should become 0",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Prepared data: account 25894, mailbox 31013 \"Aldrin Clement\", closed 2024-08-10 05:30:26, Total 186 / New 0; first assign 1 pending item to mailbox 31013 so New = 1 (Total 187). Destructive: recycles the account's items.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 31013",
+        "expected": "Mailbox 31013 shows Total mail items 187 and New Items After Closing 1"
+      },
+      {
+        "action": "Click the blue \"Discard\" button of the row",
+        "data": "N/A",
+        "expected": "The \"Discard Account Mail Items\" confirmation dialog opens and states the action cannot be undone; it mentions the items assigned after closing"
+      },
+      {
+        "action": "Click the confirm button in the dialog",
+        "data": "N/A",
+        "expected": "The success message \"Items related to account are Discarded Successfully\" is displayed"
+      },
+      {
+        "action": "Refresh the page and search the mailbox again",
+        "data": "search: 31013",
+        "expected": "The row shows Total mail items = 0 and New Items After Closing = 0, or the account is no longer listed because it has no items left"
+      }
+    ],
+    "key": "PSM-T38218"
+  },
+  {
+    "id": "TC-16",
+    "covers": [
+      "AC-15"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that cancelling the Discard confirmation should leave both counts unchanged",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "Mailbox 20666 shows Total 16 and New 11"
+      },
+      {
+        "action": "Click the row's \"Discard\" button",
+        "data": "N/A",
+        "expected": "The \"Discard Account Mail Items\" confirmation dialog opens"
+      },
+      {
+        "action": "Click Cancel (or close the dialog with X)",
+        "data": "N/A",
+        "expected": "The dialog closes and no success message is shown"
+      },
+      {
+        "action": "Refresh the page and search the mailbox again",
+        "data": "search: 20666",
+        "expected": "Total mail items is still 16 and New Items After Closing is still 11; no Discard request was created"
+      }
+    ],
+    "key": "PSM-T38219"
+  },
+  {
+    "id": "TC-17",
+    "covers": [
+      "AC-15",
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that Discard Selected for 2 accounts should set both rows' counts to 0",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Prepared data: account 85834, mailbox 21615 \"Sandra Gault\", closed 2024-08-10 05:30:40, Total 13 / New 0; account 543527, mailbox 21759 \"Christopher Tadros\", closed 2026-04-21 04:01:09, Total 1 / New 0; assign 1 pending item to each mailbox first (New = 1 each). Destructive.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 21615",
+        "expected": "Mailbox 21615 shows New Items After Closing = 1; tick its checkbox → the button shows \"Discard Selected (1)\""
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 21759",
+        "expected": "Mailbox 21759 shows New Items After Closing = 1; tick its checkbox → the button shows \"Discard Selected (2)\""
+      },
+      {
+        "action": "Click \"Discard Selected (2)\"",
+        "data": "N/A",
+        "expected": "The \"Discard Accounts Mail Items\" confirmation dialog opens for 2 accounts"
+      },
+      {
+        "action": "Confirm the dialog",
+        "data": "N/A",
+        "expected": "The success message \"Items related to account are Discarded Successfully\" is displayed and the selection resets to \"Discard Selected (0)\""
+      },
+      {
+        "action": "Refresh and search each mailbox",
+        "data": "search: 21615, then 21759",
+        "expected": "Both rows show Total mail items = 0 and New Items After Closing = 0, or are no longer listed"
+      }
+    ],
+    "key": "PSM-T38220"
+  },
+  {
+    "id": "TC-18",
+    "covers": [
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that discarded items should no longer be counted in New Items After Closing",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Run after TC-15 (mailbox 31013 was discarded). At least 1 pending item exists.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 31013",
+        "expected": "Mailbox 31013 shows New Items After Closing = 0 (or is not listed) after the discard in TC-15"
+      },
+      {
+        "action": "Click \"Mail\" in the top menu, then \"Assign Mail\" in the left menu",
+        "data": "N/A",
+        "expected": "Assign Mail (/mail/assign-mail) opens on the Pending tab with the pending item cards"
+      },
+      {
+        "action": "Click the first pending item card to open the assign popup",
+        "data": "N/A",
+        "expected": "The item popup opens with the envelope image and the \"Mailbox or Recipient Name\" field"
+      },
+      {
+        "action": "Search the Closed account in the \"Mailbox or Recipient Name\" field, select it and click Assign",
+        "data": "search: 31013",
+        "expected": "The recipient shows the red \"Closed\" label; the assignment succeeds with the existing success message and the item leaves the Pending list"
+      },
+      {
+        "action": "Open Reports → Closed Accounts again and search the mailbox",
+        "data": "search: 31013",
+        "expected": "New Items After Closing = 1 and Total mail items = 1: only the newly assigned item is counted, the discarded ones are not"
+      }
+    ],
+    "key": "PSM-T38221"
+  },
+  {
+    "id": "TC-19",
+    "covers": [
+      "AC-G01",
+      "AC-16"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that Discard should create Recycle requests only for the logged-in store",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Run right after TC-17 (mailboxes 21615 and 21759 discarded).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Open Mail → Requests and select the Discard request type",
+        "data": "N/A",
+        "expected": "The Discard (Recycle) requests list of store 101 is displayed"
+      },
+      {
+        "action": "Search the requests for the discarded mailboxes",
+        "data": "search: 21615, then 21759",
+        "expected": "Each mailbox has one Discard request per item that was in the report (21615: 14 items, 21759: 2 items), status \"Discard - Pending\" or completed"
+      },
+      {
+        "action": "Check the store of every request",
+        "data": "N/A",
+        "expected": "All requests belong to store service site 101 (the logged-in store); no request is created for another store"
+      }
+    ],
+    "key": "PSM-T38222"
+  },
+  {
+    "id": "TC-20",
+    "covers": [
+      "AC-08",
+      "AC-09"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that ascending sort should list accounts from the lowest to the highest new-items count",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header once (the first click on a column sorts ascending, as on every column)",
+        "data": "N/A",
+        "expected": "The grid reloads on page 1 sorted ascending (sort_by=183, sort_order=asc); the header shows the ascending arrow"
+      },
+      {
+        "action": "Read the New Items After Closing values from top to bottom on page 1",
+        "data": "N/A",
+        "expected": "Values never decrease from one row to the next (e.g. 0, 0, 0 … then 1, 2 …); the first rows show 0"
+      }
+    ],
+    "key": "PSM-T38223"
+  },
+  {
+    "id": "TC-21",
+    "covers": [
+      "AC-08",
+      "AC-10"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that descending sort should list accounts from the highest to the lowest new-items count",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: the highest count on 2026-11-05 is 11 (mailboxes 16436 and 20666).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header twice (first click = ascending, second = descending)",
+        "data": "N/A",
+        "expected": "The grid reloads on page 1 sorted descending (sort_by=183, sort_order=desc); the header shows the descending arrow"
+      },
+      {
+        "action": "Read the values from top to bottom on page 1",
+        "data": "N/A",
+        "expected": "Values never increase from one row to the next; the first row has the highest count in the report (11 on 2026-11-05)"
+      }
+    ],
+    "key": "PSM-T38224"
+  },
+  {
+    "id": "TC-22",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the sort should apply across all pages (page 2 continues the order)",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). The report has more than 20 rows (79 on 2026-11-05, 4 pages).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Edge",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header twice (descending) and note the last value on page 1",
+        "data": "N/A",
+        "expected": "Page 1 is sorted descending; note the last value V"
+      },
+      {
+        "action": "Click page 2 in the pagination",
+        "data": "N/A",
+        "expected": "Page 2 loads"
+      },
+      {
+        "action": "Read the first value on page 2",
+        "data": "N/A",
+        "expected": "The first value on page 2 is ≤ V and page 2 is also descending: the sort is applied to the whole result, not per page"
+      }
+    ],
+    "key": "PSM-T38225"
+  },
+  {
+    "id": "TC-23",
+    "covers": [
+      "AC-G06",
+      "AC-15"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that sorting by the new column should work together with a search",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type a common name part in the \"Mailbox or Name\" search field",
+        "data": "search: mona",
+        "expected": "Only accounts whose name or mailbox matches \"mona\" are listed"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header once",
+        "data": "N/A",
+        "expected": "The filtered result is sorted ascending by the count and the search text \"mona\" is still in the field"
+      },
+      {
+        "action": "Click the header again",
+        "data": "N/A",
+        "expected": "The same filtered result is sorted descending; no account outside the search appears"
+      }
+    ],
+    "key": "PSM-T38226"
+  },
+  {
+    "id": "TC-24",
+    "covers": [
+      "AC-11"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the report should open sorted by Closing Date by default",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Check the sort indicator and the Closing Date values on page 1",
+        "data": "N/A",
+        "expected": "The Closing Date header shows the sort arrow and the dates go from the oldest to the newest, as before this story; \"New Items After Closing\" has no arrow"
+      }
+    ],
+    "key": "PSM-T38227"
+  },
+  {
+    "id": "TC-25",
+    "covers": [
+      "AC-12"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the sort should reset to the default after leaving and returning to the report",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header once",
+        "data": "N/A",
+        "expected": "The grid is sorted by the new column (ascending on the first click)"
+      },
+      {
+        "action": "Click \"Mail\" in the top menu, then go back to Reports → Closed Accounts",
+        "data": "N/A",
+        "expected": "The report opens again"
+      },
+      {
+        "action": "Check the sort",
+        "data": "N/A",
+        "expected": "The report is sorted by Closing Date (oldest first) again, the same as the other columns behave; the new column has no arrow"
+      }
+    ],
+    "key": "PSM-T38228"
+  },
+  {
+    "id": "TC-26",
+    "covers": [
+      "AC-13"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that sorting other columns should still work after sorting the new column",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header",
+        "data": "N/A",
+        "expected": "The grid is sorted by the new column"
+      },
+      {
+        "action": "Click the \"Total mail items\" header",
+        "data": "N/A",
+        "expected": "The grid is sorted by Total mail items ascending (lowest first) on the first click, as on every column; the arrow moves to Total mail items"
+      },
+      {
+        "action": "Click the \"Business Name\" header, then the \"Closing Date\" header",
+        "data": "N/A",
+        "expected": "Each click sorts by that column as before this story; the arrow follows the clicked column"
+      }
+    ],
+    "key": "PSM-T38229"
+  },
+  {
+    "id": "TC-27",
+    "covers": [
+      "AC-15"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that searching by mailbox number should show the correct counts",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "Exactly one row is shown: mailbox 20666 \"Samir Chehade\", Total mail items 16, New Items After Closing 11"
+      },
+      {
+        "action": "Clear the search field",
+        "data": "N/A",
+        "expected": "All closed accounts are listed again with page 1 and the default sort"
+      }
+    ],
+    "key": "PSM-T38230"
+  },
+  {
+    "id": "TC-28",
+    "covers": [
+      "AC-15"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that searching by customer name should show the correct counts",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 161149, mailbox 22446 \"Mina Kim\", closed 2024-07-30 05:30:17, Total 1 / New 0.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the customer name in the \"Mailbox or Name\" search field",
+        "data": "search: Mina Kim",
+        "expected": "The row of mailbox 22446 \"Mina Kim\" is listed with Total mail items 1 and New Items After Closing 0"
+      },
+      {
+        "action": "Search a name that does not exist",
+        "data": "search: zzqa-no-such-name",
+        "expected": "No rows are shown and the existing empty-state message is displayed"
+      }
+    ],
+    "key": "PSM-T38231"
+  },
+  {
+    "id": "TC-29",
+    "covers": [
+      "AC-15"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that pagination should work unchanged with the new column",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). The report has more than 20 rows.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Check the pagination below the grid",
+        "data": "N/A",
+        "expected": "The pagination shows the pages (4 on 2026-11-05) with 20 rows per page"
+      },
+      {
+        "action": "Click page 2, then the last page",
+        "data": "N/A",
+        "expected": "Each page loads with its rows; every row shows Total mail items and New Items After Closing values"
+      },
+      {
+        "action": "Click page 1",
+        "data": "N/A",
+        "expected": "The first page is shown again with the same rows as before"
+      }
+    ],
+    "key": "PSM-T38232"
+  },
+  {
+    "id": "TC-30",
+    "covers": [
+      "AC-15"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that row selection, select all and the \"Discard Selected (n)\" counter should work unchanged",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Tick the checkbox of the first two rows",
+        "data": "N/A",
+        "expected": "The button changes to \"Discard Selected (2)\" and becomes enabled"
+      },
+      {
+        "action": "Untick one of them",
+        "data": "N/A",
+        "expected": "The button shows \"Discard Selected (1)\""
+      },
+      {
+        "action": "Tick the header (select all) checkbox",
+        "data": "N/A",
+        "expected": "All rows on the page are ticked and the counter equals the number of rows on the page"
+      },
+      {
+        "action": "Untick the header checkbox",
+        "data": "N/A",
+        "expected": "All rows are unticked and the button shows \"Discard Selected (0)\" (disabled); nothing is discarded"
+      }
+    ],
+    "key": "PSM-T38233"
+  },
+  {
+    "id": "TC-31",
+    "covers": [
+      "AC-14"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the report layout should be unchanged apart from the new column",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Check the page elements",
+        "data": "N/A",
+        "expected": "Title \"Closed Accounts\" with the \"?\" help icon, the \"Mailbox or Name\" search, \"Discard Selected (0)\", the grid and the pagination are all present as before"
+      },
+      {
+        "action": "Hover over the \"?\" help icon",
+        "data": "N/A",
+        "expected": "The existing tooltip text is shown (\"The following customers have been automatically closed due to non-payment, you will need to manually recycle their mail items.\")"
+      },
+      {
+        "action": "Check the existing columns",
+        "data": "N/A",
+        "expected": "Mailbox, Area ID, Customer, Business Name, Closing Date and Total mail items keep their values and links; the only new element is \"New Items After Closing\""
+      }
+    ],
+    "key": "PSM-T38234"
+  },
+  {
+    "id": "TC-32",
+    "covers": [
+      "AC-16",
+      "AC-G07"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that for a multi-store account the count should include only the logged-in store's items",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). A Closed account with mailboxes at store 101 and at another store, both with items assigned after closing (find it with the DB query in step 1; if none exists the case is Blocked). DB: phpMyAdmin https://appbeta.postscanmail.com/pmbetaapp/ (read-only user beta_read_usr, database psm_beta_db).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Edge",
+    "steps": [
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT s.account_id, COUNT(DISTINCT ins.main_service_site_id) AS stores FROM account_instore_subscription s JOIN instore ins ON ins.id = s.instore_id JOIN account a ON a.id = s.account_id WHERE a.account_status = 0 GROUP BY s.account_id HAVING stores > 1 AND SUM(ins.main_service_site_id = 101) > 0 LIMIT 5",
+        "expected": "At least one Closed account with a store-101 mailbox and another store is returned; note its account id and store-101 mailbox number"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: <store-101 mailbox of the account>",
+        "expected": "The account row is listed once, with the store-101 mailbox"
+      },
+      {
+        "action": "Compare New Items After Closing with the store-101 items only",
+        "data": "N/A",
+        "expected": "The count equals only the items assigned after closing at store 101; items of the other store are not included"
+      }
+    ],
+    "key": "PSM-T38235"
+  },
+  {
+    "id": "TC-33",
+    "covers": [
+      "AC-16",
+      "AC-G07"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that Discard on a multi-store account should recycle only the logged-in store's items",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). The multi-store Closed account from TC-32 (Blocked if none exists). Destructive.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Edge",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: <store-101 mailbox of the account>",
+        "expected": "The account row is listed; note Total and New"
+      },
+      {
+        "action": "Click the row's \"Discard\" button and confirm",
+        "data": "N/A",
+        "expected": "The success message \"Items related to account are Discarded Successfully\" is displayed"
+      },
+      {
+        "action": "Open Mail → Requests → Discard and search the account",
+        "data": "N/A",
+        "expected": "Discard requests exist only for the store-101 items"
+      },
+      {
+        "action": "Check the account's items at the other store (Manager → Customers → account → mail, or the DB)",
+        "data": "N/A",
+        "expected": "The other store's items have no new Discard request and keep their status"
+      }
+    ],
+    "key": "PSM-T38236"
+  },
+  {
+    "id": "TC-34",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Authentication",
+    "title": "[Operator][Authentication] check that opening the Closed Accounts report without login should redirect to the login page",
+    "preconditions": "No Operator session in the browser (new incognito window).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Authentication, Negative",
+    "steps": [
+      {
+        "action": "Open the report URL directly",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The report data is not shown"
+      },
+      {
+        "action": "Check the page",
+        "data": "N/A",
+        "expected": "The Operator login page is displayed (Email and Password fields)"
+      },
+      {
+        "action": "Log in with the operator credentials",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the operator lands on the default page or the Closed Accounts report"
+      }
+    ],
+    "key": "PSM-T38237"
+  },
+  {
+    "id": "TC-35",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Authentication",
+    "title": "[Operator][Authentication] check that an expired session on the report should redirect to login on the next action",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Authentication, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Make the session invalid: open DevTools → Application → Local Storage and delete the auth token (or wait for the session to time out)",
+        "data": "N/A",
+        "expected": "The report page is still visible"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header",
+        "data": "N/A",
+        "expected": "The list request returns 401 and the operator is redirected to the login page; no data is shown"
+      }
+    ],
+    "key": "PSM-T38238"
+  },
+  {
+    "id": "TC-36",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Authentication",
+    "title": "[Operator][Authentication] check that after logout the browser Back button should not show report data",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Authentication, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Open the user menu (anaheim admin) and click Logout",
+        "data": "N/A",
+        "expected": "The login page is displayed"
+      },
+      {
+        "action": "Click the browser Back button",
+        "data": "N/A",
+        "expected": "The Closed Accounts data is not shown; the operator stays on (or is sent back to) the login page"
+      }
+    ],
+    "key": "PSM-T38239"
+  },
+  {
+    "id": "TC-37",
+    "covers": [
+      "REQ-02",
+      "AC-16"
+    ],
+    "type": "Authorization",
+    "title": "[Operator][Authorization] check that operator should see only their own store's closed accounts",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). A Closed account of another store with items after closing (DB: account_instore_subscription → instore.main_service_site_id <> 101). DB: phpMyAdmin https://appbeta.postscanmail.com/pmbetaapp/ (read-only user beta_read_usr, database psm_beta_db).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Authorization, Negative",
+    "steps": [
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT s.mailbox_number, ins.main_service_site_id FROM account_instore_subscription s JOIN instore ins ON ins.id = s.instore_id JOIN account a ON a.id = s.account_id WHERE a.account_status = 0 AND s.subscription_status = 5 AND ins.main_service_site_id <> 101 LIMIT 3",
+        "expected": "A mailbox number of another store's Closed account is returned; note it"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: <other store mailbox>",
+        "expected": "No row is shown for that account (unless the same number also exists at store 101 for a different account)"
+      }
+    ],
+    "key": "PSM-T38240"
+  },
+  {
+    "id": "TC-38",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "Authorization",
+    "title": "[Operator][Authorization] check that a Mailbox user session should not open the Operator Closed Accounts report",
+    "preconditions": "Mailbox user abdelrhman@softxpertdev.com is active on beta.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Authorization, Negative",
+    "steps": [
+      {
+        "action": "Log in to the Mailbox app",
+        "data": "URL: https://appbeta.postscanmail.com/login; email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Mailbox inbox is displayed"
+      },
+      {
+        "action": "In the same browser, open the Operator report URL",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Operator login page is displayed; the Mailbox session gives no access to the Operator report"
+      }
+    ],
+    "key": "PSM-T38241"
+  },
+  {
+    "id": "TC-39",
+    "covers": [
+      "REQ-03"
+    ],
+    "type": "Responsiveness",
+    "title": "[Operator][Responsiveness] check that the report should show the new column without overlap at 1366 px and 1024 px",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Responsiveness, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Resize the browser",
+        "data": "viewport: 1366 x 768",
+        "expected": "All columns, including \"New Items After Closing\" and the Discard button, are visible without overlapping text"
+      },
+      {
+        "action": "Resize the browser",
+        "data": "viewport: 1024 x 768",
+        "expected": "The grid stays readable: no overlapping headers or values; any horizontal scroll keeps the new column reachable"
+      }
+    ],
+    "key": "PSM-T38242"
+  },
+  {
+    "id": "TC-40",
+    "covers": [
+      "REQ-03"
+    ],
+    "type": "Responsiveness",
+    "title": "[Operator][Responsiveness] check that the report should stay usable at 768 px (tablet)",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Low",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Responsiveness, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Resize the browser to tablet width",
+        "data": "viewport: 768 x 1024",
+        "expected": "The report switches to its tablet/mobile layout; the New Items After Closing value is visible for every account"
+      },
+      {
+        "action": "Use the search and the Discard button of one row (cancel the dialog)",
+        "data": "search: 20666",
+        "expected": "Search works and the Discard dialog opens and closes correctly"
+      }
+    ],
+    "key": "PSM-T38243"
+  },
+  {
+    "id": "TC-41",
+    "covers": [
+      "REQ-03",
+      "AC-G08"
+    ],
+    "type": "Mobile view",
+    "title": "[Operator][Mobile view] check that the mobile layout should show the \"New Items After Closing\" label and counts at 375 px",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Mobile view, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Switch to mobile emulation and open the report",
+        "data": "DevTools device: iPhone SE (375 x 667); URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The report shows account cards (mobile layout)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "The card of mailbox 20666 shows the label \"New Items After Closing\" with value 11 and \"Total mail items\" with value 16"
+      },
+      {
+        "action": "Check a card with no new items",
+        "data": "search: 22446",
+        "expected": "The card shows \"New Items After Closing\" 0 in grey"
+      }
+    ],
+    "key": "PSM-T38244"
+  },
+  {
+    "id": "TC-42",
+    "covers": [
+      "REQ-03"
+    ],
+    "type": "Mobile view",
+    "title": "[Operator][Mobile view] check that sorting and Discard should be usable in the mobile layout",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Low",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Mobile view, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Switch to mobile emulation and open the report",
+        "data": "DevTools device: iPhone SE (375 x 667); URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The mobile layout is displayed"
+      },
+      {
+        "action": "Use the mobile sort control to sort by New Items After Closing",
+        "data": "N/A",
+        "expected": "The cards are re-ordered by the count (highest first)"
+      },
+      {
+        "action": "Tap Discard on one card, then Cancel",
+        "data": "N/A",
+        "expected": "The confirmation dialog fits the screen and closes on Cancel; nothing is discarded"
+      }
+    ],
+    "key": "PSM-T38245"
+  },
+  {
+    "id": "TC-43",
+    "covers": [
+      "REQ-04"
+    ],
+    "type": "Figma",
+    "title": "[Operator][Figma] check that the Closed Accounts grid should match Figma 1965-1010 apart from the renamed header",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Figma: https://www.figma.com/design/oyfuaFqDlZ72OASHFyjsXu/PSM-Operator-web?node-id=1965-1010",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Figma, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Compare the page with Figma frame 1965-1010",
+        "data": "Figma node 1965-1010",
+        "expected": "Title, search, \"Discard Selected (n)\", the column order, fonts, colors, spacing and the blue Discard buttons match the design"
+      },
+      {
+        "action": "Compare the new header text",
+        "data": "N/A",
+        "expected": "The header reads \"New Items After Closing\" (agreed rename; Figma still says \"Assign after closing\" — not a defect)"
+      },
+      {
+        "action": "Click a count above 0",
+        "data": "N/A",
+        "expected": "Nothing opens: the count is not clickable (PO comment 59802), even though Figma styles it like a link — not a defect"
+      }
+    ],
+    "key": "PSM-T38246"
+  },
+  {
+    "id": "TC-44",
+    "covers": [
+      "REQ-04",
+      "AC-G08"
+    ],
+    "type": "Figma",
+    "title": "[Operator][Figma] check that the count style should match Figma (blue when above 0, grey 0)",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11; account 161149, mailbox 22446 \"Mina Kim\", closed 2024-07-30 05:30:17, Total 1 / New 0.",
+    "priority": "Low",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Figma, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "New Items After Closing 11 is shown in the blue color from Figma (color only)"
+      },
+      {
+        "action": "Click the blue value 11",
+        "data": "N/A",
+        "expected": "Nothing opens and the page stays the same: the count is not clickable (PO comment 59802)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 22446",
+        "expected": "New Items After Closing 0 is shown in the grey color from Figma"
+      }
+    ],
+    "key": "PSM-T38247"
+  },
+  {
+    "id": "TC-45",
+    "covers": [
+      "AC-02"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return new_items_after_closing_count for each account when with_items_count=1",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=125&sort_order=asc; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 200, status = 1, data.total > 0, data.per_page = 20"
+      },
+      {
+        "action": "Check every account in data.data",
+        "data": "N/A",
+        "expected": "Each account has items_count and new_items_after_closing_count as whole numbers ≥ 0 and latest_account_store_subscription.deactivated_at set"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=125&sort_order=asc&filter_full_name_or_mailbox_number=20666; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "Account 4044 (mailbox 20666) has items_count = 16 and new_items_after_closing_count = 11"
+      }
+    ],
+    "key": "PSM-T38248"
+  },
+  {
+    "id": "TC-46",
+    "covers": [
+      "AC-09"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that sort_by=183 with sort_order=asc should order accounts by the count, lowest first",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=asc; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 200, status = 1"
+      },
+      {
+        "action": "Check data.data[*].new_items_after_closing_count in order",
+        "data": "N/A",
+        "expected": "The values never decrease from one account to the next; the first account has the lowest value (0)"
+      }
+    ],
+    "key": "PSM-T38249"
+  },
+  {
+    "id": "TC-47",
+    "covers": [
+      "AC-10"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that sort_by=183 with sort_order=desc should order accounts by the count, highest first",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 200, status = 1"
+      },
+      {
+        "action": "Check data.data[*].new_items_after_closing_count in order",
+        "data": "N/A",
+        "expected": "The values never increase; the first account has the highest value (11 on 2026-11-05)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc&page=2; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "Page 2 starts with a value ≤ the last value of page 1"
+      }
+    ],
+    "key": "PSM-T38250"
+  },
+  {
+    "id": "TC-48",
+    "covers": [
+      "AC-G04"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that new_items_after_closing_count should never be greater than items_count",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Boundary",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 200, status = 1"
+      },
+      {
+        "action": "Compare the two counts for every account on all pages (page=1…last_page)",
+        "data": "N/A",
+        "expected": "For every account new_items_after_closing_count ≤ items_count"
+      }
+    ],
+    "key": "PSM-T38251"
+  },
+  {
+    "id": "TC-49",
+    "covers": [
+      "REQ-06"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should reject an invalid sort_by with a validation error",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=999&sort_order=asc; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 422, status = 0, errors[0].msg = \"Invalid inputs\", validation.sort_by = [\"The selected sort by is invalid.\"]"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=abc&sort_order=asc; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 422 with a validation error on sort_by; no data is returned"
+      }
+    ],
+    "key": "PSM-T38252"
+  },
+  {
+    "id": "TC-50",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return 401 without a token",
+    "preconditions": "None.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts without an Authorization header",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 401, status = 0 and no account data is returned"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts with an invalid token",
+        "data": "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.invalid.qa",
+        "expected": "HTTP 401 (or 404 \"Invalid token\"), status = 0 and no account data is returned"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts with an expired operator token",
+        "data": "Authorization: Bearer <expired operatorToken>",
+        "expected": "HTTP 401, errors[0].msg = \"Token expired\"; no data"
+      },
+      {
+        "action": "Check the response bodies",
+        "data": "N/A",
+        "expected": "None of the responses contain items_count or new_items_after_closing_count"
+      }
+    ],
+    "key": "PSM-T38253"
+  },
+  {
+    "id": "TC-51",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return 403 for a Mailbox user token",
+    "preconditions": "Mailbox user abdelrhman@softxpertdev.com is active on beta.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth",
+        "data": "body: {\"username\":\"abdelrhman@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true,\"brand_id\":6}; headers: x-client-type: web, x-client-name: mailbox, x-client-version: v2.0",
+        "expected": "HTTP 200 and data.token (save as mailboxToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc; Authorization: Bearer <mailboxToken>",
+        "expected": "HTTP 403, status = 0; no account data is returned"
+      }
+    ],
+    "key": "PSM-T38254"
+  },
+  {
+    "id": "TC-52",
+    "covers": [
+      "REQ-02",
+      "AC-G07"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return 403 for another store's service site",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Another store's service site id (from TC-37's DB query, main_service_site_id <> 101).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/<other service site id>/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc; Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 403, status = 0; no accounts of the other store are returned"
+      }
+    ],
+    "key": "PSM-T38255"
+  },
+  {
+    "id": "TC-53",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that search together with sort_by=183 should return correctly filtered and ordered results",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc&filter_full_name_or_mailbox_number=mona; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 200; every account matches \"mona\" in the full name or mailbox number"
+      },
+      {
+        "action": "Check the order",
+        "data": "N/A",
+        "expected": "new_items_after_closing_count never increases from one account to the next"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=asc&filter_full_name_or_mailbox_number=20666; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "Exactly account 4044 (mailbox 20666) is returned with new_items_after_closing_count = 11"
+      }
+    ],
+    "key": "PSM-T38256"
+  },
+  {
+    "id": "TC-54",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the Discard request should recycle the account's items at this store and the counts should become 0",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Prepared data: a Closed account at store 101 with New ≥ 1 (e.g. assign 1 item to account 25894, mailbox 31013 \"Aldrin Clement\" again). Destructive.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=125&sort_order=asc&filter_full_name_or_mailbox_number=31013; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "Account 25894 is returned with new_items_after_closing_count ≥ 1; note items_count"
+      },
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items",
+        "data": "body: {\"account_ids\":[25894]}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 200 and status = 1"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=125&sort_order=asc&filter_full_name_or_mailbox_number=31013; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "Account 25894 has items_count = 0 and new_items_after_closing_count = 0, or is no longer returned"
+      },
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items without a token",
+        "data": "body: {\"account_ids\":[25894]}",
+        "expected": "HTTP 401 and nothing is discarded"
+      }
+    ],
+    "key": "PSM-T38257"
+  },
+  {
+    "id": "TC-55",
+    "covers": [
+      "AC-G02",
+      "AC-G03"
+    ],
+    "type": "DB",
+    "title": "[Operator][DB] check that the shown count should equal the items assigned after account.closed_at that are not deleted or trashed",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11. DB: phpMyAdmin https://appbeta.postscanmail.com/pmbetaapp/ (read-only user beta_read_usr, database psm_beta_db).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "DB, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "Note New Items After Closing for mailbox 20666 (11 on 2026-11-05)"
+      },
+      {
+        "action": "Log in to phpMyAdmin and select database psm_beta_db",
+        "data": "URL: https://appbeta.postscanmail.com/pmbetaapp/; user: beta_read_usr",
+        "expected": "phpMyAdmin opens with psm_beta_db"
+      },
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT COUNT(*) AS new_items FROM item i JOIN user_alias ua ON ua.id = i.assigned_user_alias_id JOIN user u ON u.user_code_num = ua.user_id JOIN account a ON a.account_number = u.user_account_number WHERE a.id = 4044 AND i.assigned_at > a.closed_at AND COALESCE(i.is_deleted,0) = 0 AND COALESCE(i.is_trashed,0) = 0",
+        "expected": "new_items equals the New Items After Closing value shown in the report (11)"
+      }
+    ],
+    "key": "PSM-T38258"
+  },
+  {
+    "id": "TC-57",
+    "covers": [
+      "AC-G04"
+    ],
+    "type": "DB",
+    "title": "[Operator][DB] check that items_count should equal items before closing plus items assigned after it",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11. DB: phpMyAdmin https://appbeta.postscanmail.com/pmbetaapp/ (read-only user beta_read_usr, database psm_beta_db).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "DB, Positive",
+    "steps": [
+      {
+        "action": "Log in to phpMyAdmin and select database psm_beta_db",
+        "data": "URL: https://appbeta.postscanmail.com/pmbetaapp/; user: beta_read_usr",
+        "expected": "phpMyAdmin opens with psm_beta_db"
+      },
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT SUM(i.assigned_at <= a.closed_at) AS before_closing, SUM(i.assigned_at > a.closed_at) AS after_closing, COUNT(*) AS total FROM item i JOIN user_alias ua ON ua.id = i.assigned_user_alias_id JOIN user u ON u.user_code_num = ua.user_id JOIN account a ON a.account_number = u.user_account_number WHERE a.id = 4044 AND COALESCE(i.is_deleted,0) = 0 AND COALESCE(i.is_trashed,0) = 0",
+        "expected": "total = before_closing + after_closing"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "Total mail items = before + after from the query, and New Items After Closing = after_closing; any difference is recorded with both values"
+      }
+    ],
+    "key": "PSM-T38259"
+  },
+  {
+    "id": "TC-58",
+    "covers": [
+      "AC-G01",
+      "AC-G03"
+    ],
+    "type": "DB",
+    "title": "[Operator][DB] check that after Discard the items should be recycled and excluded from the count",
+    "preconditions": "Run after TC-15 (account 25894, mailbox 31013 discarded). DB: phpMyAdmin https://appbeta.postscanmail.com/pmbetaapp/ (read-only user beta_read_usr, database psm_beta_db).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "DB, Positive",
+    "steps": [
+      {
+        "action": "Log in to phpMyAdmin and select database psm_beta_db",
+        "data": "URL: https://appbeta.postscanmail.com/pmbetaapp/; user: beta_read_usr",
+        "expected": "phpMyAdmin opens with psm_beta_db"
+      },
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT i.id, mo.last_status_id, mo.service_site_id FROM item i JOIN mail_operation mo ON mo.id = i.last_mail_operation_id JOIN user_alias ua ON ua.id = i.assigned_user_alias_id JOIN user u ON u.user_code_num = ua.user_id JOIN account a ON a.account_number = u.user_account_number WHERE a.id = 25894 AND COALESCE(i.is_deleted,0) = 0 ORDER BY i.assigned_at DESC LIMIT 20",
+        "expected": "Every returned item has last_status_id 9 (Discard - Pending), 11 (Discard - Processing) or 12 (Discard - Completed)"
+      },
+      {
+        "action": "Check service_site_id in the same result",
+        "data": "N/A",
+        "expected": "service_site_id = 101 for every Discard operation (the logged-in store)"
+      },
+      {
+        "action": "Open Reports → Closed Accounts and search mailbox 31013",
+        "data": "search: 31013",
+        "expected": "New Items After Closing = 0 (the discarded items are not counted)"
+      }
+    ],
+    "key": "PSM-T38260"
+  },
+  {
+    "id": "TC-59",
+    "covers": [
+      "AC-05"
+    ],
+    "type": "DB",
+    "title": "[Operator][DB] check that the newly assigned item's assigned_at should be after closed_at and the account should stay Closed",
+    "preconditions": "Run after TC-11 (1 item assigned to account 3915, mailbox 29590). DB: phpMyAdmin https://appbeta.postscanmail.com/pmbetaapp/ (read-only user beta_read_usr, database psm_beta_db).",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "DB, Positive",
+    "steps": [
+      {
+        "action": "Log in to phpMyAdmin and select database psm_beta_db",
+        "data": "URL: https://appbeta.postscanmail.com/pmbetaapp/; user: beta_read_usr",
+        "expected": "phpMyAdmin opens with psm_beta_db"
+      },
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT i.id, i.assigned_at, a.closed_at, a.account_status FROM item i JOIN user_alias ua ON ua.id = i.assigned_user_alias_id JOIN user u ON u.user_code_num = ua.user_id JOIN account a ON a.account_number = u.user_account_number WHERE a.id = 3915 ORDER BY i.assigned_at DESC LIMIT 1",
+        "expected": "The newest item has assigned_at = the time of TC-11 (UTC), later than closed_at 2016-12-27 23:15:37"
+      },
+      {
+        "action": "Check the account status in the same result",
+        "data": "N/A",
+        "expected": "account_status = 0 (Closed); the assignment did not reopen the account"
+      },
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT COUNT(*) AS new_items FROM item i JOIN user_alias ua ON ua.id = i.assigned_user_alias_id JOIN user u ON u.user_code_num = ua.user_id JOIN account a ON a.account_number = u.user_account_number WHERE a.id = 3915 AND i.assigned_at > a.closed_at AND COALESCE(i.is_deleted,0) = 0 AND COALESCE(i.is_trashed,0) = 0",
+        "expected": "new_items equals the New Items After Closing value shown for mailbox 29590"
+      }
+    ],
+    "key": "PSM-T38261"
+  },
+  {
+    "id": "TC-60",
+    "covers": [
+      "REQ-05"
+    ],
+    "type": "Performance",
+    "title": "[Operator][Performance] check that the first page of the report should load within 5 s",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Target ≤ 5 s (assumed, agreed 2026-11-05). Store 101 has 11,836 closed accounts, 79 of them with items.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Performance, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Open DevTools → Network, then open Reports → Closed Accounts",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The accounts request (GET /service-sites/101/accounts) is recorded"
+      },
+      {
+        "action": "Read the request time and the time until the grid shows rows",
+        "data": "N/A",
+        "expected": "The request completes and the first page of rows is visible within 5 s"
+      },
+      {
+        "action": "Repeat the load 3 times (F5)",
+        "data": "N/A",
+        "expected": "Each of the 3 loads completes within 5 s"
+      }
+    ],
+    "key": "PSM-T38262"
+  },
+  {
+    "id": "TC-61",
+    "covers": [
+      "REQ-05"
+    ],
+    "type": "Performance",
+    "title": "[Operator][Performance] check that sorting by New Items After Closing should respond within 5 s",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Target ≤ 5 s (assumed, agreed 2026-11-05). Store 101 has 11,836 closed accounts, 79 of them with items.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Performance, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "With DevTools → Network open, click the \"New Items After Closing\" header",
+        "data": "N/A",
+        "expected": "The request with sort_by=183 completes and the sorted grid is shown within 5 s"
+      },
+      {
+        "action": "Click the header again (descending)",
+        "data": "N/A",
+        "expected": "The sorted grid is shown within 5 s"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "The API responds with HTTP 200 within 5 s (3 repeats)"
+      }
+    ],
+    "key": "PSM-T38263"
+  },
+  {
+    "id": "TC-62",
+    "covers": [
+      "REQ-05"
+    ],
+    "type": "Performance",
+    "title": "[Operator][Performance] check that a search combined with the new sort should respond within 5 s",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Target ≤ 5 s (assumed, agreed 2026-11-05). Store 101 has 11,836 closed accounts, 79 of them with items.",
+    "priority": "Low",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Performance, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Click the \"New Items After Closing\" header, then type in the search field",
+        "data": "search: mona",
+        "expected": "The filtered and sorted grid is shown within 5 s after typing stops"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc&filter_full_name_or_mailbox_number=mona; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "The API responds with HTTP 200 within 5 s"
+      }
+    ],
+    "key": "PSM-T38264"
+  },
+  {
+    "id": "TC-63",
+    "covers": [
+      "REQ-05"
+    ],
+    "type": "Performance",
+    "title": "[Operator][Performance] check that the Operator Customers list (shared accounts API) should still respond within 5 s",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Target ≤ 5 s (assumed). The Customers list uses the same accounts API.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Performance, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Open DevTools → Network, then click \"Customers\" in the top menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/customers",
+        "expected": "The customers list request is recorded"
+      },
+      {
+        "action": "Read the request time",
+        "data": "N/A",
+        "expected": "The first page of customers is shown within 5 s"
+      },
+      {
+        "action": "Sort the Customers list by one column and search one mailbox",
+        "data": "search: 29590",
+        "expected": "Each action responds within 5 s and returns the expected rows; no error is shown"
+      }
+    ],
+    "key": "PSM-T38265"
+  },
+  {
+    "id": "TC-64",
+    "covers": [
+      "AC-G09",
+      "AC-07"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that a count above 0 should not be clickable",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Counts as read on 2026-11-05 — re-read them before execution: account 4044, mailbox 20666 \"Samir Chehade\", closed 2024-06-18 08:30:23, Total 16 / New 11.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "UI, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 20666",
+        "expected": "Mailbox 20666 shows New Items After Closing 11"
+      },
+      {
+        "action": "Hover over the value 11",
+        "data": "N/A",
+        "expected": "The cursor does not change to a link pointer and no link preview appears"
+      },
+      {
+        "action": "Click the value 11",
+        "data": "N/A",
+        "expected": "Nothing opens (no popup, no new page, no new tab) and the URL stays /reports/closed-accounts"
+      },
+      {
+        "action": "Check the browser console and network",
+        "data": "N/A",
+        "expected": "No request and no error is triggered by the click"
+      }
+    ],
+    "key": "PSM-T38266"
+  },
+  {
+    "id": "TC-65",
+    "covers": [
+      "AC-G10"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the count should restart from 0 after a closed account is reopened and closed again",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). At least 1 pending item exists. Prepared data: account 575510, mailbox 24529 \"Elena Diaz\", closed 2026-07-13 04:01:15, Total 3 / New 0. Destructive: reopens and re-closes the account.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Click \"Mail\" in the top menu, then \"Assign Mail\" in the left menu",
+        "data": "N/A",
+        "expected": "Assign Mail (/mail/assign-mail) opens on the Pending tab with the pending item cards"
+      },
+      {
+        "action": "Click the first pending item card to open the assign popup",
+        "data": "N/A",
+        "expected": "The item popup opens with the envelope image and the \"Mailbox or Recipient Name\" field"
+      },
+      {
+        "action": "Search the Closed account in the \"Mailbox or Recipient Name\" field, select it and click Assign",
+        "data": "search: 24529",
+        "expected": "The recipient shows the red \"Closed\" label; the assignment succeeds with the existing success message and the item leaves the Pending list"
+      },
+      {
+        "action": "Open Reports → Closed Accounts and search the mailbox",
+        "data": "search: 24529",
+        "expected": "Mailbox 24529 shows New Items After Closing = 1 (Total 4)"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu, search the mailbox and open the customer profile",
+        "data": "search: 24529",
+        "expected": "The profile of \"Elena Diaz\" (mailbox 24529) opens with status Closed"
+      },
+      {
+        "action": "Click \"Reopen\" on the profile and confirm",
+        "data": "N/A",
+        "expected": "The existing success message is shown and the account status becomes Active (the account is no longer listed in Reports → Closed Accounts)"
+      },
+      {
+        "action": "Click \"Close Account\" on the profile and confirm the close dialog",
+        "data": "reason: QA PSM-12437 re-close test",
+        "expected": "The existing success message is shown and the account status is Closed again with a new closed date (now, UTC)"
+      },
+      {
+        "action": "Open Reports → Closed Accounts and search the mailbox",
+        "data": "search: 24529",
+        "expected": "The mailbox is not listed (\"No closed accounts found with items to discard.\"): closing the account recycled all its remaining items, so Total mail items = 0 and New Items After Closing = 0"
+      }
+    ],
+    "key": "PSM-T38267"
+  },
+  {
+    "id": "TC-66",
+    "covers": [
+      "AC-G10",
+      "AC-02"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that after a re-close only items assigned after the latest closing should be counted",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Run after TC-65 (mailbox 24529 re-closed, New = 0). At least 1 pending item exists.",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the operator credentials and click Login",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page (/mail/requests/all) is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search, \"Discard Selected (0)\" and the grid sorted by Closing Date (oldest first)"
+      },
+      {
+        "action": "Type the mailbox number in the \"Mailbox or Name\" search field and wait for the grid to reload",
+        "data": "search: 24529",
+        "expected": "Mailbox 24529 shows the re-close date as Closing Date and New Items After Closing = 0"
+      },
+      {
+        "action": "Click \"Mail\" in the top menu, then \"Assign Mail\" in the left menu",
+        "data": "N/A",
+        "expected": "Assign Mail (/mail/assign-mail) opens on the Pending tab with the pending item cards"
+      },
+      {
+        "action": "Click the first pending item card to open the assign popup",
+        "data": "N/A",
+        "expected": "The item popup opens with the envelope image and the \"Mailbox or Recipient Name\" field"
+      },
+      {
+        "action": "Search the Closed account in the \"Mailbox or Recipient Name\" field, select it and click Assign",
+        "data": "search: 24529",
+        "expected": "The recipient shows the red \"Closed\" label; the assignment succeeds with the existing success message and the item leaves the Pending list"
+      },
+      {
+        "action": "Open Reports → Closed Accounts again and search the mailbox",
+        "data": "search: 24529",
+        "expected": "New Items After Closing = 1 (only the item assigned after the latest closing); the item assigned after the first closing in TC-65 is not counted"
+      }
+    ],
+    "key": "PSM-T38268"
+  },
+  {
+    "id": "TC-67",
+    "covers": [
+      "AC-G10"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that new_items_after_closing_count should be 0 right after a reopened account is closed again",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). Run right after TC-65 (mailbox 24529 re-closed, before TC-66).",
+    "priority": "High",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth",
+        "data": "body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0",
+        "expected": "HTTP 200, status = 1 and data = bearer token (save as operatorToken)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts",
+        "data": "query: filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=125&sort_order=asc&filter_full_name_or_mailbox_number=24529; headers: x-client-type: web, x-client-name: operator, x-client-version: v2.0, Authorization: Bearer <operatorToken>",
+        "expected": "HTTP 200; account 575510 is returned once"
+      },
+      {
+        "action": "Check the account fields",
+        "data": "N/A",
+        "expected": "closed_at = latest_account_store_subscription.deactivated_at = the re-close time, and new_items_after_closing_count = 0"
+      }
+    ],
+    "key": "PSM-T38269"
+  },
+  {
+    "id": "TC-68",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "DB",
+    "title": "[Operator][DB] check that account.closed_at should equal the latest store subscription deactivated_at for the report's accounts",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com is active on beta (store service site 101). DB: phpMyAdmin https://appbeta.postscanmail.com/pmbetaapp/ (read-only user beta_read_usr, database psm_beta_db). Developer comment 59776: in all four closure cases closed_at = deactivated_at.",
+    "priority": "Normal",
+    "component": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+    "labels": "DB, Positive",
+    "steps": [
+      {
+        "action": "Log in to phpMyAdmin and select database psm_beta_db",
+        "data": "URL: https://appbeta.postscanmail.com/pmbetaapp/; user: beta_read_usr",
+        "expected": "phpMyAdmin opens with psm_beta_db"
+      },
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT s.subscription_status, COUNT(*) AS n, SUM(ABS(TIMESTAMPDIFF(SECOND, s.deactivated_at, a.closed_at)) > 60) AS different FROM account a JOIN account_instore_subscription s ON s.account_id = a.id JOIN instore ins ON ins.id = s.instore_id WHERE a.account_status = 0 AND ins.main_service_site_id = 101 AND s.id = (SELECT MAX(s2.id) FROM account_instore_subscription s2 JOIN instore i2 ON i2.id = s2.instore_id WHERE s2.account_id = a.id AND i2.main_service_site_id = 101) GROUP BY s.subscription_status",
+        "expected": "For subscription status 0 (Closed) different = 0; differences exist only on Transferred (4) / Unsubscribed (6) subscriptions (2026-11-05: 0 of 10,476 closed; 99 on 4/6)"
+      },
+      {
+        "action": "Search 2 mailboxes whose dates differ in the report",
+        "data": "search: 14956, then 20301",
+        "expected": "Neither account is listed in Reports → Closed Accounts, so every listed account has the same date for both values"
+      },
+      {
+        "action": "Run the read-only query in phpMyAdmin → SQL tab",
+        "data": "SQL: SELECT a.closed_at, s.deactivated_at FROM account a JOIN account_instore_subscription s ON s.account_id = a.id WHERE a.id = 575510 ORDER BY s.id DESC LIMIT 1",
+        "expected": "After TC-65 the two dates are equal (the re-close time)"
+      }
+    ],
+    "key": "PSM-T38270"
+  }
+]

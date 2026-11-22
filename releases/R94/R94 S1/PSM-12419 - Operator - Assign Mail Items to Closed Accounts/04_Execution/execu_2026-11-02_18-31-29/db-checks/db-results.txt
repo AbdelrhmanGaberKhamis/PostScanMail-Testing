@@ -1,0 +1,47 @@
+### SELECT id, assigned_user_alias_id, assigned_at, assigned_by, is_assigned_by_ocr FROM item WHERE id IN (6181299,6181316,6127844,6181300,6181431,6181417,6181418,6181302,6181304,6181303)
+id | assigned_user_alias_id | assigned_at | assigned_by | is_assigned_by_ocr | 
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6127844 | 6127844 | 6630 | 2026-11-02 16:45:35 | 188 | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181299 | 6181299 | 6630 | 2026-11-02 16:41:39 | 188 | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181300 | 6181300 | 6630 | 2026-11-02 16:56:06 | 188 | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181302 | 6181302 | NULL | NULL | NULL | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181303 | 6181303 | 4970 | 2026-11-02 16:42:52 | 188 | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181304 | 6181304 | 4970 | 2026-11-02 16:37:42 | 188 | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181316 | 6181316 | 6630 | 2026-11-02 16:43:50 | 188 | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181417 | 6181417 | 6630 | 2026-11-02 16:39:36 | 188 | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181418 | 6181418 | 6630 | 2026-11-02 16:39:38 | 188 | 0
+Edit | Copy | Delete DELETE FROM item WHERE `item`.`id` = 6181431 | 6181431 | 6630 | 2026-11-02 17:06:04 | 188 | 0
+### SELECT id, account_status, closed_at, allow_reopen, deleted_at, is_delete_account_info FROM account WHERE id IN (3915,2670)
+id | account_status -1: Inactive, 0: Closed, 1: Active, 2: Locked, 3:E… | closed_at | allow_reopen | deleted_at | is_delete_account_info NULL=not closed, 0=Closed Only, 1=Deleted and Clos… | 
+Edit | Copy | Delete DELETE FROM account WHERE `account`.`id` = 2670 | 2670 | 1 | NULL | 1 | NULL | NULL
+Edit | Copy | Delete DELETE FROM account WHERE `account`.`id` = 3915 | 3915 | 0 | 2016-12-27 23:15:37 | 1 | NULL | 0
+### SELECT id, account_id, instore_id, subscription_status, deactivated_at, mailbox_number, allow_reopen FROM account_instore_subscription WHERE account_id IN (3915,2670)
+id | account_id | instore_id | subscription_status 0: Closed, 1: Active, 2: Locked, 4: Transferred, 5… | deactivated_at | mailbox_number | allow_reopen | 
+Edit | Copy | Delete DELETE FROM account_instore_subscription WHERE `account_instore_subscription`.`id` = 2495 | 2495 | 2670 | 6 | 1 | NULL | 17167 | 1
+Edit | Copy | Delete DELETE FROM account_instore_subscription WHERE `account_instore_subscription`.`id` = 3625 | 3625 | 3915 | 6 | 0 | 2016-12-27 23:15:37 | 29590 | 1
+### SELECT mail_id, id, operation_id, last_status_id, account_id, created_at FROM mail_operation WHERE mail_id IN (6181299,6127844,6181431) ORDER BY mail_id, id
+mail_id 1 | id 2 | operation_id | last_status_id | account_id | created_at | 
+Edit | Copy | Delete DELETE FROM mail_operation WHERE `mail_operation`.`id` = 20762481 | 6127844 | 20762481 | 27 | 56 | NULL | 2026-09-28 20:22:49
+Edit | Copy | Delete DELETE FROM mail_operation WHERE `mail_operation`.`id` = 20762482 | 6127844 | 20762482 | 14 | 60 | 600811 | 2026-09-28 20:22:49
+Edit | Copy | Delete DELETE FROM mail_operation WHERE `mail_operation`.`id` = 20762485 | 6127844 | 20762485 | 11 | 21 | 600811 | 2026-09-28 20:27:49
+Edit | Copy | Delete DELETE FROM mail_operation WHERE `mail_operation`.`id` = 20762487 | 6127844 | 20762487 | 14 | 60 | 3915 | 2026-09-28 20:27:49
+Edit | Copy | Delete DELETE FROM mail_operation WHERE `mail_operation`.`id` = 20810345 | 6181299 | 20810345 | 27 | 56 | NULL | 2026-10-20 16:19:36
+Edit | Copy | Delete DELETE FROM mail_operation WHERE `mail_operation`.`id` = 20810356 | 6181299 | 20810356 | 14 | 60 | 3915 | 2026-10-20 16:19:36
+Edit | Copy | Delete DELETE FROM mail_operation WHERE `mail_operation`.`id` = 20811066 | 6181431 | 20811066 | 27 | 56 | NULL | 2026-11-02 17:06:03
+Edit | Copy | Delete DELETE FROM mail_operation WHERE `mail_operation`.`id` = 20811067 | 6181431 | 20811067 | 14 | 60 | 3915 | 2026-11-02 17:06:03
+### SELECT s.account_id, a.account_status, s.subscription_status, s.mailbox_number FROM account_instore_subscription s JOIN account a ON a.id=s.account_id WHERE s.instore_id=6 AND s.mailbox_number IN ('23690','29590','15541')
+account_id | account_status | subscription_status | mailbox_number | 
+66 | 0 | 0 | 23690
+3915 | 0 | 0 | 29590
+6033 | 0 | 0 | 15541
+526007 | 1 | 1 | 23690
+### SELECT ua.id, ua.full_name, x.deleted_at, a.closed_at FROM user_alias ua JOIN user_alias_instore_subscription x ON x.user_alias_id=ua.id JOIN account_instore_subscription s ON s.id=x.account_instore_subscription_id JOIN account a ON a.id=s.account_id WHERE s.instore_id=6 AND s.mailbox_number='30444'
+id | full_name | deleted_at | closed_at | 
+103 | Zachariah Turner | 2014-11-03 23:00:10 | 2014-11-03 23:00:10
+480 | John Doe | 2014-11-03 23:00:10 | 2014-11-03 23:00:10
+481 | Johnny Doe | 2014-11-03 23:00:10 | 2014-11-03 23:00:10
+2545 | heba ghanem | 2014-11-03 23:00:10 | 2014-11-03 23:00:10
+2673 | pp pp | 2014-11-03 23:00:10 | 2014-11-03 23:00:10
+667919 | Zach | 2014-11-03 23:00:10 | 2014-11-03 23:00:10
+667920 | John Doe | 2014-11-03 23:00:10 | 2014-11-03 23:00:10
+667922 | Zach Turner 2 | 2014-11-03 23:00:10 | 2014-11-03 23:00:10
+667945 | fdgdfg | 2014-05-14 00:24:52 | 2014-11-03 23:00:10

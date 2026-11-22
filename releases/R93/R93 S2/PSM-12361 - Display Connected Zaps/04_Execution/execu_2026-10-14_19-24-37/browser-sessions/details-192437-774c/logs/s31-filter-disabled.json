@@ -1,0 +1,362 @@
+{
+ "filter": "Disabled",
+ "pre": "",
+ "counters": [
+  "Total Zaps=26",
+  "Active Zaps=5",
+  "Disable Zaps=21"
+ ],
+ "toolbar": "Active Zaps\nYour PostScan Mail events are powering these automations.\nStatus\nAll\nActive\nDisabled",
+ "pageLinks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "count": 21,
+ "byStatus": {
+  "Disabled": 21
+ },
+ "out": [
+  {
+   "page": "1",
+   "rows": [
+    {
+     "name": "Item Picked Up",
+     "created": "Oct 13, 2026 4:40 PM",
+     "last": "Oct 13, 2026 5:20 PM",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "2 Usage"
+    },
+    {
+     "name": "New Mail Received",
+     "created": "Oct 13, 2026 2:33 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "Ship Items Requested",
+     "created": "Oct 11, 2026 1:05 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "AI Summary Completed",
+     "created": "Oct 5, 2026 12:44 PM",
+     "last": "Oct 5, 2026 7:16 PM",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "6 Usage"
+    },
+    {
+     "name": "Shred Mail Canceled",
+     "created": "Sep 30, 2026 4:58 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "2",
+   "rows": [
+    {
+     "name": "Shred Mail Completed",
+     "created": "Sep 30, 2026 4:28 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "Shred Mail Requested",
+     "created": "Sep 30, 2026 4:08 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "Mail Item Moved To Folder",
+     "created": "Sep 30, 2026 3:03 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "Discard Mail Requested",
+     "created": "Sep 30, 2026 3:03 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Starred",
+     "created": "Sep 30, 2026 3:03 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "3",
+   "rows": [
+    {
+     "name": "New Mail Received",
+     "created": "Sep 30, 2026 3:03 PM",
+     "last": "Oct 5, 2026 7:18 PM",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "1 Usage"
+    },
+    {
+     "name": "Discard Mail Requested",
+     "created": "Sep 27, 2026 12:16 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "Shred Mail Requested",
+     "created": "Sep 27, 2026 12:14 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "Mail Item Moved To Folder",
+     "created": "Sep 27, 2026 12:09 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Starred",
+     "created": "Sep 24, 2026 12:39 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "4",
+   "rows": [
+    {
+     "name": "Mail Item Moved To Folder",
+     "created": "Sep 23, 2026 5:06 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Received",
+     "created": "Sep 22, 2026 7:40 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Starred",
+     "created": "Sep 22, 2026 7:39 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Starred",
+     "created": "Sep 22, 2026 7:16 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Received",
+     "created": "Sep 22, 2026 6:00 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "5",
+   "rows": [
+    {
+     "name": "New Mail Received",
+     "created": "Sep 22, 2026 12:42 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "status-disabled.svg",
+     "iconVisible": true,
+     "statusColor": "rgb(208, 2, 26)",
+     "usage": "N/A"
+    }
+   ]
+  }
+ ],
+ "api": [
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=1&per_page=5&status=disabled",
+   "status": 200,
+   "s": {
+    "page": 1,
+    "total": 21,
+    "last_page": 5,
+    "n": 5,
+    "ids": [
+     "1146:false",
+     "1142:false",
+     "968:false",
+     "518:false",
+     "451:false"
+    ]
+   }
+  },
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=2&per_page=5&status=disabled",
+   "status": 200,
+   "s": {
+    "page": 2,
+    "total": 21,
+    "last_page": 5,
+    "n": 5,
+    "ids": [
+     "450:false",
+     "449:false",
+     "446:false",
+     "445:false",
+     "444:false"
+    ]
+   }
+  },
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=3&per_page=5&status=disabled",
+   "status": 200,
+   "s": {
+    "page": 3,
+    "total": 21,
+    "last_page": 5,
+    "n": 5,
+    "ids": [
+     "443:false",
+     "438:false",
+     "437:false",
+     "436:false",
+     "280:false"
+    ]
+   }
+  },
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=4&per_page=5&status=disabled",
+   "status": 200,
+   "s": {
+    "page": 4,
+    "total": 21,
+    "last_page": 5,
+    "n": 5,
+    "ids": [
+     "226:false",
+     "180:false",
+     "178:false",
+     "177:false",
+     "174:false"
+    ]
+   }
+  },
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=5&per_page=5&status=disabled",
+   "status": 200,
+   "s": {
+    "page": 5,
+    "total": 21,
+    "last_page": 5,
+    "n": 1,
+    "ids": [
+     "171:false"
+    ]
+   }
+  }
+ ]
+}

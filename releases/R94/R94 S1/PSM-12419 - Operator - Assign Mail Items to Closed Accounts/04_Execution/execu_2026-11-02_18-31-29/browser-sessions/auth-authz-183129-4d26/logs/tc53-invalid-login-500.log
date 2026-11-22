@@ -1,0 +1,39 @@
+### Result
+#23 [POST] https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth?_=1793638743646
+
+  General
+    status:    [500] 
+    duration:  712ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Mon, 02 Nov 2026 16:59:01 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    server: nginx
+    x-ratelimit-remaining: 249
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 23` to read the request body.
+Run `response-body 23` to read the response body.
+--- response body:
+{"status":0,"errors":[{"code":10,"msg":"Unknown error","uuid":"b404edf0-d6de-11f1-a5ee-4dfaa5e1dcdd"}]}

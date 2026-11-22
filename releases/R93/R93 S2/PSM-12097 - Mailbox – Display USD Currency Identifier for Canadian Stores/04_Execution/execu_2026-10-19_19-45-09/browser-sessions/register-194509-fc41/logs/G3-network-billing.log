@@ -1,0 +1,34 @@
+2026-10-19T17:02:32.258Z
+200
+GET
+https://ml-api-beta.maillabs.com/api/v2/billing-statements?page=2&account_id=809453&with_account_transaction=1&with_refunds=1&_=1792429351880
+REQ: 
+RES: {"status":1,"data":{"current_page":2,"data":[],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements?page=1","from":null,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements?page=1","links":[{"url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements?page=1","label":"&laquo; Previous","page":1,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements?page=1","label":"1","page":1,"active":false},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements","per_page":20,"prev_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements?page=1","to":null,"total":1}}
+
+2026-10-19T17:02:32.286Z
+200
+GET
+https://ml-api-beta.maillabs.com/api/v2/billing-statements?page=1&account_id=809453&with_account_transaction=1&with_refunds=1&_=1792429351880
+REQ: 
+RES: {"status":1,"data":{"current_page":1,"data":[{"id":3124371,"account_id":809453,"created_at":"2026-10-19 17:00:24","starting_balance":"0.00","ending_balance":"0.00","last_account_transaction_id":156487471,"updated_at":"2026-10-19 17:00:28","amount":"10.00","total_credit_applied":"0.00","total_refunded_amount":"0.00","charged_billing_statement_amount":"10.00","previous_billing_outstanding_fees":"0.00","total_amount":"10.00","remaining_credit_balance":"0.00","charge_date":"2026-10-19 17:00:27","charged_account_billing_statement_id":3124371,"summarized_at":"2026-10-19 17:00:28","is_unsummarized":false,"credit_paid_status":1,"title":"Monthly Subscription","has_multiple_subscriptions":false,"is_refundable":true,"refunds":[],"all_bundled_subscription_portions":false,"has_notary":false,"account_billing_statement_details":{"total_credit_applied":"0.00","total_refunded_amount":"0.00","charged_billing_statement_amount":"10.00","previous_billing_outstanding_fees":"0.00","total_amount":"10.00","payment_type":0,"card_number":"xxxx-xxxx-xxxx-1111","card_holder_name":"QA PSM12097"},"account_transaction":{"id":156487471,"account_id":809453,"service_id":29,"qty":"1.00","price":"10.00","amount":"10.00","account_transaction_type_id":9,"created_at":"2026-10-19 17:00:24","description":" PostScan Mail charged card xxxx-xxxx-xxxx-1111.","comment":"","instore_id":null,"account_transaction_type":{"id":9,"account_transaction_type_name":"Charge","charge_type":1},"account_transaction_payment_method":{"id":3671558,"account_transaction_id":156487471,"account_payment_method_id":440236,"ref_num":"aa2s1jq6","status":1,"comment":"","created_at":"2026-10-19 17:00:27","account_payment_profile_card":{"id":440236,"account_payment_profile_id":264390,"cim_payment_method_id":"f1g9wzgt","card_type":null,"expiration_date":"2030-12","card_num":"xxxx-xxxx-xxxx-1111","is_active":1,"card_holder_name":"QA PSM12097","created_at":"2026-10-19 17:00:26","created_by":801697,"updated_at":"2026-10-19 17:00:26","updated_by":801697,"last_successful_transaction_date":null,"account_payment_profile":{"id":264390,"account_id":809453,"payment_gateway_account_id":13,"cim_payment_profile_id":11387574614,"address1":"453 S Spring St Ste 400","address2":null,"city":"Los Angeles","state":"CA","zip_code":"90013","country_code":"US","active":1,"phone":null,"created_by":801697,"created_at":"2026-10-19 17:00:26","updated_by":801697,"updated_at":"2026-10-19 17:00:26","type":1,"payment_gateway_account":{"id":13,"payment_gateway_id":4,"payment_gateway_account_name":"Braintree","is_active":1,"payment_type":0}}}}},"account":{"id":809453,"account_number":"146834","account_status":1,"business_name":null,"account_type":0,"zoho_id":null,"update_zoho":2,"closed_at":null,"total_revenue":10,"created_at":"2026-10-19 17:00:18","activation_date":"2026-10-19 17:00:26","receiving_notice_mail_failure_count":0,"deleted_at":null,"allow_reopen":1,"is_delete_account_info":null,"allow_blocked_shipping_addresses":0,"is_fraud":0,"is_retail_account":0,"assigned_admin_id":null,"admin_assigned_date":null,"total_refund":0,"has_payment_dispute":0,"main_user":{"user_code_num":801697,"first_name":"QA","middle_name":null,"last_name":"PSM12097","full_name":"QA PSM12097","username":"qa.psm12097.reg1@softxpertdev.com","email":"qa.psm12097.reg1@softxpertdev.com","active":1,"deleted":null,"phone":"2135550123","user_account_number":"146834","is_main_user":1,"is_admin":1,"alternate_phone":null,"user_type":0,"time_zone_id":1,"title_id":null,"user_relation_type_id":4,"change_of_address_status":0,"created_at":"2026-10-19 17:00:24","email_notifications":"11110101101111","is_restorable":0,"parent_user_id":801697,"non_company_managed_acknowledgement":null,"enabled_2fa_types":"00","two_fa_secret":null,"email_automatically_verified_at":null,"is_email_verified":1,"email_last_reverified_at":null,"alternate_phone_country_code":null,"phone_country_code":"US","display_name":null,"subscribed_to_all_stores":1,"normalized_phone":"12135550123","is_consent_form_required":0,"is_identity_verification_required":0,"user_risk_threshold_id":null,"is_identity_verification_verified":0,"identity_verification_status":"blank","identity_verification_verified_at":null,"identity_verification_updated_by_actor":null,"identity_verification_updated_by_id":null}},"null_store_billing_statement":null}],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements?page=1","from":1,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/billing-statements","per_page":20,"prev_page_url":null,"to":1,"total":1}}
+
+2026-10-19T17:02:49.985Z
+200
+GET
+https://ml-api-beta.maillabs.com/api/v2/billing-statements/3124371/summaries?_=1792429369637
+REQ: 
+RES: 
+
+2026-10-19T17:03:57.402Z
+200
+GET
+https://ml-api-beta.maillabs.com/api/v2/billing-statements/3124371/actions/download?download_type=2&_=1792429436201
+REQ: 
+RES: 
+
+2026-10-19T17:04:11.031Z
+200
+GET
+https://ml-api-beta.maillabs.com/api/v2/billing-statements/3124371/actions/download?download_type=1&_=1792429449647
+REQ: 
+RES: 

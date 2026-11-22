@@ -1,0 +1,13 @@
+{
+ "toast": "1 item has been forwarded successfully.\nAutomatically scan, summarize, and manage your mail. Set it once and save time every day. Stop handling mail manually.\nSet Up Automations\nAbdelrhman Gaber\nInbox",
+ "net": [
+  {
+   "t": "2026-10-19T16:53:14.978Z",
+   "m": "POST",
+   "s": 200,
+   "u": "https://ml-api-beta.maillabs.com/api/v2/items/actions/ship",
+   "pd": "{\"destination_id\":104291,\"is_insured\":0,\"method_id\":106,\"ddc\":0,\"insurance\":0,\"ids\":[6165585]}",
+   "b": "{\"status\":1,\"data\":[6165585]}"
+  }
+ ]
+}

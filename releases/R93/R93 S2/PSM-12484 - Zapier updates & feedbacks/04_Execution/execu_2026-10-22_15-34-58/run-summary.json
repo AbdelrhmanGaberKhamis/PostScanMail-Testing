@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12484 Zapier updates — beta — 2026-10-22",
+  "date": "2026-10-22",
+  "run": {
+    "startedAt": "2026-10-22T12:35:00.000Z",
+    "endedAt": "2026-10-22T12:55:00.000Z",
+    "durationMs": 0,
+    "mode": "parallel",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/",
+    "loginMode": "fresh",
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "story": {
+      "key": "PSM-12484",
+      "title": "Zapier updates & feedbacks",
+      "pageTitle": "PSM-12484 Zapier Updates Run",
+      "lede": "Exploratory UI + API execution of PSM-12484 on beta (no Zephyr cases): Operator remote sessions without Zapier, Developer API under Integrations, Connected Zaps totals, default Active filter, and Mail IDs as an array in shipment trigger payloads (two real shipments fired). 3 parallel executors.",
+      "verdictNotes": [
+        "<strong>Items 03, 04 and 05 pass; 01/02 still running.</strong> Connected Zaps totals equal active + disabled and the list defaults to Active. Shipment triggers now send mail_ids as an array ([{\"mail_id\":\"…\"}], accepted). D15 is fixed; D21 (counter overflow at 1024) is still present. D12 (\"Developer API\" under Integrations) is now expected behaviour per item 02.",
+        "User decisions: deleted Zaps count as Disabled; Usage \"N/A\" for never-fired Zaps is fine; no \"Connected\" badge for Molly (role changed admin → regular) is correct; the empty mail_ids case is not applicable."
+      ],
+      "bugLede": "1 bug(s), with click-by-click steps; template reports in bugs/reports/.",
+      "areaRules": [
+        [
+          "^01/02",
+          "01–02 Access & Integrations menu"
+        ],
+        [
+          "^03|^04",
+          "03–04 Connected Zaps"
+        ],
+        [
+          "^05",
+          "05 Shipment Mail IDs"
+        ]
+      ],
+      "areaOrder": [
+        "01–02 Access & Integrations menu",
+        "03–04 Connected Zaps",
+        "05 Shipment Mail IDs"
+      ],
+      "acsTitle": "Acceptance criteria",
+      "acs": [
+        [
+          "block",
+          "01 Operator remote session cannot see Zapier",
+          "Running"
+        ],
+        [
+          "block",
+          "01 Operator permissions outside the session unchanged",
+          "Running"
+        ],
+        [
+          "block",
+          "02 Developer API under Integrations, each opens its screen",
+          "Running"
+        ],
+        [
+          "ok",
+          "03 Connected Zaps = active + disabled, counted once",
+          "tj@ 13, abdelrhman@ 29; UI = API"
+        ],
+        [
+          "ok",
+          "04 Default filter Active; Disabled / All available",
+          "All mailboxes"
+        ],
+        [
+          "ok",
+          "05 Mail IDs as an array, one element per ID",
+          "[{\"mail_id\":\"858089\"}] and 3-item shipment; perform-list same shape"
+        ],
+        [
+          "block",
+          "05 No Mail IDs → empty array",
+          "Not applicable (user)"
+        ]
+      ],
+      "blockers": []
+    },
+    "sessions": [
+      {
+        "session": "access-153458-237c",
+        "spec": "test/psm-12484/01-access-integrations-menu.md",
+        "label": "access"
+      },
+      {
+        "session": "zapcount-153458-237c",
+        "spec": "test/psm-12484/02-connected-zaps-count-filter.md",
+        "label": "zapcount"
+      },
+      {
+        "session": "mailids-153458-237c",
+        "spec": "test/psm-12484/03-shipment-mail-ids.md",
+        "label": "mailids"
+      }
+    ],
+    "history": [
+      {
+        "dir": "execu_2026-10-22_15-34-58",
+        "what": "3 parallel executors: access & menu, Connected Zaps, shipment Mail IDs",
+        "at": "12:35–12:55",
+        "cases": 12
+      }
+    ]
+  },
+  "summary": {
+    "total": 12,
+    "passed": 6,
+    "failed": 1,
+    "blocked": 4,
+    "warnings": 0,
+    "naDescoped": 1,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "01/02 A1: check that operator should not see Zapier in a remote-login session (menu, direct URL, API)",
+      "spec": "test/psm-12484/01-access-integrations-menu.md",
+      "status": "blocked",
+      "session": "access-153458-237c",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "operator should not see Zapier in a remote-login session (menu, direct URL, API)",
+          "status": "blocked",
+          "note": "Running — result will replace this"
+        }
+      ]
+    },
+    {
+      "name": "01/02 A2: check that operator permissions outside the remote session should be unchanged",
+      "spec": "test/psm-12484/01-access-integrations-menu.md",
+      "status": "blocked",
+      "session": "access-153458-237c",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "operator permissions outside the remote session should be unchanged",
+          "status": "blocked",
+          "note": "Running — result will replace this"
+        }
+      ]
+    },
+    {
+      "name": "01/02 A3: check that a Manager remote session should still see Zapier (control)",
+      "spec": "test/psm-12484/01-access-integrations-menu.md",
+      "status": "blocked",
+      "session": "access-153458-237c",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "a Manager remote session should still see Zapier (control)",
+          "status": "blocked",
+          "note": "Running — result will replace this"
+        }
+      ]
+    },
+    {
+      "name": "01/02 A4: check that Developer API should appear under Integrations next to Zapier and open its own screen",
+      "spec": "test/psm-12484/01-access-integrations-menu.md",
+      "status": "blocked",
+      "session": "access-153458-237c",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "Developer API should appear under Integrations next to Zapier and open its own screen",
+          "status": "blocked",
+          "note": "Running — result will replace this"
+        }
+      ]
+    },
+    {
+      "name": "03 Z1: check that Connected Zaps should show the total of active + disabled Zaps, each counted once",
+      "spec": "test/psm-12484/02-connected-zaps-count-filter.md",
+      "status": "passed",
+      "session": "zapcount-153458-237c",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapcount-153458-237c/screenshots/z1-abdelrhman-zapier-page.png",
+          "caption": "z1-abdelrhman-zapier-page"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "Connected Zaps should show the total of active + disabled Zaps, each counted once",
+          "status": "passed",
+          "note": "tj@ 13 = 8 + 4 + 1 (5 active / 8 disabled); abdelrhman@ 29 = 5 + 24; UI = API summary = list rows, no duplicates. Deleted Zaps count as Disabled — correct (user)"
+        }
+      ],
+      "startedAt": "2026-10-22T12:35:47.000Z",
+      "endedAt": "2026-10-22T12:46:34.000Z",
+      "durationMs": 647000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_15-34-58",
+        "at": "2026-10-22T12:46:34.000Z"
+      }
+    },
+    {
+      "name": "04 Z2: check that the Connected Zaps list should default to Active and filter Disabled / All",
+      "spec": "test/psm-12484/02-connected-zaps-count-filter.md",
+      "status": "passed",
+      "session": "zapcount-153458-237c",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapcount-153458-237c/screenshots/z2-abdelrhman-577211-active-default.png",
+          "caption": "z2-abdelrhman-577211-active-default"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the Connected Zaps list should default to Active and filter Disabled / All",
+          "status": "passed",
+          "note": "Default status=active on every Details page; Disabled/All match counters; 0-active mailbox shows the \"change the filter\" empty state"
+        }
+      ],
+      "startedAt": "2026-10-22T12:37:00.000Z",
+      "endedAt": "2026-10-22T12:45:10.000Z",
+      "durationMs": 490000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_15-34-58",
+        "at": "2026-10-22T12:45:10.000Z"
+      }
+    },
+    {
+      "name": "03/04 Z3: check that counters and filter should fit at 1440 / 1024 / 768 / 375",
+      "spec": "test/psm-12484/02-connected-zaps-count-filter.md",
+      "status": "failed",
+      "session": "zapcount-153458-237c",
+      "screenshots": [
+        {
+          "path": "browser-sessions/zapcount-153458-237c/screenshots/z3-D21-main-1024-zapier-connections-card.png",
+          "caption": "z3-D21-main-1024-zapier-connections-card"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "counters and filter should fit at 1440 / 1024 / 768 / 375",
+          "status": "failed",
+          "note": "D15 (PSM-12490) fixed (\"Disabled Zaps\"); D21 still present: \"Zapier Connections\" overflows its card at 1024"
+        }
+      ],
+      "startedAt": "2026-10-22T12:46:42.000Z",
+      "endedAt": "2026-10-22T12:48:48.000Z",
+      "durationMs": 126000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_15-34-58",
+        "at": "2026-10-22T12:48:48.000Z"
+      }
+    },
+    {
+      "name": "05 M1: check that existing shipment trigger payloads should carry mail_ids as an array",
+      "spec": "test/psm-12484/03-shipment-mail-ids.md",
+      "status": "passed",
+      "session": "mailids-153458-237c",
+      "screenshots": [
+        {
+          "path": "browser-sessions/mailids-153458-237c/screenshots/m1-trigger-logs-ship_items-shipped-sub1751.png",
+          "caption": "m1-trigger-logs-ship_items-shipped-sub1751"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "existing shipment trigger payloads should carry mail_ids as an array",
+          "status": "passed",
+          "note": "Array since 2026-10-13 ~14:00 UTC (string before); shape [{\"mail_id\":\"…\"}] accepted by the user"
+        }
+      ],
+      "startedAt": "2026-10-22T12:35:47.000Z",
+      "endedAt": "2026-10-22T12:38:32.000Z",
+      "durationMs": 165000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_15-34-58",
+        "at": "2026-10-22T12:38:32.000Z"
+      }
+    },
+    {
+      "name": "05 M2: check that a single-item shipment should send a one-element mail_ids array",
+      "spec": "test/psm-12484/03-shipment-mail-ids.md",
+      "status": "passed",
+      "session": "mailids-153458-237c",
+      "screenshots": [
+        {
+          "path": "browser-sessions/mailids-153458-237c/screenshots/m2-trigger-log-sub970-858089.png",
+          "caption": "m2-trigger-log-sub970-858089"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a single-item shipment should send a one-element mail_ids array",
+          "status": "passed",
+          "note": "Shipment 353297 ($3.47): \"mail_ids\":[{\"mail_id\":\"858089\"}]"
+        }
+      ],
+      "startedAt": "2026-10-22T12:38:38.000Z",
+      "endedAt": "2026-10-22T12:43:02.000Z",
+      "durationMs": 264000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_15-34-58",
+        "at": "2026-10-22T12:43:02.000Z"
+      }
+    },
+    {
+      "name": "05 M3: check that a multi-item shipment should send one element per mail ID",
+      "spec": "test/psm-12484/03-shipment-mail-ids.md",
+      "status": "passed",
+      "session": "mailids-153458-237c",
+      "screenshots": [
+        {
+          "path": "browser-sessions/mailids-153458-237c/screenshots/m3-trigger-log-sub970-353298.png",
+          "caption": "m3-trigger-log-sub970-353298"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a multi-item shipment should send one element per mail ID",
+          "status": "passed",
+          "note": "Shipment 353298 ($6.52): [{\"mail_id\":\"857902\"},{\"mail_id\":\"857903\"},{\"mail_id\":\"858090\"}] — same IDs, no duplicates"
+        }
+      ],
+      "startedAt": "2026-10-22T12:43:13.000Z",
+      "endedAt": "2026-10-22T12:46:52.000Z",
+      "durationMs": 219000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_15-34-58",
+        "at": "2026-10-22T12:46:52.000Z"
+      }
+    },
+    {
+      "name": "05 M4: check that a shipment without mail IDs should send an empty array",
+      "spec": "test/psm-12484/03-shipment-mail-ids.md",
+      "status": "na",
+      "session": "mailids-153458-237c",
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "a shipment without mail IDs should send an empty array",
+          "status": "na",
+          "note": "Not applicable (user): no shipment can have zero items; non-shipment triggers omit the field"
+        }
+      ],
+      "startedAt": "2026-10-22T12:46:52.000Z",
+      "endedAt": "2026-10-22T12:47:19.000Z",
+      "durationMs": 27000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_15-34-58",
+        "at": "2026-10-22T12:47:19.000Z"
+      }
+    },
+    {
+      "name": "05 M5: check that the Zapier sample (perform-list) endpoint should use the same array shape",
+      "spec": "test/psm-12484/03-shipment-mail-ids.md",
+      "status": "passed",
+      "session": "mailids-153458-237c",
+      "screenshots": [
+        {
+          "path": "browser-sessions/mailids-153458-237c/screenshots/m5-request-log-webhooks-automation-collapsed.png",
+          "caption": "m5-request-log-webhooks-automation-collapsed"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the Zapier sample (perform-list) endpoint should use the same array shape",
+          "status": "passed",
+          "note": "GET /api/v2/webhooks/automation?event_type=ship_items.* returns the same [{\"mail_id\":…}] shape since 2026-10-13"
+        }
+      ],
+      "startedAt": "2026-10-22T12:47:21.000Z",
+      "endedAt": "2026-10-22T12:49:46.000Z",
+      "durationMs": 145000,
+      "lastRun": {
+        "dir": "execu_2026-10-22_15-34-58",
+        "at": "2026-10-22T12:49:46.000Z"
+      }
+    }
+  ],
+  "defects": [
+    {
+      "id": 21,
+      "severity": "Low",
+      "story": "PSM-12484",
+      "status": "Still present (from PSM-12361, accepted, not filed)",
+      "title": "\"Zapier Connections\" counter label overflows its card at 1024 px",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login and log in as abdelrhman@softxpertdev.com",
+        "Click SETTINGS → Integrations → \"Zapier\" (https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Resize the browser window to 1024 × 768",
+        "Look at the \"Zapier Connections\" counter card"
+      ],
+      "expected": "Each counter label stays inside its card.",
+      "actual": "\"Connections\" runs about 11 px past the card's right edge (card scrollWidth 162 vs clientWidth 150). Fine at 1440, 768 and 375.",
+      "evidence": [
+        "bugs/screenshots/zapcount-153458-237c-z3-D21-main-1024-zapier-connections-card.png",
+        "bugs/screenshots/zapcount-153458-237c-z3-main-abdelrhman-1024.png",
+        "bugs/screenshots/zapcount-153458-237c-z3-main-abdelrhman-1024.log"
+      ],
+      "shot": "bugs/screenshots/zapcount-153458-237c-z3-D21-main-1024-zapier-connections-card.png",
+      "scenario": "PSM-12484",
+      "decision": "Still present (from PSM-12361, accepted, not filed)"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+### Result
+"{\"url\":\"https://appbeta.postscanmail.com/mail/inbox\",\"txt\":\"PLEASE WAIT\",\"ev\":[\"+1ms REQ GET https://appbeta.postscanmail.com/mail/inbox\",\"+132ms RESP 200 https://appbeta.postscanmail.com/mail/inbox\",\"+137ms REQ GET https://fonts.googleapis.com/css2\",\"+137ms RESP 200 https://fonts.googleapis.com/css2\",\"+137ms REQ GET https://fonts.googleapis.com/css2\",\"+137ms RESP 200 https://fonts.googleapis.com/css2\",\"+220ms REQ GET https://ml-api-beta.maillabs.com/api/v2/stores\"]}"

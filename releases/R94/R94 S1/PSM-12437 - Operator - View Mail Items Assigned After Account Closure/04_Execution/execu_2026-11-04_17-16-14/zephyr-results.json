@@ -1,0 +1,337 @@
+[
+  {
+    "key": "PSM-T38204",
+    "status": "Pass",
+    "comment": "Header \"New Items After Closing\"; all 20 rows show whole numbers (no blank/null). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38205",
+    "status": "Pass",
+    "comment": "Order: checkbox, Mailbox, Area ID, Customer, Business Name, Closing Date, Total mail items, New Items After Closing, Discard. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38206",
+    "status": "Pass",
+    "comment": "\"Total mail items\" unchanged and sortable (sort_by=73). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38207",
+    "status": "Pass",
+    "comment": "22446: 0 shown grey (class new-items-after-closing-zero, opacity 0.45), no pointer, click opens nothing. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38208",
+    "status": "Pass",
+    "comment": "20666: 16 / 11, each value under its own header. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38209",
+    "status": "Pass",
+    "comment": "At 1440 px the header wraps onto 2 lines like the other long headers in the system (user: not a bug, D49 withdrawn). 3-digit Total 187 fits. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38210",
+    "status": "Pass",
+    "comment": "Arrow style matches the other columns and follows the active column. First click sorts ascending, like every existing column (user decision: PASS; TC expectation to correct). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38211",
+    "status": "Pass",
+    "comment": "20666: New 11 = API new_items_after_closing_count 11; closed_at = deactivated_at = 2024-06-18 08:30:23. Profile has no item list. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38212",
+    "status": "Pass",
+    "comment": "Total 16 and New 11 in two separate columns. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38213",
+    "status": "Pass",
+    "comment": "20666: 16 = 5 before + 11 after; 29590: 2 / 2 (New ≤ Total). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38214",
+    "status": "Pass",
+    "comment": "Assigned Mail ID 858282 to 29590 (complete-assign 200) → after F5 Total 2→3, New 2→3; API 3 / 3. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38215",
+    "status": "Pass",
+    "comment": "Assigned op 20811003 via API, navigated Mail → Reports → Closed Accounts (no F5) → New 3→4. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38216",
+    "status": "Pass",
+    "comment": "22446 Mina Kim: Total 1, New \"0\" (grey, not blank). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38217",
+    "status": "Pass",
+    "comment": "Re-check 2026-11-05 (one attempt): 20666 Closing Date 2024-06-18 08:30:23, Total 16 / New 11; API items_count − new = 5 (items before closing not counted). (First run: FLAKY — API aborted once.) Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38218",
+    "status": "Pass",
+    "comment": "31013 (187 / 1): dialog \"Discard Account Mail Items … cannot be undone\"; recycle-account-items [25894] 200 (14.5 s) → account no longer listed (0 / 0). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38219",
+    "status": "Pass",
+    "comment": "Cancel closes the dialog, no recycle request; 20666 still 16 / 11. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38220",
+    "status": "Pass",
+    "comment": "Discard Selected (2) for 21615 + 21759: dialog \"Discard Accounts Mail Items\", success alert, both no longer listed. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38221",
+    "status": "Pass",
+    "comment": "After the discard, a new item (858284) assigned to 31013 → Total 1 / New 1: discarded items not counted. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38222",
+    "status": "Pass",
+    "comment": "Discard requests are created and completed at once at store 101; Reports → Operations Discard: 21615 = 14, 21759 = 2, 31013 = 189 (as expected). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38223",
+    "status": "Pass",
+    "comment": "Ascending (sort_by=183 asc): values never decrease, first rows 0. Reached on the first click (app-wide behaviour, user decision: PASS). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38224",
+    "status": "Pass",
+    "comment": "Descending (second click): 11, 11, 4, 1 … 0; highest = 11. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38225",
+    "status": "Pass",
+    "comment": "Page 2 continues the descending order (≤ last value of page 1). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38226",
+    "status": "Pass",
+    "comment": "Search \"mona\" + sort both directions: filtered rows only, search kept. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38227",
+    "status": "Pass",
+    "comment": "Default Closing Date ascending (sort_by=125 asc); new column without arrow. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38228",
+    "status": "Pass",
+    "comment": "After Mail → back to the report: Closing Date ascending again. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38229",
+    "status": "Pass",
+    "comment": "Total, Business Name and Closing Date still sort; arrow follows the column (first click ascending everywhere, user decision: PASS). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38230",
+    "status": "Pass",
+    "comment": "Search 20666 → 1 row 16 / 11; clear (×) → full list, page 1, Closing Date asc; no empty search parameter sent. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38231",
+    "status": "Pass",
+    "comment": "\"Mina Kim\" → 22446 1 / 0; unknown name → \"No closed accounts found with items to discard.\" (See D50 for search after ×.) Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38232",
+    "status": "Pass",
+    "comment": "Pages 1, 2, 4 load (\"21 - 40 of 77\", \"61 - 77 of 77\"); both counts on every row. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38233",
+    "status": "Pass",
+    "comment": "Discard Selected (2) → (1) → (20) select all → (0) disabled. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38234",
+    "status": "Pass",
+    "comment": "Title + help \"?\" (tooltip text as expected), search, Discard Selected (0), grid, pagination; existing columns unchanged. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38235",
+    "status": "Pass",
+    "comment": "Multi-store account 178: store-101 report shows only mailbox 13973 with 1 / 1. Re-check 2026-11-05: with 1 more item at store 1022 (mailbox 91) the store-101 count stays 1 and the store-1022 report shows its own 1 / 1 — items of other stores are not counted. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38236",
+    "status": "Pass",
+    "comment": "Re-check 2026-11-05: account 178 got 1 item at store 1022 (operator albuquerque-admin@, mailbox 91) and has 1 at store 101 (13973). Discard from the store-101 UI → recycle-account-items [178] 200; store 101: not listed (item status 12); store 1022: still 1 / 1 (item status 60). Only the logged-in store was discarded. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38237",
+    "status": "Pass",
+    "comment": "Report URL without login → Operator login page, no data, no API call. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38238",
+    "status": "Pass",
+    "comment": "Re-test (user decision): expired token in localStorage + reload → /operators/actions/me 401 → login page, 0 rows. (Deleting the token without reload keeps the in-memory session — by design.) Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38239",
+    "status": "Pass",
+    "comment": "Logout → login page; Back shows no report data, no API calls. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38240",
+    "status": "Pass",
+    "comment": "Other-store accounts (mailbox 63 / 91 of site 1022) not listed; API site 1022/1248 → 403. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38241",
+    "status": "Pass",
+    "comment": "Mailbox session (abdelrhman@) gives no access: Operator report → login page. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38242",
+    "status": "Pass",
+    "comment": "1366: all columns, no overlap; 1024: card layout, no overlap. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38243",
+    "status": "Pass",
+    "comment": "768: cards show the count; Discard dialog opens and cancels. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38244",
+    "status": "Pass",
+    "comment": "375: \"New Items After Closing\" 11 (blue) / 0 (grey) and \"Total mail items\" on the cards. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38245",
+    "status": "Pass",
+    "comment": "375: Discard dialog fits and cancels. No sort control on mobile for any column — same as the existing columns (user: OK). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38246",
+    "status": "Pass",
+    "comment": "ui-check (reference) PASS (header wrap = system-wide header behaviour, accepted); clicking a count opens nothing. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38247",
+    "status": "Pass",
+    "comment": "PSM-12630 verified fixed 2026-11-05: the 0 is #C5C5C5 at opacity 1 (system neutral grey, close to Figma) on desktop 1440 and mobile 375; blue 11 not clickable. (First run: FAIL, #9B9D9F.) Bug PSM-12630 (verified fixed). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38248",
+    "status": "Pass",
+    "comment": "new_items_after_closing_count + items_count on every row; closed_at = deactivated_at on all 76 rows; 20666 = 16 / 11. (First pass blocked by an empty-search catalog entry, fixed.) Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38249",
+    "status": "Pass",
+    "comment": "sort_by=183 asc: non-decreasing, first 0. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38250",
+    "status": "Pass",
+    "comment": "sort_by=183 desc: 11, 11, 4, 1 …; page 2 ≤ page 1 last value. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38251",
+    "status": "Pass",
+    "comment": "All 4 pages: New ≤ Total on 76 of 76 rows; 76 unique ids = total. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38252",
+    "status": "Pass",
+    "comment": "sort_by=999/abc → 422 \"The selected sort by is invalid.\"; sort_order=sideways → 422; page 0/-1 → page 1; no 500. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38253",
+    "status": "Pass",
+    "comment": "No token 401; invalid token 404 \"Invalid token\" (known, accepted on PSM-12088); expired owner/admin/sub-user tokens 401 \"Token expired\"; no data. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38254",
+    "status": "Pass",
+    "comment": "Valid Mailbox owner, suspended owner, Operator-remote and (re-check 2026-11-05) Manager-remote tokens → 403 \"Unauthorized access\"; recycle with a Mailbox / Manager-remote token → 403; no data returned. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38255",
+    "status": "Pass",
+    "comment": "Other store site 1022 and site 999999 → 403 \"Unauthorized access\" (authorization before validation). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38256",
+    "status": "Pass",
+    "comment": "search=mona + sort: 5 rows, non-increasing; 20666 only 4044; special chars → 200 empty; 300 chars → 422 \"may not be greater than 100\". Search also matches the business name (user: intended). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38257",
+    "status": "Pass",
+    "comment": "API: 2 new items → no-token recycle 401 (nothing discarded) → operator recycle 200 → account no longer returned (0 / 0). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38258",
+    "status": "Pass",
+    "comment": "DB: account 4044 items assigned after closed_at (not deleted/trashed) = 11 = UI. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38259",
+    "status": "Pass",
+    "comment": "DB with the report filters (store 101, last status 60/4/8/70): total 16 = 5 before + 11 after = UI. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38260",
+    "status": "Pass",
+    "comment": "DB: account 25894 items assigned today now have last status 12 (Discard Completed) at site 101; no countable item left. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38261",
+    "status": "Pass",
+    "comment": "DB: new items 6181315 / 6181408 assigned_at 2026-11-04 15:29 / 15:31 > closed_at 2016-12-27; account_status 0; DB count 4 = UI. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38262",
+    "status": "Fail",
+    "comment": "First load 14.3 s (accounts API 13.97 s, TTFB 13.8 s); F5: 5.5 / 3.8 / 3.0 s. Under parallel load: 96–131 s (D52). D52 deferred (performance, not filed). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38263",
+    "status": "Pass",
+    "comment": "Sort by New Items After Closing: 4.2 s and 4.1 s; API 2.1–2.5 s. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38264",
+    "status": "Fail",
+    "comment": "Search \"mona\" + sort: 5.37 s (request 4.8 s); API alone 0.9–1.1 s (D52). D52 deferred (performance, not filed). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38265",
+    "status": "Fail",
+    "comment": "Customers list 2.8 s; sort by Name 5.02 s (request 4.87 s); search 1.55 s (D52). D52 deferred (performance, not filed). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38266",
+    "status": "Pass",
+    "comment": "Count 11 not clickable: cursor auto, click opens nothing, no request. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38267",
+    "status": "Pass",
+    "comment": "24529: new item → New 1 → Reopen (status Suspended, as expected for a suspended account) → Close Account → new Closing Date 2026-11-04 15:34:39, count 0 (closure recycled the items; not listed). Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38268",
+    "status": "Pass",
+    "comment": "Item after the re-close → New 1 (Closing Date 15:34:39); TC-65 item not counted. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38269",
+    "status": "Pass",
+    "comment": "API right after the re-close: account not returned (no items left, count 0); closed_at = 15:34:39. Run execu_2026-11-04_17-16-14."
+  },
+  {
+    "key": "PSM-T38270",
+    "status": "Pass",
+    "comment": "DB: closed subscriptions (status 0) at store 101: 0 of 10,476 with closed_at ≠ deactivated_at; 575510 after re-close: both 15:34:39. Run execu_2026-11-04_17-16-14."
+  }
+]

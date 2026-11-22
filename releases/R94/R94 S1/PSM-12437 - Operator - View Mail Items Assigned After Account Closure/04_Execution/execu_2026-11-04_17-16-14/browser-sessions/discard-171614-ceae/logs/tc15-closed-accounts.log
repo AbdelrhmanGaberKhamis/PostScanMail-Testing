@@ -1,0 +1,23 @@
+GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=125&sort_order=asc&filter_full_name_or_mailbox_number=31013
+
+HTTP_STATUS:200
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-encoding: gzip
+content-type: application/json
+date: Wed, 04 Nov 2026 15:24:58 GMT
+etag: W/"7b8a41f7833940ca3a5aed3e972b8d99"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 210
+x-xss-protection: 1; mode=block
+
+{"status":1,"data":{"current_page":1,"data":[],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","from":null,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts","per_page":20,"prev_page_url":null,"to":null,"total":0}}

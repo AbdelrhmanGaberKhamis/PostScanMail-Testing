@@ -1,0 +1,22 @@
+GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=183&sort_order=desc&filter_full_name_or_mailbox_number=
+
+HTTP_STATUS:401
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-type: application/json
+date: Wed, 04 Nov 2026 15:21:39 GMT
+etag: "bb9681fa8c254b7fa25d02bf5fd0506b"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 245
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":11,"msg":"Token expired","uuid":"6eaf02d0-d863-11f1-a9b0-4b4f7beebd17"}]}

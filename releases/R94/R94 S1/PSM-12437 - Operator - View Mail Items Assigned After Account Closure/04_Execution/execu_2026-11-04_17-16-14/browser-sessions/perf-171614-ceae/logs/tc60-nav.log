@@ -1,0 +1,40 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=perf-171614-ceae run-code --filename=releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/04_Execution/execu_2026-11-04_17-16-14/browser-sessions/perf-171614-ceae/logs/tc60-nav.js
+### Result
+"{\n \"url\": \"https://operatorbeta.postscanmail.com/reports/closed-accounts\",\n \"status\": 200,\n \"apiUrl\": \"https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_statuses%5B%5D=0&filter_subscription_statuses%5B%5D=5&filter_item_last_statuses%5B%5D=60&filter_item_last_statuses%5B%5D=4&filter_item_last_statuses%5B%5D=8&filter_item_last_statuses%5B%5D=70&sort_order=asc&sort_by=125&page=1&with_items_count=1&with_latest_account_store_subscription=1&_=1793807540268\",\n \"clickToResponseHeadersMs\": 14023,\n \"requestStartToResponseEndMs\": 13972,\n \"timing\": {\n  \"startTime\": 1793807540426.7832,\n  \"domainLookupStart\": -1,\n  \"domainLookupEnd\": -1,\n  \"connectStart\": -1,\n  \"secureConnectionStart\": -1,\n  \"connectEnd\": -1,\n  \"requestStart\": 0.401,\n  \"responseStart\": 13813.666,\n  \"responseEnd\": 13972.821\n },\n \"clickToRowsVisibleMs\": 14306,\n \"visibleRows\": 20,\n \"firstRow\": \"29590 `Nicola Tewhare Tewhare Publishing 2016-12-27 23:15:37 4 4 Discard\",\n \"bodyKeys\": [\n  \"status\",\n  \"data\"\n ],\n \"timeUTC\": \"2026-11-04T15:52:34.535Z\"\n}"
+### Ran Playwright code
+```js
+await (async (page) => {
+  const out = {};
+  const rowSel = '.d-desktop-block .row.nohover:has(.discard-col)';
+  await page.getByRole('link', { name: 'Customers', exact: true }).click();
+  await page.waitForURL(/customers/, { timeout: 30000 });
+  await page.waitForTimeout(3000);
+  await page.getByRole('link', { name: 'Reports', exact: true }).click();
+  await page.getByRole('link', { name: /Closed Accounts/ }).first().waitFor({ timeout: 30000 });
+  await page.waitForTimeout(2000);
+  const t0 = Date.now();
+  const respP = page.waitForResponse(r => /service-sites\/101\/accounts\?/.test(r.url()) && r.request().method() === 'GET', { timeout: 60000 });
+  await page.getByRole('link', { name: /Closed Accounts/ }).first().click();
+  const resp = await respP;
+  const tResp = Date.now();
+  await resp.finished();
+  const timing = resp.request().timing();
+  await page.locator(rowSel).first().waitFor({ state: 'visible', timeout: 60000 });
+  const tRows = Date.now();
+  const body = await resp.json();
+  out.url = page.url();
+  out.status = resp.status();
+  out.apiUrl = resp.url();
+  out.clickToResponseHeadersMs = tResp - t0;
+  out.requestStartToResponseEndMs = Math.round(timing.responseEnd - timing.requestStart);
+  out.timing = timing;
+  out.clickToRowsVisibleMs = tRows - t0;
+  out.visibleRows = await page.locator(rowSel).count();
+  out.firstRow = (await page.locator(rowSel).first().innerText()).replace(/\s+/g, ' ');
+  out.bodyKeys = Object.keys(body);
+  out.timeUTC = new Date().toISOString();
+  return JSON.stringify(out, null, 1);
+}
+)(page);
+```

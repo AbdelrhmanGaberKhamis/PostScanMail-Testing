@@ -1,0 +1,22 @@
+GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=125&sort_order=sideways&filter_full_name_or_mailbox_number=20666
+
+HTTP_STATUS:422
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-type: application/json
+date: Wed, 04 Nov 2026 15:20:55 GMT
+etag: "edbdb36641978f274e029454500f4779"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 241
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"549cee80-d863-11f1-b6fc-978d468452c3"}],"validation":{"sort_order":["The selected sort order is invalid."]}}

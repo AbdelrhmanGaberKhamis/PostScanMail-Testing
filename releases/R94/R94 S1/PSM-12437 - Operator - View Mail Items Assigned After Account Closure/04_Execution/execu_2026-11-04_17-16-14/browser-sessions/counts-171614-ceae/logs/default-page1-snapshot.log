@@ -1,0 +1,398 @@
+### Page
+- Page URL: https://operatorbeta.postscanmail.com/reports/closed-accounts
+- Page Title: PostScan Mail Operator
+- Console: 10 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e33]:
+    - banner [ref=e34]:
+      - generic [ref=e35]:
+        - img "Postscan Mail" [ref=e37]
+        - generic [ref=e38]:
+          - generic [ref=e41] [cursor=pointer]:
+            - img "Notifications" [ref=e145]
+            - generic [ref=e146]: "80"
+          - generic [ref=e43] [cursor=pointer]:
+            - generic [ref=e45]: ShipDesk
+            - generic [ref=e47]: Operator
+          - generic [ref=e50]:
+            - button "anaheim admin" [ref=e52] [cursor=pointer]
+            - generic [ref=e54]: PostScan Mail
+        - list [ref=e59]:
+          - listitem [ref=e60]:
+            - link "Mail" [ref=e61] [cursor=pointer]:
+              - /url: /mail
+          - listitem [ref=e62]:
+            - link "Customers" [ref=e63] [cursor=pointer]:
+              - /url: /customers
+          - listitem [ref=e64]:
+            - link "Reports" [ref=e65] [cursor=pointer]:
+              - /url: /reports
+          - listitem [ref=e66]:
+            - link "Settings" [ref=e67] [cursor=pointer]:
+              - /url: /settings
+    - generic:    
+    - generic [ref=e68]:
+      - list [ref=e687]:
+        - listitem [ref=e688]:
+          - link "Operations" [ref=e689] [cursor=pointer]:
+            - /url: /reports/operations
+        - listitem [ref=e690]:
+          - link "Statements" [ref=e691] [cursor=pointer]:
+            - /url: /reports/statements
+        - listitem [ref=e692]:
+          - link "Quarterly Report" [ref=e693] [cursor=pointer]:
+            - /url: /reports/quarterly-report
+        - listitem [ref=e694]:
+          - link "Closed Accounts" [active] [ref=e695] [cursor=pointer]:
+            - /url: /reports/closed-accounts
+        - listitem [ref=e696]:
+          - generic [ref=e697] [cursor=pointer]:
+            - generic [ref=e698]:
+              - text: Shipping powered by
+              - strong [ref=e699]: ShipDesk
+            - generic [ref=e700]: 
+      - generic [ref=e760]:
+        - heading "Closed Accounts " [level=1] [ref=e761]:
+          - text: Closed Accounts
+          - generic "The following customers have been automatically closed due to non-payment, you will need to manually recycle their mail items." [ref=e762] [cursor=pointer]: 
+        - generic [ref=e764]:
+          - generic [ref=e765]: Search
+          - textbox "Search" [ref=e767]:
+            - /placeholder: "Mailbox or Name "
+        - button "Discard Selected (0)" [disabled] [ref=e769]
+        - text: 
+        - generic [ref=e770]:
+          - generic [ref=e771]:
+            - generic [ref=e772]:
+              - checkbox [ref=e773]
+              - generic [ref=e774]: 
+            - generic [ref=e776]: Mailbox
+            - generic [ref=e778]: Area ID
+            - generic [ref=e779]: Customer
+            - generic [ref=e781]: Business Name
+            - generic [ref=e784] [cursor=pointer]:
+              - text: Closing Date
+              - generic [aria-hidden] [ref=e785]: 
+            - generic [ref=e786]: Total mail items
+            - generic [ref=e788]: New Items After Closing
+          - generic [ref=e792]:
+            - generic [ref=e793]:
+              - generic [ref=e794]:
+                - checkbox [ref=e795]
+                - generic [ref=e796]: 
+              - link "29590" [ref=e800] [cursor=pointer]:
+                - /url: /customers/29590
+              - 'link "`Nicola Tewhare" [ref=e804] [cursor=pointer]':
+                - /url: /customers/29590
+              - link "Tewhare Publishing" [ref=e807] [cursor=pointer]:
+                - /url: /customers/29590
+              - generic [ref=e808]: 2016-12-27 23:15:37
+              - generic [ref=e809]: "2"
+              - generic [ref=e810]: "2"
+              - button "Discard" [ref=e812] [cursor=pointer]
+            - generic [ref=e813]:
+              - generic [ref=e814]:
+                - checkbox [ref=e815]
+                - generic [ref=e816]: 
+              - link "20666" [ref=e820] [cursor=pointer]:
+                - /url: /customers/20666
+              - generic [ref=e821]: B4
+              - link "Samir Chehade" [ref=e824] [cursor=pointer]:
+                - /url: /customers/20666
+              - link "Multiple Sister Businesses" [ref=e827] [cursor=pointer]:
+                - /url: /customers/20666
+              - generic [ref=e828]: 2024-06-18 08:30:23
+              - generic [ref=e829]: "16"
+              - generic [ref=e830]: "11"
+              - button "Discard" [ref=e832] [cursor=pointer]
+            - generic [ref=e833]:
+              - generic [ref=e834]:
+                - checkbox [ref=e835]
+                - generic [ref=e836]: 
+              - link "22446" [ref=e840] [cursor=pointer]:
+                - /url: /customers/226876
+              - link "Mina Kim" [ref=e844] [cursor=pointer]:
+                - /url: /customers/226876
+              - link "Callytally" [ref=e847] [cursor=pointer]:
+                - /url: /customers/226876
+              - generic [ref=e848]: 2024-07-30 05:30:17
+              - generic [ref=e849]: "1"
+              - generic [ref=e850]: "0"
+              - button "Discard" [ref=e852] [cursor=pointer]
+            - generic [ref=e853]:
+              - generic [ref=e854]:
+                - checkbox [ref=e855]
+                - generic [ref=e856]: 
+              - link "21615" [ref=e860] [cursor=pointer]:
+                - /url: /customers/43995
+              - generic [ref=e861]: C1
+              - link "Sandra Gault" [ref=e864] [cursor=pointer]:
+                - /url: /customers/43995
+              - link "TheProforma Co, Inc." [ref=e867] [cursor=pointer]:
+                - /url: /customers/43995
+              - generic [ref=e868]: 2024-08-10 05:30:40
+              - generic [ref=e869]: "14"
+              - generic [ref=e870]: "1"
+              - button "Discard" [ref=e872] [cursor=pointer]
+            - generic [ref=e873]:
+              - generic [ref=e874]:
+                - checkbox [ref=e875]
+                - generic [ref=e876]: 
+              - link "26098" [ref=e880] [cursor=pointer]:
+                - /url: /customers/238938
+              - generic [ref=e881]: B2
+              - link "Patrick Powell" [ref=e884] [cursor=pointer]:
+                - /url: /customers/238938
+              - generic [ref=e885]: "-"
+              - generic [ref=e886]: 2024-08-13 05:31:10
+              - generic [ref=e887]: "3"
+              - generic [ref=e888]: "0"
+              - button "Discard" [ref=e890] [cursor=pointer]
+            - generic [ref=e891]:
+              - generic [ref=e892]:
+                - checkbox [ref=e893]
+                - generic [ref=e894]: 
+              - link "41696" [ref=e898] [cursor=pointer]:
+                - /url: /customers/52116
+              - link "Diana Escobar" [ref=e902] [cursor=pointer]:
+                - /url: /customers/52116
+              - generic [ref=e903]: "-"
+              - generic [ref=e904]: 2024-08-14 05:31:17
+              - generic [ref=e905]: "4"
+              - generic [ref=e906]: "0"
+              - button "Discard" [ref=e908] [cursor=pointer]
+            - generic [ref=e909]:
+              - generic [ref=e910]:
+                - checkbox [ref=e911]
+                - generic [ref=e912]: 
+              - link "21265" [ref=e916] [cursor=pointer]:
+                - /url: /customers/366155
+              - generic [ref=e917]: D2
+              - link "Theophilus Taylor" [ref=e920] [cursor=pointer]:
+                - /url: /customers/366155
+              - link "Afromerica Group" [ref=e923] [cursor=pointer]:
+                - /url: /customers/366155
+              - generic [ref=e924]: 2024-08-15 05:31:33
+              - generic [ref=e925]: "9"
+              - generic [ref=e926]: "0"
+              - button "Discard" [ref=e928] [cursor=pointer]
+            - generic [ref=e929]:
+              - generic [ref=e930]:
+                - checkbox [ref=e931]
+                - generic [ref=e932]: 
+              - link "29780" [ref=e936] [cursor=pointer]:
+                - /url: /customers/92654
+              - generic [ref=e937]: B8
+              - link "Chien-Yu Yeh" [ref=e940] [cursor=pointer]:
+                - /url: /customers/92654
+              - link "Koka Pets, Inc." [ref=e943] [cursor=pointer]:
+                - /url: /customers/92654
+              - generic [ref=e944]: 2024-08-21 05:30:57
+              - generic [ref=e945]: "2"
+              - generic [ref=e946]: "0"
+              - button "Discard" [ref=e948] [cursor=pointer]
+            - generic [ref=e949]:
+              - generic [ref=e950]:
+                - checkbox [ref=e951]
+                - generic [ref=e952]: 
+              - link "32846" [ref=e956] [cursor=pointer]:
+                - /url: /customers/227358
+              - link "Cecilia Perales Trejo" [ref=e960] [cursor=pointer]:
+                - /url: /customers/227358
+              - link "R&C Cleaning Services" [ref=e963] [cursor=pointer]:
+                - /url: /customers/227358
+              - generic [ref=e964]: 2024-08-24 05:30:46
+              - generic [ref=e965]: "5"
+              - generic [ref=e966]: "0"
+              - button "Discard" [ref=e968] [cursor=pointer]
+            - generic [ref=e969]:
+              - generic [ref=e970]:
+                - checkbox [ref=e971]
+                - generic [ref=e972]: 
+              - link "24356" [ref=e976] [cursor=pointer]:
+                - /url: /customers/45288
+              - generic [ref=e977]: B6
+              - link "Elle Swan" [ref=e980] [cursor=pointer]:
+                - /url: /customers/45288
+              - generic [ref=e981]: "-"
+              - generic [ref=e982]: 2024-09-01 05:45:34
+              - generic [ref=e983]: "5"
+              - generic [ref=e984]: "0"
+              - button "Discard" [ref=e986] [cursor=pointer]
+            - generic [ref=e987]:
+              - generic [ref=e988]:
+                - checkbox [ref=e989]
+                - generic [ref=e990]: 
+              - link "55283" [ref=e994] [cursor=pointer]:
+                - /url: /customers/45095
+              - generic [ref=e995]: B3
+              - link "Christopher Rhymes" [ref=e998] [cursor=pointer]:
+                - /url: /customers/45095
+              - link "Dr. Good Lock" [ref=e1001] [cursor=pointer]:
+                - /url: /customers/45095
+              - generic [ref=e1002]: 2024-09-02 05:44:03
+              - generic [ref=e1003]: "3"
+              - generic [ref=e1004]: "0"
+              - button "Discard" [ref=e1006] [cursor=pointer]
+            - generic [ref=e1007]:
+              - generic [ref=e1008]:
+                - checkbox [ref=e1009]
+                - generic [ref=e1010]: 
+              - link "28697" [ref=e1014] [cursor=pointer]:
+                - /url: /customers/28697
+              - generic [ref=e1015]: D2
+              - link "Olivier Crameri" [ref=e1018] [cursor=pointer]:
+                - /url: /customers/28697
+              - generic [ref=e1019]: "-"
+              - generic [ref=e1020]: 2024-09-16 05:30:42
+              - generic [ref=e1021]: "9"
+              - generic [ref=e1022]: "0"
+              - button "Discard" [ref=e1024] [cursor=pointer]
+            - generic [ref=e1025]:
+              - generic [ref=e1026]:
+                - checkbox [ref=e1027]
+                - generic [ref=e1028]: 
+              - link "29155" [ref=e1032] [cursor=pointer]:
+                - /url: /customers/341230
+              - generic [ref=e1033]: C3
+              - link "Casey Antone" [ref=e1036] [cursor=pointer]:
+                - /url: /customers/341230
+              - link "Walking The Yard LLC" [ref=e1039] [cursor=pointer]:
+                - /url: /customers/341230
+              - generic [ref=e1040]: 2024-09-26 05:30:57
+              - generic [ref=e1041]: "10"
+              - generic [ref=e1042]: "0"
+              - button "Discard" [ref=e1044] [cursor=pointer]
+            - generic [ref=e1045]:
+              - generic [ref=e1046]:
+                - checkbox [ref=e1047]
+                - generic [ref=e1048]: 
+              - link "34410" [ref=e1052] [cursor=pointer]:
+                - /url: /customers/118964
+              - link "jonathan nguyen" [ref=e1056] [cursor=pointer]:
+                - /url: /customers/118964
+              - generic [ref=e1057]: "-"
+              - generic [ref=e1058]: 2024-09-26 05:31:04
+              - generic [ref=e1059]: "11"
+              - generic [ref=e1060]: "0"
+              - button "Discard" [ref=e1062] [cursor=pointer]
+            - generic [ref=e1063]:
+              - generic [ref=e1064]:
+                - checkbox [ref=e1065]
+                - generic [ref=e1066]: 
+              - link "16299" [ref=e1070] [cursor=pointer]:
+                - /url: /customers/340823
+              - link "Daniel Zeitounian" [ref=e1074] [cursor=pointer]:
+                - /url: /customers/340823
+              - link "D&Z Junk Removal and Hauling" [ref=e1077] [cursor=pointer]:
+                - /url: /customers/340823
+              - generic [ref=e1078]: 2024-10-08 05:31:01
+              - generic [ref=e1079]: "2"
+              - generic [ref=e1080]: "0"
+              - button "Discard" [ref=e1082] [cursor=pointer]
+            - generic [ref=e1083]:
+              - generic [ref=e1084]:
+                - checkbox [ref=e1085]
+                - generic [ref=e1086]: 
+              - link "98115" [ref=e1090] [cursor=pointer]:
+                - /url: /customers/956268
+              - generic [ref=e1091]: B7
+              - link "Jared Parmenter" [ref=e1094] [cursor=pointer]:
+                - /url: /customers/956268
+              - generic [ref=e1095]: "-"
+              - generic [ref=e1096]: 2024-10-12 05:30:49
+              - generic [ref=e1097]: "24"
+              - generic [ref=e1098]: "0"
+              - button "Discard" [ref=e1100] [cursor=pointer]
+            - generic [ref=e1101]:
+              - generic [ref=e1102]:
+                - checkbox [ref=e1103]
+                - generic [ref=e1104]: 
+              - link "59182" [ref=e1108] [cursor=pointer]:
+                - /url: /customers/340415
+              - link "Nicole Quinn" [ref=e1112] [cursor=pointer]:
+                - /url: /customers/340415
+              - link "K & Z Logistics" [ref=e1115] [cursor=pointer]:
+                - /url: /customers/340415
+              - generic [ref=e1116]: 2024-10-23 05:32:22
+              - generic [ref=e1117]: "8"
+              - generic [ref=e1118]: "0"
+              - button "Discard" [ref=e1120] [cursor=pointer]
+            - generic [ref=e1121]:
+              - generic [ref=e1122]:
+                - checkbox [ref=e1123]
+                - generic [ref=e1124]: 
+              - link "26761" [ref=e1128] [cursor=pointer]:
+                - /url: /customers/316828
+              - link "Jeremy Nimmo" [ref=e1132] [cursor=pointer]:
+                - /url: /customers/316828
+              - link "Facility-1" [ref=e1135] [cursor=pointer]:
+                - /url: /customers/316828
+              - generic [ref=e1136]: 2024-10-28 05:33:45
+              - generic [ref=e1137]: "1"
+              - generic [ref=e1138]: "0"
+              - button "Discard" [ref=e1140] [cursor=pointer]
+            - generic [ref=e1141]:
+              - generic [ref=e1142]:
+                - checkbox [ref=e1143]
+                - generic [ref=e1144]: 
+              - link "61113" [ref=e1148] [cursor=pointer]:
+                - /url: /customers/42448
+              - link "Thandie Burgman" [ref=e1152] [cursor=pointer]:
+                - /url: /customers/42448
+              - link "Beluv Brand" [ref=e1155] [cursor=pointer]:
+                - /url: /customers/42448
+              - generic [ref=e1156]: 2024-11-02 05:33:04
+              - generic [ref=e1157]: "5"
+              - generic [ref=e1158]: "0"
+              - button "Discard" [ref=e1160] [cursor=pointer]
+            - generic [ref=e1161]:
+              - generic [ref=e1162]:
+                - checkbox [ref=e1163]
+                - generic [ref=e1164]: 
+              - link "14121" [ref=e1168] [cursor=pointer]:
+                - /url: /customers/721479
+              - generic [ref=e1169]: D4
+              - link "Christie Brooks" [ref=e1172] [cursor=pointer]:
+                - /url: /customers/721479
+              - generic [ref=e1173]: "-"
+              - generic [ref=e1174]: 2024-11-04 05:30:52
+              - generic [ref=e1175]: "15"
+              - generic [ref=e1176]: "0"
+              - button "Discard" [ref=e1178] [cursor=pointer]
+          - navigation "..." [ref=e1181]:
+            - generic [ref=e1182]: 1 - 20 of 79
+            - generic [ref=e1183]:
+              - generic [ref=e1184]: 
+              - navigation "Pagination" [ref=e1188]:
+                - list [ref=e1189]:
+                  - listitem [ref=e1190]:
+                    - generic [ref=e1191]:
+                      - text: Prev
+                      - generic [ref=e1192]: page
+                  - listitem [ref=e1193]:
+                    - generic [ref=e1194]:
+                      - generic [ref=e1195]: You're on page
+                      - text: "1"
+                  - listitem [ref=e1196]:
+                    - generic [ref=e1197] [cursor=pointer]:
+                      - generic [ref=e1198]: page
+                      - text: "2"
+                  - listitem [ref=e1199]:
+                    - generic [ref=e1200] [cursor=pointer]:
+                      - generic [ref=e1201]: page
+                      - text: "3"
+                  - listitem [ref=e1202]:
+                    - generic [ref=e1203] [cursor=pointer]:
+                      - generic [ref=e1204]: page
+                      - text: "4"
+                  - listitem [ref=e1205]:
+                    - generic [ref=e1206] [cursor=pointer]:
+                      - text: Next
+                      - generic [ref=e1207]: page
+              - generic [ref=e1208] [cursor=pointer]: 
+          - text:                    
+  - generic [ref=e682] [cursor=pointer]: 
+```

@@ -1,0 +1,4 @@
+### Result
+"{\"tooltip\":[{\"text\":\"Sorry, the account is not eligible to add a new mailbox at this time.\",\"display\":\"block\",\"vis\":\"visible\"}],\"btn\":{\"disabled\":true,\"ariaHidden\":\"true\",\"ariaDisabled\":null,\"opacity\":\"0.4\",\"cursor\":\"not-allowed\"}}"
+### Result
+"{\"focusAfterProgFocus\":\"BODY\",\"modals\":0,\"url\":\"https://app-prestage.postscanmail.com/settings/manage-mailboxes\",\"reqs\":[]}"

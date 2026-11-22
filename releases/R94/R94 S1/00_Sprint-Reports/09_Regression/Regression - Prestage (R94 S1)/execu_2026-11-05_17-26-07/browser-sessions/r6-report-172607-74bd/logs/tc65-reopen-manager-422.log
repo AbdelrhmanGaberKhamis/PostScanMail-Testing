@@ -1,0 +1,1 @@
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"b07edf40-d931-11f1-b715-eb3af30734ab"}],"validation":{"email":["The email must be a valid email address."]}}

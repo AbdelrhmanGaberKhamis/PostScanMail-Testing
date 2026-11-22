@@ -1,0 +1,82 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=perf-171614-ceae run-code --filename=releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/04_Execution/execu_2026-11-04_17-16-14/browser-sessions/perf-171614-ceae/logs/tc63-full.js
+### Result
+"{\n \"note\": \"step1 re-run\",\n \"open\": {\n  \"startUTC\": \"2026-11-04T15:57:43.932Z\",\n  \"status\": 200,\n  \"requestDurationMs\": 2484,\n  \"clickToResponseMs\": 2523,\n  \"clickToRowsVisibleMs\": 2802,\n  \"rows\": 20,\n  \"first5\": [\n   \"32262 - mona free trial - Starter Monthly 11/04/2026 N/A Closed\",\n   \"24931 - Mostafa TestAssign - Starter Monthly 11/03/2026 N/A Closed\",\n   \"15833 - Mostafa1 Ahmed1 - Starter Monthly 10/27/2026 N/A Closed\",\n   \"61334 - Mostafa1 Ahmed1 - Starter Monthly 10/27/2026 Active\",\n   \"30792 - don't touch Abdelrhman - Starter Monthly 10/20/2026 Active\"\n  ]\n },\n \"sortName\": {\n  \"startUTC\": \"2026-11-04T15:57:48.738Z\",\n  \"status\": 200,\n  \"sort_by\": \"2\",\n  \"sort_order\": \"asc\",\n  \"requestDurationMs\": 4870,\n  \"clickToResponseMs\": 4920,\n  \"clickToSortedGridMs\": 5024,\n  \"first5\": [\n   \"29590 - `Nicola Tewhare Tewhare Publishing Starter Monthly 12/28/2016 N/A Closed\",\n   \"17167 - ??Sammy Dean SD Consultants Corporation Starter Monthly 01/30/2016 Closed\",\n   \"30583 - . . Ally Resolution, LLC Starter Monthly 12/04/2019 N/A Closed\",\n   \"22990 - 123 123 - Premium Monthly 02/02/2015 N/A Closed\",\n   \"10267 - 5 Cat Studios - Starter Monthly 07/03/2019 N/A Closed\"\n  ]\n },\n \"search\": {\n  \"startUTC\": \"2026-11-04T15:57:55.767Z\",\n  \"status\": 200,\n  \"apiParams\": {\n   \"page\": \"1\",\n   \"filter_full_name_or_mailbox_number\": \"29590\",\n   \"sort_order\": \"asc\",\n   \"sort_by\": \"6\"\n  },\n  \"requestDurationMs\": 1002,\n  \"typingStopToResponseMs\": 1448,\n  \"typingStopToFilteredGridMs\": 1551,\n  \"rows\": [\n   \"29590 - `Nicola Tewhare Tewhare Publishing Starter Monthly 12/28/2016 N/A Closed\"\n  ]\n },\n \"endUTC\": \"2026-11-04T15:57:57.647Z\"\n}"
+### Ran Playwright code
+```js
+await (async (page) => {
+  const out = {};
+  const rowSel = '.block-desktop .customer-mailbox';
+  const isAcc = x => /service-sites\/101\/accounts\?/.test(x.url()) && x.request().method() === 'GET';
+  const firstRows = async () => (await page.locator('.block-desktop .row-content').allInnerTexts()).slice(0, 5).map(t => t.replace(/\s+/g, ' '));
+  // leave the page first
+  out.note='step1 re-run';
+  await page.getByRole('banner').getByRole('link', { name: 'Reports', exact: true }).click();
+  await page.waitForURL(/reports/, { timeout: 30000 });
+  await page.waitForTimeout(3000);
+  // step 1: open Customers from the top menu
+  {
+    const r = { startUTC: new Date().toISOString() };
+    const respP = page.waitForResponse(isAcc, { timeout: 90000 });
+    const t0 = Date.now();
+    await page.getByRole('banner').getByRole('link', { name: 'Customers', exact: true }).click();
+    const resp = await respP; await resp.finished(); const tResp = Date.now();
+    const tm = resp.request().timing();
+    await page.locator(rowSel).first().waitFor({ state: 'visible', timeout: 90000 });
+    const tRows = Date.now();
+    r.status = resp.status();
+    r.requestDurationMs = Math.round(tm.responseEnd - tm.requestStart);
+    r.clickToResponseMs = tResp - t0;
+    r.clickToRowsVisibleMs = tRows - t0;
+    r.rows = await page.locator(rowSel).count();
+    r.first5 = await firstRows();
+    out.open = r;
+  }
+  await page.waitForTimeout(2000);
+  // step 2a: sort by Name
+  {
+    const r = { startUTC: new Date().toISOString() };
+    const before = (await page.locator(rowSel).first().innerText()).trim();
+    const respP = page.waitForResponse(isAcc, { timeout: 90000 });
+    const t0 = Date.now();
+    await page.getByText('Name', { exact: true }).locator('visible=true').first().click({ position: { x: 5, y: 5 } });
+    const resp = await respP; await resp.finished(); const tResp = Date.now();
+    const tm = resp.request().timing();
+    await page.waitForFunction(([s, b]) => { const e = document.querySelector(s); return e && e.textContent.trim() !== b; }, [rowSel, before], { timeout: 60000 }).catch(() => { r.rowChangeTimeout = true; });
+    const tRows = Date.now();
+    const u = new URL(resp.url());
+    r.status = resp.status();
+    r.sort_by = u.searchParams.get('sort_by'); r.sort_order = u.searchParams.get('sort_order');
+    r.requestDurationMs = Math.round(tm.responseEnd - tm.requestStart);
+    r.clickToResponseMs = tResp - t0;
+    r.clickToSortedGridMs = tRows - t0;
+    r.first5 = await firstRows();
+    out.sortName = r;
+  }
+  await page.waitForTimeout(2000);
+  // step 2b: search 29590
+  {
+    const r = { startUTC: new Date().toISOString() };
+    const inp = page.getByPlaceholder('Mailbox, Name or Email').first();
+    await inp.click();
+    const respP = page.waitForResponse(x => isAcc(x) && /29590/.test(x.url()), { timeout: 90000 });
+    await inp.pressSequentially('29590', { delay: 60 });
+    const t0 = Date.now();
+    const resp = await respP; await resp.finished(); const tResp = Date.now();
+    const tm = resp.request().timing();
+    await page.waitForFunction(s => { const e = [...document.querySelectorAll(s)]; return e.length > 0 && e.every(x => x.textContent.trim() === '29590'); }, rowSel, { timeout: 60000 }).catch(() => { r.rowWaitTimeout = true; });
+    const tRows = Date.now();
+    const u = new URL(resp.url());
+    r.status = resp.status();
+    r.apiParams = Object.fromEntries([...u.searchParams].filter(([k]) => /sort|search|filter_full|page/.test(k)));
+    r.requestDurationMs = Math.round(tm.responseEnd - tm.requestStart);
+    r.typingStopToResponseMs = tResp - t0;
+    r.typingStopToFilteredGridMs = tRows - t0;
+    r.rows = await firstRows();
+    out.search = r;
+  }
+  out.endUTC = new Date().toISOString();
+  return JSON.stringify(out, null, 1);
+}
+)(page);
+```

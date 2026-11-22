@@ -1,0 +1,356 @@
+{
+ "filter": "All",
+ "pageLinks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "out": [
+  {
+   "page": "6",
+   "rows": [
+    {
+     "name": "New Mail Received",
+     "created": "Sep 22, 2026 12:42 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "5",
+   "rows": [
+    {
+     "name": "Mail Item Moved To Folder",
+     "created": "Sep 23, 2026 5:06 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Received",
+     "created": "Sep 22, 2026 7:40 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Starred",
+     "created": "Sep 22, 2026 7:39 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Starred",
+     "created": "Sep 22, 2026 7:16 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Received",
+     "created": "Sep 22, 2026 6:00 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "4",
+   "rows": [
+    {
+     "name": "New Mail Received",
+     "created": "Sep 30, 2026 3:03 PM",
+     "last": "Oct 5, 2026 7:18 PM",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "1 Usage"
+    },
+    {
+     "name": "Discard Mail Requested",
+     "created": "Sep 27, 2026 12:16 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "Shred Mail Requested",
+     "created": "Sep 27, 2026 12:14 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "Mail Item Moved To Folder",
+     "created": "Sep 27, 2026 12:09 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Starred",
+     "created": "Sep 24, 2026 12:39 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "3",
+   "rows": [
+    {
+     "name": "Shred Mail Completed",
+     "created": "Sep 30, 2026 4:28 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "Shred Mail Requested",
+     "created": "Sep 30, 2026 4:08 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "Mail Item Moved To Folder",
+     "created": "Sep 30, 2026 3:03 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Starred",
+     "created": "Sep 30, 2026 3:03 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "Discard Mail Requested",
+     "created": "Sep 30, 2026 3:03 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "2",
+   "rows": [
+    {
+     "name": "Ship Items Canceled",
+     "created": "Oct 11, 2026 5:21 PM",
+     "last": "Oct 11, 2026 7:09 PM",
+     "status": "Active",
+     "statusClass": "status-cell active",
+     "icon": "/assets/images/icons/integrations/zapier/status-active.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "5 Usage"
+    },
+    {
+     "name": "Ship Items Requested",
+     "created": "Oct 11, 2026 2:08 PM",
+     "last": "Oct 12, 2026 2:27 PM",
+     "status": "Active",
+     "statusClass": "status-cell active",
+     "icon": "/assets/images/icons/integrations/zapier/status-active.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "17 Usage"
+    },
+    {
+     "name": "Ship Items Requested",
+     "created": "Oct 11, 2026 1:05 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "AI Summary Completed",
+     "created": "Oct 5, 2026 12:44 PM",
+     "last": "Oct 5, 2026 7:16 PM",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "6 Usage"
+    },
+    {
+     "name": "Shred Mail Canceled",
+     "created": "Sep 30, 2026 4:58 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    }
+   ]
+  },
+  {
+   "page": "1",
+   "rows": [
+    {
+     "name": "Item Picked Up",
+     "created": "Oct 13, 2026 4:40 PM",
+     "last": "Oct 13, 2026 5:20 PM",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "2 Usage"
+    },
+    {
+     "name": "New Mail Received",
+     "created": "Oct 13, 2026 2:33 PM",
+     "last": "N/A",
+     "status": "Disabled",
+     "statusClass": "status-cell disabled",
+     "icon": "/assets/images/icons/integrations/zapier/status-disabled.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Received",
+     "created": "Oct 13, 2026 2:32 PM",
+     "last": "N/A",
+     "status": "Active",
+     "statusClass": "status-cell active",
+     "icon": "/assets/images/icons/integrations/zapier/status-active.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "New Mail Received",
+     "created": "Oct 13, 2026 2:26 PM",
+     "last": "N/A",
+     "status": "Active",
+     "statusClass": "status-cell active",
+     "icon": "/assets/images/icons/integrations/zapier/status-active.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "N/A"
+    },
+    {
+     "name": "Ship Items Shipped",
+     "created": "Oct 12, 2026 1:33 PM",
+     "last": "Oct 12, 2026 2:45 PM",
+     "status": "Active",
+     "statusClass": "status-cell active",
+     "icon": "/assets/images/icons/integrations/zapier/status-active.svg",
+     "iconVisible": true,
+     "rowVisible": true,
+     "usage": "4 Usage"
+    }
+   ]
+  }
+ ],
+ "api": [
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=5&per_page=5&_=1791995362100",
+   "status": 200,
+   "body": "{\"status\":1,\"data\":{\"current_page\":5,\"data\":[{\"id\":226,\"user_id\":577211,\"trigger_key\":\"mail_item.moved_to_folder\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-23 14:06:01\",\"updated_at\":null,\"deleted_at\":\"2026-09-23 15:19:43\",\"name\":\"Mail Item Moved To Folder\"},{\"id\":180,\"user_id\":577211,\"trigger_key\":\"new_mail_item.received\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-22 16:40:25\",\"updated_at\":null,\"deleted_at\":\"2026-09-30 12:03:34\",\"name\":\"New Mail Received\"},{\"id\":178,\"user_id\":577211,\"trigger_key\":\"new_mail_item.starred\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-22 16:39:45\",\"updated_at\":null,\"deleted_at\":\"2026-09-24 09:47:30\",\"name\":\"New Mail Starred\"},{\"id\":177,\"user_id\":577211,\"trigger_key\":\"new_mail_item.starred\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-22 16:16:44\",\"updated_at\":null,\"deleted_at\":\"2026-09-22 16:31:12\",\"name\":\"New Mail Starred\"},{\"id\":174,\"user_id\":577211,\"trigger_key\":\"new_mail_item.received\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-22 15:00:11\",\"updated_at\":null,\"deleted_at\":\"2026-09-22 15:00:49\",\"name\":\"New Mail Received\"}],\"first_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"from\":21,\"last_page\":6,\"last_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"links\":[{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"label\":\"&laquo; Previous\",\"page\":4,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"label\":\"1\",\"page\":1,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"label\":\"2\",\"page\":2,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"label\":\"3\",\"page\":3,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"label\":\"4\",\"page\":4,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=5\",\"label\":\"5\",\"page\":5,\"active\":true},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"label\":\"6\",\"page\":6,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"label\":\"Next &raquo;\",\"page\":6,\"active\":false}],\"next_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"path\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211\",\"per_page\":5,\"prev_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"to\":25,\"total\":26}}"
+  },
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=4&per_page=5&_=1791995364633",
+   "status": 200,
+   "body": "{\"status\":1,\"data\":{\"current_page\":4,\"data\":[{\"id\":443,\"user_id\":577211,\"trigger_key\":\"new_mail_item.received\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":1,\"last_dispatched_at\":\"2026-10-05 16:18:54\",\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-30 12:03:35\",\"updated_at\":\"2026-10-11 10:07:09\",\"deleted_at\":null,\"name\":\"New Mail Received\"},{\"id\":438,\"user_id\":577211,\"trigger_key\":\"discard_mail.requested\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-27 09:16:41\",\"updated_at\":null,\"deleted_at\":\"2026-09-30 12:03:36\",\"name\":\"Discard Mail Requested\"},{\"id\":437,\"user_id\":577211,\"trigger_key\":\"shred_mail.requested\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-27 09:14:31\",\"updated_at\":null,\"deleted_at\":\"2026-09-27 09:16:39\",\"name\":\"Shred Mail Requested\"},{\"id\":436,\"user_id\":577211,\"trigger_key\":\"mail_item.moved_to_folder\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-27 09:09:29\",\"updated_at\":null,\"deleted_at\":\"2026-09-30 12:03:35\",\"name\":\"Mail Item Moved To Folder\"},{\"id\":280,\"user_id\":577211,\"trigger_key\":\"new_mail_item.starred\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-24 09:39:05\",\"updated_at\":null,\"deleted_at\":\"2026-09-30 12:03:35\",\"name\":\"New Mail Starred\"}],\"first_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"from\":16,\"last_page\":6,\"last_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"links\":[{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"label\":\"&laquo; Previous\",\"page\":3,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"label\":\"1\",\"page\":1,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"label\":\"2\",\"page\":2,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"label\":\"3\",\"page\":3,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"label\":\"4\",\"page\":4,\"active\":true},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=5\",\"label\":\"5\",\"page\":5,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"label\":\"6\",\"page\":6,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=5\",\"label\":\"Next &raquo;\",\"page\":5,\"active\":false}],\"next_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=5\",\"path\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211\",\"per_page\":5,\"prev_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"to\":20,\"total\":26}}"
+  },
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=3&per_page=5&_=1791995367166",
+   "status": 200,
+   "body": "{\"status\":1,\"data\":{\"current_page\":3,\"data\":[{\"id\":450,\"user_id\":577211,\"trigger_key\":\"shred_mail.completed\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-30 13:28:05\",\"updated_at\":\"2026-10-11 10:07:09\",\"deleted_at\":null,\"name\":\"Shred Mail Completed\"},{\"id\":449,\"user_id\":577211,\"trigger_key\":\"shred_mail.requested\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-30 13:08:40\",\"updated_at\":\"2026-10-11 10:07:09\",\"deleted_at\":null,\"name\":\"Shred Mail Requested\"},{\"id\":446,\"user_id\":577211,\"trigger_key\":\"mail_item.moved_to_folder\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-30 12:03:37\",\"updated_at\":\"2026-10-11 10:07:09\",\"deleted_at\":null,\"name\":\"Mail Item Moved To Folder\"},{\"id\":444,\"user_id\":577211,\"trigger_key\":\"new_mail_item.starred\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-30 12:03:36\",\"updated_at\":\"2026-10-11 10:07:09\",\"deleted_at\":null,\"name\":\"New Mail Starred\"},{\"id\":445,\"user_id\":577211,\"trigger_key\":\"discard_mail.requested\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-30 12:03:36\",\"updated_at\":\"2026-10-11 10:07:09\",\"deleted_at\":null,\"name\":\"Discard Mail Requested\"}],\"first_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"from\":11,\"last_page\":6,\"last_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"links\":[{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"label\":\"&laquo; Previous\",\"page\":2,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"label\":\"1\",\"page\":1,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"label\":\"2\",\"page\":2,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"label\":\"3\",\"page\":3,\"active\":true},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"label\":\"4\",\"page\":4,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=5\",\"label\":\"5\",\"page\":5,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"label\":\"6\",\"page\":6,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"label\":\"Next &raquo;\",\"page\":4,\"active\":false}],\"next_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"path\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211\",\"per_page\":5,\"prev_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"to\":15,\"total\":26}}"
+  },
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=2&per_page=5&_=1791995369699",
+   "status": 200,
+   "body": "{\"status\":1,\"data\":{\"current_page\":2,\"data\":[{\"id\":971,\"user_id\":577211,\"trigger_key\":\"ship_items.canceled\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":5,\"last_dispatched_at\":\"2026-10-11 16:09:00\",\"integration_id\":1,\"is_active\":true,\"created_at\":\"2026-10-11 14:21:03\",\"updated_at\":\"2026-10-11 16:09:00\",\"deleted_at\":null,\"name\":\"Ship Items Canceled\"},{\"id\":970,\"user_id\":577211,\"trigger_key\":\"ship_items.requested\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":17,\"last_dispatched_at\":\"2026-10-12 11:27:24\",\"integration_id\":1,\"is_active\":true,\"created_at\":\"2026-10-11 11:08:45\",\"updated_at\":\"2026-10-12 11:27:24\",\"deleted_at\":null,\"name\":\"Ship Items Requested\"},{\"id\":968,\"user_id\":577211,\"trigger_key\":\"ship_items.requested\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-10-11 10:05:12\",\"updated_at\":\"2026-10-11 11:08:42\",\"deleted_at\":\"2026-10-11 11:08:42\",\"name\":\"Ship Items Requested\"},{\"id\":518,\"user_id\":577211,\"trigger_key\":\"ai_summary.completed\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":6,\"last_dispatched_at\":\"2026-10-05 16:16:16\",\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-10-05 09:44:18\",\"updated_at\":\"2026-10-11 09:42:58\",\"deleted_at\":\"2026-10-11 09:42:58\",\"name\":\"AI Summary Completed\"},{\"id\":451,\"user_id\":577211,\"trigger_key\":\"shred_mail.canceled\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-09-30 13:58:07\",\"updated_at\":\"2026-10-11 10:07:09\",\"deleted_at\":null,\"name\":\"Shred Mail Canceled\"}],\"first_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"from\":6,\"last_page\":6,\"last_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"links\":[{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"label\":\"&laquo; Previous\",\"page\":1,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"label\":\"1\",\"page\":1,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"label\":\"2\",\"page\":2,\"active\":true},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"label\":\"3\",\"page\":3,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"label\":\"4\",\"page\":4,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=5\",\"label\":\"5\",\"page\":5,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"label\":\"6\",\"page\":6,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"label\":\"Next &raquo;\",\"page\":3,\"active\":false}],\"next_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"path\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211\",\"per_page\":5,\"prev_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"to\":10,\"total\":26}}"
+  },
+  {
+   "url": "https://ml-api-beta.maillabs.com/api/v2/accounts/600811/automation-trigger-subscriptions/users/577211?integration_id=1&page=1&per_page=5&_=1791995372233",
+   "status": 200,
+   "body": "{\"status\":1,\"data\":{\"current_page\":1,\"data\":[{\"id\":1146,\"user_id\":577211,\"trigger_key\":\"item.picked_up\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":2,\"last_dispatched_at\":\"2026-10-13 14:20:06\",\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-10-13 13:40:30\",\"updated_at\":\"2026-10-13 14:28:10\",\"deleted_at\":\"2026-10-13 14:28:10\",\"name\":\"Item Picked Up\"},{\"id\":1142,\"user_id\":577211,\"trigger_key\":\"new_mail_item.received\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":false,\"created_at\":\"2026-10-13 11:33:45\",\"updated_at\":\"2026-10-13 13:26:22\",\"deleted_at\":\"2026-10-13 13:26:22\",\"name\":\"New Mail Received\"},{\"id\":1141,\"user_id\":577211,\"trigger_key\":\"new_mail_item.received\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":true,\"created_at\":\"2026-10-13 11:32:49\",\"updated_at\":\"2026-10-13 11:32:49\",\"deleted_at\":null,\"name\":\"New Mail Received\"},{\"id\":1140,\"user_id\":577211,\"trigger_key\":\"new_mail_item.received\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":0,\"last_dispatched_at\":null,\"integration_id\":1,\"is_active\":true,\"created_at\":\"2026-10-13 11:26:21\",\"updated_at\":\"2026-10-13 11:26:21\",\"deleted_at\":null,\"name\":\"New Mail Received\"},{\"id\":1056,\"user_id\":577211,\"trigger_key\":\"ship_items.shipped\",\"target_url\":\"https:\\/\\/hooks.zapier.com/[REDACTED]\",\"usage_count\":4,\"last_dispatched_at\":\"2026-10-12 11:45:07\",\"integration_id\":1,\"is_active\":true,\"created_at\":\"2026-10-12 10:33:05\",\"updated_at\":\"2026-10-12 11:45:07\",\"deleted_at\":null,\"name\":\"Ship Items Shipped\"}],\"first_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"from\":1,\"last_page\":6,\"last_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"label\":\"2\",\"page\":2,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=3\",\"label\":\"3\",\"page\":3,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=4\",\"label\":\"4\",\"page\":4,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=5\",\"label\":\"5\",\"page\":5,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=6\",\"label\":\"6\",\"page\":6,\"active\":false},{\"url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"label\":\"Next &raquo;\",\"page\":2,\"active\":false}],\"next_page_url\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211?page=2\",\"path\":\"https:\\/\\/ml-api-beta.maillabs.com\\/api\\/v2\\/accounts\\/600811\\/automation-trigger-subscriptions\\/users\\/577211\",\"per_page\":5,\"prev_page_url\":null,\"to\":5,\"total\":26}}"
+  }
+ ]
+}

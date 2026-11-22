@@ -1,0 +1,49 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s3-report-135234-c154 request 40
+### Result
+#40 [POST] https://ml-api-stage.maillabs.com/api/v2/operations/actions/recycle-account-items?_=1794139526119
+
+  General
+    status:    [200] 
+    duration:  732ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL21sLWFwaS1zdGFnZS5tYWlsbGFicy5jb20vYXBpL3YyL29wZXJhdG9ycy9hY3Rpb25zL2F1dGgiLCJpYXQiOjE3OTQxMzg4OTEsImV4cCI6MTc5NDE0MjQ5MSwibmJmIjoxNzk0MTM4ODkxLCJqdGkiOiJtTnBaSDdxOUlWRGc3Nk05Iiwic3ViIjoxODgsInBydiI6IjJjMTA2MTYyYTllNmVkOGI2NDk3ZmViNzc4ZTNlMDA3NzM0Zjk4YjQiLCJwcm92aWRlciI6Im9wZXJhdG9ycyJ9.SE2DAFbhk8aB4FIilRm8LlraYNMSVUwyjJFANp2mbZ4
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorstage.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Sun, 08 Nov 2026 12:05:26 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    server: nginx
+    x-ratelimit-remaining: 203
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 40` to read the request body.
+Run `response-body 40` to read the response body.
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s3-report-135234-c154 response-body 40
+{"status":1,"data":true}
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s3-report-135234-c154 request-body 40
+{"account_ids":[161149]}

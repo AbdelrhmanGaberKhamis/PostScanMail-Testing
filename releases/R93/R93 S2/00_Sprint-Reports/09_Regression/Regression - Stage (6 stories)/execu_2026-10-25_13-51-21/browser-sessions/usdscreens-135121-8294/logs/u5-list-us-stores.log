@@ -1,0 +1,2 @@
+GET https://ml-api-stage.maillabs.com/api/v2/stores?is_brand=0&allowed_for_multi_address=1&store_status=1&with_main_address=1&with_cheapest_plan=1&paginate=1&per_page=20&page=1&with_available_store_subscription=1
+REQUEST FAILED: fetch failed

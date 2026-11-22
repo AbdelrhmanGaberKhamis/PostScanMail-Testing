@@ -1,0 +1,23 @@
+GET https://ml-api-stage.maillabs.com/api/v2/billing-statements/3189857/actions/download?download_type=2
+
+HTTP_STATUS:404
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-encoding: gzip
+content-type: application/json
+date: Sun, 25 Oct 2026 11:33:14 GMT
+etag: W/"781cefb0b819ecca3a5e7bff8aeba35f"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 245
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"ddd6a170-d067-11f1-9683-a5d88b36366c"}]}

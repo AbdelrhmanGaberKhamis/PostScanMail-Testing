@@ -1,0 +1,1136 @@
+{
+ "story_id": "PSM-12734",
+ "story_title": "Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations",
+ "module": "Mailbox - Closed Subscription Items (Zephyr cycle PSM-R6)",
+ "prepared_by": "",
+ "requirements": [
+  {
+   "id": "AC-01",
+   "text": "Items assigned after the store subscription was closed/deactivated appear in the Customer inbox",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-02",
+   "text": "Each item shows its current status and the last address identifier configured before closing/deactivation",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-03",
+   "text": "Viewing and permitted operations follow the role table (Customer, Manager via Remote Login, Operator)",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-04",
+   "text": "Automations and Auto Scan do not run on these items while the account is closed or the subscription is deactivated",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-05",
+   "text": "A blocked operation on one covered item shows \"Action Not Allowed – This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\"",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-06",
+   "text": "A mixed selection shows \"Please Confirm\" with the restricted count and the subscription reason",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-07",
+   "text": "An all-restricted selection shows \"Action Not Allowed\" with the restricted count and the reason",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-08",
+   "text": "Confirming a mixed selection processes only the eligible items",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-09",
+   "text": "Existing exclusion reasons for other items stay displayed next to the subscription reason",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-10",
+   "text": "Nothing is processed when all selected items are restricted",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-11",
+   "text": "Single and bulk validation use the current message structure and controls of the requested operation",
+   "source": "Story AC",
+   "priority": "Medium",
+   "status": "Partial",
+   "note": "No Figma frame for the two dialogs: checked against the existing Mailbox dialogs and the story text only"
+  },
+  {
+   "id": "AC-12",
+   "text": "Reactivating the subscription returns the items to the operations allowed by account status, item status, permissions and pending requests",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-13",
+   "text": "Items of other store subscriptions keep their own eligibility",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-14",
+   "text": "Filter by address still works, including the deactivated address",
+   "source": "Story AC",
+   "priority": "Medium"
+  },
+  {
+   "id": "AC-15",
+   "text": "Assignment to a deactivated subscription does not trigger 1583/IDV, banners or tab changes, and the address is not eligible in the 1583 wizard",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-16",
+   "text": "Closing the account does not submit Discard requests for these items; active-subscription items keep the current behavior",
+   "source": "Story AC",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G01",
+   "text": "View only: the Customer can view and open covered items; every other action and request shows \"Action Not Allowed\" (Q1, PO comment 59980)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G02",
+   "text": "The restriction applies to items assigned while the subscription is Closed / Deactivated / Unsubscribed (Q2, narrowed by PO comment 60152)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G03",
+   "text": "The coloured address beside the item shows the closed address city, state and postal code (Q3)",
+   "source": "Gap Analysis",
+   "priority": "Medium"
+  },
+  {
+   "id": "AC-G04",
+   "text": "Automations are evaluated per address for any account status; other stores keep running (Q4)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G05",
+   "text": "User rules, system rules, AI summary and Account API keys all skip covered items (Q5a)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G06",
+   "text": "After reactivation, automations are not applied retroactively; only items assigned after the reactivation are processed (PQ-2, confirmed in comment 60165)",
+   "source": "Gap Analysis",
+   "priority": "Medium"
+  },
+  {
+   "id": "AC-G07",
+   "text": "The API rejects blocked operations on covered items with 422 and the \"Action Not Allowed\" text (Q6)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G08",
+   "text": "Operator and Manager remote login into the mailbox are view only (Q7)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G09",
+   "text": "Operation buttons stay enabled; no badge on covered items (Q8)",
+   "source": "Gap Analysis",
+   "priority": "Medium"
+  },
+  {
+   "id": "AC-G10",
+   "text": "The bulk check runs before any wizard step; an item with two reasons counts once (Q9)",
+   "source": "Gap Analysis",
+   "priority": "Medium"
+  },
+  {
+   "id": "AC-G11",
+   "text": "Reactivation: Customer re-adds the address, or Manager reopens a closed account (Q10, adjusted to the live flows)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G12",
+   "text": "Closing the account cancels all pending requests; covered items stay with none; only automatic shipments / in-progress operations block closing (Q11)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "AC-G13",
+   "text": "After reactivation, Form 1583 / IDV follow the live behavior recorded per closure type (Q12a live check)",
+   "source": "Gap Analysis",
+   "priority": "Medium"
+  },
+  {
+   "id": "AC-G14",
+   "text": "Packages on a closed address do not count toward the ID-verification risk threshold (Q12b)",
+   "source": "Gap Analysis",
+   "priority": "Medium"
+  },
+  {
+   "id": "AC-G15",
+   "text": "The closed address is listed in Filter by address like the other addresses (Q12c)",
+   "source": "Gap Analysis",
+   "priority": "Low"
+  },
+  {
+   "id": "AC-G16",
+   "text": "On a Suspended or Closed account the subscription message is shown for covered items (Q4b)",
+   "source": "Gap Analysis",
+   "priority": "Medium"
+  },
+  {
+   "id": "AC-G17",
+   "text": "Items assigned before the closing/deactivation keep their current behavior (PQ-1, PO comment 60152)",
+   "source": "Gap Analysis",
+   "priority": "High"
+  },
+  {
+   "id": "REQ-01",
+   "text": "Authentication: expired session or missing token is rejected (401 / login page)",
+   "source": "Implied",
+   "priority": "Medium"
+  },
+  {
+   "id": "REQ-02",
+   "text": "Responsive layout and mobile web view of the address label and dialogs",
+   "source": "Implied",
+   "priority": "Low"
+  }
+ ],
+ "test_cases": [
+  {
+   "id": "TC-01",
+   "key": "PSM-T38408",
+   "title": "[Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox",
+   "type": "UI",
+   "labels": "UI, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-01",
+    "AC-G02"
+   ]
+  },
+  {
+   "id": "TC-02",
+   "key": "PSM-T38409",
+   "title": "[Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item",
+   "type": "UI",
+   "labels": "UI, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-02",
+    "AC-G03"
+   ]
+  },
+  {
+   "id": "TC-03",
+   "key": "PSM-T38410",
+   "title": "[Mailbox][UI] check that user should see the current status of each covered mail item",
+   "type": "UI",
+   "labels": "UI, Positive",
+   "priority": "Normal",
+   "covers": [
+    "AC-02"
+   ]
+  },
+  {
+   "id": "TC-04",
+   "key": "PSM-T38411",
+   "title": "[Mailbox][UI] check that user should see the operation buttons enabled and no extra badge on a covered mail item",
+   "type": "UI",
+   "labels": "UI, Positive",
+   "priority": "Normal",
+   "covers": [
+    "AC-G09"
+   ]
+  },
+  {
+   "id": "TC-05",
+   "key": "PSM-T38412",
+   "title": "[Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item",
+   "type": "UI",
+   "labels": "UI, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-05",
+    "AC-11"
+   ]
+  },
+  {
+   "id": "TC-06",
+   "key": "PSM-T38413",
+   "title": "[Mailbox][UI] check that user should see the Please Confirm dialog with the restricted count and the subscription reason for a mixed selection",
+   "type": "UI",
+   "labels": "UI, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-06",
+    "AC-11"
+   ]
+  },
+  {
+   "id": "TC-07",
+   "key": "PSM-T38414",
+   "title": "[Mailbox][UI] check that user should see the Action Not Allowed bulk dialog with the restricted count when all selected items are restricted",
+   "type": "UI",
+   "labels": "UI, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-07",
+    "AC-11"
+   ]
+  },
+  {
+   "id": "TC-08",
+   "key": "PSM-T38415",
+   "title": "[Mailbox][Functional] check that user should open the details of a covered mail item without any error",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-03",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-09",
+   "key": "PSM-T38416",
+   "title": "[Mailbox][Functional] check that user should keep current operations on items assigned before the deactivation while new items are restricted",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-G02",
+    "AC-G17"
+   ]
+  },
+  {
+   "id": "TC-10",
+   "key": "PSM-T38417",
+   "title": "[Mailbox][Functional] check that user should find the items of an Unsubscribed address restricted",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-G02"
+   ]
+  },
+  {
+   "id": "TC-11",
+   "key": "PSM-T38418",
+   "title": "[Mailbox][Functional] check that user should find the items of a store subscription closed by the Operator restricted",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-G02"
+   ]
+  },
+  {
+   "id": "TC-12",
+   "key": "PSM-T38419",
+   "title": "[Mailbox][Functional] check that user should find covered items restricted while the account is Active",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-03"
+   ]
+  },
+  {
+   "id": "TC-13",
+   "key": "PSM-T38420",
+   "title": "[Mailbox][Functional] check that user should see the subscription message on covered items while the account is Suspended",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-03",
+    "AC-G16"
+   ]
+  },
+  {
+   "id": "TC-14",
+   "key": "PSM-T38421",
+   "title": "[Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-13"
+   ]
+  },
+  {
+   "id": "TC-15",
+   "key": "PSM-T38422",
+   "title": "[Mailbox][Functional] check that user should not request Open & Scan on a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-16",
+   "key": "PSM-T38423",
+   "title": "[Mailbox][Functional] check that user should get the current Rescan behavior on a scanned item assigned before the deactivation",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "Normal",
+   "covers": [
+    "AC-G17"
+   ]
+  },
+  {
+   "id": "TC-17",
+   "key": "PSM-T38424",
+   "title": "[Mailbox][Functional] check that user should not request Forward on a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-18",
+   "key": "PSM-T38425",
+   "title": "[Mailbox][Functional] check that user should not request Pickup on a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-19",
+   "key": "PSM-T38426",
+   "title": "[Mailbox][Functional] check that user should not request Discard on a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-20",
+   "key": "PSM-T38427",
+   "title": "[Mailbox][Functional] check that user should not request Shred on a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-21",
+   "key": "PSM-T38428",
+   "title": "[Mailbox][Functional] check that user should not request Return to Sender on a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-22",
+   "key": "PSM-T38429",
+   "title": "[Mailbox][Functional] check that user should not transfer to another user a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-23",
+   "key": "PSM-T38430",
+   "title": "[Mailbox][Functional] check that user should not consolidate or mark for consolidation a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-24",
+   "key": "PSM-T38431",
+   "title": "[Mailbox][Functional] check that user should not email as PDF a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-25",
+   "key": "PSM-T38432",
+   "title": "[Mailbox][Functional] check that user should not download a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-26",
+   "key": "PSM-T38433",
+   "title": "[Mailbox][Functional] check that user should not request an AI summary for a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-27",
+   "key": "PSM-T38434",
+   "title": "[Mailbox][Functional] check that user should not move to a folder a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-28",
+   "key": "PSM-T38435",
+   "title": "[Mailbox][Functional] check that user should not add to favorites a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Low",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-29",
+   "key": "PSM-T38436",
+   "title": "[Mailbox][Functional] check that user should not move to trash a covered mail item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G01"
+   ]
+  },
+  {
+   "id": "TC-30",
+   "key": "PSM-T38437",
+   "title": "[Mailbox][Functional] check that user should get the current behavior when cancelling the automatic Discard request of an item assigned before the deactivation",
+   "type": "Functional",
+   "labels": "Functional, Edge",
+   "priority": "Normal",
+   "covers": [
+    "AC-G17"
+   ]
+  },
+  {
+   "id": "TC-31",
+   "key": "PSM-T38438",
+   "title": "[Mailbox][Functional] check that user should process only the eligible items after confirming a mixed selection",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-06",
+    "AC-08"
+   ]
+  },
+  {
+   "id": "TC-32",
+   "key": "PSM-T38439",
+   "title": "[Mailbox][Functional] check that user should process no item after cancelling the Please Confirm dialog",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-06"
+   ]
+  },
+  {
+   "id": "TC-33",
+   "key": "PSM-T38440",
+   "title": "[Mailbox][Functional] check that the system should process no item when all selected items are restricted",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-07",
+    "AC-10"
+   ]
+  },
+  {
+   "id": "TC-34",
+   "key": "PSM-T38441",
+   "title": "[Mailbox][Functional] check that user should see existing exclusion reasons next to the subscription reason",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-09"
+   ]
+  },
+  {
+   "id": "TC-35",
+   "key": "PSM-T38442",
+   "title": "[Mailbox][Functional] check that the system should count an item excluded for two reasons only once",
+   "type": "Functional",
+   "labels": "Functional, Edge",
+   "priority": "Normal",
+   "covers": [
+    "AC-G10"
+   ]
+  },
+  {
+   "id": "TC-36",
+   "key": "PSM-T38443",
+   "title": "[Mailbox][Functional] check that user should see the subscription validation before the Forward wizard starts for a mixed selection",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-G10"
+   ]
+  },
+  {
+   "id": "TC-37",
+   "key": "PSM-T38444",
+   "title": "[Mailbox][Functional] check that user should see \"1 of the selected mail items\" when exactly one selected item is restricted",
+   "type": "Functional",
+   "labels": "Functional, Boundary",
+   "priority": "Low",
+   "covers": [
+    "AC-06"
+   ]
+  },
+  {
+   "id": "TC-38",
+   "key": "PSM-T38445",
+   "title": "[Mailbox][Functional] check that the system should not auto-scan a covered item while scanning items of the account's active store",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-04",
+    "AC-G04"
+   ]
+  },
+  {
+   "id": "TC-39",
+   "key": "PSM-T38446",
+   "title": "[Mailbox][Functional] check that the system should not apply a user automation rule to a covered item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-04",
+    "AC-G05"
+   ]
+  },
+  {
+   "id": "TC-40",
+   "key": "PSM-T38447",
+   "title": "[Mailbox][Functional] check that the system should not apply auto-discard, auto-shred or avoid-storage rules to a covered item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-04",
+    "AC-G05"
+   ]
+  },
+  {
+   "id": "TC-41",
+   "key": "PSM-T38448",
+   "title": "[Mailbox][Functional] check that the system should not create an automatic AI summary for a covered item",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-G05"
+   ]
+  },
+  {
+   "id": "TC-42",
+   "key": "PSM-T38449",
+   "title": "[Mailbox][Functional] check that the system should skip covered items in automations whether the account is Active, Suspended or Closed",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-G04"
+   ]
+  },
+  {
+   "id": "TC-43",
+   "key": "PSM-T38450",
+   "title": "[Mailbox][Functional] check that the system should not apply an \"all items\" rule retroactively to items received while the address was closed after it is reactivated",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-G06"
+   ]
+  },
+  {
+   "id": "TC-44",
+   "key": "PSM-T38451",
+   "title": "[Mailbox][Functional] check that the system should ignore old items with an \"upcoming items\" rule after the address is reactivated",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-G06"
+   ]
+  },
+  {
+   "id": "TC-45",
+   "key": "PSM-T38452",
+   "title": "[Mailbox][Functional] check that user should regain operations on old items after resubscribing to the address",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-12",
+    "AC-G11"
+   ]
+  },
+  {
+   "id": "TC-46",
+   "key": "PSM-T38453",
+   "title": "[Mailbox][Functional] check that user should regain operations after re-adding an address the Operator closed",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-12",
+    "AC-G11"
+   ]
+  },
+  {
+   "id": "TC-47",
+   "key": "PSM-T38455",
+   "title": "[Mailbox][Functional] check that user should regain operations after a Manager reopens a closed single-address account",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "Normal",
+   "covers": [
+    "AC-12",
+    "AC-G11"
+   ]
+  },
+  {
+   "id": "TC-48",
+   "key": "PSM-T38456",
+   "title": "[Mailbox][Functional] check that the system should keep pending requests and item-status rules after reactivation",
+   "type": "Functional",
+   "labels": "Functional, Edge",
+   "priority": "Normal",
+   "covers": [
+    "AC-12"
+   ]
+  },
+  {
+   "id": "TC-49",
+   "key": "PSM-T38457",
+   "title": "[Mailbox][Functional] check that the system should keep suspension restrictions after reactivating an address on a Suspended account",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-12"
+   ]
+  },
+  {
+   "id": "TC-50",
+   "key": "PSM-T38458",
+   "title": "[Mailbox][Functional] check that user should see the closed address in Filter by address like the other addresses",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "Normal",
+   "covers": [
+    "AC-14",
+    "AC-G15"
+   ]
+  },
+  {
+   "id": "TC-51",
+   "key": "PSM-T38459",
+   "title": "[Mailbox][Functional] check that user should see only the closed address's items when filtering by it",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "Normal",
+   "covers": [
+    "AC-14"
+   ]
+  },
+  {
+   "id": "TC-52",
+   "key": "PSM-T38460",
+   "title": "[Mailbox][Functional] check that the system should not show 1583 banners or change the 1583 tab when an item is assigned to a closed US address",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-15"
+   ]
+  },
+  {
+   "id": "TC-53",
+   "key": "PSM-T38461",
+   "title": "[Mailbox][Functional] check that user should not see the closed address as eligible in the 1583 wizard",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-15"
+   ]
+  },
+  {
+   "id": "TC-54",
+   "key": "PSM-T38462",
+   "title": "[Mailbox][Functional] check that the system should not trigger ID verification when an item is assigned to a closed international address",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-15"
+   ]
+  },
+  {
+   "id": "TC-55",
+   "key": "PSM-T38463",
+   "title": "[Mailbox][Functional] check that the system should not count packages of a closed address toward the ID-verification risk threshold",
+   "type": "Functional",
+   "labels": "Functional, Boundary",
+   "priority": "Normal",
+   "covers": [
+    "AC-G14"
+   ]
+  },
+  {
+   "id": "TC-56",
+   "key": "PSM-T38464",
+   "title": "[Mailbox][Functional] check that the system should apply the live 1583 / ID-verification behavior after the address is reactivated",
+   "type": "Functional",
+   "labels": "Functional, Edge",
+   "priority": "Normal",
+   "covers": [
+    "AC-G13"
+   ]
+  },
+  {
+   "id": "TC-57",
+   "key": "PSM-T38465",
+   "title": "[Mailbox][Functional] check that the system should not create Discard requests for covered items when the account is closed",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-16",
+    "AC-G12"
+   ]
+  },
+  {
+   "id": "TC-58",
+   "key": "PSM-T38466",
+   "title": "[Mailbox][Functional] check that the system should cancel the earlier automatic Discard requests of items assigned before the deactivation when the account is closed",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-G12"
+   ]
+  },
+  {
+   "id": "TC-59",
+   "key": "PSM-T38467",
+   "title": "[Mailbox][Functional] check that user should close the account while covered items exist, and still be blocked by automatic shipments or in-progress operations",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-G12"
+   ]
+  },
+  {
+   "id": "TC-60",
+   "key": "PSM-T38468",
+   "title": "[Mailbox][Authorization] check that a Manager through Remote Login should view covered items but get Action Not Allowed on any operation",
+   "type": "Authorization",
+   "labels": "Authorization, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-03",
+    "AC-G08"
+   ]
+  },
+  {
+   "id": "TC-61",
+   "key": "PSM-T38469",
+   "title": "[Mailbox][Authorization] check that an Operator through Remote Login should view covered items but get Action Not Allowed on any operation",
+   "type": "Authorization",
+   "labels": "Authorization, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-G08"
+   ]
+  },
+  {
+   "id": "TC-62",
+   "key": "PSM-T38470",
+   "title": "[Mailbox][Authorization] check that a Manager through Remote Login should keep the HIPAA restrictions on covered items",
+   "type": "Authorization",
+   "labels": "Authorization, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-03"
+   ]
+  },
+  {
+   "id": "TC-63",
+   "key": "PSM-T38471",
+   "title": "[Mailbox][Authorization] check that a non-admin sub-user should find their covered items restricted",
+   "type": "Authorization",
+   "labels": "Authorization, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-03",
+    "AC-G02"
+   ]
+  },
+  {
+   "id": "TC-64",
+   "key": "PSM-T38472",
+   "title": "[Mailbox][Authentication] check that the system should redirect to login when the session expires before an operation on a covered item",
+   "type": "Authentication",
+   "labels": "Authentication, Negative",
+   "priority": "Normal",
+   "covers": [
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "TC-65",
+   "key": "PSM-T38473",
+   "title": "[Mailbox][API] check that the system should return covered items with their status and closed address in the mail list",
+   "type": "API",
+   "labels": "API, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-01",
+    "AC-02"
+   ]
+  },
+  {
+   "id": "TC-66",
+   "key": "PSM-T38474",
+   "title": "[Mailbox][API] check that the system should reject an Open & Scan request on a covered item with 422",
+   "type": "API",
+   "labels": "API, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-G07"
+   ]
+  },
+  {
+   "id": "TC-67",
+   "key": "PSM-T38475",
+   "title": "[Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422",
+   "type": "API",
+   "labels": "API, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-G07"
+   ]
+  },
+  {
+   "id": "TC-68",
+   "key": "PSM-T38476",
+   "title": "[Mailbox][API] check that the system should reject move to folder, favorite and trash on a covered item with 422",
+   "type": "API",
+   "labels": "API, Negative",
+   "priority": "Normal",
+   "covers": [
+    "AC-G07"
+   ]
+  },
+  {
+   "id": "TC-69",
+   "key": "PSM-T38477",
+   "title": "[Mailbox][API] check that the system should process only eligible IDs in a bulk request with covered and eligible items",
+   "type": "API",
+   "labels": "API, Edge",
+   "priority": "High",
+   "covers": [
+    "AC-08",
+    "AC-G07"
+   ]
+  },
+  {
+   "id": "TC-70",
+   "key": "PSM-T38478",
+   "title": "[Mailbox][API] check that the system should reject an Account API-key request on a covered item with 422",
+   "type": "API",
+   "labels": "API, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-G05",
+    "AC-G07"
+   ]
+  },
+  {
+   "id": "TC-71",
+   "key": "PSM-T38479",
+   "title": "[Mailbox][API] check that the system should reject an operation sent from a stale tab after the address was deactivated",
+   "type": "API",
+   "labels": "API, Edge",
+   "priority": "Normal",
+   "covers": [
+    "AC-G07"
+   ]
+  },
+  {
+   "id": "TC-72",
+   "key": "PSM-T38480",
+   "title": "[Mailbox][API] check that the system should return 401 for an operation on a covered item without a token",
+   "type": "API",
+   "labels": "API, Negative",
+   "priority": "Normal",
+   "covers": [
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "TC-73",
+   "key": "PSM-T38481",
+   "title": "[Mailbox][Responsiveness] check that user should see the closed address and both dialogs correctly at tablet and desktop widths",
+   "type": "Responsiveness",
+   "labels": "Responsiveness, Positive",
+   "priority": "Low",
+   "covers": [
+    "REQ-02"
+   ]
+  },
+  {
+   "id": "TC-74",
+   "key": "PSM-T38482",
+   "title": "[Mailbox][Mobile view] check that user should see covered items and the Action Not Allowed dialog correctly in mobile web view",
+   "type": "Mobile view",
+   "labels": "Mobile view, Positive",
+   "priority": "Low",
+   "covers": [
+    "REQ-02"
+   ]
+  },
+  {
+   "id": "TC-75",
+   "key": "PSM-T38483",
+   "title": "[Mailbox][Functional] check that user should download and email as PDF an item assigned before the deactivation as today",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-G17"
+   ]
+  },
+  {
+   "id": "TC-76",
+   "key": "PSM-T38484",
+   "title": "[Mailbox][Functional] check that user should move an item assigned before the deactivation to a folder and add it to favorites as today",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "Normal",
+   "covers": [
+    "AC-G17"
+   ]
+  },
+  {
+   "id": "TC-77",
+   "key": "PSM-T38485",
+   "title": "[Mailbox][Functional] check that user should see only items assigned after the deactivation counted as restricted in a mixed old and new selection",
+   "type": "Functional",
+   "labels": "Functional, Negative",
+   "priority": "High",
+   "covers": [
+    "AC-06",
+    "AC-G17"
+   ]
+  },
+  {
+   "id": "TC-78",
+   "key": "PSM-T38486",
+   "title": "[Mailbox][API] check that the system should accept actions on items assigned before the deactivation and reject them on items assigned after it",
+   "type": "API",
+   "labels": "API, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-G07",
+    "AC-G17"
+   ]
+  }
+ ],
+ "open_gaps": [
+  {
+   "id": "GAP-01",
+   "text": "No Figma design for the \"Action Not Allowed\" / \"Please Confirm\" dialogs (AC-11 checked against existing dialogs only)",
+   "priority": "Low"
+  },
+  {
+   "id": "GAP-02",
+   "text": "Mailbox request endpoints for operations are not documented; API cases capture them from DevTools during execution",
+   "priority": "Low"
+  },
+  {
+   "id": "GAP-03",
+   "text": "Execution depends on PSM-12698 (assigning mail to closed/deactivated subscriptions), still To Do",
+   "priority": "Medium"
+  }
+ ]
+}

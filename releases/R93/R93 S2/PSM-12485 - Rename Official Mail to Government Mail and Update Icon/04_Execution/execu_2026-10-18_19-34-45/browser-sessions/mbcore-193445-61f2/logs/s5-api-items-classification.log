@@ -1,0 +1,59 @@
+GET https://ml-api-beta.maillabs.com/api/v2/items?is_trashed=0&...&account_id=600811&get_all_account_items=1&page=1..9 (All Mail Items request replayed read-only with the app session), account abdelrhman@softxpertdev.com, captured 2026-10-18T16:42:26.266Z
+Classification fields: item.item_type_id (1=Envelope), item.item_mail.is_weighted_envelope (1=classified large/weighted envelope), item.item_mail.weighted_envelope_type (1=LargeEnvelope, 2=OfficialMail -> UI label "Government Mail", 3=ServiceOfProcess) - per main.1d4dd694013bfa6f.js enum Pj
+Counts by item_type_id/is_weighted_envelope/weighted_envelope_type: {"1/0/null":102,"1/1/2":27,"1/1/1":6,"1/1/3":22,"3/0/null":2,"4/0/null":2,"2/0/null":2}
+Classified items (55):
+{"id":6133385,"bc":"857616","type":1,"rec":"2026-09-30 12:12:49","isw":1,"wet":2,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6130525,"bc":"100524","type":1,"rec":"2026-09-29 12:18:47","isw":1,"wet":1,"st":"Assign Complete","scan":1,"trash":0,"sender":null}
+{"id":6130524,"bc":"100523","type":1,"rec":"2026-09-29 12:16:43","isw":1,"wet":3,"st":"Assign Complete","scan":1,"trash":0,"sender":null}
+{"id":6127850,"bc":"100519","type":1,"rec":"2026-09-28 20:47:18","isw":1,"wet":1,"st":"Rescan Complete","scan":1,"trash":0,"sender":null}
+{"id":6127820,"bc":"857573","type":1,"rec":"2026-09-28 20:16:03","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127841,"bc":"857594","type":1,"rec":"2026-09-28 19:52:44","isw":1,"wet":3,"st":"Forward Complete","scan":4,"trash":null,"sender":null}
+{"id":6127839,"bc":"857592","type":1,"rec":"2026-09-28 19:52:38","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127838,"bc":"857591","type":1,"rec":"2026-09-28 19:52:35","isw":1,"wet":3,"st":"Forward Pending","scan":2,"trash":0,"sender":"Abdelrhman Gaber"}
+{"id":6127837,"bc":"857590","type":1,"rec":"2026-09-28 19:52:32","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127836,"bc":"857589","type":1,"rec":"2026-09-28 19:52:29","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127835,"bc":"857588","type":1,"rec":"2026-09-28 19:52:26","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127833,"bc":"857586","type":1,"rec":"2026-09-28 19:52:21","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127832,"bc":"857585","type":1,"rec":"2026-09-28 19:52:18","isw":1,"wet":3,"st":"Shred Complete","scan":4,"trash":null,"sender":null}
+{"id":6127831,"bc":"857584","type":1,"rec":"2026-09-28 19:52:15","isw":1,"wet":3,"st":"Shred Complete","scan":4,"trash":null,"sender":"AbdelrhmanSender"}
+{"id":6127830,"bc":"857583","type":1,"rec":"2026-09-28 19:52:12","isw":1,"wet":3,"st":"Forward Pending","scan":2,"trash":0,"sender":"Abdelrhmaaan"}
+{"id":6127829,"bc":"857582","type":1,"rec":"2026-09-28 19:52:09","isw":1,"wet":3,"st":"Forward Pending","scan":2,"trash":0,"sender":null}
+{"id":6127828,"bc":"857581","type":1,"rec":"2026-09-28 19:52:05","isw":1,"wet":3,"st":"Forward Pending","scan":2,"trash":0,"sender":null}
+{"id":6127827,"bc":"857580","type":1,"rec":"2026-09-28 19:52:02","isw":1,"wet":3,"st":"Forward Pending","scan":2,"trash":0,"sender":null}
+{"id":6127826,"bc":"857579","type":1,"rec":"2026-09-28 19:51:58","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":0,"sender":null}
+{"id":6127825,"bc":"857578","type":1,"rec":"2026-09-28 19:51:55","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":0,"sender":null}
+{"id":6127824,"bc":"857577","type":1,"rec":"2026-09-28 19:51:52","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":0,"sender":null}
+{"id":6127823,"bc":"857576","type":1,"rec":"2026-09-28 19:51:49","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":0,"sender":null}
+{"id":6127822,"bc":"857575","type":1,"rec":"2026-09-28 19:51:45","isw":1,"wet":3,"st":"Scan Complete","scan":2,"trash":0,"sender":null}
+{"id":6127821,"bc":"857574","type":1,"rec":"2026-09-28 19:50:56","isw":1,"wet":2,"st":"Forward Complete","scan":4,"trash":null,"sender":null}
+{"id":6127819,"bc":"857572","type":1,"rec":"2026-09-28 19:50:51","isw":1,"wet":2,"st":"Pickup Completed","scan":4,"trash":null,"sender":null}
+{"id":6127818,"bc":"857571","type":1,"rec":"2026-09-28 19:50:48","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":0,"sender":"Abdelrhman Is Testing"}
+{"id":6127817,"bc":"857570","type":1,"rec":"2026-09-28 19:50:45","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":0,"sender":"Abdelrhman gaberrr"}
+{"id":6127816,"bc":"857569","type":1,"rec":"2026-09-28 19:50:42","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":0,"sender":null}
+{"id":6127815,"bc":"857568","type":1,"rec":"2026-09-28 19:50:39","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":0,"sender":null}
+{"id":6127814,"bc":"857567","type":1,"rec":"2026-09-28 19:50:36","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":0,"sender":null}
+{"id":6127813,"bc":"857566","type":1,"rec":"2026-09-28 19:50:33","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127812,"bc":"857565","type":1,"rec":"2026-09-28 19:50:30","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127811,"bc":"857564","type":1,"rec":"2026-09-28 19:50:27","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127810,"bc":"857563","type":1,"rec":"2026-09-28 19:50:24","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127809,"bc":"857562","type":1,"rec":"2026-09-28 19:50:20","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127808,"bc":"857561","type":1,"rec":"2026-09-28 19:50:17","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127807,"bc":"857560","type":1,"rec":"2026-09-28 19:50:14","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127806,"bc":"857559","type":1,"rec":"2026-09-28 19:50:10","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127805,"bc":"857558","type":1,"rec":"2026-09-28 19:50:07","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127804,"bc":"857557","type":1,"rec":"2026-09-28 19:50:03","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127803,"bc":"857556","type":1,"rec":"2026-09-28 19:49:57","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127802,"bc":"857555","type":1,"rec":"2026-09-28 19:49:53","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6127801,"bc":"857554","type":1,"rec":"2026-09-28 19:47:08","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":null}
+{"id":6125029,"bc":"857551","type":1,"rec":"2026-09-27 10:04:52","isw":1,"wet":1,"st":"Assign Complete","scan":2,"trash":null,"sender":null}
+{"id":6110327,"bc":"857323","type":1,"rec":"2026-09-22 16:33:47","isw":1,"wet":2,"st":"Scan Complete","scan":2,"trash":null,"sender":"TEST CONTENT"}
+{"id":6110323,"bc":"857319","type":1,"rec":"2026-09-22 16:25:30","isw":1,"wet":2,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6110302,"bc":"100514","type":1,"rec":"2026-09-22 11:31:39","isw":1,"wet":1,"st":"Assign Complete","scan":1,"trash":null,"sender":"AbdelrhmanGaberAbdelrhmanGaberAbdelrhmanGaberaaaaa"}
+{"id":6110298,"bc":"100510","type":1,"rec":"2026-09-22 11:21:51","isw":1,"wet":3,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6110297,"bc":"100509","type":1,"rec":"2026-09-22 11:17:42","isw":1,"wet":2,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6110296,"bc":"100508","type":1,"rec":"2026-09-22 11:02:00","isw":1,"wet":1,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6057398,"bc":"856687","type":1,"rec":"2026-09-01 16:35:33","isw":1,"wet":3,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6057397,"bc":"856686","type":1,"rec":"2026-09-01 16:35:23","isw":1,"wet":2,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6057396,"bc":"856685","type":1,"rec":"2026-09-01 16:35:13","isw":1,"wet":1,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6045751,"bc":"856519","type":1,"rec":"2026-08-25 15:18:16","isw":1,"wet":2,"st":"Assign Complete","scan":1,"trash":null,"sender":null}
+{"id":6045750,"bc":"856518","type":1,"rec":"2026-08-25 13:34:25","isw":1,"wet":3,"st":"Instant Pickup Completed","scan":4,"trash":null,"sender":null}

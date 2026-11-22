@@ -1,0 +1,25 @@
+2026-10-14 03:59:13 PM api/v2/webhooks/automation 52.753
+2026-10-14 03:58:22 PM api/v2/webhooks/automation 44.064
+URL : https://ml-api-beta.maillabs.com/api/v2/webhooks/automation
+Header : {"connection":["keep-alive"],"host":["ml-api-beta.maillabs.com"],"accept-encoding":["gzip,deflate"],"content-length":["137"],"user-agent":["Zapier"],"authorization":["Bearer [redacted-by-QA]"],"accept":["application\/json"],"content-type":["application\/json"]}
+IP : 3.237.15.107
+Request Id : a63218f059e0838f61c57e47a4d85559eb485dfa
+Peak Memory Usage (MB) : 4
+Authorization : {"typ":"JWT","alg":"RS256"}{"aud":"a2bc8a69-788c-4c5c-a8b7-bb5ab47d5d48","jti":"d82109ba2a9f2df238b4a80aaec8aaa2dbd4e8e1026182fd2977837627b641907845f67559554f8f","iat":1791993478.602433,"nbf":1791993478.602435,"exp":1791997078.578676,"sub":"776685","scopes":["integrations"]}
+Parameters : {"target_url":"https:\/\/hooks.zapier.com\/hooks\/standard\/28795144\/3e71974434fc4ad3b6b087682d0a4adc\/","event_type":"new_mail_item.received"}
+Response : {"id":1231}
+Method : POST
+2026-10-14 03:58:09 PM api/v2/webhooks/automation 39.523
+URL : https://ml-api-beta.maillabs.com/api/v2/webhooks/automation
+Header : {"connection":["keep-alive"],"host":["ml-api-beta.maillabs.com"],"accept-encoding":["gzip,deflate"],"user-agent":["Zapier"],"authorization":["Bearer [redacted-by-QA]"],"accept":["application\/json"]}
+IP : 98.82.118.165
+Request Id : c0b18137b0275687c68797c241a2194d32ffd433
+Peak Memory Usage (MB) : 4
+Authorization : {"typ":"JWT","alg":"RS256"}{"aud":"a2bc8a69-788c-4c5c-a8b7-bb5ab47d5d48","jti":"d82109ba2a9f2df238b4a80aaec8aaa2dbd4e8e1026182fd2977837627b641907845f67559554f8f","iat":1791993478.602433,"nbf":1791993478.602435,"exp":1791997078.578676,"sub":"776685","scopes":["integrations"]}
+Parameters : {"event_type":"new_mail_item.received"}
+Response : []
+Method : GET
+2026-10-14 03:55:29 PM api/v2/webhooks/automation 44.795
+2026-10-14 03:55:05 PM api/v2/webhooks/automation 46.249
+
+Filter: https://ml-api-beta.maillabs.com/developer-dashboard/logs/request/api?from_date=2026-10-14T15%3A55&to_date=2026-10-14T16%3A05&url=api%2Fv2%2Fwebhooks%2Fautomation

@@ -1,0 +1,1934 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12361 Display Connected Zaps — beta — 2026-10-14",
+  "date": "2026-10-14",
+  "run": {
+    "startedAt": "2026-10-14T16:24:37.000Z",
+    "endedAt": "2026-10-15T13:49:35.055Z",
+    "durationMs": 3761583,
+    "mode": "parallel",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/settings/integrations/zapier",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "list-192437-774c",
+        "spec": "test/psm-12361/01-list-multi.md",
+        "label": "list"
+      },
+      {
+        "session": "details-192437-774c",
+        "spec": "test/psm-12361/02-details-abdelrhman.md",
+        "label": "details"
+      },
+      {
+        "session": "access-192437-774c",
+        "spec": "test/psm-12361/03-access.md",
+        "label": "access"
+      },
+      {
+        "session": "remote-192437-774c",
+        "spec": "test/psm-12361/04-remote.md",
+        "label": "remote"
+      },
+      {
+        "session": "devdash-192437-774c",
+        "spec": "test/psm-12361/05-devdash.md",
+        "label": "devdash"
+      },
+      {
+        "session": "ui-192437-774c",
+        "spec": "test/psm-12361/06-ui.md",
+        "label": "ui"
+      },
+      {
+        "session": "retry-201339-5bac",
+        "spec": "test/psm-12361/07-retry-outage.md",
+        "label": "retry"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "story": {
+      "key": "PSM-12361",
+      "title": "Display Connected Zaps",
+      "pageTitle": "PSM-12361 Connected Zaps Run",
+      "sourceCsv": "zephyr/PSM-12361_Display_Connected_Zaps_Zephyr.csv",
+      "lede": "Execution of the 53 Zephyr test cases for the Connected Zaps list and the per-user Zap Details page under Settings → Integrations → Zapier: who is listed, counts, Zap information and formats, filters, access rules, remote login and closed accounts, usage against the developer dashboard, and layout.",
+      "hero": "browser-sessions/ui-192437-774c/screenshots/s46-zap-details-1440.png",
+      "heroCaption": "/settings/integrations/zapier/577211 — Zap Details (abdelrhman@, 26 Zaps)",
+      "verdictNotes": [
+        "<strong>Not ready to close — 3 accepted bugs open.</strong> Dates are not in MM/DD/YYYY HH:MM AM/PM (D16), a closed account shows “Connected” instead of “Revoked” (D18), and the “Zapier Connections” counter label overflows its card at 1024 px (D21). Everything else that could be executed works.",
+        "Re-test on 2026-10-15: D19, D20, D22 and D23 are fixed, and PSM-12490 (“Disable Zaps”, “N Usage”) also looks fixed. D17 was closed as not a bug (usage counting started after those deliveries); D24 is out of scope."
+      ],
+      "bugLede": "3 accepted bugs still open. Fixed and verified on 2026-10-15: D19, D20, D22, D23 (and PSM-12490). Closed: D17 (not a bug), D24 (out of scope). Already-filed bug still hit: PSM-12489 (cases 21, 22).",
+      "areaRules": [
+        [
+          "01-list",
+          "Connected Zaps list"
+        ],
+        [
+          "02-details",
+          "Zap details & information"
+        ],
+        [
+          "03-access",
+          "Access & authentication"
+        ],
+        [
+          "04-remote",
+          "Remote login & closed accounts"
+        ],
+        [
+          "05-devdash",
+          "Usage & developer dashboard"
+        ],
+        [
+          "06-ui",
+          "UI, Figma & responsive"
+        ],
+        [
+          "not run",
+          "Not executed"
+        ]
+      ],
+      "areaOrder": [
+        "Connected Zaps list",
+        "Zap details & information",
+        "Access & authentication",
+        "Remote login & closed accounts",
+        "Usage & developer dashboard",
+        "UI, Figma & responsive",
+        "Not executed"
+      ],
+      "acs": [
+        [
+          "ok",
+          "Authorized active and suspended customers can view Connected Zaps",
+          "Active tj@ and suspended guyst.victor@ both see the list and Details. Logged-out users are sent to login; Regular Sub-users are redirected to the inbox."
+        ],
+        [
+          "ok",
+          "Only sub-users with at least one published Zap are listed, each in its own row",
+          "tj@ account: 3 users listed (1 + 2 + 1 Zaps). No-connection, connection-with-no-Zaps, inactive and deleted mailboxes are hidden."
+        ],
+        [
+          "ok",
+          "Each row shows name, email, Connected Zaps count and Details; the count covers only that user",
+          "Row counts equal each user's Total Zaps; the sum equals the page total."
+        ],
+        [
+          "block",
+          "Users stay listed regardless of connection status (revoked)",
+          "No revoked user with published Zaps in the test data."
+        ],
+        [
+          "ok",
+          "Details shows every Zap of the user individually; Total = Active + Disabled; no other user's Zaps",
+          "26 Zaps over 6 pages, 26 = 5 + 21, each Zap id belongs to one user."
+        ],
+        [
+          "warn",
+          "No other user's details are exposed",
+          "Data is isolated (API 404 for other accounts and unknown IDs), but the page renders a broken empty view (PSM-12489)."
+        ],
+        [
+          "bad",
+          "Created On and Last Triggered in MM/DD/YYYY HH:MM AM/PM",
+          "Shown as \"Oct 13, 2026 / 4:40 PM\" (D16)."
+        ],
+        [
+          "ok",
+          "Newest first, filter by status, \"N/A\" when never triggered",
+          "Sort order, All / Active / Disabled filters and paging all correct."
+        ],
+        [
+          "ok",
+          "Usage equals the webhook deliveries of each Zap",
+          "Matches for Zaps created after the usage feature was deployed; older deliveries are not counted by design (D17 closed)."
+        ],
+        [
+          "block",
+          "Disabled when turned off in Zapier; other Zaps unaffected",
+          "Needs a Zapier sign-in to turn a Zap off."
+        ],
+        [
+          "ok",
+          "Manager remote login sees the customer's Zaps, tied to that account",
+          "Data equals account 600811 (26 / 1 / 5 / 21)."
+        ],
+        [
+          "ok",
+          "Operators cannot access Zapier (user rule)",
+          "Menu hides Zapier; page and Details URLs redirect to the inbox."
+        ],
+        [
+          "ok",
+          "Closed account: mailboxes still listed and all Zaps Disabled",
+          "sp_ashworth@: 2 mailboxes, 3 Zaps, all Disabled."
+        ],
+        [
+          "bad",
+          "Closed account connection shows \"Revoked\"",
+          "Shows a green \"Connected\" badge; Details shows no badge (D18)."
+        ],
+        [
+          "warn",
+          "Deleted mailbox hidden; its history kept in the developer dashboard",
+          "Hidden correctly. History cannot be verified: the deleted mailbox never delivered a webhook (only its subscription logs remain)."
+        ],
+        [
+          "warn",
+          "Layout on desktop, tablet and mobile",
+          "Mobile fine; the 1280–1366 px clipping is fixed (D19); the counter label still overflows at 1024 px (D21)."
+        ],
+        [
+          "block",
+          "Matches the Figma design",
+          "Figma API rate-limited (HTTP 429, about 4 days)."
+        ]
+      ],
+      "blockers": [
+        [
+          "Figma API rate limit",
+          2,
+          "HTTP 429 on node 9053:117079 with Retry-After ≈ 382,000 s (≈ 4.4 days) for this token.",
+          "Retried 17:21 UTC: still 429.",
+          "Use a Figma token from another account, or export the two frames (connected Zapier page, Zap Details) as PNG for an image comparison."
+        ],
+        [
+          "Zapier sign-in",
+          2,
+          "Turning a Zap off in Zapier is needed to see “Disabled” and that other Zaps are unaffected.",
+          "Not run.",
+          "Share how to sign in to Zapier (credentials or a one-time manual login in an opened browser)."
+        ],
+        [
+          "Revoked connection with published Zaps",
+          1,
+          "revoked@ exists but has 0 Zaps, so the “still listed after revoke” rule cannot be checked.",
+          "Not run.",
+          "Create a user with a published Zap, then revoke the connection."
+        ],
+        [
+          "Deleted mailbox with delivery history",
+          1,
+          "Deleted user 776685 (subscription 1231) never delivered a webhook; only its creation logs exist.",
+          "Re-run 17:14 UTC after the outage.",
+          "Delete a mailbox whose Zap has delivered at least once."
+        ],
+        [
+          "Descoped: session timeout",
+          1,
+          "User: not required.",
+          "—",
+          "—"
+        ]
+      ]
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-14_19-24-37",
+        "what": "Parallel run, 6 executors (list, details, access, remote, devdash, ui)",
+        "at": "16:24–17:19",
+        "cases": 45
+      },
+      {
+        "dir": "execu_2026-10-14_20-13-39",
+        "what": "Retry after the beta API outage (cases 15, 44 + bug evidence)",
+        "at": "17:14–17:27",
+        "cases": 2
+      },
+      {
+        "dir": "execu_2026-10-15_16-47-39",
+        "what": "Fix re-test of D19, D20, D22, D23 (+ PSM-12490 check)",
+        "at": "Oct 15 13:48–13:50",
+        "cases": 2
+      }
+    ]
+  },
+  "summary": {
+    "total": 53,
+    "passed": 40,
+    "failed": 6,
+    "blocked": 6,
+    "warnings": 0,
+    "naDescoped": 1,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that user should view the Connected Zaps section when the customer account is active and authenticated",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should view the Connected Zaps section when the customer account is active and authenticated",
+          "status": "passed",
+          "note": "tj@ (account 377): Connected state, counters 4/3/3/1 and table visible"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:25:44.534Z",
+      "endedAt": "2026-10-14T16:27:45.265Z",
+      "durationMs": 120731,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:27:45.265Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s1-zapier-connected-state.png",
+          "caption": "s1-zapier-connected-state"
+        }
+      ]
+    },
+    {
+      "name": "check that user should view the Connected Zaps section when the customer account is suspended",
+      "spec": "test/psm-12361/03-access.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should view the Connected Zaps section when the customer account is suspended",
+          "status": "passed",
+          "note": "Suspended account guyst.victor@: Zapier Connections and Details visible"
+        }
+      ],
+      "session": "access-192437-774c",
+      "startedAt": "2026-10-14T16:25:51.150Z",
+      "endedAt": "2026-10-14T16:28:18.435Z",
+      "durationMs": 147285,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:28:18.435Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/access-192437-774c/screenshots/s2-02-zapier-page-suspended.png",
+          "caption": "s2-02-zapier-page-suspended"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should redirect an unauthenticated user to login when opening a Zapier Details URL",
+      "spec": "test/psm-12361/03-access.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should redirect an unauthenticated user to login when opening a Zapier Details URL",
+          "status": "passed",
+          "note": "Logged out: Details URL redirects to /login, no Zap API call"
+        }
+      ],
+      "session": "access-192437-774c",
+      "startedAt": "2026-10-14T16:28:30.740Z",
+      "endedAt": "2026-10-14T16:29:07.094Z",
+      "durationMs": 36354,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:29:07.094Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/access-192437-774c/screenshots/s3-01-redirected-to-login.png",
+          "caption": "s3-01-redirected-to-login"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should log the user out after session timeout on the Zap Details page",
+      "spec": "zephyr CSV (not run)",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "the system should log the user out after session timeout on the Zap Details page",
+          "status": "na",
+          "note": "Descoped: session timeout not required (user, 2026-10-14)"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should block a Regular Sub-user from opening a Zap Details URL",
+      "spec": "test/psm-12361/03-access.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should block a Regular Sub-user from opening a Zap Details URL",
+          "status": "passed",
+          "note": "Regular Sub-user support@ is redirected to /mail/inbox; no Zap data (client-side guard, no 401)"
+        }
+      ],
+      "session": "access-192437-774c",
+      "startedAt": "2026-10-14T16:29:14.774Z",
+      "endedAt": "2026-10-14T16:30:40.842Z",
+      "durationMs": 86068,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:30:40.842Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/access-192437-774c/screenshots/s5-03-direct-url-redirected-inbox.png",
+          "caption": "s5-03-direct-url-redirected-inbox"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display only sub-users who have at least one published Zap",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display only sub-users who have at least one published Zap",
+          "status": "passed",
+          "note": "Only testingmore@ (1), Molly Greene (2), tj@ (1) listed"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:27:51.710Z",
+      "endedAt": "2026-10-14T16:30:47.632Z",
+      "durationMs": 175922,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:30:47.632Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s6-zapier-connections-list.png",
+          "caption": "s6-zapier-connections-list"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not display sub-users who have no Zapier connection",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display sub-users who have no Zapier connection",
+          "status": "passed",
+          "note": "support@ (no connection) not listed"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:30:54.214Z",
+      "endedAt": "2026-10-14T16:30:56.554Z",
+      "durationMs": 2340,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:30:56.554Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s7-support-not-listed.png",
+          "caption": "s7-support-not-listed"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display each sub-user with a published Zap in a separate row",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display each sub-user with a published Zap in a separate row",
+          "status": "passed",
+          "note": "One row per user"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:31:06.768Z",
+      "endedAt": "2026-10-14T16:31:09.079Z",
+      "durationMs": 2311,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:31:09.079Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s8-one-row-per-user.png",
+          "caption": "s8-one-row-per-user"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the name, email, Connected Zaps count and Details for each listed sub-user",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the name, email, Connected Zaps count and Details for each listed sub-user",
+          "status": "passed",
+          "note": "Name, email, count, Details shown (plus Last Connected On; 4th column header empty)"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:31:17.416Z",
+      "endedAt": "2026-10-14T16:31:19.761Z",
+      "durationMs": 2345,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:31:19.761Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s9-row-columns.png",
+          "caption": "s9-row-columns"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should show a Connected Zaps count that includes only the Zaps of that sub-user",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should show a Connected Zaps count that includes only the Zaps of that sub-user",
+          "status": "passed",
+          "note": "Row count = Details Total = listed Zaps; 1+2+1 = 4"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:31:30.325Z",
+      "endedAt": "2026-10-14T16:32:22.614Z",
+      "durationMs": 52289,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:32:22.614Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s10-details-155852-status-all.png",
+          "caption": "s10-details-155852-status-all"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should still display a sub-user with published Zaps after their Zapier connection is revoked",
+      "spec": "zephyr CSV (not run)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should still display a sub-user with published Zaps after their Zapier connection is revoked",
+          "status": "blocked",
+          "note": "Test data: no sub-user with published Zaps whose connection is revoked (revoked@ has 0 Zaps)"
+        }
+      ]
+    },
+    {
+      "name": "check that user should open the sub-user Zap details when clicking \"Details\"",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should open the sub-user Zap details when clicking \"Details\"",
+          "status": "passed",
+          "note": "Details opens /zapier/155852 with Molly Greene header"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:33:02.905Z",
+      "endedAt": "2026-10-14T16:33:14.780Z",
+      "durationMs": 11875,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:33:14.780Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s12-molly-details.png",
+          "caption": "s12-molly-details"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not display an incorrect Connected Zaps count when a connection exists with no Zaps",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display an incorrect Connected Zaps count when a connection exists with no Zaps",
+          "status": "passed",
+          "note": "connectwithno@ (connection, no Zaps) not listed; counters unaffected"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:33:24.430Z",
+      "endedAt": "2026-10-14T16:33:50.645Z",
+      "durationMs": 26215,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:33:50.645Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s13-connect-no-zaps-not-listed.png",
+          "caption": "s13-connect-no-zaps-not-listed"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not display a deleted mailbox or its Zaps in the Zapier integration",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display a deleted mailbox or its Zaps in the Zapier integration",
+          "status": "passed",
+          "note": "Deleted user 776685 not listed (API 404 \"User deleted\")"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:34:05.454Z",
+      "endedAt": "2026-10-14T16:35:23.764Z",
+      "durationMs": 78310,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:35:23.764Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s14-zapier-list-vs-mailboxes.png",
+          "caption": "s14-zapier-list-vs-mailboxes"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should keep the deleted mailbox Zap and usage history in the developer dashboard",
+      "spec": "test/psm-12361/05-devdash.md",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should keep the deleted mailbox Zap and usage history in the developer dashboard",
+          "status": "blocked",
+          "note": "Deleted mailbox 776685 (subscription 1231) never delivered a webhook — nothing to verify; creation request logs are retained"
+        }
+      ],
+      "session": "retry-201339-5bac",
+      "startedAt": "2026-10-14T17:14:32.360Z",
+      "endedAt": "2026-10-14T17:17:37.749Z",
+      "durationMs": 185389,
+      "lastRun": {
+        "dir": "execu_2026-10-14_20-13-39",
+        "at": "2026-10-14T17:17:37.749Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/retry-201339-5bac/screenshots/s15-automation-trigger-logs-sub-1231-empty.png",
+          "caption": "s15-automation-trigger-logs-sub-1231-empty"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display all Zaps connected to the selected user Zapier connection",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display all Zaps connected to the selected user Zapier connection",
+          "status": "passed",
+          "note": "26 Zaps across 6 pages = Total Zaps"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:27:33.613Z",
+      "endedAt": "2026-10-14T16:30:45.304Z",
+      "durationMs": 191691,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:30:45.304Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s16-all-page1.png",
+          "caption": "s16-all-page1"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display multiple Zaps from the same connection as separate rows",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display multiple Zaps from the same connection as separate rows",
+          "status": "passed",
+          "note": "7 \"New Mail Received\" rows listed separately"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:31:01.478Z",
+      "endedAt": "2026-10-14T16:31:22.795Z",
+      "durationMs": 21317,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:31:22.795Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s17-same-trigger-separate-rows.png",
+          "caption": "s17-same-trigger-separate-rows"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should show a Total Zaps count equal to all Zaps of the selected user",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should show a Total Zaps count equal to all Zaps of the selected user",
+          "status": "passed",
+          "note": "Total 26 = listed = row count"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:31:38.284Z",
+      "endedAt": "2026-10-14T16:32:01.052Z",
+      "durationMs": 22768,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:32:01.052Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s18-details-counters.png",
+          "caption": "s18-details-counters"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should include Active and Disabled Zaps in the Total Zaps count",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should include Active and Disabled Zaps in the Total Zaps count",
+          "status": "passed",
+          "note": "26 = 5 Active + 21 Disabled"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:32:01.066Z",
+      "endedAt": "2026-10-14T16:32:03.476Z",
+      "durationMs": 2410,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:32:03.476Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s19-total-equals-active-plus-disabled.png",
+          "caption": "s19-total-equals-active-plus-disabled"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not display Zaps belonging to other PostScan Mail users",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display Zaps belonging to other PostScan Mail users",
+          "status": "passed",
+          "note": "Each Zap id belongs to exactly one user"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:35:35.377Z",
+      "endedAt": "2026-10-14T16:36:19.256Z",
+      "durationMs": 43879,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:36:19.256Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s20-zaps-155852-all.png",
+          "caption": "s20-zaps-155852-all"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not expose another account user Zap details via the Details URL",
+      "spec": "test/psm-12361/03-access.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should not expose another account user Zap details via the Details URL",
+          "status": "failed",
+          "note": "API 404, no leak; page renders a broken empty shell — known PSM-12489"
+        }
+      ],
+      "session": "access-192437-774c",
+      "startedAt": "2026-10-14T16:30:51.274Z",
+      "endedAt": "2026-10-14T16:31:51.709Z",
+      "durationMs": 60435,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:31:51.709Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/access-192437-774c/screenshots/s21-02-other-account-details-empty-shell.png",
+          "caption": "s21-02-other-account-details-empty-shell"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not expose another user details when the user ID in the Details URL is changed within the same account",
+      "spec": "test/psm-12361/01-list-multi.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should not expose another user details when the user ID in the Details URL is changed within the same account",
+          "status": "failed",
+          "note": "Random IDs: API 404, broken empty shell — known PSM-12489"
+        }
+      ],
+      "session": "list-192437-774c",
+      "startedAt": "2026-10-14T16:36:29.760Z",
+      "endedAt": "2026-10-14T16:36:58.521Z",
+      "durationMs": 28761,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:36:58.521Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/list-192437-774c/screenshots/s22-details-999999999.png",
+          "caption": "s22-details-999999999"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Zap name or trigger name for each Connected Zap",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the Zap name or trigger name for each Connected Zap",
+          "status": "passed",
+          "note": "All 26 rows show the trigger name"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:32:31.164Z",
+      "endedAt": "2026-10-14T16:32:46.072Z",
+      "durationMs": 14908,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:32:46.072Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s23-zap-names-all-page1.png",
+          "caption": "s23-zap-names-all-page1"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display Created On in MM/DD/YYYY HH:MM AM/PM format",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should display Created On in MM/DD/YYYY HH:MM AM/PM format",
+          "status": "failed",
+          "note": "Shows \"Oct 13, 2026 / 4:40 PM\", not MM/DD/YYYY HH:MM AM/PM (D16)"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:32:58.014Z",
+      "endedAt": "2026-10-14T16:33:17.906Z",
+      "durationMs": 19892,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:33:17.906Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s24-created-on-format-dates-visible.png",
+          "caption": "s24-created-on-format-dates-visible"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display Last Triggered in MM/DD/YYYY HH:MM AM/PM format",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should display Last Triggered in MM/DD/YYYY HH:MM AM/PM format",
+          "status": "failed",
+          "note": "Same format problem on all 6 triggered values (D16)"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:33:17.906Z",
+      "endedAt": "2026-10-14T16:33:22.530Z",
+      "durationMs": 4624,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:33:22.530Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s25-last-triggered-format-page1.png",
+          "caption": "s25-last-triggered-format-page1"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display a clear empty value for Last Triggered when a Zap was never triggered",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display a clear empty value for Last Triggered when a Zap was never triggered",
+          "status": "passed",
+          "note": "20 never-triggered Zaps show \"N/A\""
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:33:32.817Z",
+      "endedAt": "2026-10-14T16:33:37.338Z",
+      "durationMs": 4521,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:33:37.338Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s26-never-triggered-na-page3.png",
+          "caption": "s26-never-triggered-na-page3"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Usage value as the number of webhook deliveries for each Zap",
+      "spec": "test/psm-12361/05-devdash.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the Usage value as the number of webhook deliveries for each Zap",
+          "status": "passed",
+          "note": "Usage matches deliveries for Zaps created after the usage feature was deployed; older deliveries are expected to be uncounted (D17 closed as not a bug, 2026-10-15)"
+        }
+      ],
+      "session": "devdash-192437-774c",
+      "startedAt": "2026-10-14T16:25:45.515Z",
+      "endedAt": "2026-10-14T16:34:23.476Z",
+      "durationMs": 517961,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:34:23.476Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/devdash-192437-774c/screenshots/s27-devdash-sub-449.png",
+          "caption": "s27-devdash-sub-449"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should sort Zaps from newest to oldest",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should sort Zaps from newest to oldest",
+          "status": "passed",
+          "note": "Newest to oldest across 6 pages"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:33:50.245Z",
+      "endedAt": "2026-10-14T16:33:57.393Z",
+      "durationMs": 7148,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:33:57.393Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s28-sort-desc-page1.png",
+          "caption": "s28-sort-desc-page1"
+        }
+      ]
+    },
+    {
+      "name": "check that user should filter Zaps by \"All\" status",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should filter Zaps by \"All\" status",
+          "status": "passed",
+          "note": "All: 26 across 6 pages"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:34:19.399Z",
+      "endedAt": "2026-10-14T16:34:39.587Z",
+      "durationMs": 20188,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:34:39.587Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s29-filter-all-page1.png",
+          "caption": "s29-filter-all-page1"
+        }
+      ]
+    },
+    {
+      "name": "check that user should filter Zaps by \"Active\" status",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should filter Zaps by \"Active\" status",
+          "status": "passed",
+          "note": "Active: 5"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:34:48.570Z",
+      "endedAt": "2026-10-14T16:34:53.613Z",
+      "durationMs": 5043,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:34:53.613Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s30-filter-active-page1.png",
+          "caption": "s30-filter-active-page1"
+        }
+      ]
+    },
+    {
+      "name": "check that user should filter Zaps by \"Disabled\" status",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should filter Zaps by \"Disabled\" status",
+          "status": "passed",
+          "note": "Disabled: 21 across 5 pages"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:35:01.867Z",
+      "endedAt": "2026-10-14T16:35:17.032Z",
+      "durationMs": 15165,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:35:17.032Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s31-filter-disabled-page1.png",
+          "caption": "s31-filter-disabled-page1"
+        }
+      ]
+    },
+    {
+      "name": "check that user should navigate between pages of the Zap list",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should navigate between pages of the Zap list",
+          "status": "passed",
+          "note": "Next/Previous: no duplicates or skips"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:35:42.235Z",
+      "endedAt": "2026-10-14T16:36:12.578Z",
+      "durationMs": 30343,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:36:12.578Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s32-last-page-next-disabled.png",
+          "caption": "s32-last-page-next-disabled"
+        }
+      ]
+    },
+    {
+      "name": "check that user should return to the Zapier page using the breadcrumb on the Details page",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should return to the Zapier page using the breadcrumb on the Details page",
+          "status": "passed",
+          "note": "Breadcrumb returns to the Zapier page"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:36:21.158Z",
+      "endedAt": "2026-10-14T16:36:28.027Z",
+      "durationMs": 6869,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:36:28.027Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s33-breadcrumb-back-to-zapier.png",
+          "caption": "s33-breadcrumb-back-to-zapier"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should keep the user on the Zap Details page after refreshing the browser",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should keep the user on the Zap Details page after refreshing the browser",
+          "status": "passed",
+          "note": "Reload keeps the page and data; direct-URL identity issue (D20) fixed 2026-10-15"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:36:49.003Z",
+      "endedAt": "2026-10-14T16:37:07.588Z",
+      "durationMs": 18585,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:37:07.588Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s34-after-reload.png",
+          "caption": "s34-after-reload"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display \"Active\" for a Zap that is turned on in Zapier",
+      "spec": "test/psm-12361/02-details-abdelrhman.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display \"Active\" for a Zap that is turned on in Zapier",
+          "status": "passed",
+          "note": "Active label + green icon"
+        }
+      ],
+      "session": "details-192437-774c",
+      "startedAt": "2026-10-14T16:37:30.774Z",
+      "endedAt": "2026-10-14T16:37:35.379Z",
+      "durationMs": 4605,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:37:35.379Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/details-192437-774c/screenshots/s35-active-status-label-icon.png",
+          "caption": "s35-active-status-label-icon"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display \"Disabled\" when the Zap is turned off or unsubscribed in Zapier",
+      "spec": "zephyr CSV (not run)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should display \"Disabled\" when the Zap is turned off or unsubscribed in Zapier",
+          "status": "blocked",
+          "note": "Needs Zapier sign-in to turn a Zap off (pending from the user)"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should not change other Zaps status when one Zap on the same connection is disabled",
+      "spec": "zephyr CSV (not run)",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should not change other Zaps status when one Zap on the same connection is disabled",
+          "status": "blocked",
+          "note": "Needs Zapier sign-in to turn a Zap off (pending from the user)"
+        }
+      ]
+    },
+    {
+      "name": "check that manager should view the Connected Zaps of the customer account when remotely logged in",
+      "spec": "test/psm-12361/04-remote.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "manager should view the Connected Zaps of the customer account when remotely logged in",
+          "status": "passed",
+          "note": "Manager remote: customer Zaps visible"
+        }
+      ],
+      "session": "remote-192437-774c",
+      "startedAt": "2026-10-14T16:25:44.521Z",
+      "endedAt": "2026-10-14T16:29:17.469Z",
+      "durationMs": 212948,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:29:17.469Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-192437-774c/screenshots/s38-04-remote-zap-details-577211.png",
+          "caption": "s38-04-remote-zap-details-577211"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should keep the Connected Zaps associated with the accessed customer account during manager remote login",
+      "spec": "test/psm-12361/04-remote.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should keep the Connected Zaps associated with the accessed customer account during manager remote login",
+          "status": "passed",
+          "note": "Data = customer account 600811 (26/1/5/21)"
+        }
+      ],
+      "session": "remote-192437-774c",
+      "startedAt": "2026-10-14T16:29:17.469Z",
+      "endedAt": "2026-10-14T16:29:50.961Z",
+      "durationMs": 33492,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:29:50.961Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-192437-774c/screenshots/s39-remote-details-all-577211.png",
+          "caption": "s39-remote-details-all-577211"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should not see Zapier or Connected Zaps when remotely logged into a customer account",
+      "spec": "test/psm-12361/04-remote.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "operator should not see Zapier or Connected Zaps when remotely logged into a customer account",
+          "status": "passed",
+          "note": "Operator: Integrations shows only Developer API"
+        }
+      ],
+      "session": "remote-192437-774c",
+      "startedAt": "2026-10-14T16:30:05.937Z",
+      "endedAt": "2026-10-14T16:32:59.108Z",
+      "durationMs": 173171,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:32:59.108Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-192437-774c/screenshots/s40-02-operator-remote-settings-integrations-no-zapier.png",
+          "caption": "s40-02-operator-remote-settings-integrations-no-zapier"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should block operator from opening the Zapier page and Zap Details URLs when remotely logged in",
+      "spec": "test/psm-12361/04-remote.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should block operator from opening the Zapier page and Zap Details URLs when remotely logged in",
+          "status": "passed",
+          "note": "Operator: Zapier page and Details URLs redirect to inbox; no Zap API call"
+        }
+      ],
+      "session": "remote-192437-774c",
+      "startedAt": "2026-10-14T16:32:59.108Z",
+      "endedAt": "2026-10-14T16:34:37.988Z",
+      "durationMs": 98880,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:34:37.988Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-192437-774c/screenshots/s41-02-operator-remote-details-577211-redirected-inbox.png",
+          "caption": "s41-02-operator-remote-details-577211-redirected-inbox"
+        }
+      ]
+    },
+    {
+      "name": "check that manager should still see the mailboxes that had Zaps when remotely logged into a closed account",
+      "spec": "test/psm-12361/04-remote.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "manager should still see the mailboxes that had Zaps when remotely logged into a closed account",
+          "status": "passed",
+          "note": "Closed account: 2 mailboxes with Zaps listed"
+        }
+      ],
+      "session": "remote-192437-774c",
+      "startedAt": "2026-10-14T16:34:37.988Z",
+      "endedAt": "2026-10-14T16:36:53.254Z",
+      "durationMs": 135266,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:36:53.254Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-192437-774c/screenshots/s42-03-closed-account-remote-zapier-page.png",
+          "caption": "s42-03-closed-account-remote-zapier-page"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should show all Zaps of a closed account as \"Disabled\"",
+      "spec": "test/psm-12361/04-remote.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should show all Zaps of a closed account as \"Disabled\"",
+          "status": "passed",
+          "note": "Closed account: all 3 Zaps Disabled"
+        }
+      ],
+      "session": "remote-192437-774c",
+      "startedAt": "2026-10-14T16:36:53.254Z",
+      "endedAt": "2026-10-14T16:38:34.629Z",
+      "durationMs": 101375,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:38:34.629Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-192437-774c/screenshots/s43-01-closed-details-228-status-all.png",
+          "caption": "s43-01-closed-details-228-status-all"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should show the Zapier connection as \"Revoked\" for a closed account",
+      "spec": "test/psm-12361/04-remote.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should show the Zapier connection as \"Revoked\" for a closed account",
+          "status": "failed",
+          "note": "Closed account shows green \"Connected\", Details no badge (D18)"
+        }
+      ],
+      "session": "retry-201339-5bac",
+      "startedAt": "2026-10-14T17:17:42.642Z",
+      "endedAt": "2026-10-14T17:22:53.668Z",
+      "durationMs": 311026,
+      "lastRun": {
+        "dir": "execu_2026-10-14_20-13-39",
+        "at": "2026-10-14T17:22:53.668Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/retry-201339-5bac/screenshots/s44-closed-account-zapier-page-connected-badge.png",
+          "caption": "s44-closed-account-zapier-page-connected-badge"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Connected Zaps section UI correctly",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the Connected Zaps section UI correctly",
+          "status": "passed",
+          "note": "Layout aligned, no overlaps"
+        }
+      ],
+      "session": "ui-192437-774c",
+      "startedAt": "2026-10-14T16:25:50.250Z",
+      "endedAt": "2026-10-14T16:28:20.321Z",
+      "durationMs": 150071,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:28:20.321Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-192437-774c/screenshots/s45-connected-zaps-1440.png",
+          "caption": "s45-connected-zaps-1440"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Zap Details page UI correctly",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the Zap Details page UI correctly",
+          "status": "passed",
+          "note": "Layout aligned; status icons match"
+        }
+      ],
+      "session": "ui-192437-774c",
+      "startedAt": "2026-10-14T16:28:20.336Z",
+      "endedAt": "2026-10-14T16:29:47.872Z",
+      "durationMs": 87536,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:29:47.872Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-192437-774c/screenshots/s46-zap-details-1440.png",
+          "caption": "s46-zap-details-1440"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display correct English text on the Connected Zaps and Zap Details pages",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display correct English text on the Connected Zaps and Zap Details pages",
+          "status": "passed",
+          "note": "Re-test: \"Disabled Zaps\", plain usage numbers, \"Zaps Overview\" subtitle, \"Created On\" — PSM-12490, D22 and D23 fixed"
+        }
+      ],
+      "session": "fixcheck-164739-f3d7",
+      "startedAt": "2026-10-15T13:48:18.602Z",
+      "endedAt": "2026-10-15T13:49:35.055Z",
+      "durationMs": 76453,
+      "lastRun": {
+        "dir": "execu_2026-10-15_16-47-39",
+        "at": "2026-10-15T13:49:35.055Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/fixcheck-164739-f3d7/screenshots/d22-subtitle-disabled.png",
+          "caption": "d22-subtitle-disabled"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Connected Zaps section matching the Figma design",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should display the Connected Zaps section matching the Figma design",
+          "status": "blocked",
+          "note": "Figma API rate-limited (HTTP 429, Retry-After ~4.4 days)"
+        }
+      ],
+      "session": "ui-192437-774c",
+      "startedAt": "2026-10-14T16:31:10.452Z",
+      "endedAt": "2026-10-14T16:34:58.617Z",
+      "durationMs": 228165,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:34:58.617Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-192437-774c/screenshots/s48-ui-check-actual.png",
+          "caption": "s48-ui-check-actual"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Zap Details page matching the Figma design",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should display the Zap Details page matching the Figma design",
+          "status": "blocked",
+          "note": "Figma API rate-limited (HTTP 429, Retry-After ~4.4 days)"
+        }
+      ],
+      "session": "ui-192437-774c",
+      "startedAt": "2026-10-14T16:34:58.642Z",
+      "endedAt": "2026-10-14T16:38:43.985Z",
+      "durationMs": 225343,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T16:38:43.985Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-192437-774c/screenshots/s49-ui-check-actual.png",
+          "caption": "s49-ui-check-actual"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Connected Zaps and Zap Details pages responsively on desktop resolutions",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the Connected Zaps and Zap Details pages responsively on desktop resolutions",
+          "status": "passed",
+          "note": "Re-test: Details list scrolls at 1280; Usage readable at 1366 (D19 fixed)"
+        }
+      ],
+      "session": "fixcheck-164739-f3d7",
+      "startedAt": "2026-10-15T13:48:18.602Z",
+      "endedAt": "2026-10-15T13:49:35.055Z",
+      "durationMs": 76453,
+      "lastRun": {
+        "dir": "execu_2026-10-15_16-47-39",
+        "at": "2026-10-15T13:49:35.055Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/fixcheck-164739-f3d7/screenshots/d19-details-all-1280x720.png",
+          "caption": "d19-details-all-1280x720"
+        },
+        {
+          "path": "browser-sessions/fixcheck-164739-f3d7/screenshots/d19-details-all-1366x768.png",
+          "caption": "d19-details-all-1366x768"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Connected Zaps and Zap Details pages responsively on tablet",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should display the Connected Zaps and Zap Details pages responsively on tablet",
+          "status": "failed",
+          "note": "Tablet layout adapts; \"Zapier Connections\" label overflows its card at 1024 (D21)"
+        }
+      ],
+      "session": "ui-192437-774c",
+      "startedAt": "2026-10-14T17:14:45.396Z",
+      "endedAt": "2026-10-14T17:16:17.260Z",
+      "durationMs": 91864,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T17:16:17.260Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-192437-774c/screenshots/s51-rerun-1024-zapier-connections-card-overflow.png",
+          "caption": "s51-rerun-1024-zapier-connections-card-overflow"
+        }
+      ]
+    },
+    {
+      "name": "check that the system should display the Zap Details table correctly in mobile view",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the Zap Details table correctly in mobile view",
+          "status": "passed",
+          "note": "Mobile Details fits, no page scroll (re-run after the outage)"
+        }
+      ],
+      "session": "ui-192437-774c",
+      "startedAt": "2026-10-14T17:16:17.274Z",
+      "endedAt": "2026-10-14T17:18:09.091Z",
+      "durationMs": 111817,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T17:18:09.091Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-192437-774c/screenshots/s52-rerun-07-details-mobile-full.png",
+          "caption": "s52-rerun-07-details-mobile-full"
+        }
+      ]
+    },
+    {
+      "name": "check that user should use the status filter in mobile view",
+      "spec": "test/psm-12361/06-ui.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "user should use the status filter in mobile view",
+          "status": "passed",
+          "note": "Mobile filter Active/Disabled/All works"
+        }
+      ],
+      "session": "ui-192437-774c",
+      "startedAt": "2026-10-14T17:12:08.499Z",
+      "endedAt": "2026-10-14T17:13:59.830Z",
+      "durationMs": 111331,
+      "lastRun": {
+        "dir": "execu_2026-10-14_19-24-37",
+        "at": "2026-10-14T17:13:59.830Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-192437-774c/screenshots/s53-mobile-status-disabled.png",
+          "caption": "s53-mobile-status-disabled"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": 16,
+      "title": "Created On and Last Triggered dates are not in MM/DD/YYYY HH:MM AM/PM format",
+      "severity": "Medium",
+      "scenario": "check that the system should display Created On in MM/DD/YYYY HH:MM AM/PM format",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "In the \"Zapier Connections\" table click \"Details\" on the \"Abdelrhman Is Testing\" row",
+        "Set the \"Status\" dropdown to \"All\"",
+        "Read the \"Created on\" and \"Last Triggered\" cells of the first row (\"Item Picked Up\")"
+      ],
+      "expected": "Created on \"10/13/2026 04:40 PM\", Last Triggered \"10/13/2026 05:20 PM\" (MM/DD/YYYY HH:MM AM/PM).",
+      "actual": "Created on \"Oct 13, 2026\" over \"4:40 PM\"; Last Triggered \"Oct 13, 2026\" over \"5:20 PM\". Format is MMM D, YYYY + h:mm AM/PM on two lines, no zero padding.",
+      "evidence": [
+        "bugs/screenshots/details-192437-774c-s24-created-on-format-dates-visible.png",
+        "bugs/screenshots/details-192437-774c-s25-last-triggered-format-page1.png",
+        "bugs/screenshots/details-192437-774c-s24-created-on-format.log",
+        "bugs/screenshots/details-192437-774c-s25-last-triggered-format.log"
+      ],
+      "shot": "bugs/screenshots/details-192437-774c-s24-created-on-format-dates-visible.png",
+      "shotCaption": "s24-created-on-format-dates-visible.png",
+      "decision": "Accepted",
+      "decisionNote": "Open"
+    },
+    {
+      "id": 18,
+      "title": "Closed account shows the Zapier connection as \"Connected\" instead of \"Revoked\"",
+      "severity": "Medium",
+      "scenario": "check that the system should show the Zapier connection as \"Revoked\" for a closed account",
+      "steps": [
+        "Open https://managerbeta.postscanmail.com/ and log in as the Super Admin \"helmy\"",
+        "Click \"Customers\" (https://managerbeta.postscanmail.com/dashboard/customers)",
+        "In \"Mailbox, Name or Email\" type sp_ashworth@softxpert.com and press Enter",
+        "Click the name \"stephen ashworth\" (customer 178, status Closed); do not click \"Reopen Account\"",
+        "Click the green \"Remote Login\" button; a new tab opens the Mailbox with the banner \"Closed Customer Account | Read-Only Access\" (if it stalls on the login page, wait 30 s and click Remote Login again)",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "Look at the badge next to the \"Zapier\" title",
+        "Click \"Details\" for \"stephen ashworth\" (/settings/integrations/zapier/228) and look at the header"
+      ],
+      "expected": "The connection status shows \"Revoked\" on the Zapier page and on the Details header.",
+      "actual": "The Zapier page shows a green \"Connected\" badge (Active 0 / Disabled 3); Details 228 and 229 show no badge. \"Revoked\" appears nowhere.",
+      "evidence": [
+        "bugs/screenshots/retry-201339-5bac-s44-closed-account-zapier-page-connected-badge.png",
+        "bugs/screenshots/retry-201339-5bac-s44-closed-account-details-228-header.png"
+      ],
+      "shot": "bugs/screenshots/retry-201339-5bac-s44-closed-account-zapier-page-connected-badge.png",
+      "shotCaption": "s44-closed-account-zapier-page-connected-badge.png",
+      "decision": "Accepted",
+      "decisionNote": "Open"
+    },
+    {
+      "id": 21,
+      "title": "\"Zapier Connections\" counter label overflows its card at 1024 px",
+      "severity": "Low",
+      "scenario": "check that the system should display the Connected Zaps and Zap Details pages responsively on tablet",
+      "steps": [
+        "Set the browser window to 1024 × 768",
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "Look at the second counter card (\"Zapier Connections\")"
+      ],
+      "expected": "The label stays inside the card (wraps or truncates).",
+      "actual": "\"Connections\" crosses the card border (text right edge 652 px vs card right edge 641 px).",
+      "evidence": [
+        "bugs/screenshots/ui-192437-774c-s51-rerun-1024-zapier-connections-card-overflow.png",
+        "bugs/screenshots/ui-192437-774c-s51-rerun-1024-statcard-overflow.log"
+      ],
+      "shot": "bugs/screenshots/ui-192437-774c-s51-rerun-1024-zapier-connections-card-overflow.png",
+      "shotCaption": "s51-rerun-1024-zapier-connections-card-overflow.png",
+      "decision": "Accepted",
+      "decisionNote": "Open"
+    }
+  ],
+  "allDefects": [
+    {
+      "id": 16,
+      "title": "Created On and Last Triggered dates are not in MM/DD/YYYY HH:MM AM/PM format",
+      "severity": "Medium",
+      "scenario": "check that the system should display Created On in MM/DD/YYYY HH:MM AM/PM format",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "In the \"Zapier Connections\" table click \"Details\" on the \"Abdelrhman Is Testing\" row",
+        "Set the \"Status\" dropdown to \"All\"",
+        "Read the \"Created on\" and \"Last Triggered\" cells of the first row (\"Item Picked Up\")"
+      ],
+      "expected": "Created on \"10/13/2026 04:40 PM\", Last Triggered \"10/13/2026 05:20 PM\" (MM/DD/YYYY HH:MM AM/PM).",
+      "actual": "Created on \"Oct 13, 2026\" over \"4:40 PM\"; Last Triggered \"Oct 13, 2026\" over \"5:20 PM\". Format is MMM D, YYYY + h:mm AM/PM on two lines, no zero padding.",
+      "evidence": [
+        "bugs/screenshots/details-192437-774c-s24-created-on-format-dates-visible.png",
+        "bugs/screenshots/details-192437-774c-s25-last-triggered-format-page1.png",
+        "bugs/screenshots/details-192437-774c-s24-created-on-format.log",
+        "bugs/screenshots/details-192437-774c-s25-last-triggered-format.log"
+      ],
+      "shot": "bugs/screenshots/details-192437-774c-s24-created-on-format-dates-visible.png",
+      "shotCaption": "s24-created-on-format-dates-visible.png",
+      "decision": "Accepted",
+      "decisionNote": "Open"
+    },
+    {
+      "id": 17,
+      "title": "Usage and Last Triggered do not count webhook deliveries made before about Oct 5, 2026",
+      "severity": "Medium",
+      "scenario": "check that the system should display the Usage value as the number of webhook deliveries for each Zap",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "In the \"Zapier Connections\" table click \"Details\" on the \"Abdelrhman Is Testing\" row",
+        "Set \"Status\" to \"All\" and go to page 3: \"Shred Mail Requested\" (Created Sep 30, 2026 4:08 PM) shows Usage \"N/A\" and Last Triggered \"N/A\"",
+        "Open https://ml-api-beta.maillabs.com/developer-dashboard and log in (developer dashboard admin account)",
+        "Hover the left sidebar → Logs → \"Automation Trigger\" (https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers)",
+        "Type 449 in \"Subscription Id\" and click \"Get\"; count the rows across pages",
+        "Repeat with Subscription Id 451, 450, 446 and 443"
+      ],
+      "expected": "Usage equals the delivery count: 449 → 28, 451 → 21, 450 → 6, 446 → 5, 443 → 4; Last Triggered equals the latest delivery.",
+      "actual": "PostScan Mail shows N/A, N/A, N/A, N/A and \"1 Usage\"; Last Triggered is N/A for the first four. All dashboard rows are HTTP 200 \"success\".",
+      "evidence": [
+        "bugs/screenshots/devdash-192437-774c-s27-mailbox-details-all-p3.png",
+        "bugs/screenshots/devdash-192437-774c-s27-devdash-sub-449.png",
+        "bugs/screenshots/devdash-192437-774c-s27-devdash-sub-451.png",
+        "bugs/screenshots/devdash-192437-774c-s27-devdash-deliveries-per-sub.log"
+      ],
+      "shot": "bugs/screenshots/devdash-192437-774c-s27-mailbox-details-all-p3.png",
+      "shotCaption": "s27-mailbox-details-all-p3.png",
+      "decision": "Not a bug",
+      "decisionNote": "Usage counting was deployed after those deliveries; new Zaps are counted correctly (confirmed 2026-10-15: Oct 15 Zaps show usage 2)"
+    },
+    {
+      "id": 18,
+      "title": "Closed account shows the Zapier connection as \"Connected\" instead of \"Revoked\"",
+      "severity": "Medium",
+      "scenario": "check that the system should show the Zapier connection as \"Revoked\" for a closed account",
+      "steps": [
+        "Open https://managerbeta.postscanmail.com/ and log in as the Super Admin \"helmy\"",
+        "Click \"Customers\" (https://managerbeta.postscanmail.com/dashboard/customers)",
+        "In \"Mailbox, Name or Email\" type sp_ashworth@softxpert.com and press Enter",
+        "Click the name \"stephen ashworth\" (customer 178, status Closed); do not click \"Reopen Account\"",
+        "Click the green \"Remote Login\" button; a new tab opens the Mailbox with the banner \"Closed Customer Account | Read-Only Access\" (if it stalls on the login page, wait 30 s and click Remote Login again)",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "Look at the badge next to the \"Zapier\" title",
+        "Click \"Details\" for \"stephen ashworth\" (/settings/integrations/zapier/228) and look at the header"
+      ],
+      "expected": "The connection status shows \"Revoked\" on the Zapier page and on the Details header.",
+      "actual": "The Zapier page shows a green \"Connected\" badge (Active 0 / Disabled 3); Details 228 and 229 show no badge. \"Revoked\" appears nowhere.",
+      "evidence": [
+        "bugs/screenshots/retry-201339-5bac-s44-closed-account-zapier-page-connected-badge.png",
+        "bugs/screenshots/retry-201339-5bac-s44-closed-account-details-228-header.png"
+      ],
+      "shot": "bugs/screenshots/retry-201339-5bac-s44-closed-account-zapier-page-connected-badge.png",
+      "shotCaption": "s44-closed-account-zapier-page-connected-badge.png",
+      "decision": "Accepted",
+      "decisionNote": "Open"
+    },
+    {
+      "id": 19,
+      "title": "Zap Details list is cut off at 1280 and 1366 px: the Usage column is hidden and cannot be scrolled to",
+      "severity": "Medium",
+      "scenario": "check that the system should display the Connected Zaps and Zap Details pages responsively on desktop resolutions",
+      "steps": [
+        "Set the browser window to 1280 × 720",
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "In the \"Zapier Connections\" table click \"Details\" on the \"Abdelrhman Is Testing\" row",
+        "Set \"Status\" to \"All\"",
+        "Look at the right edge of the Connected Zaps list",
+        "Resize the window to 1366 × 768 and look again"
+      ],
+      "expected": "All five columns (Connected Zaps / Created on / Last Triggered / Status / Usage) are visible, or the list scrolls horizontally.",
+      "actual": "1280 × 720: the Usage column is completely hidden (\"2 Usage\", \"4 Usage\" cannot be seen). 1366 × 768: Usage is cut by 57 of 140 px. No horizontal scrollbar.",
+      "evidence": [
+        "bugs/screenshots/retry-201339-5bac-sC-details-577211-all-1280x720.png",
+        "bugs/screenshots/retry-201339-5bac-sC-details-577211-all-1366x768.png",
+        "bugs/screenshots/retry-201339-5bac-sC-usage-column-measurements.log"
+      ],
+      "shot": "bugs/screenshots/retry-201339-5bac-sC-details-577211-all-1280x720.png",
+      "shotCaption": "sC-details-577211-all-1280x720.png",
+      "decision": "Fixed",
+      "decisionNote": "Verified 2026-10-15 13:49 UTC: list scrolls at 1280 px; Usage readable at 1366 px"
+    },
+    {
+      "id": 20,
+      "title": "Zap Details page opened by URL loses the mailbox name, email and avatar",
+      "severity": "Medium",
+      "scenario": "Found while checking direct navigation to the Details page (reproduced 3 of 3)",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "Wait until the \"Zapier Connections\" table is shown",
+        "In the address bar enter https://appbeta.postscanmail.com/settings/integrations/zapier/577211 and press Enter",
+        "Wait about 8 seconds and look at the breadcrumb and the header card"
+      ],
+      "expected": "Breadcrumb \"Zapier / Abdelrhman Is Testing\", avatar \"AT\", name \"Abdelrhman Is Testing\" and email abdelrhman@softxpertdev.com — the same as when opened with the \"Details\" button.",
+      "actual": "Breadcrumb \"Zapier /\", avatar \"57\", empty name and email (3 of 3 attempts). Counters 26 / 5 / 21 and the list load normally.",
+      "evidence": [
+        "bugs/screenshots/retry-201339-5bac-sB-attempt1-details-577211-direct-load.png",
+        "bugs/screenshots/retry-201339-5bac-sB-contrast-details-577211-via-details-click.png",
+        "bugs/screenshots/retry-201339-5bac-sB-details-direct-load.log"
+      ],
+      "shot": "bugs/screenshots/retry-201339-5bac-sB-attempt1-details-577211-direct-load.png",
+      "shotCaption": "sB-attempt1-details-577211-direct-load.png",
+      "decision": "Fixed",
+      "decisionNote": "Verified 2026-10-15: name, email and avatar shown on 3/3 direct loads and after F5"
+    },
+    {
+      "id": 21,
+      "title": "\"Zapier Connections\" counter label overflows its card at 1024 px",
+      "severity": "Low",
+      "scenario": "check that the system should display the Connected Zaps and Zap Details pages responsively on tablet",
+      "steps": [
+        "Set the browser window to 1024 × 768",
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "Look at the second counter card (\"Zapier Connections\")"
+      ],
+      "expected": "The label stays inside the card (wraps or truncates).",
+      "actual": "\"Connections\" crosses the card border (text right edge 652 px vs card right edge 641 px).",
+      "evidence": [
+        "bugs/screenshots/ui-192437-774c-s51-rerun-1024-zapier-connections-card-overflow.png",
+        "bugs/screenshots/ui-192437-774c-s51-rerun-1024-statcard-overflow.log"
+      ],
+      "shot": "bugs/screenshots/ui-192437-774c-s51-rerun-1024-zapier-connections-card-overflow.png",
+      "shotCaption": "s51-rerun-1024-zapier-connections-card-overflow.png",
+      "decision": "Accepted",
+      "decisionNote": "Open"
+    },
+    {
+      "id": 22,
+      "title": "Zap Details subtitle always says \"Active Zaps\" whatever the Status filter",
+      "severity": "Low",
+      "scenario": "check that the system should display correct English text on the Connected Zaps and Zap Details pages",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "In the \"Zapier Connections\" table click \"Details\" on the \"Abdelrhman Is Testing\" row",
+        "Change \"Status\" to \"Disabled\", then to \"All\", and read the subtitle above the list"
+      ],
+      "expected": "The subtitle matches the filter (e.g. \"Disabled Zaps\", \"All Zaps\") or is neutral.",
+      "actual": "It always reads \"Active Zaps — Your PostScan Mail events are powering these automations.\"",
+      "evidence": [
+        "bugs/screenshots/ui-192437-774c-s47-details-all-text.png",
+        "bugs/screenshots/ui-192437-774c-s53-mobile-status-disabled.png",
+        "bugs/screenshots/ui-192437-774c-s47-details-all-text.log"
+      ],
+      "shot": "bugs/screenshots/ui-192437-774c-s47-details-all-text.png",
+      "shotCaption": "s47-details-all-text.png",
+      "decision": "Fixed",
+      "decisionNote": "Verified 2026-10-15: subtitle is now \"Zaps Overview\" for every filter"
+    },
+    {
+      "id": 23,
+      "title": "Inconsistent capitalisation: \"Created on\" vs \"Last Connected On\" / \"Last Triggered\"",
+      "severity": "Low",
+      "scenario": "check that the system should display correct English text on the Connected Zaps and Zap Details pages",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" in the left side menu",
+        "Scroll the settings side menu to the \"Integrations\" group and click \"Zapier\"",
+        "Read the table headers (\"Last Connected On\")",
+        "Click \"Details\" on the \"Abdelrhman Is Testing\" row and read the list headers"
+      ],
+      "expected": "Consistent Title Case: \"Created On\", \"Last Connected On\", \"Last Triggered\".",
+      "actual": "\"Created on\" next to \"Last Connected On\" and \"Last Triggered\".",
+      "evidence": [
+        "bugs/screenshots/ui-192437-774c-s47-details-all-text.png",
+        "bugs/screenshots/ui-192437-774c-s47-connected-zaps-text.png"
+      ],
+      "shot": "bugs/screenshots/ui-192437-774c-s47-details-all-text.png",
+      "shotCaption": "s47-details-all-text.png",
+      "decision": "Fixed",
+      "decisionNote": "Verified 2026-10-15: header reads \"Created On\""
+    },
+    {
+      "id": 24,
+      "title": "Developer dashboard \"Old Mongo\" toggle returns HTTP 500 on every log page",
+      "severity": "Low",
+      "scenario": "check that the system should display the Usage value as the number of webhook deliveries for each Zap (while checking deliveries older than Sep 30)",
+      "steps": [
+        "Open https://ml-api-beta.maillabs.com/developer-dashboard and log in (developer dashboard admin account)",
+        "Hover the left sidebar → Logs → \"Automation Trigger\"",
+        "Click \"Old Mongo\" at the top right"
+      ],
+      "expected": "Logs from the old cluster are listed.",
+      "actual": "500 Server Error (also on /logs/webhooks?source=old and /logs/exception?source=old).",
+      "evidence": [
+        "bugs/screenshots/devdash-192437-774c-s27-devdash-old-mongo.png",
+        "bugs/screenshots/devdash-192437-774c-s27-devdash-old-mongo-status.log"
+      ],
+      "shot": "bugs/screenshots/devdash-192437-774c-s27-devdash-old-mongo.png",
+      "shotCaption": "s27-devdash-old-mongo.png",
+      "decision": "Out of scope",
+      "decisionNote": "Developer dashboard is outside PSM-12361 (user decision)"
+    }
+  ]
+}

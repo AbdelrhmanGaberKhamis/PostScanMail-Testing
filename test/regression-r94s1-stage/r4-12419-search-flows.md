@@ -1,0 +1,9 @@
+Target: https://operatorstage.postscanmail.com/
+env: stage
+Facts: Operator handle operator_admin (anaheim-admin@softxpertdev.com / 12345678; login form at the site ROOT, /login is notfound). Manager https://managerstage.postscanmail.com/ (helmy/1234). Mailbox https://appstage.postscanmail.com/ (tj@softxpertdev.com and support@softxpertdev.com / 12345678). Pages: Upload By Customer /mail/upload-mail/customer, Assign Mail /mail/assign-mail (Pending/Flagged/Returned tabs), Reports > Closed Accounts. Pending is usually EMPTY: create your own cards with Upload New Mail → Bulk Upload (envelope image test/psm-12419/envelope-sample.png); the Assign dialog needs Sender Name + a digits-only Mail ID. Writes allowed on stage, but NEVER use Manager 'Delete account info' and never discard accounts other than yours.
+Steps: read each listed test case by id in the cases JSON below (use its steps/expected results, adapt URLs to stage). One result per id (PASS/FAIL/BLOCKED + one-line evidence + one screenshot). Known decisions: invalid token → 404 'Invalid token' is accepted; 'self_deleted_*' accounts with is_delete_account_info=0 are Closed only (expected to be listed).
+Type: R94 S1 regression (stage) — PSM-12419 High: labels, search, Flagged/Returned flows
+Cases JSON: releases/R94 S1/PSM-12419 - Operator - Assign Mail Items to Closed Accounts/02_Test-Cases/PSM-12419_cases.json
+Your Closed mailboxes ONLY: 83819 (Rajaan Bey) and 20666 (Samir Chehade / Multiple Sister Businesses). Active control: 22850. Shared-number / A→Z / store-only-closed cases: find suitable accounts by searching (e.g. common names), record what you used.
+Test cases: TC-01, TC-03, TC-05, TC-06, TC-07, TC-12, TC-13, TC-14, TC-17, TC-19, TC-21, TC-22, TC-26, TC-27, TC-37
+For Flagged: flag one of your own Pending cards first. For Returned: if the Returned tab has no item and none can be created, mark TC-06/TC-22/TC-27 BLOCKED with the reason.

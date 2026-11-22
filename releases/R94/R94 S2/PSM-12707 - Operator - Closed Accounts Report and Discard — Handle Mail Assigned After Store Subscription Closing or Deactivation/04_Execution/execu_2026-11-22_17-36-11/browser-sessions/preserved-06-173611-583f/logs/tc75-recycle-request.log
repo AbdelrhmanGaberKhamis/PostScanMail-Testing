@@ -1,0 +1,6 @@
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items (sent 2026-11-22T16:00:16.981Z)
+REQUEST BODY:
+{"account_ids":[814121]}
+RESPONSE BODY:
+{"status":1,"data":true}
+    date: Sun, 22 Nov 2026 16:01:16 GMT

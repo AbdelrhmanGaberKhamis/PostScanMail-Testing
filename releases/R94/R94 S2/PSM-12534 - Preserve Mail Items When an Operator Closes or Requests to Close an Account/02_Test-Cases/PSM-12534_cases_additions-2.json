@@ -1,0 +1,61 @@
+[
+  {
+    "id": "TC-65",
+    "covers": [
+      "AC-G10"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that the closure email sent after an operator closure should not promise automatic recycling of mail items",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has 2 assigned items. Developer Dashboard (admin / 1234) access is available to read Logs → Email.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open the Developer Dashboard → Logs → Email and search the TA-1 email",
+        "data": "Email: qa.psm12534@softxpertdev.com",
+        "expected": "The account-closure email sent at the closure time (UTC) is listed"
+      },
+      {
+        "action": "Open the closure email and read its body",
+        "data": "N/A",
+        "expected": "The email does not say that the remaining mail items will be recycled / discarded automatically"
+      },
+      {
+        "action": "Check the rest of the email content",
+        "data": "N/A",
+        "expected": "Account name and mailbox 16680 are correct; the wording matches the current template apart from any recycling promise"
+      }
+    ]
+  }
+]

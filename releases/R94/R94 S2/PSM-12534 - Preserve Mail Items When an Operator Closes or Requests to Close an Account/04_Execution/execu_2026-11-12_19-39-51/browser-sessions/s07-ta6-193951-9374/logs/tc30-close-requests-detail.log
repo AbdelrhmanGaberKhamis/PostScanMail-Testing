@@ -1,0 +1,87 @@
+== req 1
+### Result
+#1 [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/account-store-subscriptions/actions/close?_=1794506076710
+
+  General
+    status:    [401] 
+    duration:  1200ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Thu, 12 Nov 2026 17:54:32 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    server: nginx
+    x-ratelimit-remaining: 249
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 1` to read the request body.
+Run `response-body 1` to read the response body.
+-- body
+{"account_store_subscription_ids":[467238],"close_account_store_subscription_reason":""}
+-- resp
+{"status":0,"errors":[{"code":2,"msg":"Account closed","uuid":"1d8c4860-dec2-11f1-91be-e950013915ef"}],"validation":[],"extra_data":{"mailbox_numbers":[]}}
+
+== req 2
+### Result
+#2 [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/account-store-subscriptions/actions/close?_=1794506076713
+
+  General
+    status:    [200] 
+    duration:  1199ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Thu, 12 Nov 2026 17:54:32 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    server: nginx
+    x-ratelimit-remaining: 249
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 2` to read the request body.
+Run `response-body 2` to read the response body.
+-- body
+{"account_store_subscription_ids":[467238],"close_account_store_subscription_reason":""}
+-- resp
+{"status":1,"data":{"success":true,"mailbox_numbers":["14913"]}}
+

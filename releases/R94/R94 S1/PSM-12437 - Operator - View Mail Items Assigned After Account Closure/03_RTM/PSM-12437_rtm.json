@@ -1,0 +1,967 @@
+{
+  "story_id": "PSM-12437",
+  "story_title": "Operator - View Mail Items Assigned After Account Closure",
+  "module": "PSM-12437 Operator - View Mail Items Assigned After Account Closure",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-01",
+      "text": "A \"New Items After Closing\" column is displayed in the Closed Accounts report",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-02",
+      "text": "The column shows the number of mail items assigned after the account closing date",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-03",
+      "text": "The new-items count is shown separately from the existing Mail Items (Total mail items) count",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-04",
+      "text": "Mail Items (Total mail items) still represents the total mail items of the account",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-05",
+      "text": "The count updates when more items are assigned after the account is closed",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-06",
+      "text": "The count is 0 when no items were assigned after closure",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-07",
+      "text": "The Operator can identify the items behind the count and take the existing Discard action",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-08",
+      "text": "The column supports ascending and descending sorting",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-09",
+      "text": "Ascending sort lists accounts from the lowest to the highest new-items count",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-10",
+      "text": "Descending sort lists accounts from the highest to the lowest new-items count",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-11",
+      "text": "The report keeps its default sort (Closing Date) when the page is opened",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-12",
+      "text": "The default sort is kept when the Operator leaves and returns to the report (current behavior)",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-13",
+      "text": "Sorting the new column does not affect the sorting of other columns",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-14",
+      "text": "The report layout and functions are unchanged apart from the new column",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-15",
+      "text": "Search, pagination, selection and Discard work as currently implemented",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-16",
+      "text": "The Operator can discard mail items only for the applicable store",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G01",
+      "text": "Discard recycles all remaining items of the account at this store; Total mail items and New Items After Closing both become 0",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G02",
+      "text": "The count starts from the account closed date (= the store subscription deactivated_at shown as Closing Date; developer comment 59776)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G03",
+      "text": "Only items assigned after closing and not discarded are counted",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G04",
+      "text": "Total mail items = items before closing + items assigned after closing (New ≤ Total)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G05",
+      "text": "The count updates after Discard, page refresh or navigating back to the report",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G06",
+      "text": "Sorting the new column behaves the same as the other columns (all pages, with search, toggle, reset)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G07",
+      "text": "\"Applicable store\" = the store the operator is logged into: other stores' items are never counted or discarded",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G08",
+      "text": "Headers are \"New Items After Closing\" and \"Total mail items\"; 0 is grey and not a link",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G09",
+      "text": "The New Items After Closing count is not clickable (PO comment 59802)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G10",
+      "text": "After a closed account is reopened and closed again, the count starts again from 0 (PO comment 59802)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-01",
+      "text": "The report and its API require a valid Operator session (login redirect, expired session, logout, 401)",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-02",
+      "text": "Only Operators of the store can access the report and its data (other roles and stores get 403 / no data)",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-03",
+      "text": "The report and the new column work on desktop, tablet and mobile widths",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-04",
+      "text": "The report matches Figma 1965-1010 (apart from the agreed header rename)",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-05",
+      "text": "Report load, sort and search respond within 5 s (assumed target), and the shared accounts API is not slowed down",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-06",
+      "text": "The accounts API rejects an invalid sort_by with a validation error",
+      "source": "Implied",
+      "priority": "Medium"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T38204",
+      "title": "[Operator][UI] check that operator should see a \"New Items After Closing\" column in Reports → Closed Accounts",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T38205",
+      "title": "[Operator][UI] check that operator should see \"New Items After Closing\" right after \"Total mail items\" and before the Discard button",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-14"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T38206",
+      "title": "[Operator][UI] check that operator should still see the \"Total mail items\" header unchanged",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-03",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T38207",
+      "title": "[Operator][UI] check that operator should see a 0 count in grey and not as a link",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-06",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T38208",
+      "title": "[Operator][UI] check that operator should see each row's count aligned under the new header",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T38209",
+      "title": "[Operator][UI] check that the \"New Items After Closing\" header should not wrap and 3-digit counts should fit",
+      "type": "UI",
+      "labels": "UI, Boundary",
+      "priority": "Low",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T38210",
+      "title": "[Operator][UI] check that operator should see the sort indicator on the new header when it is sorted",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-08",
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T38211",
+      "title": "[Operator][Functional] check that the system should show the number of items assigned after the account closed date",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-G02",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T38212",
+      "title": "[Operator][Functional] check that the system should show New Items After Closing separately from Total mail items",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T38213",
+      "title": "[Operator][Functional] check that Total mail items should equal items before closing plus items assigned after closing",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T38214",
+      "title": "[Operator][Functional] check that the count should go up by 1 after an item is assigned to the closed account and the page is refreshed",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T38215",
+      "title": "[Operator][Functional] check that the count should update after leaving the report and returning to it",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T38216",
+      "title": "[Operator][Functional] check that the system should show 0 for a closed account with no items assigned after closing",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-06"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T38217",
+      "title": "[Operator][Functional] check that the system should not count items assigned before the account closed date (boundary)",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T38218",
+      "title": "[Operator][Functional] check that operator should discard all remaining items of a row and both counts should become 0",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-07",
+        "AC-G01",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T38219",
+      "title": "[Operator][Functional] check that cancelling the Discard confirmation should leave both counts unchanged",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T38220",
+      "title": "[Operator][Functional] check that Discard Selected for 2 accounts should set both rows' counts to 0",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-15",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T38221",
+      "title": "[Operator][Functional] check that discarded items should no longer be counted in New Items After Closing",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T38222",
+      "title": "[Operator][Functional] check that Discard should create Recycle requests only for the logged-in store",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G01",
+        "AC-16"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T38223",
+      "title": "[Operator][Functional] check that ascending sort should list accounts from the lowest to the highest new-items count",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-08",
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T38224",
+      "title": "[Operator][Functional] check that descending sort should list accounts from the highest to the lowest new-items count",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-08",
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T38225",
+      "title": "[Operator][Functional] check that the sort should apply across all pages (page 2 continues the order)",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T38226",
+      "title": "[Operator][Functional] check that sorting by the new column should work together with a search",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G06",
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T38227",
+      "title": "[Operator][Functional] check that the report should open sorted by Closing Date by default",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-11"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T38228",
+      "title": "[Operator][Functional] check that the sort should reset to the default after leaving and returning to the report",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-12"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T38229",
+      "title": "[Operator][Functional] check that sorting other columns should still work after sorting the new column",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-13"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T38230",
+      "title": "[Operator][Functional] check that searching by mailbox number should show the correct counts",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T38231",
+      "title": "[Operator][Functional] check that searching by customer name should show the correct counts",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T38232",
+      "title": "[Operator][Functional] check that pagination should work unchanged with the new column",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T38233",
+      "title": "[Operator][Functional] check that row selection, select all and the \"Discard Selected (n)\" counter should work unchanged",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T38234",
+      "title": "[Operator][Functional] check that the report layout should be unchanged apart from the new column",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-14"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38235",
+      "title": "[Operator][Functional] check that for a multi-store account the count should include only the logged-in store's items",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-16",
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38236",
+      "title": "[Operator][Functional] check that Discard on a multi-store account should recycle only the logged-in store's items",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-16",
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T38237",
+      "title": "[Operator][Authentication] check that opening the Closed Accounts report without login should redirect to the login page",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T38238",
+      "title": "[Operator][Authentication] check that an expired session on the report should redirect to login on the next action",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T38239",
+      "title": "[Operator][Authentication] check that after logout the browser Back button should not show report data",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T38240",
+      "title": "[Operator][Authorization] check that operator should see only their own store's closed accounts",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02",
+        "AC-16"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T38241",
+      "title": "[Operator][Authorization] check that a Mailbox user session should not open the Operator Closed Accounts report",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T38242",
+      "title": "[Operator][Responsiveness] check that the report should show the new column without overlap at 1366 px and 1024 px",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T38243",
+      "title": "[Operator][Responsiveness] check that the report should stay usable at 768 px (tablet)",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T38244",
+      "title": "[Operator][Mobile view] check that the mobile layout should show the \"New Items After Closing\" label and counts at 375 px",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-03",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T38245",
+      "title": "[Operator][Mobile view] check that sorting and Discard should be usable in the mobile layout",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T38246",
+      "title": "[Operator][Figma] check that the Closed Accounts grid should match Figma 1965-1010 apart from the renamed header",
+      "type": "Figma",
+      "labels": "Figma, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T38247",
+      "title": "[Operator][Figma] check that the count style should match Figma (blue when above 0, grey 0)",
+      "type": "Figma",
+      "labels": "Figma, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-04",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T38248",
+      "title": "[Operator][API] check that the system should return new_items_after_closing_count for each account when with_items_count=1",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T38249",
+      "title": "[Operator][API] check that sort_by=183 with sort_order=asc should order accounts by the count, lowest first",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T38250",
+      "title": "[Operator][API] check that sort_by=183 with sort_order=desc should order accounts by the count, highest first",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-48",
+      "key": "PSM-T38251",
+      "title": "[Operator][API] check that new_items_after_closing_count should never be greater than items_count",
+      "type": "API",
+      "labels": "API, Boundary",
+      "priority": "High",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-49",
+      "key": "PSM-T38252",
+      "title": "[Operator][API] check that the system should reject an invalid sort_by with a validation error",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-06"
+      ]
+    },
+    {
+      "id": "TC-50",
+      "key": "PSM-T38253",
+      "title": "[Operator][API] check that the system should return 401 without a token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-51",
+      "key": "PSM-T38254",
+      "title": "[Operator][API] check that the system should return 403 for a Mailbox user token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-52",
+      "key": "PSM-T38255",
+      "title": "[Operator][API] check that the system should return 403 for another store's service site",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02",
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-53",
+      "key": "PSM-T38256",
+      "title": "[Operator][API] check that search together with sort_by=183 should return correctly filtered and ordered results",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-54",
+      "key": "PSM-T38257",
+      "title": "[Operator][API] check that the Discard request should recycle the account's items at this store and the counts should become 0",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-55",
+      "key": "PSM-T38258",
+      "title": "[Operator][DB] check that the shown count should equal the items assigned after account.closed_at that are not deleted or trashed",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G02",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-57",
+      "key": "PSM-T38259",
+      "title": "[Operator][DB] check that items_count should equal items before closing plus items assigned after it",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-58",
+      "key": "PSM-T38260",
+      "title": "[Operator][DB] check that after Discard the items should be recycled and excluded from the count",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-59",
+      "key": "PSM-T38261",
+      "title": "[Operator][DB] check that the newly assigned item's assigned_at should be after closed_at and the account should stay Closed",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-60",
+      "key": "PSM-T38262",
+      "title": "[Operator][Performance] check that the first page of the report should load within 5 s",
+      "type": "Performance",
+      "labels": "Performance, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-61",
+      "key": "PSM-T38263",
+      "title": "[Operator][Performance] check that sorting by New Items After Closing should respond within 5 s",
+      "type": "Performance",
+      "labels": "Performance, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-62",
+      "key": "PSM-T38264",
+      "title": "[Operator][Performance] check that a search combined with the new sort should respond within 5 s",
+      "type": "Performance",
+      "labels": "Performance, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-63",
+      "key": "PSM-T38265",
+      "title": "[Operator][Performance] check that the Operator Customers list (shared accounts API) should still respond within 5 s",
+      "type": "Performance",
+      "labels": "Performance, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-64",
+      "key": "PSM-T38266",
+      "title": "[Operator][UI] check that a count above 0 should not be clickable",
+      "type": "UI",
+      "labels": "UI, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G09",
+        "AC-07"
+      ]
+    },
+    {
+      "id": "TC-65",
+      "key": "PSM-T38267",
+      "title": "[Operator][Functional] check that the count should restart from 0 after a closed account is reopened and closed again",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G10"
+      ]
+    },
+    {
+      "id": "TC-66",
+      "key": "PSM-T38268",
+      "title": "[Operator][Functional] check that after a re-close only items assigned after the latest closing should be counted",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G10",
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-67",
+      "key": "PSM-T38269",
+      "title": "[Operator][API] check that new_items_after_closing_count should be 0 right after a reopened account is closed again",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G10"
+      ]
+    },
+    {
+      "id": "TC-68",
+      "key": "PSM-T38270",
+      "title": "[Operator][DB] check that account.closed_at should equal the latest store subscription deactivated_at for the report's accounts",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G02"
+      ]
+    }
+  ],
+  "open_gaps": []
+}

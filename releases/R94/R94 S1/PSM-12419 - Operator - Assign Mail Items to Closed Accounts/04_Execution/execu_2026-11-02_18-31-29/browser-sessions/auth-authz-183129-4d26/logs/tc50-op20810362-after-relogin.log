@@ -1,0 +1,2 @@
+current_page,data,first_page_url,from,last_page,last_page_url,links,next_page_url,path,per_page,prev_page_url,to,total
+{"id":20810362,"mail_id":6181305,"operation_id":14,"created_at":"2026-10-20 16:19:36","created_by":null,"last_status_id":59,"account_id":null,"completed_by":null,"completed_at":null,"is_flagged":0,"mail_operation_lock_id":13498664,"is_main_operation":1,"service_site_id":101,"mail_operation_cancellation_id":null,"delay_notified_at":null,"mail_operation_lock":

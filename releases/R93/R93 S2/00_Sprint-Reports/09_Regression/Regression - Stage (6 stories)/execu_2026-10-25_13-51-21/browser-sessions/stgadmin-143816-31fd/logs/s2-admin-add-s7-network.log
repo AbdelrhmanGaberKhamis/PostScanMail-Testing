@@ -1,0 +1,8 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=stgadmin-143816-31fd run-code async page => { const [r] = await Promise.all([page.waitForResponse(r => r.url().includes('/users') && r.request().method()==='POST', {timeout:20000}), page.locator('[role=dialog] button', {hasText:'Add'}).first().click()]); const b = await r.text(); return r.status() + ' ' + r.request().postData() + ' => ' + b.slice(0,400); }
+### Result
+"200 {\"first_name\":\"QA\",\"email\":\"qa.psm12088.s7@softxpertdev.com\",\"timezone_id\":496,\"is_admin\":0,\"user_type_id\":0,\"last_name\":\"PSM12088 S7\"} => {\"status\":1,\"data\":{\"user_code_num\":583194,\"first_name\":\"QA\",\"middle_name\":null,\"last_name\":\"PSM12088 S7\",\"full_name\":\"QA PSM12088 S7\",\"username\":\"qa.psm12088.s7@softxpertdev.com\",\"email\":\"qa.psm12088.s7@softxpertdev.com\",\"active\":0,\"deleted\":null,\"phone\":null,\"user_account_number\":\"22850\",\"is_main_user\":0,\"is_admin\":0,\"alternate_phone\":null,\"user_type\":0,\"time_zone_id\":496,\"title_id\":null,\"user_r"
+### Ran Playwright code
+```js
+await (async page => { const [r] = await Promise.all([page.waitForResponse(r => r.url().includes('/users') && r.request().method()==='POST', {timeout:20000}), page.locator('[role=dialog] button', {hasText:'Add'}).first().click()]); const b = await r.text(); return r.status() + ' ' + r.request().postData() + ' => ' + b.slice(0,400); })(page);
+```

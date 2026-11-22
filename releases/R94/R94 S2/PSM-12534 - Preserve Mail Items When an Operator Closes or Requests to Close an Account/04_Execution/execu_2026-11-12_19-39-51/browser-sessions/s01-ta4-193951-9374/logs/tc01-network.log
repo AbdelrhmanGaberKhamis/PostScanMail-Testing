@@ -1,0 +1,7 @@
+### Result
+6. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/814102/account-store-subscriptions/actions/close?_=1794505525248 => [200] 
+7. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/814102/account-store-subscriptions/status-counts?store_id=6&_=1794505526226 => [200] 
+8. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_number=238821&page=1&with_latest_account_store_subscription=1&with_plan=1&with_all_system_defined_user_aliases=1&with_latest_user_alias_store_subscription=1&with_account_store_subscriptions_count=1&with_account_store_subscription_close_request=1&with_user_store_subscriptions=1&with_brand_store=1&with_account_hipaa_subscriptions=1&include_retail_accounts=1&_=1794505526545 => [200] 
+9. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/814102/account-store-subscriptions/467237/actions/plan-subscriptions?service_site_id=101&with_extra_data=1&with_main_address=1&_=1794505526945 => [200] 
+
+Note: 1 static request not shown, run with --static option to see it.

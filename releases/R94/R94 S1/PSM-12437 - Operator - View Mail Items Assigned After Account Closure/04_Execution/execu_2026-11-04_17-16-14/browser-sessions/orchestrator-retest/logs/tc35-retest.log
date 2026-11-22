@@ -1,0 +1,4 @@
+2026-11-04T17:09:16.661Z localStorage token keys: auth_token,auth_token_date
+2026-11-04T17:09:16.662Z injected token: PSM_TOKEN_OWNER (expired API JWT), exp 2026-11-02T17:30:47.000Z
+2026-11-04T17:09:41.822Z after reload: url https://operatorbeta.postscanmail.com/, login form true, report rows 0
+2026-11-04T17:09:41.822Z api responses after reload: ["401 GET https://ml-api-beta.maillabs.com/api/v2/operators/actions/me","200 POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/refresh","403 GET https://ml-api-beta.maillabs.com/api/v2/operators/actions/me"]

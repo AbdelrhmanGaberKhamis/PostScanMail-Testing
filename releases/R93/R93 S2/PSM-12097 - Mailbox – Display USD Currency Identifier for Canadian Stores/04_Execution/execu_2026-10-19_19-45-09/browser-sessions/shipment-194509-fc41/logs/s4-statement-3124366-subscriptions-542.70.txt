@@ -1,0 +1,271 @@
+Bill to:                                                                         Mailbox Address
+Abdelrhman                                                                       Multiple Addresses on File
+Abdelrhman Gaber
+test                                                                                  Date: 10/19/2026
+test, AL 541312                                                                  Price
+Invoice# 156487335                                                               $300.00
+                                                                                 $10.00
+   Item Description                                                              $2.00
+   Canada, 21320 Premium plan                                                    $2.00
+   Enterprise, 1110, AL 36330 Starter plan                                       $5.00
+   Enterprise, 1110, AL 36330 Mail Shredding                                     $2.00
+   Enterprise, 1110, AL 36330 Pickup Item(s)                                     $10.00
+   Enterprise, 1110, AL 36330 Additional Recipient                               $9.95
+   Enterprise, 1110, AL 36330 Local Pickup Item(s)                               $49.00
+   Anaheim, CA 92801 Starter plan                                                $6.00
+   Anaheim, CA 92801 1950 W Corporate Way, Anaheim 2                             $141.75
+   Anaheim, CA 92801 Additional Received                                         $5.00
+   Anaheim, CA 92801 Mail Shredding
+   Anaheim, CA 92801 Additional Content                                                            $0.00
+   Anaheim, CA 92801 Additional Recipient                                                       $542.70
+
+                                                              Summary                              $0.00
+                                                                                                $542.70
+                                                              Previous Balance
+                                                              Current Charges
+                                                              Credit Applied
+
+                                                              Total Paid | Card
+
+                                                      1 of 7
+Additional Received Details
+
+Mail ID                      Type                Size                  Amount  Location
+                                                 Normal                $0.50   Anaheim, CA 92801
+857583                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                               2 of 7  $0.50   Anaheim, CA 92801
+857584                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857585                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857586                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857587                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857588                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857589                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857590                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857591                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857592                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857593                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857594                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857573                       Government Mail                           $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857597                       Government Mail                           $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857598                       Service of Process                        $0.50   Anaheim, CA 92801
+                                                                       $0.50   Anaheim, CA 92801
+857616                       Government Mail
+
+857617                       Service of Process
+
+857618                       Service of Process
+
+857668                       Package
+
+857876                       Envelope
+
+857877                       Envelope
+
+857878                       Envelope
+
+857879                       Envelope
+
+857880                       Envelope
+
+857836                       Envelope
+
+857837                       Envelope
+
+857838                       Envelope
+
+857839                       Envelope
+
+857840                       Envelope
+
+857841                       Envelope
+
+857842                       Envelope
+857843  Envelope  $0.50                 Anaheim, CA 92801  Anaheim, CA 92801
+857844  Envelope                        $0.50              Anaheim, CA 92801
+857845  Envelope                3 of 7  $0.50              Anaheim, CA 92801
+857846  Envelope                        $0.50              Anaheim, CA 92801
+857847  Envelope                        $0.50              Anaheim, CA 92801
+857848  Envelope                        $0.50              Anaheim, CA 92801
+857849  Envelope                        $0.50              Anaheim, CA 92801
+857850  Envelope                        $0.50              Anaheim, CA 92801
+857851  Envelope                        $0.50              Anaheim, CA 92801
+857852  Envelope                        $0.50              Anaheim, CA 92801
+857853  Envelope                        $0.50              Anaheim, CA 92801
+857854  Envelope                        $0.50              Anaheim, CA 92801
+857855  Envelope                        $0.50              Anaheim, CA 92801
+857856  Envelope                        $0.50              Anaheim, CA 92801
+857857  Envelope                        $0.50              Anaheim, CA 92801
+857858  Envelope                        $0.50              Anaheim, CA 92801
+857859  Envelope                        $0.50              Anaheim, CA 92801
+857860  Envelope                        $0.50              Anaheim, CA 92801
+857861  Envelope                        $0.50              Anaheim, CA 92801
+857862  Envelope                        $0.50              Anaheim, CA 92801
+857863  Envelope                        $0.50              Anaheim, CA 92801
+857864  Envelope                        $0.50              Anaheim, CA 92801
+857865  Envelope                        $0.50              Anaheim, CA 92801
+857866  Envelope                        $0.50              Anaheim, CA 92801
+857867  Envelope                        $0.50              Anaheim, CA 92801
+857868  Envelope                        $0.50              Anaheim, CA 92801
+857869  Envelope                        $0.50              Anaheim, CA 92801
+857870  Envelope                        $0.50              Anaheim, CA 92801
+857871  Envelope                        $0.50              Anaheim, CA 92801
+857872  Envelope                        $0.50              Anaheim, CA 92801
+857873  Envelope                        $0.50              Anaheim, CA 92801
+857874  Envelope                        $0.50              Anaheim, CA 92801
+857875  Envelope                        $0.50
+857904  Envelope  $0.50                 Anaheim, CA 92801  Anaheim, CA 92801
+857905  Envelope                        $0.50              Anaheim, CA 92801
+857906  Envelope                4 of 7  $0.50              Anaheim, CA 92801
+857907  Envelope                        $0.50              Anaheim, CA 92801
+857908  Envelope                        $0.50              Anaheim, CA 92801
+857909  Envelope                        $0.50              Anaheim, CA 92801
+857910  Envelope                        $0.50              Anaheim, CA 92801
+857911  Envelope                        $0.50              Anaheim, CA 92801
+857912  Envelope                        $0.50              Anaheim, CA 92801
+857913  Envelope                        $0.50              Anaheim, CA 92801
+857884  Envelope                        $0.50              Anaheim, CA 92801
+857885  Envelope                        $0.50              Anaheim, CA 92801
+857886  Envelope                        $0.50              Anaheim, CA 92801
+857887  Envelope                        $0.50              Anaheim, CA 92801
+857888  Envelope                        $0.50              Anaheim, CA 92801
+857889  Envelope                        $0.50              Anaheim, CA 92801
+857890  Envelope                        $0.50              Anaheim, CA 92801
+857891  Envelope                        $0.50              Anaheim, CA 92801
+857892  Envelope                        $0.50              Anaheim, CA 92801
+857893  Envelope                        $0.50              Anaheim, CA 92801
+857894  Envelope                        $0.50              Anaheim, CA 92801
+857895  Envelope                        $0.50              Anaheim, CA 92801
+857896  Envelope                        $0.50              Anaheim, CA 92801
+857897  Envelope                        $0.50              Anaheim, CA 92801
+857898  Envelope                        $0.50              Anaheim, CA 92801
+857899  Envelope                        $0.50              Anaheim, CA 92801
+857900  Envelope                        $0.50              Anaheim, CA 92801
+857901  Envelope                        $0.50              Anaheim, CA 92801
+857902  Envelope                        $0.50              Anaheim, CA 92801
+857903  Envelope                        $0.50              Anaheim, CA 92801
+858088  Envelope                        $0.50              Anaheim, CA 92801
+858089  Envelope                        $0.50              Anaheim, CA 92801
+858090  Envelope                        $0.50
+   858248                 Government Mail     $0.50             Anaheim, CA 92801
+Mail Shredding Details
+                          Type                Sender            Completion Date    Location
+   Mail ID                Government Mail     N/A               Sep 28, 2026       Enterprise, 1110...
+   100515                 Service of Process  N/A               Sep 28, 2026       Enterprise, 1110...
+   100518                 Service of Process  N/A               Sep 30, 2026       Anaheim, CA 92801
+   857587                 Service of Process  N/A               Sep 30, 2026       Anaheim, CA 92801
+   857618                 Service of Process  N/A               Sep 30, 2026       Anaheim, CA 92801
+   857617                 Service of Process  N/A               Sep 30, 2026       Anaheim, CA 92801
+   856520                 Service of Process  N/A               Sep 30, 2026       Anaheim, CA 92801
+   857585                 Service of Process  AbdelrhmanSender  Sep 30, 2026       Anaheim, CA 92801
+   857584
+Additional Scans Details  Amount of Pages Exceeded   Amount                        Location
+   Mail ID                0                          $2.00                         Anaheim, CA 92801
+   856518                 0                          $2.00                         Anaheim, CA 92801
+   857325                 0                          $2.00                         Anaheim, CA 92801
+   857324                 188                        $49.00                        Anaheim, CA 92801
+   857323                 0                          $2.00                         Anaheim, CA 92801
+   857326                 0                          $2.00                         Anaheim, CA 92801
+   857554                 0                          $2.00                         Anaheim, CA 92801
+   857555                 0                          $2.00                         Anaheim, CA 92801
+   857556                 0                          $2.00                         Anaheim, CA 92801
+   857557                 0                          $2.00                         Anaheim, CA 92801
+   857558                 0                          $2.00                         Anaheim, CA 92801
+   857559                 0                          $2.00                         Anaheim, CA 92801
+   857560                 0                          $2.00                         Anaheim, CA 92801
+   857561                 0                          $2.00                         Anaheim, CA 92801
+   857562                 0                          $2.00                         Anaheim, CA 92801
+   857563                 0                          $2.00                         Anaheim, CA 92801
+   857564                 0                          $2.00                         Anaheim, CA 92801
+   857565                 0                          $2.00                         Anaheim, CA 92801
+   857566                 0                          $2.00                         Anaheim, CA 92801
+   857567                 0                          $2.00                         Anaheim, CA 92801
+   857568
+
+                                                     5 of 7
+857569                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857570                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857571                  0     $2.00  Anaheim, CA 92801
+                              $4.00  Anaheim, CA 92801
+857572                  0     $2.75  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857573                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857574                  8     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857575                  3     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857576                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857577                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857578                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857579                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857580                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857581                  0     $2.00  Anaheim, CA 92801
+                              $2.00  Anaheim, CA 92801
+857582                  0
+                           6 of 7       Type
+857583                  0
+                                     Enterprise, 1110, AL...
+857584                  0
+                                     Enterprise, 1110, AL...
+857585                  0
+
+857586                  0
+
+857587                  0
+
+857588                  0
+
+857589                  0
+
+857590                  0
+
+857591                  0
+
+857592                  0
+
+857593                  0
+
+857594                  0
+
+Pickup Item(s) Details
+
+   Mail ID
+Location
+
+100518
+
+Service of Process
+
+100522
+Government Mail
+Additional Recipient Details  Amount                         Location
+   Recipient Name             $5.00                           Enterprise, 1110, A...
+   Abdelrhman                 $5.00                           Anaheim, CA 92801
+   Abdelrhman
+                                Type                        Location
+Local Pickup Item(s) Details    Service of Process          Enterprise, 1110, A...
+   Mail ID
+   100516
+
+                                                    7 of 7
+

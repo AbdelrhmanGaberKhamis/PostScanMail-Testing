@@ -1,0 +1,6 @@
+Q: SELECT s.id, s.subscription_status, s.deactivated_at, (SELECT COUNT(*) FROM item i JOIN item_mail im ON im.item_id=i.id 
+   id | subscription_status | deactivated_at | new_db | total_db
+   89994 | 6 | 2026-05-15 19:10:58 | 0 | 52
+Q: SELECT s.subscription_status, s.deactivated_at, s.deactivated_by_actor, a.account_status, a.closed_at FROM account_insto
+   subscription_status | deactivated_at | deactivated_by_actor | account_status | closed_at
+   6 | 2026-11-22 15:22:47 | 3 | 0 | 2026-11-22 15:23:54

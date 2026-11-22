@@ -1,0 +1,314 @@
+{
+  "portalUrl": "https://appbeta.postscanmail.com/mail/inbox",
+  "portals": {
+    "mailbox": "https://appbeta.postscanmail.com/mail/inbox",
+    "operator": "https://operatorbeta.postscanmail.com/",
+    "manager": "https://managerbeta.postscanmail.com/"
+  },
+  "defaults": {
+    "password": "12345678",
+    "timezone": "UTC",
+    "unauthorizedStatus": 401,
+    "unauthorizedRedirect": "default page (e.g. \"add new store\") when applicable"
+  },
+  "users": {
+    "account_owner": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "tj@softxpertdev.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "primary Mailbox account (account 377); since 2026-10-14 ~16:00 UTC has sub-users with Zapier connections"
+    },
+    "admin_user": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "testingmore@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin",
+      "notes": "Admin sub-user of account_owner (tj@, account 377) — verified 2026-10-19 (mollylgreene@ is NOT an admin: is_admin=0)"
+    },
+    "sub_user": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "support@softxpertdev.com",
+      "password": "12345678",
+      "role": "regular sub-user",
+      "notes": "Regular sub-user of account_owner (tj@)"
+    },
+    "mailbox_user": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "abdelrhman@softxpertdev.com",
+      "password": "12345678",
+      "notes": "secondary Mailbox account (from CLAUDE.md) — use as the other customer account for isolation checks"
+    },
+    "operator_admin": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "anaheim-admin@softxpertdev.com",
+      "password": "12345678"
+    },
+    "manager_super_admin": {
+      "app": "manager",
+      "url": "https://managerbeta.postscanmail.com/",
+      "username": "helmy",
+      "password": "1234",
+      "role": "super admin",
+      "notes": "can create users and assign roles"
+    },
+    "zap_user_1": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "testingmore@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user",
+      "notes": "tj@ account 377 — mailbox \"testing zapier\" (Zapier user)"
+    },
+    "zap_user_2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "testingmore1@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user (Active = No)",
+      "notes": "tj@ account 377 — mailbox \"testing zapier1\", inactive"
+    },
+    "connect_no_zaps": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "connectwithno@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user",
+      "notes": "tj@ account 377 — Zapier connection with no Zaps"
+    },
+    "suspended_owner": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "guyst.victor@softxpertdev.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "suspended customer account with Zaps"
+    },
+    "closed_owner": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "sp_ashworth@softxpert.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "closed customer account that had Zaps"
+    },
+    "dev_dashboard": {
+      "app": "developer-dashboard",
+      "url": "https://ml-api-beta.maillabs.com/developer-dashboard",
+      "username": "admin",
+      "password": "1234",
+      "notes": "API developer dashboard (Zap usage / webhook history)"
+    },
+    "molly_sub_user": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "mollylgreene@softxpertdev.com",
+      "password": "12345678",
+      "role": "regular sub-user",
+      "notes": "Regular (non-admin) sub-user of tj@ — no Manage Mailboxes"
+    },
+    "operator_role": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "qa.psm12419.op@softxpertdev.com",
+      "password": "12345678",
+      "notes": "Anaheim (site 101) operator with the Operator role (not Admin)"
+    },
+    "operator_atlanta": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "atlanta-admin@softxpertdev.com",
+      "password": "12345678",
+      "notes": "Atlanta (instore 1146, site 1248) Admin; setting 70 unset = close REQUEST mode"
+    },
+    "operator_albuquerque": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "albuquerque-admin@softxpertdev.com",
+      "password": "12345678",
+      "notes": "Albuquerque (instore 920, site 1022) Admin; direct close. Web login may hang: inject the API token into localStorage auth_token + auth_token_date"
+    },
+    "ta1": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a1@softxpertdev.com",
+      "password": "12345678",
+      "account": 814095,
+      "mailbox": 33885,
+      "subscription": 467229,
+      "notes": "PSM-12534 TA-1 Anaheim — has a pending automated shipment; never closed (blocked/negative cases)"
+    },
+    "ta2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a2@softxpertdev.com",
+      "password": "12345678",
+      "account": 814099,
+      "mailbox": 68377,
+      "subscription": 467233,
+      "notes": "PSM-12534 TA-2 Anaheim"
+    },
+    "ta3": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a3@softxpertdev.com",
+      "password": "12345678",
+      "account": 814097,
+      "mailbox": 23221,
+      "subscription": 467231,
+      "notes": "PSM-12534 TA-3 Anaheim"
+    },
+    "ta4": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a4@softxpertdev.com",
+      "password": "12345678",
+      "account": 814102,
+      "mailbox": 29657,
+      "subscription": 467237,
+      "notes": "PSM-12534 TA-4 Anaheim — MAIN direct-closure account"
+    },
+    "ta5": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a5@softxpertdev.com",
+      "password": "12345678",
+      "account": 814104,
+      "mailbox": 17926,
+      "subscription": 467239,
+      "notes": "PSM-12534 TA-5 Anaheim (self-closure)"
+    },
+    "ta6": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a6@softxpertdev.com",
+      "password": "12345678",
+      "account": 814103,
+      "mailbox": 14913,
+      "subscription": 467238,
+      "notes": "PSM-12534 TA-6 Anaheim (reopen)"
+    },
+    "tam": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.m1@softxpertdev.com",
+      "password": "12345678",
+      "account": 814100,
+      "mailbox": "18182 (Anaheim) / 52 (Albuquerque)",
+      "subscription": "467234 / 467235",
+      "notes": "PSM-12534 TA-M multi-store"
+    },
+    "tat1": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.t1@softxpertdev.com",
+      "password": "12345678",
+      "account": 814096,
+      "mailbox": 118,
+      "subscription": 467230,
+      "notes": "PSM-12534 TA-T1 Atlanta (request mode)"
+    },
+    "tat2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.t2@softxpertdev.com",
+      "password": "12345678",
+      "account": 814098,
+      "mailbox": 128,
+      "subscription": 467232,
+      "notes": "PSM-12534 TA-T2 Atlanta (request mode)"
+    },
+    "tad": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.d1@softxpertdev.com",
+      "password": "12345678",
+      "account": 814101,
+      "mailbox": 3629,
+      "subscription": 467236,
+      "notes": "PSM-12534 TA-D DEMO (brand 8 — customer login needs brand_id 8). Items 133956 manual shipment pending, 133957 Discard, 133958 none"
+    },
+    "ta7": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a7@softxpertdev.com",
+      "password": "12345678",
+      "account": 814105,
+      "mailbox": 35778,
+      "subscription": 467240,
+      "notes": "PSM-12534 TA-7 Anaheim (in-progress lock, TC-07)"
+    },
+    "operator_demo": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "abdelrahman.gaber@softxpertdev.com",
+      "password": "12345678",
+      "notes": "DEMO store (instore 8, brand 8, site 111, manual shipment) Admin; password set via Manager 2026-11-12"
+    },
+    "qa12707_a1": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a1@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b2@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b3": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b3@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_a4": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a4@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_a5": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a5@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b5": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b5@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_a6": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a6@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_a7": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a7@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b8": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b8@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b9": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b9@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    }
+  }
+}

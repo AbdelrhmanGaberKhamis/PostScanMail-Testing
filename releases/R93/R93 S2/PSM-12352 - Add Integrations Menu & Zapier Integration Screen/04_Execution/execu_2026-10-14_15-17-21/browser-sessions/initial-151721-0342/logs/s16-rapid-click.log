@@ -1,0 +1,17 @@
+### Result
+"NEWPAGE #1 || NEWPAGE #2 || NEWPAGE#0 NAV https://zapier.com/ || NEWPAGE #3 || NEWPAGE#1 NAV https://zapier.com/ || NEWPAGE#2 NAV https://zapier.com/ || pagesBefore=1 pagesAfter=4 newPagesOpened=3 urls=https://zapier.com/,https://zapier.com/,https://zapier.com/ || APP url=https://appbeta.postscanmail.com/settings/integrations/zapier connectVisible=true enabled=true readyVisible=true"
+### Ran Playwright code
+```js
+await (async (page) => { const ctx=page.context(); const ev=[]; const newPages=[]; ctx.on('page',p=>{ newPages.push(p); ev.push('NEWPAGE #'+newPages.length); p.on('framenavigated',f=>{ if(f===p.mainFrame()) ev.push('NEWPAGE#'+newPages.indexOf(p)+' NAV '+f.url()); }); }); page.on('framenavigated',f=>{ if(f===page.mainFrame()) ev.push('APP NAV '+f.url()); }); page.on('console',m=>{ if(m.type()==='error') ev.push('APP CONSOLE '+m.text().slice(0,200)); }); page.on('pageerror',e=>ev.push('APP PAGEERROR '+e.message)); page.on('response',r=>{ if(r.status()>=400) ev.push('APP HTTP '+r.status()+' '+r.url().slice(0,160)); }); const before=ctx.pages().length; const b=page.getByRole('button',{name:'Connect with Zapier'}); await b.click({clickCount:1}); await b.click({clickCount:1,force:true}); await b.click({clickCount:1,force:true}); await page.waitForTimeout(10000); ev.push('pagesBefore='+before+' pagesAfter='+ctx.pages().length+' newPagesOpened='+newPages.length+' urls='+newPages.map(p=>p.url()).join(',')); ev.push('APP url='+page.url()+' connectVisible='+await b.isVisible()+' enabled='+await b.isEnabled()+' readyVisible='+await page.getByText('Ready to connect?').isVisible()); return ev.join(' || '); })(page);
+```
+### Open tabs
+- 0: (current) [Zapier Integration - PostScan Mail](https://appbeta.postscanmail.com/settings/integrations/zapier)
+- 1: [Zapier: Automate AI Workflows, Agents, and Apps](https://zapier.com/)
+- 2: [Zapier: Automate AI Workflows, Agents, and Apps](https://zapier.com/)
+- 3: [Zapier: Automate AI Workflows, Agents, and Apps](https://zapier.com/)
+### Page
+- Page URL: https://appbeta.postscanmail.com/settings/integrations/zapier
+- Page Title: Zapier Integration - PostScan Mail
+- Console: 2 errors, 12 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T12-18-16-151Z.log#L65-L76

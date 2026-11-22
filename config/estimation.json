@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "tasks": [
+    {
+      "name": "Requirement Review",
+      "enabled": true,
+      "minHours": 0.5,
+      "maxHours": 1
+    },
+    {
+      "name": "Test Creation",
+      "enabled": true,
+      "minHours": 0.5,
+      "maxHours": 1
+    },
+    {
+      "name": "Test Execution",
+      "enabled": true,
+      "minHours": 1,
+      "maxHours": 1.5
+    },
+    {
+      "name": "Bug Review and Retest",
+      "enabled": true,
+      "minHours": 0.5,
+      "maxHours": 1
+    },
+    {
+      "name": "Automation",
+      "enabled": true,
+      "minHours": 0.5,
+      "maxHours": 0.5
+    }
+  ],
+  "factors": {
+    "Scenarios / ACs": 1,
+    "UI elements": 1,
+    "Validations": 1,
+    "Conditions / logic": 1,
+    "Error messages": 1,
+    "API integrations": 1,
+    "Translations": 1,
+    "Edge cases": 1
+  },
+  "source": {
+    "kind": "starter-defaults",
+    "sprints": 2,
+    "sprintsRead": [
+      "R93 S2",
+      "R93 S1"
+    ],
+    "tasksCounted": 0,
+    "tasksSkipped": 0,
+    "reason": "no-testing-tasks",
+    "createdOn": "2026-11-04",
+    "note": "These are starter defaults, not your team's history (no-testing-tasks). Editing this block changes nothing; delete or move this file and the next estimation run proposes a new one from your board."
+  }
+}

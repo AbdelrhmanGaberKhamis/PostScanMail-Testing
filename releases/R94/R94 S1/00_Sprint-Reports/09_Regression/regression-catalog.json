@@ -1,0 +1,2405 @@
+{
+  "project": "PSM",
+  "updated": "2026-11-05",
+  "module_dependencies": {
+    "Assign Mail / Upload By Customer": [
+      "Notifications",
+      "Reports > Closed Accounts"
+    ]
+  },
+  "test_cases": [
+    {
+      "key": "PSM-T37976",
+      "title": "TC-01 [Operator][UI] check that operator should see a \"Status\" column on Upload New Mail → Upload By Customer",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37977",
+      "title": "TC-02 [Operator][UI] check that operator should see a red \"Closed\" label in the Status column for a Closed-account recipient on Upload By Customer",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37978",
+      "title": "TC-03 [Operator][UI] check that operator should see Active, Suspended and Payment Issue recipients without any status label on Upload By Customer",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37979",
+      "title": "TC-04 [Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Pending",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37980",
+      "title": "TC-05 [Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Flagged",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37981",
+      "title": "TC-06 [Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Returned mail assignment",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37982",
+      "title": "TC-07 [Operator][UI] check that operator should see the same Closed status on every recipient of the same Closed mailbox",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37983",
+      "title": "TC-08 [Operator][UI] check that operator should see the full recipient name on hover over a shortened name on Upload By Customer",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "UI, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T37984",
+      "title": "TC-09 [Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Pending list",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "UI, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T37985",
+      "title": "TC-10 [Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Flagged list",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "UI, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T37986",
+      "title": "TC-11 [Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Returned mail assignment list",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "UI, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T37987",
+      "title": "TC-12 [Operator][UI] check that operator should see search results sorted A→Z by name whatever the account status",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37988",
+      "title": "TC-13 [Operator][UI] check that operator should see two Closed accounts that share a released mailbox number listed in A→Z order, each with the Closed label",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37989",
+      "title": "TC-14 [Operator][UI] check that operator should see an Active and a Closed account that share a mailbox number, shown with the same number, different statuses and in A→Z order",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37990",
+      "title": "TC-15 [Operator][UI] check that operator should see more Closed-account recipients with their label after clicking \"Load More\" in the recipient list",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "UI, Boundary",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T37991",
+      "title": "TC-16 [Operator][UI] check that operator should see the existing empty state when the search matches no recipient",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Low",
+      "labels": "UI, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T37992",
+      "title": "TC-17 [Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Upload By Customer",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37993",
+      "title": "TC-18 [Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Upload By Customer",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37994",
+      "title": "TC-19 [Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Assign Mail → Pending",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37995",
+      "title": "TC-20 [Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Assign Mail → Pending",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37996",
+      "title": "TC-21 [Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Assign Mail → Flagged",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37997",
+      "title": "TC-22 [Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Returned mail assignment",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T37998",
+      "title": "TC-23 [Operator][Functional] check that operator should find a Closed-account recipient with a partial, case-insensitive name or a partial mailbox number",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Boundary",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T37999",
+      "title": "TC-24 [Operator][Functional] check that operator should upload a new mail item to a Closed-account recipient through Upload By Customer",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38000",
+      "title": "TC-25 [Operator][Functional] check that operator should assign a pending mail item to a Closed-account recipient on Assign Mail → Pending",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38001",
+      "title": "TC-26 [Operator][Functional] check that operator should assign a flagged mail item to a Closed-account recipient on Assign Mail → Flagged",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38002",
+      "title": "TC-27 [Operator][Functional] check that operator should assign a returned mail item to a Closed-account recipient",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38003",
+      "title": "TC-28 [Operator][Functional] check that the system should keep the account Closed (not reopened or reactivated) after mail is assigned to it",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38004",
+      "title": "TC-29 [Operator][Functional] check that the system should store the assigned item as a normal mailbox item without creating a recycle or discard request",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38005",
+      "title": "TC-30 [Operator][Functional] check that the system should add the item to the \"Assign after closing\" count in Reports → Closed Accounts",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38006",
+      "title": "TC-31 [Operator][Functional] check that the system should not send the New Mail Delivered email when mail is assigned to a Closed account",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Negative",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38007",
+      "title": "TC-32 [Operator][Functional] check that the system should not send a push or in-app notification when mail is assigned to a Closed account",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Negative",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38271",
+      "title": "TC-93 [Operator][Functional] check that the system should keep sending the existing New Mail notifications when mail is assigned to an Active account",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Regression",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38008",
+      "title": "TC-33 [Operator][Functional] check that operator should not find recipients of a Closed & Deleted account by name or mailbox number",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Negative",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38009",
+      "title": "TC-34 [Operator][Functional] check that operator should not find recipients of an Inactive account",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38010",
+      "title": "TC-35 [Operator][Functional] check that operator should find Payment Issue recipients as today, without a status label",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38011",
+      "title": "TC-36 [Operator][Functional] check that operator should find and assign Active and Suspended recipients exactly as before",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Regression",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38012",
+      "title": "TC-37 [Operator][Functional] check that the system should not label a recipient as Closed when the account is Active but its mailbox at this store is closed",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38013",
+      "title": "TC-38 [Operator][Functional] check that the system should not list recipients that were removed before the account was closed",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38014",
+      "title": "TC-39 [Operator][Functional] check that operator should assign successfully when the account is reopened between search and assign",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38015",
+      "title": "TC-40 [Operator][Functional] check that operator should get the existing error and the item should stay unassigned when the account is deleted between search and assign",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38016",
+      "title": "TC-41 [Operator][Functional] check that the system should keep the account Closed when assignment fails",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38017",
+      "title": "TC-42 [Operator][Functional] check that user should see the items assigned while the account was Closed in the same Inbox folder after the account is reopened",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38018",
+      "title": "TC-43 [Operator][Functional] check that operator should not see Closed-account recipients on Upload New Mail → Bulk Upload",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38019",
+      "title": "TC-44 [Operator][Functional] check that operator should not see Closed-account recipients on Search Mail and Mail Management",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38020",
+      "title": "TC-45 [Operator][Functional] check that the Customers list should keep its current behavior for Closed accounts",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Low",
+      "labels": "Functional, Regression",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38021",
+      "title": "TC-46 [Operator][Functional] check that the system should create only one assignment when operator clicks Assign twice quickly",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38022",
+      "title": "TC-47 [Operator][Functional] check that operator should get the existing error when assigning an item that another operator already assigned in another tab",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Functional, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38023",
+      "title": "TC-48 [Operator][Authentication] check that operator should be redirected to login when opening Upload By Customer without a session",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Authentication, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38024",
+      "title": "TC-49 [Operator][Authentication] check that operator should be redirected to login when opening Assign Mail without a session",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Authentication, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38025",
+      "title": "TC-50 [Operator][Authentication] check that the system should reject assignment to a Closed account and redirect to login when the session expires while the assign popup is open",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Authentication, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38026",
+      "title": "TC-51 [Operator][Authentication] check that operator should not see Closed-account recipient data after logout via the browser Back button",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Authentication, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38027",
+      "title": "TC-52 [Operator][Authorization] check that operator without the upload/assign permission should not access Upload By Customer or Assign Mail",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Authorization, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38028",
+      "title": "TC-53 [Operator][Authorization] check that operator should assign to a Closed-account recipient without any additional permission",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Authorization, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38029",
+      "title": "TC-54 [Operator][Authorization] check that operator should not see Closed-account recipients that belong to another store",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "Authorization, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38030",
+      "title": "TC-55 [Operator][Responsiveness] check that Upload By Customer should display the Status column and Closed label without overlap at 1920×1080 and 1366×768",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Responsiveness, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38031",
+      "title": "TC-56 [Operator][Responsiveness] check that Upload By Customer should stay usable at tablet size 1024×768",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Responsiveness, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38032",
+      "title": "TC-57 [Operator][Responsiveness] check that the assign popup recipient list should show the Closed label, mailbox number and long names without overlap at 1366×768 and 1024×768",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Responsiveness, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38033",
+      "title": "TC-58 [Operator][Mobile view] check that Upload By Customer should show the Closed label and keep the grid scrollable at 390×844",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Mobile view, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38034",
+      "title": "TC-59 [Operator][Mobile view] check that the Assign Mail recipient list should show the Closed label and mailbox number at 390×844",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Mobile view, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38035",
+      "title": "TC-60 [Operator][Mobile view] check that operator should see the full recipient name by tapping a shortened name in mobile view",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Low",
+      "labels": "Mobile view, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38036",
+      "title": "TC-61 [Operator][Figma] check that Upload By Customer should match Figma frame 1965-1339 (Status header, Closed label color, shape and position)",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Figma, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38037",
+      "title": "TC-62 [Operator][Figma] check that the Assign Mail recipient list should match Figma frame 1965-1449 (red \"Closed\" text, mailbox number, Load More)",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Figma, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38039",
+      "title": "TC-63 [Operator][Figma] check that Reports → Closed Accounts should match Figma frame 1965-1010 (\"Assign after closing\" column)",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Low",
+      "labels": "Figma, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38040",
+      "title": "TC-64 [Operator][API] check that the system should return Closed-account recipients, with Closed status and mailbox number, when the operator recipient search sends filter_account_status = [1, 0, 2, 3]",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38041",
+      "title": "TC-65 [Operator][API] check that the system should not return Closed & Deleted account recipients even when status 0 is requested",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38042",
+      "title": "TC-66 [Operator][API] check that the system should not return Inactive account recipients from the recipient search API",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38043",
+      "title": "TC-67 [Operator][API] check that the system should not return Closed recipients when the default filter [1, 2, 3] is used (OCR / AI matching)",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38044",
+      "title": "TC-68 [Operator][API] check that the system should not return Closed recipients to the mobile app clients",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38045",
+      "title": "TC-69 [Operator][API] check that the system should return recipient search results sorted A→Z",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "API, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38046",
+      "title": "TC-70 [Operator][API] check that the system should assign an item to an eligible Closed-account recipient and return success with the item linked to that mailbox and recipient",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Positive",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38047",
+      "title": "TC-71 [Operator][API] check that the system should leave the account status, closing date, reopen flag and subscription status unchanged after assignment",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38048",
+      "title": "TC-72 [Operator][API] check that the system should reject assignment to a Closed & Deleted account with the existing error",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": true,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38049",
+      "title": "TC-73 [Operator][API] check that the system should reject assignment to a Closed account of another store",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38050",
+      "title": "TC-74 [Operator][API] check that the system should return 401 for the recipient search and assign APIs with no token",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38051",
+      "title": "TC-75 [Operator][API] check that the system should return 401 for the recipient search and assign APIs with an invalid or expired token",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38052",
+      "title": "TC-76 [Operator][API] check that the system should reject a Mailbox customer token on the operator assign API",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38053",
+      "title": "TC-77 [Operator][API] check that the system should create only one assignment for two identical assign requests",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "API, Edge",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38054",
+      "title": "TC-78 [Operator][API] check that the system should keep the existing upload and assign error responses for invalid input (missing item or recipient ID)",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "API, Boundary",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38055",
+      "title": "TC-79 [Operator][DB] check that the system should store the assignment on the item row after assigning to a Closed-account recipient",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38056",
+      "title": "TC-80 [Operator][DB] check that the system should keep the account row unchanged after mail is assigned to a Closed account",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38057",
+      "title": "TC-81 [Operator][DB] check that the system should not reactivate or create a store subscription for the Closed account",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38058",
+      "title": "TC-82 [Operator][DB] check that the system should not create a recycle or discard operation for the assigned item",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38059",
+      "title": "TC-83 [Operator][DB] check that the recipient search should match the DB eligibility rule for Closed accounts",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38060",
+      "title": "TC-84 [Operator][DB] check that the system should keep both subscriptions of a released mailbox number and show both in search",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38061",
+      "title": "TC-85 [Operator][DB] check that a failed assignment should leave the item unassigned and the account Closed",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "High",
+      "labels": "DB, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38062",
+      "title": "TC-86 [Operator][DB] check that the system should not list recipients deactivated before the account closed",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "DB, Negative",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38063",
+      "title": "TC-87 [Operator][Performance] check that the recipient search API with Closed included should respond within 2 s (p95) over 20 sequential searches",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Performance, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38064",
+      "title": "TC-88 [Operator][Performance] check that the recipient search API should handle 20 concurrent operators within 3 s (p95) with no errors",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Performance, Load",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38065",
+      "title": "TC-89 [Operator][Performance] check that Upload By Customer should load its first page within 3 s",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Performance, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38066",
+      "title": "TC-90 [Operator][Performance] check that the assign popup recipient search should show results within 2 s of typing",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Performance, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38067",
+      "title": "TC-91 [Operator][Performance] check that the complete-assign API should respond within 2 s for a Closed-account recipient",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Performance, Positive",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38068",
+      "title": "TC-92 [Operator][Performance] check that paging through Closed recipients should stay within 2 s per page on deep pages",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Low",
+      "labels": "Performance, Boundary",
+      "core": false,
+      "automated": false,
+      "last_result": "Passed",
+      "story": "PSM-12419",
+      "history": []
+    },
+    {
+      "key": "PSM-T38204",
+      "title": "TC-01 [Operator][UI] check that operator should see a \"New Items After Closing\" column in Reports → Closed Accounts",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "UI, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38205",
+      "title": "TC-02 [Operator][UI] check that operator should see \"New Items After Closing\" right after \"Total mail items\" and before the Discard button",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38206",
+      "title": "TC-03 [Operator][UI] check that operator should still see the \"Total mail items\" header unchanged",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38207",
+      "title": "TC-04 [Operator][UI] check that operator should see a 0 count in grey and not as a link",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38208",
+      "title": "TC-05 [Operator][UI] check that operator should see each row's count aligned under the new header",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Low",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38209",
+      "title": "TC-06 [Operator][UI] check that the \"New Items After Closing\" header should not wrap and 3-digit counts should fit",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Low",
+      "labels": "UI, Boundary",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38210",
+      "title": "TC-07 [Operator][UI] check that operator should see the sort indicator on the new header when it is sorted",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "UI, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38211",
+      "title": "TC-08 [Operator][Functional] check that the system should show the number of items assigned after the account closed date",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38212",
+      "title": "TC-09 [Operator][Functional] check that the system should show New Items After Closing separately from Total mail items",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38213",
+      "title": "TC-10 [Operator][Functional] check that Total mail items should equal items before closing plus items assigned after closing",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38214",
+      "title": "TC-11 [Operator][Functional] check that the count should go up by 1 after an item is assigned to the closed account and the page is refreshed",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38215",
+      "title": "TC-12 [Operator][Functional] check that the count should update after leaving the report and returning to it",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38216",
+      "title": "TC-13 [Operator][Functional] check that the system should show 0 for a closed account with no items assigned after closing",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38217",
+      "title": "TC-14 [Operator][Functional] check that the system should not count items assigned before the account closed date (boundary)",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Boundary",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38218",
+      "title": "TC-15 [Operator][Functional] check that operator should discard all remaining items of a row and both counts should become 0",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38219",
+      "title": "TC-16 [Operator][Functional] check that cancelling the Discard confirmation should leave both counts unchanged",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38220",
+      "title": "TC-17 [Operator][Functional] check that Discard Selected for 2 accounts should set both rows' counts to 0",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38221",
+      "title": "TC-18 [Operator][Functional] check that discarded items should no longer be counted in New Items After Closing",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38222",
+      "title": "TC-19 [Operator][Functional] check that Discard should create Recycle requests only for the logged-in store",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38223",
+      "title": "TC-20 [Operator][Functional] check that ascending sort should list accounts from the lowest to the highest new-items count",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38224",
+      "title": "TC-21 [Operator][Functional] check that descending sort should list accounts from the highest to the lowest new-items count",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38225",
+      "title": "TC-22 [Operator][Functional] check that the sort should apply across all pages (page 2 continues the order)",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Edge",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38226",
+      "title": "TC-23 [Operator][Functional] check that sorting by the new column should work together with a search",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38227",
+      "title": "TC-24 [Operator][Functional] check that the report should open sorted by Closing Date by default",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38228",
+      "title": "TC-25 [Operator][Functional] check that the sort should reset to the default after leaving and returning to the report",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38229",
+      "title": "TC-26 [Operator][Functional] check that sorting other columns should still work after sorting the new column",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38230",
+      "title": "TC-27 [Operator][Functional] check that searching by mailbox number should show the correct counts",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38231",
+      "title": "TC-28 [Operator][Functional] check that searching by customer name should show the correct counts",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38232",
+      "title": "TC-29 [Operator][Functional] check that pagination should work unchanged with the new column",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38233",
+      "title": "TC-30 [Operator][Functional] check that row selection, select all and the \"Discard Selected (n)\" counter should work unchanged",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38234",
+      "title": "TC-31 [Operator][Functional] check that the report layout should be unchanged apart from the new column",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38235",
+      "title": "TC-32 [Operator][Functional] check that for a multi-store account the count should include only the logged-in store's items",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Edge",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38236",
+      "title": "TC-33 [Operator][Functional] check that Discard on a multi-store account should recycle only the logged-in store's items",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Edge",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38237",
+      "title": "TC-34 [Operator][Authentication] check that opening the Closed Accounts report without login should redirect to the login page",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Authentication, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38238",
+      "title": "TC-35 [Operator][Authentication] check that an expired session on the report should redirect to login on the next action",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Authentication, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38239",
+      "title": "TC-36 [Operator][Authentication] check that after logout the browser Back button should not show report data",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Authentication, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38240",
+      "title": "TC-37 [Operator][Authorization] check that operator should see only their own store's closed accounts",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Authorization, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38241",
+      "title": "TC-38 [Operator][Authorization] check that a Mailbox user session should not open the Operator Closed Accounts report",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Authorization, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38242",
+      "title": "TC-39 [Operator][Responsiveness] check that the report should show the new column without overlap at 1366 px and 1024 px",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Responsiveness, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38243",
+      "title": "TC-40 [Operator][Responsiveness] check that the report should stay usable at 768 px (tablet)",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Low",
+      "labels": "Responsiveness, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38244",
+      "title": "TC-41 [Operator][Mobile view] check that the mobile layout should show the \"New Items After Closing\" label and counts at 375 px",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Mobile view, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38245",
+      "title": "TC-42 [Operator][Mobile view] check that sorting and Discard should be usable in the mobile layout",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Low",
+      "labels": "Mobile view, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38246",
+      "title": "TC-43 [Operator][Figma] check that the Closed Accounts grid should match Figma 1965-1010 apart from the renamed header",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Figma, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38247",
+      "title": "TC-44 [Operator][Figma] check that the count style should match Figma (blue when above 0, grey 0)",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Low",
+      "labels": "Figma, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38248",
+      "title": "TC-45 [Operator][API] check that the system should return new_items_after_closing_count for each account when with_items_count=1",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Positive",
+      "core": true,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Smoke"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38249",
+      "title": "TC-46 [Operator][API] check that sort_by=183 with sort_order=asc should order accounts by the count, lowest first",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38250",
+      "title": "TC-47 [Operator][API] check that sort_by=183 with sort_order=desc should order accounts by the count, highest first",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38251",
+      "title": "TC-48 [Operator][API] check that new_items_after_closing_count should never be greater than items_count",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Boundary",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38252",
+      "title": "TC-49 [Operator][API] check that the system should reject an invalid sort_by with a validation error",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38253",
+      "title": "TC-50 [Operator][API] check that the system should return 401 without a token",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38254",
+      "title": "TC-51 [Operator][API] check that the system should return 403 for a Mailbox user token",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38255",
+      "title": "TC-52 [Operator][API] check that the system should return 403 for another store's service site",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38256",
+      "title": "TC-53 [Operator][API] check that search together with sort_by=183 should return correctly filtered and ordered results",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "API, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38257",
+      "title": "TC-54 [Operator][API] check that the Discard request should recycle the account's items at this store and the counts should become 0",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38258",
+      "title": "TC-55 [Operator][DB] check that the shown count should equal the items assigned after account.closed_at that are not deleted or trashed",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38259",
+      "title": "TC-57 [Operator][DB] check that items_count should equal items before closing plus items assigned after it",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38260",
+      "title": "TC-58 [Operator][DB] check that after Discard the items should be recycled and excluded from the count",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38261",
+      "title": "TC-59 [Operator][DB] check that the newly assigned item's assigned_at should be after closed_at and the account should stay Closed",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38262",
+      "title": "TC-60 [Operator][Performance] check that the first page of the report should load within 5 s",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Performance, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38263",
+      "title": "TC-61 [Operator][Performance] check that sorting by New Items After Closing should respond within 5 s",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Performance, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38264",
+      "title": "TC-62 [Operator][Performance] check that a search combined with the new sort should respond within 5 s",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Low",
+      "labels": "Performance, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38265",
+      "title": "TC-63 [Operator][Performance] check that the Operator Customers list (shared accounts API) should still respond within 5 s",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "Performance, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38266",
+      "title": "TC-64 [Operator][UI] check that a count above 0 should not be clickable",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "UI, Negative",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "PSM-T38267",
+      "title": "TC-65 [Operator][Functional] check that the count should restart from 0 after a closed account is reopened and closed again",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38268",
+      "title": "TC-66 [Operator][Functional] check that after a re-close only items assigned after the latest closing should be counted",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "Functional, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38269",
+      "title": "TC-67 [Operator][API] check that new_items_after_closing_count should be 0 right after a reopened account is closed again",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "High",
+      "labels": "API, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Should Run"
+        }
+      ]
+    },
+    {
+      "key": "PSM-T38270",
+      "title": "TC-68 [Operator][DB] check that account.closed_at should equal the latest store subscription deactivated_at for the report's accounts",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Medium",
+      "labels": "DB, Positive",
+      "core": false,
+      "automated": false,
+      "story": "PSM-12437",
+      "history": []
+    },
+    {
+      "key": "DR-PSM-12603",
+      "title": "[Operator][Functional] check that the system should not dispatch a push notification or send a New Mail email when mail is assigned to a Closed account (PSM-12603)",
+      "module": "Operator - Notifications (PSM-12419/PSM-12619)",
+      "priority": "High",
+      "labels": "Functional, Defect Regression",
+      "core": false,
+      "defect_regression": true,
+      "source_bug": "PSM-12603 (fixed 2026-11-05)",
+      "automated": false,
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Defect Regression"
+        }
+      ]
+    },
+    {
+      "key": "DR-PSM-12630",
+      "title": "[Operator][UI] check that the 0 in \"New Items After Closing\" should use the system grey like Figma (PSM-12630)",
+      "module": "Operator - Reports > Closed Accounts (PSM-12437)",
+      "priority": "Low",
+      "labels": "UI, Defect Regression",
+      "core": false,
+      "defect_regression": true,
+      "source_bug": "PSM-12630 (Done)",
+      "automated": false,
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Defect Regression"
+        }
+      ]
+    },
+    {
+      "key": "DR-D37",
+      "title": "[Operator][Mobile view] check that the Assign Mail recipient dropdown should show the Closed label and the full mailbox number at 390 px (D37)",
+      "module": "Operator - Assign Mail / Upload (PSM-12419)",
+      "priority": "Medium",
+      "labels": "Mobile view, Defect Regression",
+      "core": false,
+      "defect_regression": true,
+      "source_bug": "D37 (not filed, fixed 2026-11-05)",
+      "automated": false,
+      "history": [
+        {
+          "release": "R94 S1 — Prestage (smoke + defect regression + High)",
+          "date": "2026-11-05",
+          "tier": "Defect Regression"
+        }
+      ]
+    }
+  ]
+}

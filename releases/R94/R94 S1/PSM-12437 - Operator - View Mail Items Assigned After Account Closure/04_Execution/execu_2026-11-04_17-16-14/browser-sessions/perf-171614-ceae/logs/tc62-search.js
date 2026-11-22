@@ -1,0 +1,35 @@
+async (page) => {
+  const rowSel = '.d-desktop-block .row.nohover:has(.discard-col)';
+  const r = { startUTC: new Date().toISOString() };
+  const before = (await page.locator(rowSel).first().innerText()).replace(/\s+/g, ' ');
+  const inp = page.getByPlaceholder('Mailbox or Name').first();
+  await inp.click();
+  const reqs = [];
+  const onReq = q => { if (/service-sites\/101\/accounts\?/.test(q.url())) reqs.push({ t: Date.now(), url: q.url() }); };
+  page.on('request', onReq);
+  const respP = page.waitForResponse(x => /service-sites\/101\/accounts\?/.test(x.url()) && /filter_full_name_or_mailbox_number=mona/.test(x.url()), { timeout: 60000 });
+  await inp.pressSequentially('mona', { delay: 60 });
+  const t0 = Date.now();
+  const resp = await respP;
+  await resp.finished();
+  const tResp = Date.now();
+  const tm = resp.request().timing();
+  const body = await resp.json();
+  const items = Array.isArray(body.data) ? body.data : (body.data && body.data.data) || [];
+  await page.waitForFunction(([sel, b]) => { const e = document.querySelector(sel); return e && e.innerText.replace(/\s+/g, ' ') !== b; }, [rowSel, before], { timeout: 60000 }).catch(() => { r.rowChangeTimeout = true; });
+  const tRows = Date.now();
+  page.off('request', onReq);
+  const u = new URL(resp.url());
+  r.status = resp.status();
+  r.params = { sort_by: u.searchParams.get('sort_by'), sort_order: u.searchParams.get('sort_order'), page: u.searchParams.get('page'), search: u.searchParams.get('filter_full_name_or_mailbox_number') };
+  r.requestsFired = reqs.map(x => ({ afterTypingStopMs: x.t - t0, search: new URL(x.url).searchParams.get('filter_full_name_or_mailbox_number') }));
+  r.requestDurationMs = Math.round(tm.responseEnd - tm.requestStart);
+  r.typingStopToResponseMs = tResp - t0;
+  r.typingStopToFilteredGridMs = tRows - t0;
+  const rows = await page.locator(rowSel).allInnerTexts();
+  r.visibleRows = rows.length;
+  r.rows = rows.map(t => t.replace(/\s+/g, ' '));
+  r.apiNewCounts = items.map(it => it.new_items_after_closing_count);
+  r.apiTotal = body.data && body.data.total;
+  return JSON.stringify(r, null, 1);
+}

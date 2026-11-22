@@ -1,0 +1,15 @@
+2026-11-05T10:50:16Z
+HTTP 200
+HTTP 200
+{"status":1,"data":true}
+
+store 1022 report (albuquerque), search 91: HTTP 200 total 1 acct 178 mb 91 items 1 new 1
+store 101 report (anaheim), search 13973: HTTP 200 total 1 acct 178 mb 13973 items 1 new 1
+2026-11-05T10:52:07.855Z dialog: null
+2026-11-05T10:52:27.935Z recycle requests: ["200 {\"account_ids\":[178]} {\"status\":1,\"data\":true}"] | alert: null
+2026-11-05T10:53:29.074Z store 101 after F5, search 13973: still listed
+store 1022 after the store-101 discard, search 91: acct 178 items 1 new 1
+service_site_id | last_status_id | items
+1022 | 60 | 1
+101 | 12 | 1
+store 101 API after discard, search 13973: total 0 acct 178 not listed

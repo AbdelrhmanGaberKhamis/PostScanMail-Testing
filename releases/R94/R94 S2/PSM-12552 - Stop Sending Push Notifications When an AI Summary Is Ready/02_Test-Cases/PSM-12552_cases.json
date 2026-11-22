@@ -1,0 +1,1550 @@
+[
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-01",
+    "covers": [
+      "AC-01",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that the system should not send an \"AI Summary Ready\" push notification when user requests an AI summary on a scanned item",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com (account 600811) is active, has the mobile app registered for push, and has a scanned item without an AI summary in the Inbox. The PSM-12552 build is deployed on beta.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-02",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that the system should not create an in-app notification when an AI summary is ready",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com is active and has a scanned item without an AI summary in the Inbox. Note the current in-app notification count before starting.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the in-app notifications (bell) list and note the latest entries and the unread count",
+        "data": "N/A",
+        "expected": "The current notifications and unread count are recorded"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "Open the in-app notifications (bell) list again",
+        "data": "N/A",
+        "expected": "No new \"AI Summary Ready\" (or similar) notification is added and the unread count has not increased because of the summary"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-03",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that the system should not send an \"AI summary ready\" email when an AI summary is ready",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com is active, all email notifications are enabled in Settings > Notifications, and a scanned item without an AI summary is in the Inbox.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Email and filter by the account and the same time window",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com)",
+        "expected": "No \"AI summary ready\" (or similar AI summary) email is listed for any user of the account"
+      },
+      {
+        "action": "Check the owner's mailbox inbox for emails received in the same time window",
+        "data": "Inbox: abdelrhman@softxpertdev.com",
+        "expected": "No email about the AI summary being ready is received"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-04",
+    "covers": [
+      "AC-04",
+      "AC-05"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should see the generated AI summary on the item details screen after requesting it",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com is active and has a scanned item without an AI summary in the Inbox.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "Read the AI Summary section and compare it with the scanned PDF content",
+        "data": "N/A",
+        "expected": "The summary text describes the document content (sender, purpose, key amounts/dates) and has no error or placeholder text"
+      },
+      {
+        "action": "Go back to the Inbox, open another folder, then reopen the same item",
+        "data": "N/A",
+        "expected": "The AI summary is still shown on the item details screen (it is saved, not only shown once)"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-05",
+    "covers": [
+      "AC-01",
+      "AC-G01",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that the system should not send any ready notification when user re-summarizes an item",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com is active and has a scanned item that already has an AI summary.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the scanned item that already has an AI summary",
+        "data": "Item: scanned item with an existing summary (note its barcode)",
+        "expected": "The item details screen shows the existing AI summary"
+      },
+      {
+        "action": "Click the \"Re-summarize\" action and confirm",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message"
+      },
+      {
+        "action": "Wait until re-generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the regenerated summary in place of the old one"
+      },
+      {
+        "action": "Open the in-app notifications (bell) list",
+        "data": "N/A",
+        "expected": "No \"AI Summary Ready\" entry is added"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      },
+      {
+        "action": "Open Logs > Email and filter by the account and the same time window",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com)",
+        "expected": "No \"AI summary ready\" (or similar AI summary) email is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-06",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that the system should not send any ready notification for summaries generated by the \"Generate AI summaries after scanning\" automation rule",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com is active and has an unscanned item in the Inbox. Operator anaheim-admin@softxpertdev.com can complete Open & Scan requests for this account.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Go to Settings > Automations and enable \"Generate AI summaries after scanning\"",
+        "data": "Rule: Generate AI summaries after scanning = On",
+        "expected": "The rule is saved and shown as enabled"
+      },
+      {
+        "action": "Request Open & Scan on the unscanned item",
+        "data": "Item: unscanned item (note its barcode)",
+        "expected": "The Open & Scan request is created and shown as pending"
+      },
+      {
+        "action": "As the operator, complete the Open & Scan request in the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/, email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "The request is completed and the scanned PDF is uploaded"
+      },
+      {
+        "action": "In the Mailbox, open the item after the scan and wait for the automatic summary",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the automatically generated summary"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      },
+      {
+        "action": "Open Logs > Email and filter by the account and the same time window",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com)",
+        "expected": "No \"AI summary ready\" (or similar AI summary) email is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-07",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that the system should not send any ready notification when several items get automatic AI summaries in one batch",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has \"Generate AI summaries after scanning\" enabled and at least 3 unscanned items in the Inbox.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Select 3 unscanned items in the Inbox and request Open & Scan for all of them",
+        "data": "Items: 3 unscanned items (note the barcodes)",
+        "expected": "One Open & Scan request per item is created"
+      },
+      {
+        "action": "As the operator, complete the 3 Open & Scan requests",
+        "data": "Operator: anaheim-admin@softxpertdev.com",
+        "expected": "All 3 requests are completed"
+      },
+      {
+        "action": "Open each of the 3 items in the Mailbox after waiting for the summaries",
+        "data": "Wait: up to 10 minutes",
+        "expected": "All 3 items show an AI summary"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account (zero AI summary push events for all 3 items)"
+      },
+      {
+        "action": "Check Logs > Queued Events again 30 minutes later",
+        "data": "Time window: +30 minutes",
+        "expected": "Still no AI summary push events (no delayed burst)"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-08",
+    "covers": [
+      "AC-03"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Regression",
+    "title": "[Mailbox][Functional] check that the system should still send the \"Scan Complete\" push and email for an item that gets an automatic AI summary",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has \"Generate AI summaries after scanning\" enabled, the Scan Complete email notification enabled, and an unscanned item in the Inbox.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Request Open & Scan on the unscanned item",
+        "data": "Item: unscanned item (note its barcode)",
+        "expected": "The request is created"
+      },
+      {
+        "action": "As the operator, complete the Open & Scan request",
+        "data": "Operator: anaheim-admin@softxpertdev.com",
+        "expected": "The request is completed"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events for the account and the time of the scan",
+        "data": "Account: 600811",
+        "expected": "A PushNotificationEvent for the scan completion of this item is listed; no AI Summary push event is listed"
+      },
+      {
+        "action": "Open Logs > Email for the same time window",
+        "data": "Account: 600811",
+        "expected": "The \"Scan Complete\" email for the item is listed with status Success"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-09",
+    "covers": [
+      "AC-03"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Regression",
+    "title": "[Mailbox][Functional] check that the system should still send the \"New Mail Delivered\" push notification and email",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com (account 600811) is active with the New Mail email notification enabled. Operator anaheim-admin@softxpertdev.com can assign mail to the account.",
+    "steps": [
+      {
+        "action": "Log in to the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/, email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "The Operator dashboard is displayed"
+      },
+      {
+        "action": "Upload and assign a new mail item to the account",
+        "data": "Customer: abdelrhman@softxpertdev.com (account 600811)",
+        "expected": "The item is assigned successfully"
+      },
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the Inbox",
+        "data": "N/A",
+        "expected": "The new item appears in the Inbox"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events for the account and the assignment time",
+        "data": "Account: 600811",
+        "expected": "A PushNotificationEvent for the new mail item is listed"
+      },
+      {
+        "action": "Open Logs > Email for the same time window",
+        "data": "Account: 600811",
+        "expected": "The \"New Mail Delivered\" email is listed with status Success"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-10",
+    "covers": [
+      "AC-03"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Regression",
+    "title": "[Mailbox][Functional] check that the system should still send push notifications for other completed requests (ship, discard, shred)",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has 3 items in the Inbox and a saved shipping destination. Operator anaheim-admin@softxpertdev.com can complete the requests.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Request Discard on item 1, Shred on item 2 and Forward/Ship on item 3",
+        "data": "Items: 3 items (note the barcodes); destination: saved address",
+        "expected": "The 3 requests are created and shown as pending"
+      },
+      {
+        "action": "As the operator, complete the 3 requests in the Operator portal",
+        "data": "Operator: anaheim-admin@softxpertdev.com",
+        "expected": "The 3 requests are completed"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events for the account and the completion time",
+        "data": "Account: 600811",
+        "expected": "The push notification events for the discard, shred and shipment completions are listed as before the change"
+      },
+      {
+        "action": "Open Logs > Email for the same time window",
+        "data": "Account: 600811",
+        "expected": "The completion emails for the 3 requests are listed (per the account notification settings)"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-11",
+    "covers": [
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Negative",
+    "title": "[Mailbox][Functional] check that the system should not send any notification when AI summary generation fails or is refused",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has a scanned item whose content cannot be summarized (blank page or very large document).",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the scanned item that cannot be summarized",
+        "data": "Item: blank or very large scanned document (note its barcode)",
+        "expected": "The item details screen opens"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait and refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The item shows no summary, or a clear error/refusal message; no summary text is invented"
+      },
+      {
+        "action": "Open the in-app notifications (bell) list",
+        "data": "N/A",
+        "expected": "No AI summary notification (ready or failed) is added"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account (neither ready nor failed)"
+      },
+      {
+        "action": "Open Logs > Email and filter by the account and the same time window",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com)",
+        "expected": "No \"AI summary ready\" (or similar AI summary) email is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-12",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that the system should not send an AI summary push to the owner or other users when a sub-user requests the summary",
+    "preconditions": "Account 377 (owner tj@softxpertdev.com) is active; sub-user mollylgreene@softxpertdev.com is active and has a scanned item without an AI summary.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: mollylgreene@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 377 (owner tj@softxpertdev.com and all sub-users); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      },
+      {
+        "action": "Open Logs > Email and filter by the account and the same time window",
+        "data": "Account: 377",
+        "expected": "No \"AI summary ready\" (or similar AI summary) email is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-13",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that the system should not send an AI summary push to the owner when the recipient's user is inactive",
+    "preconditions": "Account 377 (owner tj@softxpertdev.com) has a recipient whose user is inactive, with a scanned item without an AI summary; \"Generate AI summaries after scanning\" is enabled (or the owner requests the summary).",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: tj@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the inactive recipient's scanned item from the Inbox",
+        "data": "Item: scanned item of the inactive user's recipient",
+        "expected": "The item details screen opens"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 377; time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account (no fallback push to the owner tj@softxpertdev.com)"
+      },
+      {
+        "action": "Open Logs > Email and filter by the account and the same time window",
+        "data": "Account: 377",
+        "expected": "No \"AI summary ready\" (or similar AI summary) email is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-14",
+    "covers": [
+      "AC-04"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Regression",
+    "title": "[Mailbox][Functional] check that the system should still record the AI summary fee in current monthly usage",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com is active with a plan that charges for AI summaries (or has used the free allowance) and has a scanned item without an AI summary.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Go to Settings > Current Monthly Usage and note the AI summary count and amount",
+        "data": "N/A",
+        "expected": "The current AI summary usage is recorded"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "Go back to Settings > Current Monthly Usage",
+        "data": "N/A",
+        "expected": "The AI summary count increased by 1 and the fee follows the plan price, exactly as before the change"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-15",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "UI",
+    "priority": "Low",
+    "labels": "UI, Regression",
+    "title": "[Mailbox][UI] check that user should see the Notifications settings unchanged with no AI Summary option",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com is active.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Go to Settings > Notifications",
+        "data": "N/A",
+        "expected": "The Notifications settings page loads with no error"
+      },
+      {
+        "action": "Review all notification options on the page",
+        "data": "N/A",
+        "expected": "The page shows the same options as before the release and has no \"AI Summary\" notification option"
+      },
+      {
+        "action": "Toggle one existing option off and on again and save",
+        "data": "Option: any existing email notification",
+        "expected": "The settings save successfully with a success message"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-16",
+    "covers": [
+      "AC-G04"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Integration",
+    "title": "[Mailbox][Functional] check that the system should still fire the Zapier \"AI Summary Completed\" trigger with the same payload",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com (account 600811, user 577211) is connected to Zapier with an active Zap that uses the \"AI Summary Completed\" trigger, and has a scanned item without an AI summary.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Automation Triggers and find the AI Summary Completed event for the item",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers; item barcode",
+        "expected": "One AI Summary Completed trigger event is listed for the item and delivered successfully"
+      },
+      {
+        "action": "Click \"details\" on the trigger event",
+        "data": "N/A",
+        "expected": "The payload has the barcode, mail details, AI summary text and summary completion date/time (same fields as PSM-12169)"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-17",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that the system should not send an AI summary push when an operator requests a summary in a remote-login session",
+    "preconditions": "Operator anaheim-admin@softxpertdev.com can remote-login to the account of abdelrhman@softxpertdev.com, which has a scanned item without an AI summary. Valid only if remote sessions allow AI summary requests.",
+    "steps": [
+      {
+        "action": "Log in to the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/, email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "The Operator dashboard is displayed"
+      },
+      {
+        "action": "Go to Customers, search for the customer and click the \"Remote Login\" icon",
+        "data": "Customer: abdelrhman@softxpertdev.com",
+        "expected": "The customer Mailbox opens in a new tab in a remote session"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Wait until generation finishes, then refresh the item details screen",
+        "data": "Wait: up to 5 minutes",
+        "expected": "The AI Summary section shows the generated summary text for the item"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      },
+      {
+        "action": "Open Logs > Email and filter by the account and the same time window",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com)",
+        "expected": "No \"AI summary ready\" (or similar AI summary) email is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-18",
+    "covers": [
+      "AC-02",
+      "AC-G05"
+    ],
+    "type": "Mobile view",
+    "priority": "High",
+    "labels": "Mobile, Positive",
+    "title": "[Mobile][Functional] check that user should not receive an \"AI Summary Ready\" push on iOS (new build)",
+    "preconditions": "An iOS test device with the new PSM-12552 app build; account abdelrhman@softxpertdev.com has a scanned item without an AI summary.",
+    "steps": [
+      {
+        "action": "Install and open the PostScan Mail iOS app (new PSM-12552 build)",
+        "data": "Device: iOS test device; build: new PSM-12552 build",
+        "expected": "The app opens on the login screen"
+      },
+      {
+        "action": "Log in and allow push notifications when asked",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed and the device is registered for push notifications"
+      },
+      {
+        "action": "Put the app in the background and lock the device",
+        "data": "N/A",
+        "expected": "The device is locked with the app in the background"
+      },
+      {
+        "action": "On the Mailbox web app (same account), open a scanned item without a summary and request an AI summary",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox; item: scanned item without a summary (note its barcode)",
+        "expected": "The summary request is accepted and the summary appears within 5 minutes"
+      },
+      {
+        "action": "Watch the iOS device lock screen and notification center for 10 minutes after the summary appears",
+        "data": "Wait: 10 minutes",
+        "expected": "No \"AI Summary Ready\" (or any AI summary) push notification arrives"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-19",
+    "covers": [
+      "AC-02",
+      "AC-G05"
+    ],
+    "type": "Mobile view",
+    "priority": "High",
+    "labels": "Mobile, Positive",
+    "title": "[Mobile][Functional] check that user should not receive an \"AI Summary Ready\" push on Android (new build)",
+    "preconditions": "An Android test device with the new PSM-12552 app build; account abdelrhman@softxpertdev.com has a scanned item without an AI summary.",
+    "steps": [
+      {
+        "action": "Install and open the PostScan Mail Android app (new PSM-12552 build)",
+        "data": "Device: Android test device; build: new PSM-12552 build",
+        "expected": "The app opens on the login screen"
+      },
+      {
+        "action": "Log in and allow push notifications when asked",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed and the device is registered for push notifications"
+      },
+      {
+        "action": "Put the app in the background and lock the device",
+        "data": "N/A",
+        "expected": "The device is locked with the app in the background"
+      },
+      {
+        "action": "On the Mailbox web app (same account), open a scanned item without a summary and request an AI summary",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox; item: scanned item without a summary (note its barcode)",
+        "expected": "The summary request is accepted and the summary appears within 5 minutes"
+      },
+      {
+        "action": "Watch the Android device lock screen and notification center for 10 minutes after the summary appears",
+        "data": "Wait: 10 minutes",
+        "expected": "No \"AI Summary Ready\" (or any AI summary) push notification arrives"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-20",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Mobile view",
+    "priority": "High",
+    "labels": "Mobile, Edge",
+    "title": "[Mobile][Functional] check that user should not receive an \"AI Summary Ready\" push on an older installed app build",
+    "preconditions": "A test device with the previous (pre-PSM-12552) app build installed; account abdelrhman@softxpertdev.com has a scanned item without an AI summary.",
+    "steps": [
+      {
+        "action": "Install and open the PostScan Mail iOS or Android app (previous store build, before PSM-12552)",
+        "data": "Device: iOS or Android test device; build: previous store build, before PSM-12552",
+        "expected": "The app opens on the login screen"
+      },
+      {
+        "action": "Log in and allow push notifications when asked",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed and the device is registered for push notifications"
+      },
+      {
+        "action": "Put the app in the background and lock the device",
+        "data": "N/A",
+        "expected": "The device is locked with the app in the background"
+      },
+      {
+        "action": "On the Mailbox web app (same account), open a scanned item without a summary and request an AI summary",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox; item: scanned item without a summary (note its barcode)",
+        "expected": "The summary request is accepted and the summary appears within 5 minutes"
+      },
+      {
+        "action": "Watch the test device lock screen and notification center for 10 minutes after the summary appears",
+        "data": "Wait: 10 minutes",
+        "expected": "No \"AI Summary Ready\" (or any AI summary) push notification arrives"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-21",
+    "covers": [
+      "AC-02"
+    ],
+    "type": "Mobile view",
+    "priority": "Medium",
+    "labels": "Mobile, Edge",
+    "title": "[Mobile][Functional] check that user signed in on iOS and Android at the same time should receive no AI summary push on either device",
+    "preconditions": "An iOS and an Android device with the new build, both logged in as abdelrhman@softxpertdev.com with push allowed; a scanned item without an AI summary exists.",
+    "steps": [
+      {
+        "action": "Log in on the iOS device and on the Android device, allow push on both",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Both devices show the Inbox and are registered for push"
+      },
+      {
+        "action": "Lock both devices with the app in the background",
+        "data": "N/A",
+        "expected": "Both devices are locked"
+      },
+      {
+        "action": "On the Mailbox web app (same account), open a scanned item without a summary and request an AI summary",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox; item: scanned item without a summary (note its barcode)",
+        "expected": "The summary request is accepted and the summary appears within 5 minutes"
+      },
+      {
+        "action": "Watch both devices for 10 minutes after the summary appears",
+        "data": "Wait: 10 minutes",
+        "expected": "Neither device receives an AI summary push notification"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account (for both device registrations)"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-22",
+    "covers": [
+      "AC-05"
+    ],
+    "type": "Mobile view",
+    "priority": "High",
+    "labels": "Mobile, Positive",
+    "title": "[Mobile][Functional] check that user should see the AI summary on the item details screen in the iOS and Android apps",
+    "preconditions": "Account abdelrhman@softxpertdev.com has a scanned item whose AI summary was generated after the PSM-12552 release; iOS and Android devices with the new build.",
+    "steps": [
+      {
+        "action": "Log in to the iOS app",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed"
+      },
+      {
+        "action": "Open the item that has the new AI summary",
+        "data": "Item: barcode of the summarized item",
+        "expected": "The item details screen shows the AI Summary section with the same text as the web app"
+      },
+      {
+        "action": "Scroll through the full summary",
+        "data": "N/A",
+        "expected": "The whole summary is readable with no cut-off text or overlap"
+      },
+      {
+        "action": "Repeat the login and item check on the Android app",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Android item details screen shows the same AI summary text"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-23",
+    "covers": [
+      "AC-03"
+    ],
+    "type": "Mobile view",
+    "priority": "High",
+    "labels": "Mobile, Regression",
+    "title": "[Mobile][Functional] check that user should still receive other push notifications on the new iOS and Android builds",
+    "preconditions": "iOS and Android devices with the new build, logged in as abdelrhman@softxpertdev.com with push allowed. Operator anaheim-admin@softxpertdev.com can assign mail and complete requests.",
+    "steps": [
+      {
+        "action": "Lock both devices with the app in the background",
+        "data": "N/A",
+        "expected": "Both devices are locked"
+      },
+      {
+        "action": "As the operator, assign a new mail item to the account",
+        "data": "Operator: anaheim-admin@softxpertdev.com; customer: abdelrhman@softxpertdev.com",
+        "expected": "The item is assigned"
+      },
+      {
+        "action": "Watch both devices",
+        "data": "Wait: up to 5 minutes",
+        "expected": "Both devices receive the \"New Mail Delivered\" push notification"
+      },
+      {
+        "action": "On the web app, request Open & Scan on that item; as the operator, complete it",
+        "data": "Item: the new item",
+        "expected": "The scan request is completed"
+      },
+      {
+        "action": "Watch both devices",
+        "data": "Wait: up to 5 minutes",
+        "expected": "Both devices receive the scan completion push notification"
+      },
+      {
+        "action": "Tap the scan completion push on each device",
+        "data": "N/A",
+        "expected": "The app opens on the related item"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-24",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Mobile view",
+    "priority": "Medium",
+    "labels": "Mobile, Positive",
+    "title": "[Mobile][Functional] check that the in-app notification list and badge count should show no \"AI Summary Ready\" entry",
+    "preconditions": "A device with the new build logged in as abdelrhman@softxpertdev.com; note the app icon badge count and in-app notification list before starting.",
+    "steps": [
+      {
+        "action": "Open the app's in-app notification list and note the entries; note the app icon badge count",
+        "data": "N/A",
+        "expected": "The current entries and badge count are recorded"
+      },
+      {
+        "action": "On the Mailbox web app (same account), open a scanned item without a summary and request an AI summary",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox; item: scanned item without a summary (note its barcode)",
+        "expected": "The summary request is accepted and the summary appears within 5 minutes"
+      },
+      {
+        "action": "Check the app icon badge count after the summary appears",
+        "data": "N/A",
+        "expected": "The badge count has not increased because of the AI summary"
+      },
+      {
+        "action": "Open the in-app notification list again",
+        "data": "N/A",
+        "expected": "No \"AI Summary Ready\" entry is added"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-25",
+    "covers": [
+      "AC-01",
+      "AC-04"
+    ],
+    "type": "API",
+    "priority": "High",
+    "labels": "API, Positive",
+    "title": "[Mailbox][API] check that the system should return the summary on the item and queue no PushNotificationEvent after an AI summary request",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has a scanned item without an AI summary. The AI summary request endpoint has been captured from the web app network calls.",
+    "steps": [
+      {
+        "action": "Log in through the API and keep the Bearer token",
+        "data": "POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth {\"username\":\"abdelrhman@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+        "expected": "HTTP 200; data.token is returned"
+      },
+      {
+        "action": "Send the AI summary request for the scanned item with the Bearer token",
+        "data": "AI summary request endpoint (captured from the web app network calls), item id of a scanned item",
+        "expected": "HTTP 200/201 with a success body; no error code"
+      },
+      {
+        "action": "After up to 5 minutes, get the item details through the API",
+        "data": "GET item details endpoint used by the web app for the same item id",
+        "expected": "HTTP 200; the response contains the AI summary text"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-26",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "API",
+    "priority": "High",
+    "labels": "API, Positive",
+    "title": "[Mailbox][API] check that the system should send no ready notification for summaries produced by the \"Auto AI summary\" rule enabled through the Account API",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has an Account API key (Settings > Integrations > Developer API) and an unscanned item in the Inbox.",
+    "steps": [
+      {
+        "action": "Get the list of system rules through the Account API",
+        "data": "GET https://ml-api-beta.maillabs.com/api/account-docs/v2/ system rules endpoint; header: API key",
+        "expected": "HTTP 200; \"Auto AI summary\" is listed with its status"
+      },
+      {
+        "action": "Enable the \"Auto AI summary\" rule through the Account API",
+        "data": "Enable/Disable system rules endpoint; rule: Auto AI summary, status: enabled",
+        "expected": "HTTP 200; the rule is shown as enabled"
+      },
+      {
+        "action": "Request an open (scan) operation on the unscanned item through the Account API",
+        "data": "Open Items endpoint; item id",
+        "expected": "HTTP 200; the open request is created"
+      },
+      {
+        "action": "As the operator, complete the Open & Scan request",
+        "data": "Operator: anaheim-admin@softxpertdev.com",
+        "expected": "The request is completed and the AI summary is generated automatically"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      },
+      {
+        "action": "Open Logs > Email and filter by the account and the same time window",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com)",
+        "expected": "No \"AI summary ready\" (or similar AI summary) email is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-27",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "API",
+    "priority": "High",
+    "labels": "API, Negative, Authorization",
+    "title": "[Mailbox][API] check that the system should reject an AI summary request for another account's item and send no notification",
+    "preconditions": "Token of abdelrhman@softxpertdev.com (account 600811) and the id of a scanned item that belongs to account 377 (tj@softxpertdev.com).",
+    "steps": [
+      {
+        "action": "Log in through the API and keep the Bearer token",
+        "data": "POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth {\"username\":\"abdelrhman@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+        "expected": "HTTP 200; data.token is returned"
+      },
+      {
+        "action": "Send the AI summary request for account 377's item with the 600811 token",
+        "data": "AI summary request endpoint (captured from the web app network calls), item id of a scanned item (item of account 377)",
+        "expected": "HTTP 403 or 404 with an error message; no summary is generated"
+      },
+      {
+        "action": "Log in as tj@softxpertdev.com and open the item",
+        "data": "email: tj@softxpertdev.com, password: 12345678",
+        "expected": "The item has no new AI summary"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 377 and 600811; time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-28",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "API",
+    "priority": "High",
+    "labels": "API, Negative, Authentication",
+    "title": "[Mailbox][API] check that the system should return 401 for an AI summary request with no token or an expired token",
+    "preconditions": "A scanned item of abdelrhman@softxpertdev.com without an AI summary; an expired or logged-out token of the same user.",
+    "steps": [
+      {
+        "action": "Send the AI summary request with no Authorization header",
+        "data": "AI summary request endpoint (captured from the web app network calls), item id of a scanned item",
+        "expected": "HTTP 401 Unauthorized; no summary is generated"
+      },
+      {
+        "action": "Send the same request with an expired / logged-out Bearer token",
+        "data": "AI summary request endpoint (captured from the web app network calls), item id of a scanned item; Authorization: Bearer <expired token>",
+        "expected": "HTTP 401 Unauthorized; no summary is generated"
+      },
+      {
+        "action": "Send the same request with a malformed token",
+        "data": "Authorization: Bearer abc123",
+        "expected": "HTTP 401 Unauthorized"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-29",
+    "covers": [
+      "AC-04"
+    ],
+    "type": "API",
+    "priority": "Medium",
+    "labels": "API, Negative",
+    "title": "[Mailbox][API] check that the system should reject an AI summary request for an item that is not scanned",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has an unscanned item (envelope image only).",
+    "steps": [
+      {
+        "action": "Log in through the API and keep the Bearer token",
+        "data": "POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth {\"username\":\"abdelrhman@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+        "expected": "HTTP 200; data.token is returned"
+      },
+      {
+        "action": "Send the AI summary request for the unscanned item",
+        "data": "AI summary request endpoint (captured from the web app network calls), item id of a scanned item (unscanned item id)",
+        "expected": "HTTP 4xx (e.g. 422) with a clear validation message; no summary is generated"
+      },
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the unscanned item in the web app",
+        "data": "N/A",
+        "expected": "The AI Summary action is not available (or disabled) and no summary is shown"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-30",
+    "covers": [
+      "REQ-02",
+      "AC-05"
+    ],
+    "type": "Authentication",
+    "priority": "Medium",
+    "labels": "Authentication, Edge",
+    "title": "[Mailbox][Authentication] check that the system should send no ready notification and show the summary after user's session expires during generation and user logs in again",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has a scanned item without an AI summary.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the precondition scanned item from the Inbox",
+        "data": "Item: scanned item without an AI summary (note its barcode)",
+        "expected": "The item details screen opens and shows the scanned PDF with no AI summary yet"
+      },
+      {
+        "action": "Click the \"AI Summary\" action on the item details screen and confirm the request",
+        "data": "N/A",
+        "expected": "The request is accepted with no error message; the item shows the summary as being generated"
+      },
+      {
+        "action": "Log out in another tab (or clear the auth_token in localStorage) to end the session while the summary is generating",
+        "data": "N/A",
+        "expected": "The session ends"
+      },
+      {
+        "action": "Refresh the item details screen",
+        "data": "N/A",
+        "expected": "The user is redirected to the login page"
+      },
+      {
+        "action": "Log in again and open the same item",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The item shows the generated AI summary"
+      },
+      {
+        "action": "In a new tab, log in to the Developer dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard, username: admin, password: 1234",
+        "expected": "The Developer dashboard home page is displayed"
+      },
+      {
+        "action": "Open Logs > Queued Events and filter by the account and the time window of the test",
+        "data": "Account: 600811 (abdelrhman@softxpertdev.com); time window: from the request until 5 minutes after the summary appeared",
+        "expected": "No PushNotificationEvent for the AI Summary / \"AI Summary Ready\" is listed for any user of the account"
+      }
+    ]
+  },
+  {
+    "status": "Draft",
+    "component": "AI Summary Notifications",
+    "id": "TC-31",
+    "covers": [
+      "AC-05"
+    ],
+    "type": "Responsiveness",
+    "priority": "Low",
+    "labels": "Responsiveness, Positive",
+    "title": "[Mailbox][Responsiveness] check that user should see the AI summary section on item details correctly at tablet and mobile widths",
+    "preconditions": "Account owner abdelrhman@softxpertdev.com has a scanned item with an AI summary generated after the release.",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed"
+      },
+      {
+        "action": "Enter the email and password and click \"Log In\"",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "The Inbox is displayed (close the 2FA recommendation and \"Share Your Feedback\" popups if shown)"
+      },
+      {
+        "action": "Open the item with the AI summary at desktop width",
+        "data": "Viewport: 1440x900",
+        "expected": "The AI Summary section is fully visible and readable"
+      },
+      {
+        "action": "Resize to tablet width and reopen the item",
+        "data": "Viewport: 768x1024",
+        "expected": "The AI Summary section wraps correctly with no overlap, cut-off text or horizontal scroll"
+      },
+      {
+        "action": "Resize to mobile width and reopen the item",
+        "data": "Viewport: 375x812",
+        "expected": "The AI Summary section stacks under the item and the full text is readable"
+      }
+    ]
+  }
+]

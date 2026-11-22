@@ -1,0 +1,5 @@
+75. [POST] https://ml-api-prestage.maillabs.com/api/v2/operations/actions/complete-assign?_=1793893422898 => [200] 
+--- request body
+{"barcodes":["870405"],"user_id":151754,"ids":[21682916],"user_alias_id":242564,"sender_names":["QA PSM-12419"],"carrier_ids":[1]}
+--- response
+{"status":1,"data":true}

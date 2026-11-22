@@ -1,0 +1,22 @@
+POST https://ml-api-prestage.maillabs.com/api/v2/accounts/377/users?first_name=QA&last_name=PSM12088%20P5&email=qa.psm12088.p5%40softxpertdev.com
+
+HTTP_STATUS:403
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-encoding: gzip
+content-type: application/json
+date: Wed, 21 Oct 2026 16:02:56 GMT
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 249
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"e16a2af0-cd68-11f1-a875-271d173c4af5"}]}

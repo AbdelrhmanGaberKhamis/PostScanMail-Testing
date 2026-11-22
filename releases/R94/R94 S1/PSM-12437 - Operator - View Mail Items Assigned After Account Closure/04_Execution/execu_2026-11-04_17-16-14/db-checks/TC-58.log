@@ -1,0 +1,11 @@
+2026-11-04T15:44:59Z
+SQL (items assigned to account 25894 today): SELECT mo.last_status_id, mo.service_site_id, COUNT(*) AS items FROM psm_beta_db.item i JOIN psm_beta_db.mail_operation mo ON mo.id = i.last_mail_operation_id JOIN psm_beta_db.user_alias ua ON ua.id = i.assigned_user_alias_id JOIN psm_beta_db.user u ON u.user_code_num = ua.user_id JOIN psm_beta_db.account a ON a.account_number = u.user_account_number WHERE a.id = 25894 AND i.assigned_at > '2026-11-04 00:00:00' GROUP BY mo.last_status_id, mo.service_site_id
+last_status_id | service_site_id | items
+12 | 101 | 3
+SQL (all items of account 25894): SELECT mo.last_status_id, mo.service_site_id, COUNT(*) AS items FROM psm_beta_db.item i JOIN psm_beta_db.mail_operation mo ON mo.id = i.last_mail_operation_id JOIN psm_beta_db.user_item ui ON ui.item_id = i.id JOIN psm_beta_db.user u ON u.user_code_num = ui.user_id JOIN psm_beta_db.account a ON a.account_number = u.user_account_number WHERE a.id = 25894 GROUP BY mo.last_status_id, mo.service_site_id
+last_status_id | service_site_id | items
+20 | 101 | 1297
+12 | 101 | 541
+46 | 101 | 163
+83 | 101 | 4
+16 | 101 | 9

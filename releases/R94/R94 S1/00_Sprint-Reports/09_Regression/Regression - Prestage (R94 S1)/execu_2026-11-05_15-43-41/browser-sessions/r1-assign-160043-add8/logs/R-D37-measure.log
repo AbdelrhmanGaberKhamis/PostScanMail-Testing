@@ -1,0 +1,16 @@
+### Result
+"[{\"vw\":390,\"rowW\":265,\"rowRight\":320,\"rowSW\":265,\"closed\":{\"color\":\"rgb(210, 55, 65)\",\"display\":\"inline\",\"vis\":\"visible\",\"left\":212,\"right\":256},\"cells\":[{\"text\":\"Chaand Brands\",\"cls\":\"text-color col truncate\",\"w\":157,\"sw\":157,\"cw\":157,\"left\":55,\"right\":212,\"overflow\":\"hidden\",\"textOverflow\":\"ellipsis\",\"whiteSpace\":\"nowrap\"},{\"text\":\"Closed\",\"cls\":\"text-color result-status text-nowrap\",\"w\":52,\"sw\":52,\"cw\":52,\"left\":212,\"right\":264,\"overflow\":\"visible\",\"textOverflow\":\"clip\",\"whiteSpace\":\"nowrap\"},{\"text\":\"24888\",\"cls\":\"text-color result-mailbox text-nowrap\",\"w\":56,\"sw\":56,\"cw\":56,\"left\":264,\"right\":320,\"overflow\":\"visible\",\"textOverflow\":\"clip\",\"whiteSpace\":\"nowrap\"}]},{\"vw\":390,\"rowW\":265,\"rowRight\":320,\"rowSW\":265,\"closed\":{\"color\":\"rgb(210, 55, 65)\",\"display\":\"inline\",\"vis\":\"visible\",\"left\":212,\"right\":256},\"cells\":[{\"text\":\"Farooq Syed\",\"cls\":\"text-color col truncate\",\"w\":157,\"sw\":157,\"cw\":157,\"left\":55,\"right\":212,\"overflow\":\"hidden\",\"textOverflow\":\"ellipsis\",\"whiteSpace\":\"nowrap\"},{\"text\":\"Closed\",\"cls\":\"text-color result-status text-nowrap\",\"w\":52,\"sw\":52,\"cw\":52,\"left\":212,\"right\":264,\"overflow\":\"visible\",\"textOverflow\":\"clip\",\"whiteSpace\":\"nowrap\"},{\"text\":\"24888\",\"cls\":\"text-color result-mailbox text-nowrap\",\"w\":56,\"sw\":56,\"cw\":56,\"left\":264,\"right\":320,\"overflow\":\"visible\",\"textOverflow\":\"clip\",\"whiteSpace\":\"nowrap\"}]}]"
+### Ran Playwright code
+```js
+await (async (page) => JSON.stringify(await page.evaluate(() => {
+  const vw = innerWidth;
+  return [...document.querySelectorAll('.closed-status')].map(s => {
+    const row = s.closest('.text-color') ? s.closest('.text-color').parentElement : s.parentElement.parentElement;
+    const cells = [...row.children].map(c => { const r = c.getBoundingClientRect(); const cs = getComputedStyle(c); return { text: c.innerText, cls: c.className, w: Math.round(r.width), sw: c.scrollWidth, cw: c.clientWidth, left: Math.round(r.left), right: Math.round(r.right), overflow: cs.overflow, textOverflow: cs.textOverflow, whiteSpace: cs.whiteSpace }; });
+    const sc = getComputedStyle(s); const sr = s.getBoundingClientRect();
+    const rr = row.getBoundingClientRect();
+    return { vw, rowW: Math.round(rr.width), rowRight: Math.round(rr.right), rowSW: row.scrollWidth, closed: { color: sc.color, display: sc.display, vis: sc.visibility, left: Math.round(sr.left), right: Math.round(sr.right) }, cells };
+  });
+}))
+)(page);
+```

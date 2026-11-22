@@ -1,0 +1,5 @@
+== POST reopen-account request body
+{"username":"userName_17167","email":"stakieddine"}
+
+== response (422)
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"366cfec0-d6dc-11f1-857b-2d1990744ec7"}],"validation":{"email":["The email must be a valid email address."]}}

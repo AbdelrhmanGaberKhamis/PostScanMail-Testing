@@ -1,0 +1,38 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e410]:
+    - link [ref=f6e411] [cursor=pointer]:
+      - /url: softxpertdev.com
+    - generic [ref=f6e415]:
+      - generic [ref=f6e417]:
+        - generic [ref=f6e418]: Email
+        - textbox [ref=f6e421]
+      - generic [ref=f6e423]:
+        - generic [ref=f6e424]: Password
+        - generic [ref=f6e425]:
+          - textbox [ref=f6e427]
+          - generic [ref=f6e428] [cursor=pointer]: 
+      - generic [ref=f6e429]:
+        - generic [ref=f6e430]: Remember me
+        - link "Forgot your password ?" [ref=f6e435] [cursor=pointer]:
+          - /url: /login/forgot-password
+      - button "Log in" [ref=f6e437] [cursor=pointer]
+      - generic [ref=f6e438]: Or log in with
+      - generic [ref=f6e442]:
+        - iframe [ref=f6e446]:
+          - button "تسجيل الدخول باستخدام Googleيفتح الرابط في علامة تبويب جديدة" [ref=f8e3] [cursor=pointer]
+        - button "Google"
+        - generic [ref=f6e447]:
+          - button [ref=f6e448] [cursor=pointer]
+          - generic [ref=f6e449]: Apple
+        - generic [ref=f6e450]:
+          - button [ref=f6e451] [cursor=pointer]
+          - generic [ref=f6e452]: Facebook
+      - generic [ref=f6e453]:
+        - text: Don't have an account ?
+        - link "Sign Up" [ref=f6e454] [cursor=pointer]:
+          - /url: https://www.postscanmail.com/locations.html
+  - generic:  
+  - iframe [ref=f6e460]:
+    - generic [ref=f9e2]:
+      - generic [ref=f9e3]: ERROR for site owner:Invalid domain for site key
+      - generic [ref=f9e7]: reCAPTCHA

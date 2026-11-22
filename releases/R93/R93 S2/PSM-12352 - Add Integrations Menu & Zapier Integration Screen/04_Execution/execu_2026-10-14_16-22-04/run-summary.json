@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12352 — Re-run — Operator remote login & Figma conformance — 2026-10-14",
+  "date": "2026-10-14",
+  "run": {
+    "startedAt": "2026-10-14T13:22:41.705Z",
+    "endedAt": "2026-10-14T13:26:10.000Z",
+    "durationMs": 251602,
+    "mode": "Parallel (2 sessions)",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/mail/inbox",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "operator-162204-01a3",
+        "spec": "test/psm-12352",
+        "label": "operator"
+      },
+      {
+        "session": "figma-162204-01a3",
+        "spec": "test/psm-12352",
+        "label": "figma"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-14_15-02-19",
+        "what": "Case 1, sequential (Account Owner sees Integrations)",
+        "at": "12:02–12:03",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_15-17-21",
+        "what": "Full parallel run, 9 executors (all runnable cases)",
+        "at": "12:17–12:28",
+        "cases": 37
+      },
+      {
+        "dir": "execu_2026-10-14_16-22-04",
+        "what": "Re-run: Operator remote login (correct host) + Figma (token fixed)",
+        "at": "13:22–13:31",
+        "cases": 4
+      },
+      {
+        "dir": "execu_2026-10-14_17-02-50",
+        "what": "Operator rule update: Zapier menu + direct-URL check",
+        "at": "14:02–14:04",
+        "cases": 2
+      },
+      {
+        "dir": "execu_2026-10-14_17-31-18",
+        "what": "D4 re-check before Jira update (PSM-12488)",
+        "at": "14:31",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_18-14-28",
+        "what": "Connected state with abdelrhman@ (already connected to Zapier) + cross-account isolation",
+        "at": "15:14–15:20",
+        "cases": 5
+      },
+      {
+        "dir": "execu_2026-10-14_18-35-03",
+        "what": "D15 re-check before Jira filing (PSM-12490)",
+        "at": "15:35",
+        "cases": 1
+      }
+    ],
+    "scope": "run",
+    "label": "Re-run — Operator remote login & Figma conformance",
+    "description": "Re-run after fixing the Operator URL (operatorbeta) and the Figma token scope: Operator remote-session cases and the two Figma comparisons.",
+    "note": "<strong>Remote Login is unreliable (D1)</strong>; the Figma page content matches, but the Integrations menu shows Developer API, which the frame does not (D12). Operator cases were later re-evaluated under the 2026-10-14 Operator rule."
+  },
+  "summary": {
+    "total": 4,
+    "passed": 2,
+    "failed": 1,
+    "blocked": 0,
+    "warnings": 1,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that operator should see the Integrations section when remotely logged into a customer account",
+      "spec": "test/psm-12352/03-operator-remote.md",
+      "status": "passed",
+      "session": "operator-162204-01a3",
+      "startedAt": "2026-10-14T13:22:56.000Z",
+      "endedAt": "2026-10-14T13:24:46.000Z",
+      "durationMs": 110000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-162204-01a3/screenshots/s2-remote-inbox.png",
+          "caption": "s2-remote-inbox"
+        },
+        {
+          "path": "browser-sessions/operator-162204-01a3/screenshots/s2-remote-settings-integrations-no-zapier.png",
+          "caption": "s2-remote-settings-integrations-no-zapier"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "operator should see the Integrations section when remotely logged into a customer account",
+          "status": "passed",
+          "note": "Integrations group shown in the remote session (Developer API). Re-evaluated under the 2026-10-14 rule: Operators must not access Zapier."
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_16-22-04",
+        "at": "2026-10-14T13:24:46.000Z"
+      }
+    },
+    {
+      "name": "check that the system should remove operator access to Integrations when the remote login session ends",
+      "spec": "test/psm-12352/03-operator-remote.md",
+      "status": "passed",
+      "session": "operator-162204-01a3",
+      "startedAt": "2026-10-14T13:25:41.000Z",
+      "endedAt": "2026-10-14T13:26:10.000Z",
+      "durationMs": 29000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-162204-01a3/screenshots/s21-direct-zapier-after-logout.png",
+          "caption": "s21-direct-zapier-after-logout"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should remove operator access to Integrations when the remote login session ends",
+          "status": "passed",
+          "note": "After logout the Zapier URL redirects to /login"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_16-22-04",
+        "at": "2026-10-14T13:26:10.000Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Zapier initial state page matching the Figma design",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "warning",
+      "session": "figma-162204-01a3",
+      "startedAt": "2026-10-14T13:22:41.705Z",
+      "endedAt": "2026-10-14T13:24:02.024Z",
+      "durationMs": 80319,
+      "screenshots": [
+        {
+          "path": "browser-sessions/figma-162204-01a3/screenshots/F1-ui-check-baseline.png",
+          "caption": "F1-ui-check-baseline"
+        },
+        {
+          "path": "browser-sessions/figma-162204-01a3/screenshots/F1-ui-check-actual.png",
+          "caption": "F1-ui-check-actual"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Zapier initial state page matching the Figma design",
+          "status": "warning",
+          "note": "Page content matches frame \"Zapier\"; shell drift (banner, User Settings items, menu typography)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_16-22-04",
+        "at": "2026-10-14T13:24:02.024Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Integrations section matching the Figma design",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "failed",
+      "session": "figma-162204-01a3",
+      "startedAt": "2026-10-14T13:24:02.039Z",
+      "endedAt": "2026-10-14T13:24:34.322Z",
+      "durationMs": 32283,
+      "screenshots": [
+        {
+          "path": "browser-sessions/figma-162204-01a3/screenshots/F2-ui-check-baseline.png",
+          "caption": "F2-ui-check-baseline"
+        },
+        {
+          "path": "browser-sessions/figma-162204-01a3/screenshots/F2-ui-check-actual.png",
+          "caption": "F2-ui-check-actual"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Integrations section matching the Figma design",
+          "status": "failed",
+          "note": "Design lists only Zapier under Integrations; live shows Developer API + Zapier"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_16-22-04",
+        "at": "2026-10-14T13:24:34.322Z"
+      }
+    }
+  ],
+  "defects": [
+    {
+      "id": 1,
+      "title": "Remote Login (Manager and Operator) falls back to the Mailbox login page and can stay stuck there",
+      "severity": "High",
+      "scenario": "check that manager should see the Integrations section when remotely logged into a customer account",
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/ and log in with anaheim-admin@softxpertdev.com and the Operator password",
+        "Click \"Customers\" in the top navigation",
+        "In the \"Mailbox, Name or Email\" search box type tj@softxpertdev.com and press Enter",
+        "On the result row (Mailbox 22850, Thomas Ferguson) click the \"Remote Login\" icon in the last column",
+        "Watch the new browser tab that opens: it shows \"Please Wait...\" at /remote-login, then the Mailbox login page",
+        "Wait 30 seconds and note whether the tab moves on to the Inbox or stays on the login form",
+        "Repeat steps 4-6 three to five times (the failure is intermittent)",
+        "Manager variant: open https://managerbeta.postscanmail.com/, log in as helmy, Customers → search tj@softxpertdev.com → click \"Thomas Ferguson\" → click the green \"Remote Login\" button (top right of the Profile tab) and watch the new tab"
+      ],
+      "expected": "The new tab ends authenticated in the customer's Mailbox inbox",
+      "actual": "Manager: the remote tab /remote-login redirected to /login with no session (1/1). Operator (re-run): the tab routes to /login about 2 s after the click and reaches /mail/inbox at about 5 s in 2 of 3 attempts; in 1 of 3 it stayed on the login form for over 30 s with auth_token stored and is_switched=1. The token is sent once by postMessage after a fixed 3 s, so a race is suspected.",
+      "evidence": [
+        "bugs/screenshots/manager-151721-0342-s3-customer-profile.png",
+        "bugs/screenshots/manager-151721-0342-s3-remote-login-tab.png",
+        "bugs/screenshots/manager-151721-0342-s3-mailbox-remote-tab-state.log",
+        "bugs/screenshots/operator-162204-01a3-remote-login-timeline.log",
+        "bugs/screenshots/operator-162204-01a3-supp-remote-login-stuck-on-login.png"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Integrations menu shows \"Developer API\", which the Figma design does not include",
+      "severity": "Low",
+      "scenario": "check that the system should display the Integrations section matching the Figma design",
+      "steps": [
+        "Open the Figma design: https://www.figma.com/design/u3jJviqKhCntT2uNoNXRJg/PostScan-Mail---Mailbox-Web?node-id=9034-112265",
+        "Look at the \"Integrations\" group in the left side menu of the frame",
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Compare the \"Integrations\" group items in the app with the Figma frame"
+      ],
+      "expected": "Design: Integrations has a single sub-item, Zapier (active)",
+      "actual": "Live: Developer API and Zapier. The Figma frame may be outdated; confirm with design before filing.",
+      "evidence": [
+        "bugs/screenshots/figma-162204-01a3-F2-ui-check-baseline.png",
+        "bugs/screenshots/figma-162204-01a3-F2-ui-check-actual.png"
+      ]
+    }
+  ]
+}

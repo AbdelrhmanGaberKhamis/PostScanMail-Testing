@@ -1,0 +1,57 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s08-ta5-193951-9374 requests
+### Result
+7. [GET] https://ml-api-beta.maillabs.com/api/v2/operators/actions/me?_=1794506337392 => [200] 
+16. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+20. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231 => [404] 
+21. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+25. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/quality-control-count?received_at_from=2026-10-12%2016%3A58%3A57&received_at_to=2026-11-12%2017%3A58%3A57&_=1794506337887 => [FAILED] net::ERR_ABORTED
+26. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/pending-operations-counts?_=1794506337888 => [200] 
+27. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/quality-control-count?received_at_from=2026-10-12%2016%3A58%3A57&received_at_to=2026-11-12%2017%3A58%3A57&_=1794506337888 => [200] 
+31. [GET] https://ml-api-beta.maillabs.com/api/v2/notifications/count?_=1794506337891 => [200] 
+35. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/pickups?status_ids%5B%5D=22&status_ids%5B%5D=24&status_ids%5B%5D=73&status_ids%5B%5D=75&page=1&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&sort_by=8&sort_order=asc&apply_measurement_conversion=1&_=1794506337900 => [200] 
+36. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/consent-forms?page=1&account_statuses%5B%5D=1&account_statuses%5B%5D=2&account_statuses%5B%5D=3&account_statuses%5B%5D=-1&sort_order=asc&apply_measurement_conversion=1&_=1794506337901 => [200] 
+37. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/accounts/actions/first-operation?account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&status_ids%5B%5D=1&status_ids%5B%5D=3&apply_measurement_conversion=1&_=1794506337902 => [200] 
+38. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/accounts/actions/first-operation?account_statuses%5B%5D=0&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&status_ids%5B%5D=9&status_ids%5B%5D=11&apply_measurement_conversion=1&_=1794506337903 => [200] 
+39. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/shipments/accounts/actions/first-operation?account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&status_ids%5B%5D=43&status_ids%5B%5D=45&status_ids%5B%5D=17&status_ids%5B%5D=19&apply_measurement_conversion=1&_=1794506337903 => [200] 
+40. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/accounts/actions/first-operation?account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&status_ids%5B%5D=67&status_ids%5B%5D=69&apply_measurement_conversion=1&_=1794506337904 => [200] 
+41. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?status_ids%5B%5D=13&status_ids%5B%5D=15&page=1&apply_measurement_conversion=1&_=1794506337905 => [200] 
+42. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/consolidations?status_ids%5B%5D=80&status_ids%5B%5D=81&page=1&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1794506337905 => [200] 
+44. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231 => [404] 
+45. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+47. [POST] https://ml-api-beta.maillabs.com/api/broadcasting/auth => [200] 
+48. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?from_date=1970-01-01%2000%3A00%3A00&to_date=2026-11-12%2017%3A58%3A58&status_ids%5B%5D=1&status_ids%5B%5D=3&page=1&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1794506338952 => [200] 
+49. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?from_date=1970-01-01%2000%3A00%3A00&to_date=2026-11-12%2017%3A58%3A58&status_ids%5B%5D=67&status_ids%5B%5D=69&page=1&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1794506338953 => [200] 
+50. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/shipments?from_date=1970-01-01%2000%3A00%3A00&to_date=2026-11-12%2017%3A58%3A58&status_ids%5B%5D=43&status_ids%5B%5D=45&status_ids%5B%5D=17&status_ids%5B%5D=19&page=1&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1794506339008 => [200] 
+51. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?from_date=1970-01-01%2000%3A00%3A00&to_date=2026-11-12%2017%3A58%3A58&status_ids%5B%5D=9&status_ids%5B%5D=11&page=1&account_statuses%5B%5D=0&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1794506339027 => [200] 
+52. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/shipments?from_date=1970-01-01%2000%3A00%3A00&to_date=2026-11-12%2017%3A58%3A58&status_ids%5B%5D=43&status_ids%5B%5D=45&status_ids%5B%5D=17&status_ids%5B%5D=19&page=1&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1794506339747 => [200] 
+53. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6026750/images/70765029_6a838bd686891 => [404] 
+54. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6044705/images/1444453705_6a88cb7e98d8e => [404] 
+55. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6044706/images/1993576556_6a88cbb43f1c8 => [404] 
+56. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6044708/images/87094319_6a88cbe49bad1 => [404] 
+57. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6044727/images/1858833474_6a88cd521a643 => [404] 
+58. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6044729/images/1326520760_6a88cd521a647 => [404] 
+60. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/items/actions/customers-pickable-items-count?page=1&_=1794506347175 => [FAILED] net::ERR_ABORTED
+61. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+62. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+63. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+64. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+65. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/items/actions/customers-pickable-items-count?page=1&search=857598&_=1794506363028 => [FAILED] net::ERR_ABORTED
+66. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+67. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+68. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+69. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+70. [GET] https://ml-api-beta.maillabs.com/api/v2/items/actions/barcode?barcode=857598&apply_measurement_conversion=1&_=1794506389882 => [200] 
+71. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6127845/actions/history?page=1&_=1794506395539 => [200] 
+72. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6127845/images/1632703731_6abacca0bd3fc => [200] 
+78. [GET] https://ml-api-beta.maillabs.com/api/v2/item-carriers/1/image => [FAILED] net::ERR_BLOCKED_BY_ORB
+79. [GET] https://ml-api-beta.maillabs.com/api/v2/items/actions/barcode?barcode=859126&apply_measurement_conversion=1&_=1794506411201 => [200] 
+80. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6182322/actions/history?page=1&_=1794506411628 => [200] 
+81. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6182322/images/1529127677_6aec77430872c => [200] 
+83. [GET] https://ml-api-beta.maillabs.com/api/v2/item-carriers/1/image => [FAILED] net::ERR_BLOCKED_BY_ORB
+84. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+85. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+86. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+87. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+
+Note: 35 static requests not shown, run with --static option to see them.

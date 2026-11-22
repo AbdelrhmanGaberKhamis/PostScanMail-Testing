@@ -1,0 +1,21 @@
+POST https://ml-api-beta.maillabs.com/api/v2/accounts/814090/account-store-subscriptions/actions/close
+
+HTTP_STATUS:401
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-type: application/json
+date: Thu, 12 Nov 2026 17:55:59 GMT
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 230
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":2,"msg":"Account closed","uuid":"51a206c0-dec2-11f1-b0b6-f1e2c3c4e3e6"}],"validation":[],"extra_data":{"mailbox_numbers":["16680"]}}

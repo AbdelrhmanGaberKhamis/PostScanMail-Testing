@@ -1,0 +1,5 @@
+{ "assignee": "abdelrahman.gaber@softxpert.com",
+  "estimation": { "proposalFile": ".agentex/scratch/estimation-proposal.json" },
+  "stories": [ { "id": "PSM-12437",
+    "ratings": { "Scenarios / ACs": 3, "UI elements": 1, "Validations": 0, "Conditions / logic": 3, "Error messages": 0, "API integrations": 1, "Translations": 0, "Edge cases": 3 },
+    "adjust": { "Requirement Review": 1.5, "Test Creation": 4, "Test Execution": 5, "Bug Review and Retest": 2, "Automation": "skip" } } ] }

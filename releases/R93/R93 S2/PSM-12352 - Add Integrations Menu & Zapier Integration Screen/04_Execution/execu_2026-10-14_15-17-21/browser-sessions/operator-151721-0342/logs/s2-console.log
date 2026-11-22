@@ -1,0 +1,28 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=operator-151721-0342 console error
+### Result
+Total messages: 18 (Errors: 18, Warnings: 0)
+
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+[ERROR] Fetch API cannot load chrome-error://chromewebdata/favicon.ico. URL scheme "chrome-error" is not supported. @ :1
+### Page
+- Page URL: chrome-error://chromewebdata/
+- Console: 18 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T12-19-07-201Z.log#L17-L18

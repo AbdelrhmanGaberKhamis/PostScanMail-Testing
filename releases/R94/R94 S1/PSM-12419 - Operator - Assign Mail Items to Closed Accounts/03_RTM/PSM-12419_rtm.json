@@ -1,0 +1,1359 @@
+{
+  "story_id": "PSM-12419",
+  "story_title": "Operator - Assign Mail Items to Closed Accounts",
+  "module": "Operator / Assign Mail",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-01",
+      "text": "Operator is authenticated, authorized and active",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-02",
+      "text": "Closed-account recipients appear on Upload By Customer, Assign Mail Pending/Flagged and Returned Mail",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-03",
+      "text": "Active and Suspended recipients display as today",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-04",
+      "text": "Operator can select a Closed recipient and continue the existing flow",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-05",
+      "text": "A Closed status indicator identifies Closed-account recipients",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-06",
+      "text": "All recipients of the same mailbox show the same account status",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-07",
+      "text": "A released mailbox number appears on both accounts with its own status",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-08",
+      "text": "Closed & Deleted account recipients are hidden and not assignable",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-09",
+      "text": "Search by recipient name returns Closed-account recipients",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-10",
+      "text": "Search by mailbox number returns Closed-account recipients",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-11",
+      "text": "The Closed indicator stays visible in search results",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-12",
+      "text": "Active/Suspended search behavior is unchanged",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-13",
+      "text": "Mail can be assigned to an eligible Closed-account recipient",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-14",
+      "text": "The item is linked to the selected mailbox and recipient",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-15",
+      "text": "Assignment does not reopen, reactivate or change the account status",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-16",
+      "text": "Existing success and error behavior is unchanged",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-17",
+      "text": "Workflow unchanged apart from Closed recipients and their status",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-18",
+      "text": "Shortened recipient names show the full name on hover",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-19",
+      "text": "Existing Operator upload/assign permissions apply to Active and Closed accounts",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-20",
+      "text": "No new permission is needed for Closed accounts",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-21",
+      "text": "Managers keep assignment abilities via Remote Login; HIPAA rules apply",
+      "source": "Story AC",
+      "priority": "Medium",
+      "note": "Out of scope per tester/PO answer Q11 (HIPAA and Manager remote login)."
+    },
+    {
+      "id": "AC-22",
+      "text": "Updated 2026-11-05: no notification (no New Mail email, no push, no in-app notice) when mail is assigned to a Closed account; existing assignment notifications unchanged for Active accounts",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-23",
+      "text": "On assign failure the existing error handling is shown",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-24",
+      "text": "The account stays Closed when the operation fails",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-25",
+      "text": "The mobile app does not show Closed-account recipients",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-26",
+      "text": "UI matches the Figma design",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G01",
+      "text": "Item assigned to a Closed account is a normal mailbox item; no recycle request (Q1)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G02",
+      "text": "Closed Accounts report \"Assign after closing\" counts items assigned after closing (Q2)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G03",
+      "text": "Only the New Mail Delivered email is sent; no push or in-app notice (Q4)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G04",
+      "text": "Results sorted A→Z for all statuses, incl. shared mailbox numbers (Q5)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G05",
+      "text": "Inactive hidden; Payment Issue as today without label; only Closed labelled (Q6)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G06",
+      "text": "Eligible only when the account AND this store mailbox are closed (Q7)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G07",
+      "text": "Closed recipients appear only on the 4 story screens (Q8)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G08",
+      "text": "Neither mobile app shows Closed recipients (Q9)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G09",
+      "text": "Reopened between search and assign → succeeds; deleted → existing error (Q10)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G10",
+      "text": "After reopening, items assigned while Closed appear in the same Inbox folder (Q13)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G11",
+      "text": "Hover shows the full name on all 4 story screens (Q14)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-01",
+      "text": "Story pages require a valid operator session",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-02",
+      "text": "Story screens display correctly on desktop and tablet",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-03",
+      "text": "Story screens work in mobile view",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-04",
+      "text": "Operators only see and assign within their own store",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-05",
+      "text": "Story APIs reject missing, invalid or wrong-role tokens",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-06",
+      "text": "Only recipients active on the closing date are listed (tech doc PSM-12420)",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-07",
+      "text": "A double Assign creates only one assignment",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-08",
+      "text": "Performance: search/assign respond within assumed targets (no target in story)",
+      "source": "Implied",
+      "priority": "Medium",
+      "note": "Performance cases TC-87..TC-92 exist; execution skipped for now by tester decision (2026-11-02)."
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T37976",
+      "title": "[Operator][UI] check that operator should see a \"Status\" column on Upload New Mail → Upload By Customer",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05",
+        "AC-26"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T37977",
+      "title": "[Operator][UI] check that operator should see a red \"Closed\" label in the Status column for a Closed-account recipient on Upload By Customer",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T37978",
+      "title": "[Operator][UI] check that operator should see Active, Suspended and Payment Issue recipients without any status label on Upload By Customer",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T37979",
+      "title": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Pending",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05",
+        "AC-11"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T37980",
+      "title": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Flagged",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05",
+        "AC-11"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T37981",
+      "title": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Returned mail assignment",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05",
+        "AC-11"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T37982",
+      "title": "[Operator][UI] check that operator should see the same Closed status on every recipient of the same Closed mailbox",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-06"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T37983",
+      "title": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name on Upload By Customer",
+      "type": "UI",
+      "labels": "UI, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-18",
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T37984",
+      "title": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Pending list",
+      "type": "UI",
+      "labels": "UI, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-18",
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T37985",
+      "title": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Flagged list",
+      "type": "UI",
+      "labels": "UI, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-18",
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T37986",
+      "title": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Returned mail assignment list",
+      "type": "UI",
+      "labels": "UI, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-18",
+        "AC-G11"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T37987",
+      "title": "[Operator][UI] check that operator should see search results sorted A→Z by name whatever the account status",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T37988",
+      "title": "[Operator][UI] check that operator should see two Closed accounts that share a released mailbox number listed in A→Z order, each with the Closed label",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-07",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T37989",
+      "title": "[Operator][UI] check that operator should see an Active and a Closed account that share a mailbox number, shown with the same number, different statuses and in A→Z order",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-07",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T37990",
+      "title": "[Operator][UI] check that operator should see more Closed-account recipients with their label after clicking \"Load More\" in the recipient list",
+      "type": "UI",
+      "labels": "UI, Boundary",
+      "priority": "Normal",
+      "covers": [
+        "AC-02",
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T37991",
+      "title": "[Operator][UI] check that operator should see the existing empty state when the search matches no recipient",
+      "type": "UI",
+      "labels": "UI, Negative",
+      "priority": "Low",
+      "covers": [
+        "AC-17"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T37992",
+      "title": "[Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Upload By Customer",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T37993",
+      "title": "[Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Upload By Customer",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T37994",
+      "title": "[Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Assign Mail → Pending",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-09"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T37995",
+      "title": "[Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Assign Mail → Pending",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T37996",
+      "title": "[Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Assign Mail → Flagged",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-09",
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T37997",
+      "title": "[Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Returned mail assignment",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-09",
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T37998",
+      "title": "[Operator][Functional] check that operator should find a Closed-account recipient with a partial, case-insensitive name or a partial mailbox number",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "Normal",
+      "covers": [
+        "AC-09",
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T37999",
+      "title": "[Operator][Functional] check that operator should upload a new mail item to a Closed-account recipient through Upload By Customer",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-13",
+        "AC-14"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T38000",
+      "title": "[Operator][Functional] check that operator should assign a pending mail item to a Closed-account recipient on Assign Mail → Pending",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-13",
+        "AC-14"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T38001",
+      "title": "[Operator][Functional] check that operator should assign a flagged mail item to a Closed-account recipient on Assign Mail → Flagged",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-13",
+        "AC-14"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T38002",
+      "title": "[Operator][Functional] check that operator should assign a returned mail item to a Closed-account recipient",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-04",
+        "AC-13",
+        "AC-14"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T38003",
+      "title": "[Operator][Functional] check that the system should keep the account Closed (not reopened or reactivated) after mail is assigned to it",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T38004",
+      "title": "[Operator][Functional] check that the system should store the assigned item as a normal mailbox item without creating a recycle or discard request",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T38005",
+      "title": "[Operator][Functional] check that the system should add the item to the \"Assign after closing\" count in Reports → Closed Accounts",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T38006",
+      "title": "[Operator][Functional] check that the system should not send the New Mail Delivered email when mail is assigned to a Closed account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-22",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38007",
+      "title": "[Operator][Functional] check that the system should not send a push or in-app notification when mail is assigned to a Closed account",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38008",
+      "title": "[Operator][Functional] check that operator should not find recipients of a Closed & Deleted account by name or mailbox number",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T38009",
+      "title": "[Operator][Functional] check that operator should not find recipients of an Inactive account",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T38010",
+      "title": "[Operator][Functional] check that operator should find Payment Issue recipients as today, without a status label",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T38011",
+      "title": "[Operator][Functional] check that operator should find and assign Active and Suspended recipients exactly as before",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "High",
+      "covers": [
+        "AC-03",
+        "AC-12",
+        "AC-16",
+        "AC-17"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T38012",
+      "title": "[Operator][Functional] check that the system should not label a recipient as Closed when the account is Active but its mailbox at this store is closed",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T38013",
+      "title": "[Operator][Functional] check that the system should not list recipients that were removed before the account was closed",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-06"
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T38014",
+      "title": "[Operator][Functional] check that operator should assign successfully when the account is reopened between search and assign",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-G09"
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T38015",
+      "title": "[Operator][Functional] check that operator should get the existing error and the item should stay unassigned when the account is deleted between search and assign",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G09",
+        "AC-23",
+        "AC-24"
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T38016",
+      "title": "[Operator][Functional] check that the system should keep the account Closed when assignment fails",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-24"
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T38017",
+      "title": "[Operator][Functional] check that user should see the items assigned while the account was Closed in the same Inbox folder after the account is reopened",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G10"
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T38018",
+      "title": "[Operator][Functional] check that operator should not see Closed-account recipients on Upload New Mail → Bulk Upload",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T38019",
+      "title": "[Operator][Functional] check that operator should not see Closed-account recipients on Search Mail and Mail Management",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T38020",
+      "title": "[Operator][Functional] check that the Customers list should keep its current behavior for Closed accounts",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "Low",
+      "covers": [
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T38021",
+      "title": "[Operator][Functional] check that the system should create only one assignment when operator clicks Assign twice quickly",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "REQ-07"
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T38022",
+      "title": "[Operator][Functional] check that operator should get the existing error when assigning an item that another operator already assigned in another tab",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-16"
+      ]
+    },
+    {
+      "id": "TC-48",
+      "key": "PSM-T38023",
+      "title": "[Operator][Authentication] check that operator should be redirected to login when opening Upload By Customer without a session",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-49",
+      "key": "PSM-T38024",
+      "title": "[Operator][Authentication] check that operator should be redirected to login when opening Assign Mail without a session",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-50",
+      "key": "PSM-T38025",
+      "title": "[Operator][Authentication] check that the system should reject assignment to a Closed account and redirect to login when the session expires while the assign popup is open",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-51",
+      "key": "PSM-T38026",
+      "title": "[Operator][Authentication] check that operator should not see Closed-account recipient data after logout via the browser Back button",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-52",
+      "key": "PSM-T38027",
+      "title": "[Operator][Authorization] check that operator without the upload/assign permission should not access Upload By Customer or Assign Mail",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-19"
+      ]
+    },
+    {
+      "id": "TC-53",
+      "key": "PSM-T38028",
+      "title": "[Operator][Authorization] check that operator should assign to a Closed-account recipient without any additional permission",
+      "type": "Authorization",
+      "labels": "Authorization, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-20"
+      ]
+    },
+    {
+      "id": "TC-54",
+      "key": "PSM-T38029",
+      "title": "[Operator][Authorization] check that operator should not see Closed-account recipients that belong to another store",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "TC-55",
+      "key": "PSM-T38030",
+      "title": "[Operator][Responsiveness] check that Upload By Customer should display the Status column and Closed label without overlap at 1920×1080 and 1366×768",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-56",
+      "key": "PSM-T38031",
+      "title": "[Operator][Responsiveness] check that Upload By Customer should stay usable at tablet size 1024×768",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-57",
+      "key": "PSM-T38032",
+      "title": "[Operator][Responsiveness] check that the assign popup recipient list should show the Closed label, mailbox number and long names without overlap at 1366×768 and 1024×768",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-58",
+      "key": "PSM-T38033",
+      "title": "[Operator][Mobile view] check that Upload By Customer should show the Closed label and keep the grid scrollable at 390×844",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-59",
+      "key": "PSM-T38034",
+      "title": "[Operator][Mobile view] check that the Assign Mail recipient list should show the Closed label and mailbox number at 390×844",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-60",
+      "key": "PSM-T38035",
+      "title": "[Operator][Mobile view] check that operator should see the full recipient name by tapping a shortened name in mobile view",
+      "type": "Mobile view",
+      "labels": "Mobile view, Edge",
+      "priority": "Low",
+      "covers": [
+        "AC-18",
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-61",
+      "key": "PSM-T38036",
+      "title": "[Operator][Figma] check that Upload By Customer should match Figma frame 1965-1339 (Status header, Closed label color, shape and position)",
+      "type": "Figma",
+      "labels": "Figma, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-26"
+      ]
+    },
+    {
+      "id": "TC-62",
+      "key": "PSM-T38037",
+      "title": "[Operator][Figma] check that the Assign Mail recipient list should match Figma frame 1965-1449 (red \"Closed\" text, mailbox number, Load More)",
+      "type": "Figma",
+      "labels": "Figma, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-26"
+      ]
+    },
+    {
+      "id": "TC-63",
+      "key": "PSM-T38039",
+      "title": "[Operator][Figma] check that Reports → Closed Accounts should match Figma frame 1965-1010 (\"Assign after closing\" column)",
+      "type": "Figma",
+      "labels": "Figma, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-64",
+      "key": "PSM-T38040",
+      "title": "[Operator][API] check that the system should return Closed-account recipients, with Closed status and mailbox number, when the operator recipient search sends filter_account_status = [1, 0, 2, 3]",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-07"
+      ]
+    },
+    {
+      "id": "TC-65",
+      "key": "PSM-T38041",
+      "title": "[Operator][API] check that the system should not return Closed & Deleted account recipients even when status 0 is requested",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-66",
+      "key": "PSM-T38042",
+      "title": "[Operator][API] check that the system should not return Inactive account recipients from the recipient search API",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-67",
+      "key": "PSM-T38043",
+      "title": "[Operator][API] check that the system should not return Closed recipients when the default filter [1, 2, 3] is used (OCR / AI matching)",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G07",
+        "AC-25"
+      ]
+    },
+    {
+      "id": "TC-68",
+      "key": "PSM-T38044",
+      "title": "[Operator][API] check that the system should not return Closed recipients to the mobile app clients",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-25",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-69",
+      "key": "PSM-T38045",
+      "title": "[Operator][API] check that the system should return recipient search results sorted A→Z",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-70",
+      "key": "PSM-T38046",
+      "title": "[Operator][API] check that the system should assign an item to an eligible Closed-account recipient and return success with the item linked to that mailbox and recipient",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-13",
+        "AC-14"
+      ]
+    },
+    {
+      "id": "TC-71",
+      "key": "PSM-T38047",
+      "title": "[Operator][API] check that the system should leave the account status, closing date, reopen flag and subscription status unchanged after assignment",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-72",
+      "key": "PSM-T38048",
+      "title": "[Operator][API] check that the system should reject assignment to a Closed & Deleted account with the existing error",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-08",
+        "AC-23"
+      ]
+    },
+    {
+      "id": "TC-73",
+      "key": "PSM-T38049",
+      "title": "[Operator][API] check that the system should reject assignment to a Closed account of another store",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "TC-74",
+      "key": "PSM-T38050",
+      "title": "[Operator][API] check that the system should return 401 for the recipient search and assign APIs with no token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-75",
+      "key": "PSM-T38051",
+      "title": "[Operator][API] check that the system should return 401 for the recipient search and assign APIs with an invalid or expired token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "TC-76",
+      "key": "PSM-T38052",
+      "title": "[Operator][API] check that the system should reject a Mailbox customer token on the operator assign API",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-05",
+        "AC-19"
+      ]
+    },
+    {
+      "id": "TC-77",
+      "key": "PSM-T38053",
+      "title": "[Operator][API] check that the system should create only one assignment for two identical assign requests",
+      "type": "API",
+      "labels": "API, Edge",
+      "priority": "Normal",
+      "covers": [
+        "REQ-07"
+      ]
+    },
+    {
+      "id": "TC-78",
+      "key": "PSM-T38054",
+      "title": "[Operator][API] check that the system should keep the existing upload and assign error responses for invalid input (missing item or recipient ID)",
+      "type": "API",
+      "labels": "API, Boundary",
+      "priority": "Normal",
+      "covers": [
+        "AC-16"
+      ]
+    },
+    {
+      "id": "TC-79",
+      "key": "PSM-T38055",
+      "title": "[Operator][DB] check that the system should store the assignment on the item row after assigning to a Closed-account recipient",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-14"
+      ]
+    },
+    {
+      "id": "TC-80",
+      "key": "PSM-T38056",
+      "title": "[Operator][DB] check that the system should keep the account row unchanged after mail is assigned to a Closed account",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-81",
+      "key": "PSM-T38057",
+      "title": "[Operator][DB] check that the system should not reactivate or create a store subscription for the Closed account",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-15"
+      ]
+    },
+    {
+      "id": "TC-82",
+      "key": "PSM-T38058",
+      "title": "[Operator][DB] check that the system should not create a recycle or discard operation for the assigned item",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-83",
+      "key": "PSM-T38059",
+      "title": "[Operator][DB] check that the recipient search should match the DB eligibility rule for Closed accounts",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-84",
+      "key": "PSM-T38060",
+      "title": "[Operator][DB] check that the system should keep both subscriptions of a released mailbox number and show both in search",
+      "type": "DB",
+      "labels": "DB, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-07"
+      ]
+    },
+    {
+      "id": "TC-85",
+      "key": "PSM-T38061",
+      "title": "[Operator][DB] check that a failed assignment should leave the item unassigned and the account Closed",
+      "type": "DB",
+      "labels": "DB, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-23",
+        "AC-24"
+      ]
+    },
+    {
+      "id": "TC-86",
+      "key": "PSM-T38062",
+      "title": "[Operator][DB] check that the system should not list recipients deactivated before the account closed",
+      "type": "DB",
+      "labels": "DB, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-06"
+      ]
+    },
+    {
+      "id": "TC-87",
+      "key": "PSM-T38063",
+      "title": "[Operator][Performance] check that the recipient search API with Closed included should respond within 2 s (p95) over 20 sequential searches",
+      "type": "Performance",
+      "labels": "Performance, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-88",
+      "key": "PSM-T38064",
+      "title": "[Operator][Performance] check that the recipient search API should handle 20 concurrent operators within 3 s (p95) with no errors",
+      "type": "Performance",
+      "labels": "Performance, Load",
+      "priority": "Normal",
+      "covers": [
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-89",
+      "key": "PSM-T38065",
+      "title": "[Operator][Performance] check that Upload By Customer should load its first page within 3 s",
+      "type": "Performance",
+      "labels": "Performance, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-90",
+      "key": "PSM-T38066",
+      "title": "[Operator][Performance] check that the assign popup recipient search should show results within 2 s of typing",
+      "type": "Performance",
+      "labels": "Performance, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-91",
+      "key": "PSM-T38067",
+      "title": "[Operator][Performance] check that the complete-assign API should respond within 2 s for a Closed-account recipient",
+      "type": "Performance",
+      "labels": "Performance, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-92",
+      "key": "PSM-T38068",
+      "title": "[Operator][Performance] check that paging through Closed recipients should stay within 2 s per page on deep pages",
+      "type": "Performance",
+      "labels": "Performance, Boundary",
+      "priority": "Low",
+      "covers": [
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "TC-93",
+      "key": "PSM-T38271",
+      "title": "[Operator][Functional] check that the system should keep sending the existing New Mail notifications when mail is assigned to an Active account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-22"
+      ]
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "text": "Which account receives mail uploaded by mailbox number only when an Active and a Closed account share the number (Q5 answered only as \"alphabetic sort in general\"); Jira comment 59704",
+      "priority": "Medium"
+    }
+  ]
+}

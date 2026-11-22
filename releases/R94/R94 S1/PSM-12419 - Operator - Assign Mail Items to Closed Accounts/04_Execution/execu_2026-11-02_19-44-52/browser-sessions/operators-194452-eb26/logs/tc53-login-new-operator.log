@@ -1,0 +1,10 @@
+### Result
+#26 [POST] https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth?_=1793641715479
+
+  General
+    status:    [404] 
+    duration:  326ms
+    type:      xhr
+    mimeType:  application/json
+--- response body
+{"status":0,"errors":[{"code":34,"msg":"Operator not found","uuid":"9f2529d0-d6e5-11f1-abb2-53bb54c6b296"}]}

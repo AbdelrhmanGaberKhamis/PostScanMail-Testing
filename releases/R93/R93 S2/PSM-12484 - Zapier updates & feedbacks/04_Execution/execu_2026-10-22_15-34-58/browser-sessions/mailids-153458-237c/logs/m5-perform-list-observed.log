@@ -1,0 +1,157 @@
+# M5 — Zapier app perform-list / sample endpoint, OBSERVED in https://ml-api-beta.maillabs.com/developer-dashboard/logs/request/api?url=webhooks%2Fautomation (54 pages scanned 2026-10-22 ~12:49 UTC; times UTC).
+# Endpoint: GET https://ml-api-beta.maillabs.com/api/v2/webhooks/automation?event_type=<trigger_key>  (user-agent Zapier, OAuth Bearer scope integrations). Subscribe = POST {target_url,event_type}; unsubscribe = DELETE {event_type,id}.
+# Direct call NOT made: no catalog entry (run_api.js -> BLOCKED: request "webhooks-automation-list" is not defined in catalog "psm-owner") and it needs a Zapier OAuth token.
+# Headers (Bearer tokens) and URL signatures and Zapier hook paths are REDACTED / omitted.
+
+## 2026-10-21 11:56:11 AM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"SAMPLE-1001"}]
+
+## 2026-10-20 10:20:21 PM | Method : GET | Parameters : {"event_type":"ship_items.shipped"}
+# mail_ids=[{"mail_id":"100041"},{"mail_id":"100042"},{"mail_id":"100043"},{"mail_id":"100044"}]
+
+## 2026-10-20 10:11:49 PM | Method : GET | Parameters : {"event_type":"ship_items.canceled"}
+# mail_ids=[{"mail_id":"100041"},{"mail_id":"100042"},{"mail_id":"100043"},{"mail_id":"100044"}]
+
+## 2026-10-20 09:39:37 PM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# mail_ids=[{"mail_id":"SAMPLE-1001"}]
+
+## 2026-10-20 09:28:47 PM | Method : GET | Parameters : {"event_type":"item.picked_up"}
+# mail_ids=[{"mail_id":"100032"},{"mail_id":"100033"},{"mail_id":"100034"}]
+
+## 2026-10-20 07:36:26 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"SAMPLE-1001"}]
+
+## 2026-10-20 04:33:34 PM | Method : GET | Parameters : {"event_type":"item.picked_up"}
+# mail_ids=[{"mail_id":"858288"},{"mail_id":"858289"},{"mail_id":"858310"}]
+
+## 2026-10-20 04:32:45 PM | Method : GET | Parameters : {"event_type":"ship_items.canceled"}
+# mail_ids=[{"mail_id":"857923"}] ; mail_ids=[{"mail_id":"857332"}] ; mail_ids=[{"mail_id":"857337"}]
+
+## 2026-10-20 04:30:55 PM | Method : GET | Parameters : {"event_type":"ship_items.canceled"}
+# mail_ids=[{"mail_id":"858088"}] ; mail_ids=[{"mail_id":"100012"}] ; mail_ids=[{"mail_id":"100029"}]
+
+## 2026-10-20 04:29:30 PM | Method : GET | Parameters : {"event_type":"ship_items.shipped"}
+# mail_ids=[{"mail_id":"857906"},{"mail_id":"857907"},{"mail_id":"857908"},{"mail_id":"857909"},{"mail_id":"857910"},{"mail_id":"857911"},{"mail_id":"857912"},{"mail_id":"857913"}] ; mail_ids=[{"mail_id":"857869"}] ; mail_ids=[{"mail_id":"857875"}]
+
+## 2026-10-20 04:28:57 PM | Method : GET | Parameters : {"event_type":"ship_items.shipped"}
+# mail_ids=[{"mail_id":"857923"}] ; mail_ids=[{"mail_id":"857332"}] ; mail_ids=[{"mail_id":"857337"}]
+
+## 2026-10-20 04:22:11 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"SAMPLE-1001"}]
+
+## 2026-10-18 02:01:32 PM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# mail_ids=[{"mail_id":"854909"}] ; mail_ids=[{"mail_id":"852411"}] ; mail_ids=[{"mail_id":"850103"}]
+
+## 2026-10-14 12:10:41 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"857806"},{"mail_id":"857807"},{"mail_id":"857808"},{"mail_id":"857809"},{"mail_id":"857810"},{"mail_id":"857811"},{"mail_id":"857812"},{"mail_id":"857813"},{"mail_id":"857814"},{"mail_id":"857815"},{"mail_id":"857816"},{"mail_id":"857817"},{"mail_id":"857818"},{"mail_id":"857819"},{"mail_id":"857820"},{"mail_id":"857821"},{"mail_id":"857822"},{"mail_id":"857824"}] ; mail_ids=[{"mail_id":"857787"},{"mail_id":"857788"},{"mail_id":"857789"},{"mail_id":"857790"},{"mail_id":"857791"},{"mail_id":"857792"},{"mail_id":"857793"},{"mail_id":"857794"},{"mail_id":"857795"},{"mail_id"
+
+## 2026-10-14 12:09:43 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-14 12:09:03 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"857806"},{"mail_id":"857807"},{"mail_id":"857808"},{"mail_id":"857809"},{"mail_id":"857810"},{"mail_id":"857811"},{"mail_id":"857812"},{"mail_id":"857813"},{"mail_id":"857814"},{"mail_id":"857815"},{"mail_id":"857816"},{"mail_id":"857817"},{"mail_id":"857818"},{"mail_id":"857819"},{"mail_id":"857820"},{"mail_id":"857821"},{"mail_id":"857822"},{"mail_id":"857824"}] ; mail_ids=[{"mail_id":"857787"},{"mail_id":"857788"},{"mail_id":"857789"},{"mail_id":"857790"},{"mail_id":"857791"},{"mail_id":"857792"},{"mail_id":"857793"},{"mail_id":"857794"},{"mail_id":"857795"},{"mail_id"
+
+## 2026-10-14 12:08:34 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-13 09:49:20 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"857806"},{"mail_id":"857807"},{"mail_id":"857808"},{"mail_id":"857809"},{"mail_id":"857810"},{"mail_id":"857811"},{"mail_id":"857812"},{"mail_id":"857813"},{"mail_id":"857814"},{"mail_id":"857815"},{"mail_id":"857816"},{"mail_id":"857817"},{"mail_id":"857818"},{"mail_id":"857819"},{"mail_id":"857820"},{"mail_id":"857821"},{"mail_id":"857822"},{"mail_id":"857824"}] ; mail_ids=[{"mail_id":"857787"},{"mail_id":"857788"},{"mail_id":"857789"},{"mail_id":"857790"},{"mail_id":"857791"},{"mail_id":"857792"},{"mail_id":"857793"},{"mail_id":"857794"},{"mail_id":"857795"},{"mail_id"
+
+## 2026-10-13 03:46:27 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"857806"},{"mail_id":"857807"},{"mail_id":"857808"},{"mail_id":"857809"},{"mail_id":"857810"},{"mail_id":"857811"},{"mail_id":"857812"},{"mail_id":"857813"},{"mail_id":"857814"},{"mail_id":"857815"},{"mail_id":"857816"},{"mail_id":"857817"},{"mail_id":"857818"},{"mail_id":"857819"},{"mail_id":"857820"},{"mail_id":"857821"},{"mail_id":"857822"},{"mail_id":"857824"}] ; mail_ids=[{"mail_id":"857787"},{"mail_id":"857788"},{"mail_id":"857789"},{"mail_id":"857790"},{"mail_id":"857791"},{"mail_id":"857792"},{"mail_id":"857793"},{"mail_id":"857794"},{"mail_id":"857795"},{"mail_id"
+
+## 2026-10-13 03:46:11 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"857806"},{"mail_id":"857807"},{"mail_id":"857808"},{"mail_id":"857809"},{"mail_id":"857810"},{"mail_id":"857811"},{"mail_id":"857812"},{"mail_id":"857813"},{"mail_id":"857814"},{"mail_id":"857815"},{"mail_id":"857816"},{"mail_id":"857817"},{"mail_id":"857818"},{"mail_id":"857819"},{"mail_id":"857820"},{"mail_id":"857821"},{"mail_id":"857822"},{"mail_id":"857824"}] ; mail_ids=[{"mail_id":"857787"},{"mail_id":"857788"},{"mail_id":"857789"},{"mail_id":"857790"},{"mail_id":"857791"},{"mail_id":"857792"},{"mail_id":"857793"},{"mail_id":"857794"},{"mail_id":"857795"},{"mail_id"
+
+## 2026-10-13 02:26:38 PM | Method : GET | Parameters : {"event_type":"item.picked_up"}
+# mail_ids=[{"mail_id":"857965"},{"mail_id":"857966"},{"mail_id":"857967"}]
+
+## 2026-10-13 02:21:01 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"856536"},{"mail_id":"857927"}]
+
+## 2026-10-13 02:20:10 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=[{"mail_id":"856536"},{"mail_id":"857927"}]
+
+## 2026-10-13 01:39:46 PM | Method : GET | Parameters : {"event_type":"item.picked_up"}
+# mail_ids=MISSING
+
+## 2026-10-13 01:37:45 PM | Method : GET | Parameters : {"event_type":"ship_items.shipped"}
+# mail_ids="857906,857907,857908,857909,857910,857911,857912,857913" ; mail_ids="857869" ; mail_ids="857875"
+
+## 2026-10-13 01:23:57 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=MISSING
+
+## 2026-10-13 01:11:18 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-13 12:58:52 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-13 12:57:49 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-13 12:57:36 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-13 12:47:25 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# mail_ids=MISSING ; mail_ids=MISSING ; mail_ids=MISSING
+
+## 2026-10-13 12:46:02 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-13 12:45:51 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-13 12:45:46 PM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-13 12:24:20 PM | Method : GET | Parameters : {"event_type":"item.picked_up"}
+# mail_ids=MISSING
+
+## 2026-10-12 10:32:20 AM | Method : GET | Parameters : {"event_type":"ship_items.shipped"}
+# mail_ids="100521"
+
+## 2026-10-12 08:58:12 AM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-12 08:57:11 AM | Method : GET | Parameters : {"event_type":"consolidation.completed"}
+# EMPTY LIST []
+
+## 2026-10-11 03:30:12 PM | Method : GET | Parameters : {"event_type":"ship_items.shipped"}
+# mail_ids="856941" ; mail_ids="856521" ; mail_ids="856521"
+
+## 2026-10-11 02:20:24 PM | Method : GET | Parameters : {"event_type":"ship_items.canceled"}
+# mail_ids="100554" ; mail_ids="100535,100536,100537,100538,100539,100540,100541,100542,100543,100544" ; mail_ids="100514"
+
+## 2026-10-11 01:15:50 PM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# mail_ids="857332" ; mail_ids="857337" ; mail_ids="856512"
+
+## 2026-10-11 10:23:56 AM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# mail_ids="857591" ; mail_ids="100517" ; mail_ids="857574"
+
+## 2026-10-11 10:12:24 AM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# mail_ids="856521" ; mail_ids="856521" ; mail_ids="856521"
+
+## 2026-10-11 10:10:58 AM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# EMPTY LIST []
+
+## 2026-10-11 10:02:01 AM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# EMPTY LIST []
+
+## 2026-10-11 09:45:02 AM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# mail_ids="100517" ; mail_ids="857574" ; mail_ids="857594"
+
+## 2026-10-06 05:47:32 PM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# EMPTY LIST []
+
+## 2026-09-30 12:57:09 PM | Method : GET | Parameters : {"event_type":"ship_items.canceled"}
+# mail_ids="856521" ; mail_ids="856521" ; mail_ids="856521"
+
+## 2026-09-30 12:13:35 PM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# mail_ids="856521" ; mail_ids="856521"
+
+## 2026-09-30 12:09:49 PM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# non-list: {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"d59c5b20-bcc7-11f1-9ad8-f1c5b173ea27"}],"validation":{"event_type":["The selected event type is invalid."]}}
+
+## 2026-09-30 12:09:37 PM | Method : GET | Parameters : {"event_type":"ship_items.requested"}
+# non-list: {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"ce6d8220-bcc7-11f1-a9a0-c500badd689c"}],"validation":{"event_type":["The selected event type is invalid."]}}

@@ -1,0 +1,2 @@
+GET https://ml-api-stage.maillabs.com/api/v2/users/actions/me
+REQUEST FAILED: fetch failed

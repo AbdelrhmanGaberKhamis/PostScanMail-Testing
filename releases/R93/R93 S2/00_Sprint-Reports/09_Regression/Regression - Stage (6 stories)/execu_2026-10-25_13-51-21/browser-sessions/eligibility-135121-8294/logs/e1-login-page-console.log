@@ -1,0 +1,29 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=eligibility-135121-8294 console error
+### Result
+Total messages: 8 (Errors: 7, Warnings: 1)
+Returning 7 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-stage.maillabs.com/api/v2/stores/6/actions/favicon?_=1792925574534:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-stage.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792925574534:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.or (https://appstage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:13245)
+    at v.invokeTask (https://appstage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8302)
+    at v.runTask (https://appstage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:3361)
+    at v.invokeTask [as invoke] (https://appstage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:9436)
+    at m (https://appstage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23029)
+    at C (https://appstage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23302)
+    at XMLHttpRequest.D (https://appstage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23581)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] requestStorageAccess: Permission denied. @ https://www.google.com/recaptcha/enterprise/anchor?ar=1&k=6LdZrxwsAAAAALBt_asTv8bDYNaJ_neuUgY8Zn_6&co=aHR0cHM6Ly9hcHBzdGFnZS5wb3N0c2Nhbm1haWwuY29tOjQ0Mw..&hl=en&v=NhfdZHzre16wrc2m6BxEdu7J&size=invisible&anchor-ms=20000&execute-ms=30000&cb=p5pu88k21uju:258
+requestStorageAccess not allowed
+### Page
+- Page URL: https://appstage.postscanmail.com/login
+- Page Title: Login - PostScan Mail
+- Console: 7 errors, 1 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-25T10-52-51-968Z.log#L3-L18

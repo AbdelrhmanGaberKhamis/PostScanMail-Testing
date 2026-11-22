@@ -1,0 +1,14 @@
+click 13:31:15.420
+### Open tabs
+- 0: (current) [PostScan Mail Operator](https://operatorbeta.postscanmail.com/customers)
+- 1: [Login - PostScan Mail](https://appbeta.postscanmail.com/login)
+### Page
+click-returned 13:31:17.570
+poll 13:31:17.586 - 1: [Login - PostScan Mail](https://appbeta.postscanmail.com/login)
+poll 13:31:18.539 - 1: [Login - PostScan Mail](https://appbeta.postscanmail.com/login)
+poll 13:31:19.480 - 1: [Login - PostScan Mail](https://appbeta.postscanmail.com/login)
+poll 13:31:20.471 - 1: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+poll 13:31:21.417 - 1: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+poll 13:31:22.398 - 1: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+poll 13:31:23.400 - 1: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+poll 13:31:24.447 - 1: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12352 — D15 re-check before Jira filing — 2026-10-14",
+  "date": "2026-10-14",
+  "run": {
+    "startedAt": "2026-10-14T15:35:21.485Z",
+    "endedAt": "2026-10-14T15:35:39.768Z",
+    "durationMs": 18283,
+    "mode": "Sequential",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/mail/inbox",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "d15verify-183503-cb17",
+        "spec": "test/psm-12352",
+        "label": "d15verify"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-14_15-02-19",
+        "what": "Case 1, sequential (Account Owner sees Integrations)",
+        "at": "12:02–12:03",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_15-17-21",
+        "what": "Full parallel run, 9 executors (all runnable cases)",
+        "at": "12:17–12:28",
+        "cases": 37
+      },
+      {
+        "dir": "execu_2026-10-14_16-22-04",
+        "what": "Re-run: Operator remote login (correct host) + Figma (token fixed)",
+        "at": "13:22–13:31",
+        "cases": 4
+      },
+      {
+        "dir": "execu_2026-10-14_17-02-50",
+        "what": "Operator rule update: Zapier menu + direct-URL check",
+        "at": "14:02–14:04",
+        "cases": 2
+      },
+      {
+        "dir": "execu_2026-10-14_17-31-18",
+        "what": "D4 re-check before Jira update (PSM-12488)",
+        "at": "14:31",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_18-14-28",
+        "what": "Connected state with abdelrhman@ (already connected to Zapier) + cross-account isolation",
+        "at": "15:14–15:20",
+        "cases": 5
+      },
+      {
+        "dir": "execu_2026-10-14_18-35-03",
+        "what": "D15 re-check before Jira filing (PSM-12490)",
+        "at": "15:35",
+        "cases": 1
+      }
+    ],
+    "scope": "run",
+    "label": "D15 re-check before Jira filing",
+    "description": "Re-verification of D15 (connected-state labels) with abdelrhman@ before filing PSM-12490.",
+    "note": "<strong>D15 confirmed.</strong> “Disable Zaps” on both pages and “4 Usage” style values. Filed as PSM-12490 (linked to PSM-12361)."
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "warnings": 1,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that the system should display the Zapier connected state UI elements correctly",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "warning",
+      "steps": [
+        {
+          "desc": "the system should display the Zapier connected state UI elements correctly",
+          "status": "warning",
+          "note": "Re-checked 15:35 UTC: layout and data correct; \"Disable Zaps\" and \"N Usage\" still wrong (D15, PSM-12490)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-35-03",
+        "at": "2026-10-14T15:35:39.768Z"
+      },
+      "session": "d15verify-183503-cb17",
+      "screenshots": [
+        {
+          "path": "browser-sessions/d15verify-183503-cb17/screenshots/D15-details-labels.png",
+          "caption": "D15-details-labels (re-check)"
+        },
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c1-zapier-connected-page.png",
+          "caption": "c1-zapier-connected-page"
+        },
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c2-zapier-details.png",
+          "caption": "c2-zapier-details"
+        },
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c3-details-filter-all.png",
+          "caption": "c3-details-filter-all"
+        }
+      ],
+      "startedAt": "2026-10-14T15:35:21.485Z",
+      "endedAt": "2026-10-14T15:35:39.768Z",
+      "durationMs": 18283
+    }
+  ],
+  "defects": [
+    {
+      "id": 15,
+      "title": "Zapier connected state labels: \"Disable Zaps\" should be \"Disabled Zaps\" (and \"4 Usage\" reads incorrectly)",
+      "severity": "Low",
+      "scenario": "check that the system should display the Zapier connected state UI elements correctly",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the password, then click \"Log in\"",
+        "Click \"SETTINGS\" → scroll to \"Integrations\" → click \"Zapier\" (account already connected to Zapier)",
+        "Read the fourth counter card",
+        "Click \"Details\" on the Zapier Connections row and read the counter cards and the \"Usage\" column"
+      ],
+      "expected": "Counter label reads \"Disabled Zaps\"; usage reads naturally, e.g. \"4 uses\" (or a \"Usage\" column with just the number).",
+      "actual": "Counter label reads \"Disable Zaps\" on both the Zapier page and the Details page; Usage column shows values like \"4 Usage\", \"17 Usage\".",
+      "evidence": [
+        "bugs/screenshots/d15verify-183503-cb17-D15-zapier-page-disable-zaps.png",
+        "bugs/screenshots/d15verify-183503-cb17-D15-details-labels.png",
+        "bugs/screenshots/connected-181428-4299-c1-zapier-connected-page.png",
+        "bugs/screenshots/connected-181428-4299-c2-zapier-details.png"
+      ],
+      "shot": "bugs/screenshots/d15verify-183503-cb17-D15-details-labels.png",
+      "shotCaption": "Details page: \"Disable Zaps\" and \"N Usage\" outlined (re-checked 15:35 UTC)",
+      "jira": "PSM-12490"
+    }
+  ]
+}

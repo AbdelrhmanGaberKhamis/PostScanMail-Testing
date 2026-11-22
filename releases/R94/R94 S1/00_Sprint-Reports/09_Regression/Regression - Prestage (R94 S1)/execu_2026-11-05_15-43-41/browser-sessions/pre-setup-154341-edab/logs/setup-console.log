@@ -1,0 +1,57 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=pre-setup-154341-edab console error
+### Result
+Total messages: 18 (Errors: 17, Warnings: 1)
+Returning 17 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1793887136085:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/stores/6/actions/favicon?_=1793887136085:0
+[ERROR] requestStorageAccess: Permission denied. @ https://www.google.com/recaptcha/enterprise/anchor?ar=1&k=6LdZrxwsAAAAALBt_asTv8bDYNaJ_neuUgY8Zn_6&co=aHR0cHM6Ly9hcHAtcHJlc3RhZ2UucG9zdHNjYW5tYWlsLmNvbTo0NDM.&hl=en&v=bSuJ2xBC8cFy7pM4Z3Hu9boH&size=invisible&anchor-ms=20000&execute-ms=30000&cb=c6n52534yoho:258
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.or (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:13245)
+    at v.invokeTask (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8302)
+    at v.runTask (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:3361)
+    at v.invokeTask [as invoke] (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:9436)
+    at m (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23029)
+    at C (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23302)
+    at XMLHttpRequest.D (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23581)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho:0
+[ERROR] Failed to initialize Beacon AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.or (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:13245)
+    at v.invokeTask (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8302)
+    at Object.onInvokeTask (https://app-prestage.postscanmail.com/main.2fa48e6cdfdc58de.js:1:1780465)
+    at v.invokeTask (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8223)
+    at v.runTask (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:3361)
+    at v.invokeTask [as invoke] (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:9436)
+    at m (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23029)
+    at C (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23302)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.or (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:13245)
+    at v.invokeTask (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8302)
+    at Object.onInvokeTask (https://app-prestage.postscanmail.com/main.2fa48e6cdfdc58de.js:1:1780465)
+    at v.invokeTask (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8223)
+    at v.runTask (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:3361)
+    at v.invokeTask [as invoke] (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:9436)
+    at m (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23029)
+    at C (https://app-prestage.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23302)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6307760/images/1022562961_6ae11c41b5768?_=1793887157265:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6322617/images/752504727_6ae519d75c775?_=1793887157263:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6278192/images/955112153_6ad7e9e69349d?_=1793887157266:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6242801/images/974920061_6aceb082757bd?_=1793887157267:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6209614/images/2070858647_6ac42982c10b1?_=1793887157267:0
+requestStorageAccess not allowed
+Error: reCAPTCHA Timeout
+    at https://www.gstatic.com/recaptcha/releases/bSuJ2xBC8cFy7pM4Z3Hu9boH/recaptcha__en.js:595:7
+    at T (https://www.gstatic.com/recaptcha/releases/bSuJ2xBC8cFy7pM4Z3Hu9boH/recaptcha__en.js:80:30)

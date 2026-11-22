@@ -1,0 +1,13 @@
+### Result
+Total messages: 8 (Errors: 5, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1792342082480:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792342082479:0
+[ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://ml-api-beta.maillabs.com/api/v2/items/actions/mark-for-consolidation:0
+[LOG] Error: Uncaught (in promise): TypeError: Cannot read properties of undefined (reading 'body')
+TypeError: Cannot read properties of undefined (reading 'body')
+[ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://ml-api-beta.maillabs.com/api/v2/items/6133385/actions/read:0
+[LOG] Me @ https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:0
+[ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://ml-api-beta.maillabs.com/api/v2/items/actions/open:0
+[LOG] Error: Uncaught (in promise): TypeError: Cannot read properties of undefined (reading 'body')
+TypeError: Cannot read properties of undefined (reading 'body')

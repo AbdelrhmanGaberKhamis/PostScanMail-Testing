@@ -1,0 +1,285 @@
+{
+ "fwdPages": "1:5 2:5 3:5 4:5 5:5 6:1",
+ "backPages": "6:1 5:5 4:5 3:5 2:5 1:5",
+ "fwdRows": 26,
+ "fwdUnique": 26,
+ "backRows": 26,
+ "backUnique": 26,
+ "sameSetFwdBack": true,
+ "apiFwdIds": 26,
+ "apiFwdUniqueIds": 26,
+ "apiBackIds": 25,
+ "apiBackUniqueIds": 25,
+ "apiLog": [
+  {
+   "page": 1,
+   "ids": [
+    1146,
+    1142,
+    1141,
+    1140,
+    1056
+   ]
+  },
+  {
+   "page": 2,
+   "ids": [
+    971,
+    970,
+    968,
+    518,
+    451
+   ]
+  },
+  {
+   "page": 3,
+   "ids": [
+    450,
+    449,
+    446,
+    444,
+    445
+   ]
+  },
+  {
+   "page": 4,
+   "ids": [
+    443,
+    438,
+    437,
+    436,
+    280
+   ]
+  },
+  {
+   "page": 5,
+   "ids": [
+    226,
+    180,
+    178,
+    177,
+    174
+   ]
+  },
+  {
+   "page": 6,
+   "ids": [
+    171
+   ]
+  },
+  {
+   "page": 5,
+   "ids": [
+    226,
+    180,
+    178,
+    177,
+    174
+   ]
+  },
+  {
+   "page": 4,
+   "ids": [
+    443,
+    438,
+    437,
+    436,
+    280
+   ]
+  },
+  {
+   "page": 3,
+   "ids": [
+    450,
+    449,
+    446,
+    444,
+    445
+   ]
+  },
+  {
+   "page": 2,
+   "ids": [
+    971,
+    970,
+    968,
+    518,
+    451
+   ]
+  },
+  {
+   "page": 1,
+   "ids": [
+    1146,
+    1142,
+    1141,
+    1140,
+    1056
+   ]
+  }
+ ],
+ "arrowsFirst": [
+  "fas fa-angle-double-left [disabled]",
+  "fas fa-angle-left [disabled]",
+  "fas fa-angle-right [enabled]",
+  "fas fa-angle-double-right [enabled]"
+ ],
+ "arrowsLast": [
+  "fas fa-angle-double-left [enabled]",
+  "fas fa-angle-left [enabled]",
+  "fas fa-angle-right [disabled]",
+  "fas fa-angle-double-right [disabled]"
+ ],
+ "fwd": [
+  {
+   "page": "1",
+   "arrows": [
+    "fas fa-angle-double-left [disabled]",
+    "fas fa-angle-left [disabled]",
+    "fas fa-angle-right [enabled]",
+    "fas fa-angle-double-right [enabled]"
+   ],
+   "rows": [
+    "Item Picked Up | Oct 13, 2026 4:40 PM | Oct 13, 2026 5:20 PM | Disabled | 2 Usage",
+    "New Mail Received | Oct 13, 2026 2:33 PM | N/A | Disabled | N/A",
+    "New Mail Received | Oct 13, 2026 2:32 PM | N/A | Active | N/A",
+    "New Mail Received | Oct 13, 2026 2:26 PM | N/A | Active | N/A",
+    "Ship Items Shipped | Oct 12, 2026 1:33 PM | Oct 12, 2026 2:45 PM | Active | 4 Usage"
+   ]
+  },
+  {
+   "page": "2",
+   "arrows": [
+    "fas fa-angle-double-left [enabled]",
+    "fas fa-angle-left [enabled]",
+    "fas fa-angle-right [enabled]",
+    "fas fa-angle-double-right [enabled]"
+   ],
+   "rows": [
+    "Ship Items Canceled | Oct 11, 2026 5:21 PM | Oct 11, 2026 7:09 PM | Active | 5 Usage",
+    "Ship Items Requested | Oct 11, 2026 2:08 PM | Oct 12, 2026 2:27 PM | Active | 17 Usage",
+    "Ship Items Requested | Oct 11, 2026 1:05 PM | N/A | Disabled | N/A",
+    "AI Summary Completed | Oct 5, 2026 12:44 PM | Oct 5, 2026 7:16 PM | Disabled | 6 Usage",
+    "Shred Mail Canceled | Sep 30, 2026 4:58 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "3",
+   "arrows": [
+    "fas fa-angle-double-left [enabled]",
+    "fas fa-angle-left [enabled]",
+    "fas fa-angle-right [enabled]",
+    "fas fa-angle-double-right [enabled]"
+   ],
+   "rows": [
+    "Shred Mail Completed | Sep 30, 2026 4:28 PM | N/A | Disabled | N/A",
+    "Shred Mail Requested | Sep 30, 2026 4:08 PM | N/A | Disabled | N/A",
+    "Mail Item Moved To Folder | Sep 30, 2026 3:03 PM | N/A | Disabled | N/A",
+    "New Mail Starred | Sep 30, 2026 3:03 PM | N/A | Disabled | N/A",
+    "Discard Mail Requested | Sep 30, 2026 3:03 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "4",
+   "arrows": [
+    "fas fa-angle-double-left [enabled]",
+    "fas fa-angle-left [enabled]",
+    "fas fa-angle-right [enabled]",
+    "fas fa-angle-double-right [enabled]"
+   ],
+   "rows": [
+    "New Mail Received | Sep 30, 2026 3:03 PM | Oct 5, 2026 7:18 PM | Disabled | 1 Usage",
+    "Discard Mail Requested | Sep 27, 2026 12:16 PM | N/A | Disabled | N/A",
+    "Shred Mail Requested | Sep 27, 2026 12:14 PM | N/A | Disabled | N/A",
+    "Mail Item Moved To Folder | Sep 27, 2026 12:09 PM | N/A | Disabled | N/A",
+    "New Mail Starred | Sep 24, 2026 12:39 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "5",
+   "arrows": [
+    "fas fa-angle-double-left [enabled]",
+    "fas fa-angle-left [enabled]",
+    "fas fa-angle-right [enabled]",
+    "fas fa-angle-double-right [enabled]"
+   ],
+   "rows": [
+    "Mail Item Moved To Folder | Sep 23, 2026 5:06 PM | N/A | Disabled | N/A",
+    "New Mail Received | Sep 22, 2026 7:40 PM | N/A | Disabled | N/A",
+    "New Mail Starred | Sep 22, 2026 7:39 PM | N/A | Disabled | N/A",
+    "New Mail Starred | Sep 22, 2026 7:16 PM | N/A | Disabled | N/A",
+    "New Mail Received | Sep 22, 2026 6:00 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "6",
+   "arrows": [
+    "fas fa-angle-double-left [enabled]",
+    "fas fa-angle-left [enabled]",
+    "fas fa-angle-right [disabled]",
+    "fas fa-angle-double-right [disabled]"
+   ],
+   "rows": [
+    "New Mail Received | Sep 22, 2026 12:42 PM | N/A | Disabled | N/A"
+   ]
+  }
+ ],
+ "back": [
+  {
+   "page": "6",
+   "rows": [
+    "New Mail Received | Sep 22, 2026 12:42 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "5",
+   "rows": [
+    "Mail Item Moved To Folder | Sep 23, 2026 5:06 PM | N/A | Disabled | N/A",
+    "New Mail Received | Sep 22, 2026 7:40 PM | N/A | Disabled | N/A",
+    "New Mail Starred | Sep 22, 2026 7:39 PM | N/A | Disabled | N/A",
+    "New Mail Starred | Sep 22, 2026 7:16 PM | N/A | Disabled | N/A",
+    "New Mail Received | Sep 22, 2026 6:00 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "4",
+   "rows": [
+    "New Mail Received | Sep 30, 2026 3:03 PM | Oct 5, 2026 7:18 PM | Disabled | 1 Usage",
+    "Discard Mail Requested | Sep 27, 2026 12:16 PM | N/A | Disabled | N/A",
+    "Shred Mail Requested | Sep 27, 2026 12:14 PM | N/A | Disabled | N/A",
+    "Mail Item Moved To Folder | Sep 27, 2026 12:09 PM | N/A | Disabled | N/A",
+    "New Mail Starred | Sep 24, 2026 12:39 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "3",
+   "rows": [
+    "Shred Mail Completed | Sep 30, 2026 4:28 PM | N/A | Disabled | N/A",
+    "Shred Mail Requested | Sep 30, 2026 4:08 PM | N/A | Disabled | N/A",
+    "Mail Item Moved To Folder | Sep 30, 2026 3:03 PM | N/A | Disabled | N/A",
+    "New Mail Starred | Sep 30, 2026 3:03 PM | N/A | Disabled | N/A",
+    "Discard Mail Requested | Sep 30, 2026 3:03 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "2",
+   "rows": [
+    "Ship Items Canceled | Oct 11, 2026 5:21 PM | Oct 11, 2026 7:09 PM | Active | 5 Usage",
+    "Ship Items Requested | Oct 11, 2026 2:08 PM | Oct 12, 2026 2:27 PM | Active | 17 Usage",
+    "Ship Items Requested | Oct 11, 2026 1:05 PM | N/A | Disabled | N/A",
+    "AI Summary Completed | Oct 5, 2026 12:44 PM | Oct 5, 2026 7:16 PM | Disabled | 6 Usage",
+    "Shred Mail Canceled | Sep 30, 2026 4:58 PM | N/A | Disabled | N/A"
+   ]
+  },
+  {
+   "page": "1",
+   "rows": [
+    "Item Picked Up | Oct 13, 2026 4:40 PM | Oct 13, 2026 5:20 PM | Disabled | 2 Usage",
+    "New Mail Received | Oct 13, 2026 2:33 PM | N/A | Disabled | N/A",
+    "New Mail Received | Oct 13, 2026 2:32 PM | N/A | Active | N/A",
+    "New Mail Received | Oct 13, 2026 2:26 PM | N/A | Active | N/A",
+    "Ship Items Shipped | Oct 12, 2026 1:33 PM | Oct 12, 2026 2:45 PM | Active | 4 Usage"
+   ]
+  }
+ ]
+}

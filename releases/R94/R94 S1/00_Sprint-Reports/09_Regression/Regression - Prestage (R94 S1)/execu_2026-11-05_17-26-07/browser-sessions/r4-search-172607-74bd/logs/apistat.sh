@@ -1,0 +1,4 @@
+# usage: apistat.sh <term>  -> parses latest users-aliases response for search=<term>
+cd "C:/Users/Lenovo/Desktop/PostScanMail-Testing"
+n=$(npx playwright-cli -s=r4-search-172607-74bd requests --filter "users-aliases.*search=$1&" 2>/dev/null | grep -o '^[0-9]*\. \[GET\]' | tail -1 | cut -d. -f1)
+npx playwright-cli -s=r4-search-172607-74bd response-body $n 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s.slice(s.indexOf('{')));console.log('req#$n total',j.data.total);j.data.data.forEach(r=>{const a=r.user&&r.user.account||{};const sub=a.latest_account_store_subscription||{};console.log([sub.mailbox_number,r.full_name,'acct',a.account_number,'acct_status',a.account_status,'sub_status',sub.subscription_status,'store',sub.instore_id,'del',a.is_delete_account_info].join(' | '))})})"

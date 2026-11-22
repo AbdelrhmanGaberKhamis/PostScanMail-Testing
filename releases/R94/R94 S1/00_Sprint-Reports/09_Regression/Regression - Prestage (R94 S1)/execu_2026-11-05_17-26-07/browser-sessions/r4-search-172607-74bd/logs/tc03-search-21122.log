@@ -1,0 +1,6 @@
+"HEADER: Mailbox | Customer | Status | \nROWS: 4\n21122 | dania balbuena |  | /customers/161973 | /mail/upload-mail/customer/579755?user_alias_id=766757\n21122 | FUZETECH ADAS Calibration |  | /customers/161973 | /mail/upload-mail/customer/579755?user_alias_id=766758\n21122 | William Robert Fayant Trust | Closed | /customers/21122 | /mail/upload-mail/customer/3771?user_alias_id=55767 [label inline-block/visible/rgb(114, 28, 36)]\n21122 | William-Robert: Fayant | Closed | /customers/21122 | /mail/upload-mail/customer/3771?user_alias_id=6089 [label inline-block/visible/rgb(114, 28, 36)]\nLOADMORE: 0"
+req#46 total 4
+21122 | dania balbuena | acct | 161973 | acct_status | 2 | sub_status | 2 | store | 6 | del | 
+21122 | FUZETECH ADAS Calibration | acct | 161973 | acct_status | 2 | sub_status | 2 | store | 6 | del | 
+21122 | William Robert Fayant Trust | acct | 21122 | acct_status | 0 | sub_status | 0 | store | 6 | del | 0
+21122 | William-Robert: Fayant | acct | 21122 | acct_status | 0 | sub_status | 0 | store | 6 | del | 0

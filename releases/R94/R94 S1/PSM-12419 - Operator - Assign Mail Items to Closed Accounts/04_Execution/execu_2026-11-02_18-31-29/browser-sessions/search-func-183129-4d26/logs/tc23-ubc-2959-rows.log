@@ -1,0 +1,10 @@
+REQ: 1. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?per_page=20&page=1&search=2959&..._=1793637945432 => [200] 
+SEARCH: 2959
+29590 `Nicola Tewhare Closed | /mail/upload-mail/customer/4194?user_alias_id=6630 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+29595 Abdulla saeed Alfalasi | /mail/upload-mail/customer/13514?user_alias_id=18379 | visible  | no-label
+29597 Emiley Tou | /mail/upload-mail/customer/131186?user_alias_id=210026 | visible  | no-label
+29597 ET MD PC | /mail/upload-mail/customer/131186?user_alias_id=210027 | visible  | no-label
+29593 Harpreet Kang Closed | /mail/upload-mail/customer/5472?user_alias_id=8275 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+29598 Lien Shariatmadari Closed | /mail/upload-mail/customer/5680?user_alias_id=8557 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+29590 Tewhare Publishing Closed | /mail/upload-mail/customer/4194?user_alias_id=55923 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+ROWS 7

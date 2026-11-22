@@ -1,0 +1,13 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s07-ta6-193951-9374 requests
+### Result
+1. [POST] https://ml-api-beta.maillabs.com/api/v2/items/6182326/actions/read => [200] 
+8. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6182326/actions/history?page=1&_=1794506410037 => [200] 
+9. [GET] https://ml-api-beta.maillabs.com/api/v2/folders/actions/marked-for-consolidation-counts?excluded_subscription_status_arr%5B%5D=5&_=1794506410106 => [200] 
+10. [GET] https://ml-api-beta.maillabs.com/api/v2/folders/actions/counts?excluded_subscription_status_arr%5B%5D=5&filter_by_rocketship_delivered_status=1&_=1794506410107 => [200] 
+11. [POST] https://ml-api-beta.maillabs.com/api/v2/items/actions/open => [200] 
+12. [GET] https://ml-api-beta.maillabs.com/api/v2/items?user_folder_id=625638&is_trashed=0&item_mail_last_status_id%5B%5D=1&item_mail_last_status_id%5B%5D=3&item_mail_last_status_id%5B%5D=4&item_mail_last_status_id%5B%5D=5&item_mail_last_status_id%5B%5D=7&item_mail_last_status_id%5B%5D=8&item_mail_last_status_id%5B%5D=9&item_mail_last_status_id%5B%5D=11&item_mail_last_status_id%5B%5D=17&item_mail_last_status_id%5B%5D=19&item_mail_last_status_id%5B%5D=37&item_mail_last_status_id%5B%5D=38&item_mail_last_status_id%5B%5D=39&item_mail_last_status_id%5B%5D=41&item_mail_last_status_id%5B%5D=43&item_mail_last_status_id%5B%5D=45&item_mail_last_status_id%5B%5D=47&item_mail_last_status_id%5B%5D=60&item_mail_last_status_id%5B%5D=67&item_mail_last_status_id%5B%5D=69&item_mail_last_status_id%5B%5D=70&item_mail_last_status_id%5B%5D=71&item_mail_last_status_id%5B%5D=13&item_mail_last_status_id%5B%5D=15&item_mail_last_status_id%5B%5D=42&item_mail_last_status_id%5B%5D=24&item_mail_last_status_id%5B%5D=22&item_mail_last_status_id%5B%5D=77&item_mail_last_status_id%5B%5D=75&item_mail_last_status_id%5B%5D=73&with_invisible_folders=1&ddc=0&sort_order=desc&get_all_account_items=0&with_accruing_storage_days=1&with_address=1&excluded_subscription_status_arr%5B%5D=5&with_item_content_ai_summary=1&with_pickup_schedule=1&page=1&apply_measurement_conversion=1&_=1794506426781 => [200] 
+13. [GET] https://ml-api-beta.maillabs.com/api/v2/folders/actions/counts?excluded_subscription_status_arr%5B%5D=5&filter_by_rocketship_delivered_status=1&_=1794506426781 => [200] 
+14. [GET] https://ml-api-beta.maillabs.com/api/v2/items/6182326/actions/history?page=1&_=1794506428459 => [200] 
+
+Note: 6 static requests not shown, run with --static option to see them.

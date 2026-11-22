@@ -1,0 +1,22 @@
+{
+  "name": "PostScanMail",
+  "defaultEnvironment": "beta",
+  "jira": {
+    "site": "softxpert",
+    "project": "PSM"
+  },
+  "kb": {
+    "baseUrl": "",
+    "project": ""
+  },
+  "figma": {
+    "fileKey": "u3jJviqKhCntT2uNoNXRJg",
+    "token": {
+      "envSecret": "FIGMA_TOKEN"
+    }
+  },
+  "zephyr": {
+    "projectKey": "PSM",
+    "baseUrl": "https://api.zephyrscale.smartbear.com/v2"
+  }
+}

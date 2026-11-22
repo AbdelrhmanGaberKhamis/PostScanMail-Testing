@@ -1,0 +1,5 @@
+REQ: 1. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?per_page=20&page=1&search=29590&..._=1793637552475 => [200] 
+SEARCH: 29590
+29590 `Nicola Tewhare Closed | /mail/upload-mail/customer/4194?user_alias_id=6630 | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+29590 Tewhare Publishing Closed | /mail/upload-mail/customer/4194?user_alias_id=55923 | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+ROWS 2

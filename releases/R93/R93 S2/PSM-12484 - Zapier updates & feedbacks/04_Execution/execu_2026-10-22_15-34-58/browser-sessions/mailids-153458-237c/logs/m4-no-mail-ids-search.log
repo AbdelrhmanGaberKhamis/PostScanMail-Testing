@@ -1,0 +1,32 @@
+# M4 — search for a shipment event with no mail IDs. Source: all 805 deliveries (81 pages) of https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers, captured 2026-10-22 ~12:37 UTC (before the M2/M3 writes).
+# Result: NO delivery of any trigger has mail_ids = [] / "" / null. Every shipment-type delivery (ship_items.requested/shipped/canceled, consolidation.completed) carries >=1 mail ID. Older consolidation.completed (<= 2026-10-12) lacks mail_ids entirely (pre-change format, used mail_barcodes [{barcode}]).
+# Tally by trigger :: shape
+ai_summary.completed :: mail_ids MISSING (field absent)  8
+billing_statement.available :: mail_ids MISSING (field absent)  42
+consolidation.completed :: mail_ids MISSING (field absent)  5
+consolidation.completed :: mail_ids array, length>=1  1
+discard_mail.canceled :: mail_ids MISSING (field absent)  10
+discard_mail.completed :: mail_ids MISSING (field absent)  3
+discard_mail.requested :: mail_ids MISSING (field absent)  40
+item.picked_up :: mail_ids array, length>=1  5
+mail_item.moved_to_folder :: mail_ids MISSING (field absent)  9
+new_mail_item.received :: mail_ids MISSING (field absent)  153
+new_mail_item.starred :: mail_ids MISSING (field absent)  122
+open_scan_item.cancelled :: mail_ids MISSING (field absent)  135
+open_scan_item.completed :: mail_ids MISSING (field absent)  9
+open_scan_item.requested :: mail_ids MISSING (field absent)  107
+rescan_item.cancelled :: mail_ids MISSING (field absent)  1
+rescan_item.completed :: mail_ids MISSING (field absent)  1
+rescan_item.requested :: mail_ids MISSING (field absent)  1
+ship_items.canceled :: mail_ids array, length>=1  2
+ship_items.canceled :: mail_ids string (comma-separated)  6
+ship_items.requested :: mail_ids array, length>=1  12
+ship_items.requested :: mail_ids string (comma-separated)  22
+ship_items.shipped :: mail_ids array, length>=1  5
+ship_items.shipped :: mail_ids string (comma-separated)  5
+shred_mail.canceled :: mail_ids MISSING (field absent)  23
+shred_mail.completed :: mail_ids MISSING (field absent)  10
+shred_mail.requested :: mail_ids MISSING (field absent)  33
+transferred_mail_item.from :: mail_ids MISSING (field absent)  13
+transferred_mail_item.to :: mail_ids MISSING (field absent)  22
+# After M2/M3 writes: 2 more ship_items.requested (sub 970) both array length 1 / 3 — see m2/m3 logs.

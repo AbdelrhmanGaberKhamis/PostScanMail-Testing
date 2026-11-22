@@ -1,0 +1,21 @@
+POST https://ml-api-beta.maillabs.com/api/v2/accounts/377/users?first_name=QA&last_name=PSM12088%20Bad&email=not-an-email
+
+HTTP_STATUS:422
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-type: application/json
+date: Mon, 19 Oct 2026 15:05:42 GMT
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 245
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"8dc7bd80-cbce-11f1-847a-0df2345cd4ba"}],"validation":{"email":["The email must be a valid email address."]}}

@@ -1,0 +1,9 @@
+### Result
+1. [POST] https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items?_=1794506648450 => [200] 
+2. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_statuses%5B%5D=0&filter_subscription_statuses%5B%5D=5&filter_item_last_statuses%5B%5D=60&filter_item_last_statuses%5B%5D=4&filter_item_last_statuses%5B%5D=8&filter_item_last_statuses%5B%5D=70&sort_order=asc&sort_by=125&page=1&with_items_count=1&with_latest_account_store_subscription=1&_=1794506649128 => [200] 
+3. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+4. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+REQUEST BODY:
+{"account_ids":[814099]}
+RESPONSE BODY:
+{"status":1,"data":true}

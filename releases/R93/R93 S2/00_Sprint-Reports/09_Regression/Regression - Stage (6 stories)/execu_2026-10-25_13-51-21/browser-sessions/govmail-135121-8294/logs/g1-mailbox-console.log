@@ -1,0 +1,5 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=govmail-135121-8294 console error
+### Result
+Total messages: 0 (Errors: 0, Warnings: 0)
+

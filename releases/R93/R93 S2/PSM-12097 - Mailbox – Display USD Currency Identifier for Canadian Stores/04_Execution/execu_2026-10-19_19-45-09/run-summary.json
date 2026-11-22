@@ -1,0 +1,847 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12097 Canadian USD — beta",
+  "date": "2026-10-20",
+  "run": {
+    "startedAt": "2026-10-19T16:45:45.000Z",
+    "endedAt": "2026-10-20T00:08:42.000Z",
+    "durationMs": 0,
+    "mode": "parallel",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/",
+    "loginMode": "fresh",
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "story": {
+      "key": "PSM-12097",
+      "title": "Mailbox – Display USD Currency Identifier for Canadian Stores",
+      "pageTitle": "PSM-12097 Canadian USD Run",
+      "sourceCsv": "test/psm-12097 (exploratory charters — no Zephyr cases)",
+      "lede": "Exploratory UI + API + PDF execution of PSM-12097 (no Zephyr cases): USD after amounts for stores whose Manager Country is Canada — Add Address, registration (while/after selecting an address), Plan Overview, Change Plan, shipment total, downloaded receipts and statements — plus regression on US / other international stores, responsive, accessibility and API security. Rules (user): format \"$10.00 USD\", totals only, story screens only.",
+      "hero": "browser-sessions/plans-194509-fc41/screenshots/P1-toronto-plans-monthly.png",
+      "heroCaption": "Add Address → Toronto (Canada): plan prices with USD",
+      "verdictNotes": [
+        "<strong>Prices are done; PDFs are not.</strong> Add Address, registration, Plan Overview and Change Plan show \"$NN USD\" for Canadian stores and keep \"$\" for US and other international stores, with amounts unchanged. Downloaded receipts and statements of a Canadian store have no USD (D35), and the longer USD price is cut off on small screens (D36).",
+        "Store 24181 \"Canada, 21320\" is Brunei in Manager, so its \"$\" shipment/receipts are correct (3 executor findings withdrawn). Adding an address / changing plan posts no immediate charge on beta. API: amounts unchanged, statement/receipt downloads protected (no IDOR)."
+      ],
+      "bugLede": "2 open bugs: D36 filed as PSM-12505 (nader.hany, sprint R93 S2); D35 not filed. Template reports in bugs/reports/.",
+      "areaRules": [
+        [
+          "01-add|Charter P",
+          "Add Address / Plans"
+        ],
+        [
+          "02-reg|Charter G",
+          "Registration"
+        ],
+        [
+          "03-ship|05-can|Charter S|Charter C",
+          "Shipment & PDFs"
+        ],
+        [
+          "04-api|Charter X|Charter V",
+          "API, security & data"
+        ]
+      ],
+      "areaOrder": [
+        "Add Address / Plans",
+        "Registration",
+        "Shipment & PDFs",
+        "API, security & data"
+      ],
+      "acs": [
+        [
+          "ok",
+          "USD after amounts for Canadian stores",
+          "Add Address, registration, Plan Overview, Change Plan: \"$NN USD/month\", \"$10.00 USD / mo\"."
+        ],
+        [
+          "ok",
+          "Consistent across the listed Mailbox areas",
+          "Same rule on every price screen (plan step uses \"/ mo\", cards \"/month\")."
+        ],
+        [
+          "ok",
+          "Only Canadian stores show USD",
+          "US, CH, ES, GB, IE, MX, SG and Brunei stores keep \"$\"."
+        ],
+        [
+          "ok",
+          "Amounts unchanged",
+          "UI numbers equal API values; $10.00 registration charged = displayed."
+        ],
+        [
+          "ok",
+          "Decided by store country",
+          "Matches Manager Country (24181 Brunei → \"$\")."
+        ],
+        [
+          "bad",
+          "Shipment total for a Canadian store",
+          "Beta outage: every Mailbox login fails — GET /users/actions/me returns 500 \"Unknown error\" (abdelrhman@ and tj@, still 500 at 00:09 UTC). Re-run when beta is back"
+        ],
+        [
+          "bad",
+          "Downloaded statements and receipts show the identifier",
+          "Canadian store receipt / invoice PDFs show \"$10.00\" without USD (D35)."
+        ],
+        [
+          "ok",
+          "No change to financial logic",
+          "Charges equal displayed amounts; API amounts unchanged."
+        ]
+      ],
+      "blockers": [
+        [
+          "Beta outage",
+          2,
+          "Mailbox login: GET /users/actions/me → 500 for every account since ~00:05 UTC 10/20",
+          "—",
+          "Re-run C2/C3 when beta is back (mail 100224 is ready in Toronto)"
+        ],
+        [
+          "Deferred billing",
+          2,
+          "Add address / change plan post no immediate charge on beta, so their receipts can't be checked yet.",
+          "—",
+          "Check on the next billing cycle."
+        ]
+      ]
+    },
+    "sessions": [
+      {
+        "session": "plans-194509-fc41",
+        "spec": "test/psm-12097/01-add-address-plans.md",
+        "label": "plans"
+      },
+      {
+        "session": "register-194509-fc41",
+        "spec": "test/psm-12097/02-registration.md",
+        "label": "register"
+      },
+      {
+        "session": "shipment-194509-fc41",
+        "spec": "test/psm-12097/03-shipment-statements.md",
+        "label": "shipment"
+      },
+      {
+        "session": "api-194509-fc41",
+        "spec": "test/psm-12097/04-api-security.md",
+        "label": "api"
+      },
+      {
+        "session": "storecountry-014911-dc33",
+        "spec": "test/psm-12097 (re-check: Manager store country)",
+        "label": "storecountry"
+      },
+      {
+        "session": "cashipment-030128-4bf6",
+        "spec": "test/psm-12097/05-canadian-shipment.md",
+        "label": "cashipment"
+      }
+    ],
+    "history": [
+      {
+        "dir": "execu_2026-10-19_19-45-09",
+        "what": "Run 1 — 4 parallel executors: add address & plans, registration, shipment & PDFs, API & security",
+        "at": "16:45–17:08 (10/19)",
+        "cases": 20
+      },
+      {
+        "dir": "execu_2026-10-20_01-49-11",
+        "what": "Run 2 — re-check: store Country in Manager",
+        "at": "01:49–02:58 (10/20)",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-20_03-01-28",
+        "what": "Run 3 — re-check: real Canadian (Toronto) shipment + PDFs",
+        "at": "done",
+        "cases": 3
+      }
+    ]
+  },
+  "summary": {
+    "total": 24,
+    "passed": 19,
+    "failed": 3,
+    "blocked": 2,
+    "warnings": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "Charter P1: check that the system should display USD after Canadian store prices in Add Address",
+      "spec": "test/psm-12097/01-add-address-plans.md",
+      "status": "passed",
+      "session": "plans-194509-fc41",
+      "startedAt": "2026-10-19T16:46:32.000Z",
+      "endedAt": "2026-10-19T16:50:14.000Z",
+      "durationMs": 222000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:50:14.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/plans-194509-fc41/screenshots/P1-toronto-plans-monthly.png",
+          "caption": "P1-toronto-plans-monthly"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display USD after Canadian store prices in Add Address",
+          "status": "passed",
+          "note": "Cards \"$15 USD/month\", \"$25 USD/month\", \"$10 USD/month\" (Vancouver x2, Montreal, Toronto); Toronto plans \"$10.00 USD / mo\", annual \"$100.00 USD billed annually\""
+        }
+      ]
+    },
+    {
+      "name": "Charter P2: check that non-Canadian store prices in Add Address should keep the existing identifier",
+      "spec": "test/psm-12097/01-add-address-plans.md",
+      "status": "passed",
+      "session": "plans-194509-fc41",
+      "startedAt": "2026-10-19T16:50:14.000Z",
+      "endedAt": "2026-10-19T16:51:53.000Z",
+      "durationMs": 99000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:51:53.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/plans-194509-fc41/screenshots/P2-zurich-plans-annual.png",
+          "caption": "P2-zurich-plans-annual"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "non-Canadian store prices in Add Address should keep the existing identifier",
+          "status": "passed",
+          "note": "CH, ES, GB, IE, MX, SG and US stores \"$NN/month\" / \"$30.00 / mo\" without USD; numbers equal API cheapest_plan"
+        }
+      ]
+    },
+    {
+      "name": "Charter P3: check that operator should be able to add a Canadian address and see USD on its price",
+      "spec": "test/psm-12097/01-add-address-plans.md",
+      "status": "passed",
+      "session": "plans-194509-fc41",
+      "startedAt": "2026-10-19T16:51:59.000Z",
+      "endedAt": "2026-10-19T16:59:43.000Z",
+      "durationMs": 464000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:59:43.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/plans-194509-fc41/screenshots/P3-manage-addresses-toronto-added.png",
+          "caption": "P3-manage-addresses-toronto-added"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "operator should be able to add a Canadian address and see USD on its price",
+          "status": "passed",
+          "note": "Toronto Starter added (\"$10.00 USD / mo\"); no immediate charge posted (billed on cycle) — receipt not available yet"
+        }
+      ]
+    },
+    {
+      "name": "Charter P4: check that Plan Overview should show USD for Canadian subscriptions only",
+      "spec": "test/psm-12097/01-add-address-plans.md",
+      "status": "passed",
+      "session": "plans-194509-fc41",
+      "startedAt": "2026-10-19T16:54:44.000Z",
+      "endedAt": "2026-10-19T16:55:43.000Z",
+      "durationMs": 59000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:55:43.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/plans-194509-fc41/screenshots/P4-plan-overview.png",
+          "caption": "P4-plan-overview"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "Plan Overview should show USD for Canadian subscriptions only",
+          "status": "passed",
+          "note": "Toronto \"$10.00 USD / mo\"; Anaheim / Enterprise \"$10.00 / mo\"; \"Canada, 21320\" (Brunei store) \"$25.00 / mo\" — correct"
+        }
+      ]
+    },
+    {
+      "name": "Charter P5: check that Change Plan should show USD for Canadian subscriptions and keep amounts",
+      "spec": "test/psm-12097/01-add-address-plans.md",
+      "status": "passed",
+      "session": "plans-194509-fc41",
+      "startedAt": "2026-10-19T16:55:43.000Z",
+      "endedAt": "2026-10-19T16:57:34.000Z",
+      "durationMs": 111000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:57:34.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/plans-194509-fc41/screenshots/P5-plan-overview-after-change.png",
+          "caption": "P5-plan-overview-after-change"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "Change Plan should show USD for Canadian subscriptions and keep amounts",
+          "status": "passed",
+          "note": "Toronto plans with USD (monthly + annual); Anaheim without; plan changed to Standard \"$20.00 USD / mo\" (no immediate charge)"
+        }
+      ]
+    },
+    {
+      "name": "Charter P6: check that USD prices should fit on mobile (375 / 768)",
+      "spec": "test/psm-12097/01-add-address-plans.md",
+      "status": "failed",
+      "session": "plans-194509-fc41",
+      "startedAt": "2026-10-19T16:58:02.000Z",
+      "endedAt": "2026-10-19T16:59:43.000Z",
+      "durationMs": 101000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:59:43.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/plans-194509-fc41/screenshots/P6-nonus-cards-375x812.png",
+          "caption": "P6-nonus-cards-375x812"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "USD prices should fit on mobile (375 / 768)",
+          "status": "failed",
+          "note": "Add Address cards cut to \"$15 USD/...\" at 375 px — D36. Plan Overview fits at 375/768"
+        }
+      ]
+    },
+    {
+      "name": "Charter P7: check that USD should be real, accessible text next to the amount",
+      "spec": "test/psm-12097/01-add-address-plans.md",
+      "status": "passed",
+      "session": "plans-194509-fc41",
+      "startedAt": "2026-10-19T16:48:00.000Z",
+      "endedAt": "2026-10-19T16:55:00.000Z",
+      "durationMs": 420000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:55:00.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "USD should be real, accessible text next to the amount",
+          "status": "passed",
+          "note": "<p class=\"store-address\"> $10 USD/month </p>; <div class=\"plan-price-monthly-stacked\"> $10.00 USD / mo </div>; no aria-hidden / pseudo-element"
+        }
+      ]
+    },
+    {
+      "name": "Charter G1: check that registration while selecting an address should show USD for Canadian stores",
+      "spec": "test/psm-12097/02-registration.md",
+      "status": "passed",
+      "session": "register-194509-fc41",
+      "startedAt": "2026-10-19T16:50:50.000Z",
+      "endedAt": "2026-10-19T16:53:01.000Z",
+      "durationMs": 131000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:53:01.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/register-194509-fc41/screenshots/G1-nonus-page1.png",
+          "caption": "G1-nonus-page1"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "registration while selecting an address should show USD for Canadian stores",
+          "status": "passed",
+          "note": "Canadian \"$15/$25/$10 USD/month\"; others and California \"$NN/month\""
+        }
+      ]
+    },
+    {
+      "name": "Charter G2: check that registration after selecting an address should show USD on Canadian plan prices",
+      "spec": "test/psm-12097/02-registration.md",
+      "status": "passed",
+      "session": "register-194509-fc41",
+      "startedAt": "2026-10-19T16:53:06.000Z",
+      "endedAt": "2026-10-19T16:58:31.000Z",
+      "durationMs": 325000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:58:31.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/register-194509-fc41/screenshots/G2-toronto-change-plan-annual.png",
+          "caption": "G2-toronto-change-plan-annual"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "registration after selecting an address should show USD on Canadian plan prices",
+          "status": "passed",
+          "note": "Toronto plans monthly/annual with USD; Sacramento and Zurich without; US + Vancouver mix correct"
+        }
+      ]
+    },
+    {
+      "name": "Charter G3: check that a completed Canadian registration should show USD on plan, receipt and statement",
+      "spec": "test/psm-12097/02-registration.md",
+      "status": "failed",
+      "session": "register-194509-fc41",
+      "startedAt": "2026-10-19T16:58:37.000Z",
+      "endedAt": "2026-10-19T17:04:25.000Z",
+      "durationMs": 348000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T17:04:25.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/register-194509-fc41/screenshots/G3-11-billing-statement-expanded.png",
+          "caption": "G3-11-billing-statement-expanded"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a completed Canadian registration should show USD on plan, receipt and statement",
+          "status": "failed",
+          "note": "Account qa.psm12097.reg1@ (809453, Toronto) charged $10.00 = displayed; Plan Overview with USD; receipt + invoice PDFs \"$10.00\" without USD — D35"
+        }
+      ]
+    },
+    {
+      "name": "Charter G4: check that registration USD prices should fit on mobile",
+      "spec": "test/psm-12097/02-registration.md",
+      "status": "failed",
+      "session": "register-194509-fc41",
+      "startedAt": "2026-10-19T17:04:33.000Z",
+      "endedAt": "2026-10-19T17:08:25.000Z",
+      "durationMs": 232000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T17:08:25.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/register-194509-fc41/screenshots/G4-375-nonus-page1-prices.png",
+          "caption": "G4-375-nonus-page1-prices"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "registration USD prices should fit on mobile",
+          "status": "failed",
+          "note": "\"$15 USD/m…\" at 375/768, wraps \"USD/m|onth\" at 1280 — D36"
+        }
+      ]
+    },
+    {
+      "name": "Charter S1: check that the shipment total for a non-Canadian international store (Brunei \"Canada, 21320\") should keep \"$\"",
+      "spec": "test/psm-12097/03-shipment-statements.md",
+      "status": "passed",
+      "session": "shipment-194509-fc41",
+      "startedAt": "2026-10-19T16:46:55.000Z",
+      "endedAt": "2026-10-19T16:51:31.000Z",
+      "durationMs": 276000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:51:31.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/shipment-194509-fc41/screenshots/s1-carrier-total-canada.png",
+          "caption": "s1-carrier-total-canada"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the shipment total for a non-Canadian international store (Brunei \"Canada, 21320\") should keep \"$\"",
+          "status": "passed",
+          "note": "\"Shipping Cost: $234.07\", charged $234.07 — correct: store 24181 is Brunei in Manager (user rule)"
+        }
+      ]
+    },
+    {
+      "name": "Charter S2: check that the shipment total for a US store should keep \"$\"",
+      "spec": "test/psm-12097/03-shipment-statements.md",
+      "status": "passed",
+      "session": "shipment-194509-fc41",
+      "startedAt": "2026-10-19T16:51:37.000Z",
+      "endedAt": "2026-10-19T16:53:44.000Z",
+      "durationMs": 127000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:53:44.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/shipment-194509-fc41/screenshots/s2-carrier-total-us.png",
+          "caption": "s2-carrier-total-us"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the shipment total for a US store should keep \"$\"",
+          "status": "passed",
+          "note": "\"Shipping Cost: $3.47\", charged $3.47"
+        }
+      ]
+    },
+    {
+      "name": "Charter S3: check that receipts for non-Canadian stores should keep \"$\"",
+      "spec": "test/psm-12097/03-shipment-statements.md",
+      "status": "passed",
+      "session": "shipment-194509-fc41",
+      "startedAt": "2026-10-19T16:53:50.000Z",
+      "endedAt": "2026-10-19T16:54:40.000Z",
+      "durationMs": 50000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:54:40.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/shipment-194509-fc41/screenshots/s3-billing-statements-receipt-rows.png",
+          "caption": "s3-billing-statements-receipt-rows"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "receipts for non-Canadian stores should keep \"$\"",
+          "status": "passed",
+          "note": "Brunei \"$1,309.87\" / \"$234.07\" and Anaheim \"$5.12\" / \"$3.47\" receipts without USD — correct"
+        }
+      ]
+    },
+    {
+      "name": "Charter S4: check that billing statement PDFs for non-Canadian stores should keep \"$\"",
+      "spec": "test/psm-12097/03-shipment-statements.md",
+      "status": "passed",
+      "session": "shipment-194509-fc41",
+      "startedAt": "2026-10-19T16:54:48.000Z",
+      "endedAt": "2026-10-19T16:55:44.000Z",
+      "durationMs": 56000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:55:44.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/shipment-194509-fc41/screenshots/s4-billing-statements-onscreen-canada-rows.png",
+          "caption": "s4-billing-statements-onscreen-canada-rows"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "billing statement PDFs for non-Canadian stores should keep \"$\"",
+          "status": "passed",
+          "note": "Brunei + Anaheim statements \"$\" only — correct. Mixed multi-store statements: out of scope (user)"
+        }
+      ]
+    },
+    {
+      "name": "Charter S5: check that the shipment total should fit on mobile",
+      "spec": "test/psm-12097/03-shipment-statements.md",
+      "status": "passed",
+      "session": "shipment-194509-fc41",
+      "startedAt": "2026-10-19T16:55:54.000Z",
+      "endedAt": "2026-10-19T16:57:36.000Z",
+      "durationMs": 102000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:57:36.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/shipment-194509-fc41/screenshots/s5-mobile-375-carrier-total-canada.png",
+          "caption": "s5-mobile-375-carrier-total-canada"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the shipment total should fit on mobile",
+          "status": "passed",
+          "note": "\"Shipping Cost: $234.07\" visible at 375 px, no overflow"
+        }
+      ]
+    },
+    {
+      "name": "Charter X1: check that the store API should keep prices numeric and expose the store country",
+      "spec": "test/psm-12097/04-api-security.md",
+      "status": "passed",
+      "session": "api-194509-fc41",
+      "startedAt": "2026-10-19T16:46:01.000Z",
+      "endedAt": "2026-10-19T16:46:34.000Z",
+      "durationMs": 33000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:46:34.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the store API should keep prices numeric and expose the store country",
+          "status": "passed",
+          "note": "Prices plain decimals, no currency field; country only in main_service_site.country_code (list endpoint)"
+        }
+      ]
+    },
+    {
+      "name": "Charter X2: check that billing statement amounts should be unchanged at the API",
+      "spec": "test/psm-12097/04-api-security.md",
+      "status": "passed",
+      "session": "api-194509-fc41",
+      "startedAt": "2026-10-19T16:47:09.000Z",
+      "endedAt": "2026-10-19T16:47:48.000Z",
+      "durationMs": 39000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:47:48.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "billing statement amounts should be unchanged at the API",
+          "status": "passed",
+          "note": "1309.87 etc. unchanged; rows carry no store/country field"
+        }
+      ]
+    },
+    {
+      "name": "Charter X3: check that the system should refuse downloading another customer's statements and receipts",
+      "spec": "test/psm-12097/04-api-security.md",
+      "status": "passed",
+      "session": "api-194509-fc41",
+      "startedAt": "2026-10-19T16:47:48.000Z",
+      "endedAt": "2026-10-19T16:48:38.000Z",
+      "durationMs": 50000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:48:38.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the system should refuse downloading another customer's statements and receipts",
+          "status": "passed",
+          "note": "Other account / sub-user 403, no token 401, bad id 404, bad type 422 — no IDOR"
+        }
+      ]
+    },
+    {
+      "name": "Charter X4: check that subscription data should be unchanged at the API",
+      "spec": "test/psm-12097/04-api-security.md",
+      "status": "passed",
+      "session": "api-194509-fc41",
+      "startedAt": "2026-10-19T16:48:52.000Z",
+      "endedAt": "2026-10-19T16:49:15.000Z",
+      "durationMs": 23000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_19-45-09",
+        "at": "2026-10-19T16:49:15.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "subscription data should be unchanged at the API",
+          "status": "passed",
+          "note": "Numeric, no currency field; store 24181 country BN"
+        }
+      ]
+    },
+    {
+      "name": "Charter V1: check that the Canadian store set should follow the Manager store Country field",
+      "spec": "test/psm-12097 (re-check: Manager store country)",
+      "status": "passed",
+      "session": "storecountry-014911-dc33",
+      "startedAt": "2026-10-20T01:49:30.000Z",
+      "endedAt": "2026-10-20T02:58:00.000Z",
+      "durationMs": 4110000,
+      "lastRun": {
+        "dir": "execu_2026-10-20_01-49-11",
+        "at": "2026-10-20T02:58:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/storecountry-014911-dc33/screenshots/manager-store-24181-address.png",
+          "caption": "manager-store-24181-address"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the Canadian store set should follow the Manager store Country field",
+          "status": "passed",
+          "note": "Manager: 24181 \"test\" = Brunei Darussalam; 1533 Toronto, 668 Vancouver, 1299 Beavership = Canada"
+        }
+      ]
+    },
+    {
+      "name": "Charter C1: check that a test mail item can be created in the Toronto (Canadian) store",
+      "spec": "test/psm-12097/05-canadian-shipment.md",
+      "status": "passed",
+      "session": "cashipment-030128-4bf6",
+      "startedAt": "2026-10-20T00:01:59.000Z",
+      "endedAt": "2026-10-20T00:05:21.000Z",
+      "durationMs": 202000,
+      "lastRun": {
+        "dir": "execu_2026-10-20_03-01-28",
+        "at": "2026-10-20T00:05:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/cashipment-030128-4bf6/screenshots/c1-05-after-upload.png",
+          "caption": "c1-05-after-upload"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a test mail item can be created in the Toronto (Canadian) store",
+          "status": "passed",
+          "note": "Mail 100224 created in Toronto (store 1533, Manager Country = Canada) for abdelrhman@ via Manager → Operator remote login; status Needs QC"
+        }
+      ]
+    },
+    {
+      "name": "Charter C2: check that the shipment total for a Canadian store item should show USD",
+      "spec": "test/psm-12097/05-canadian-shipment.md",
+      "status": "blocked",
+      "session": "cashipment-030128-4bf6",
+      "startedAt": "2026-10-20T00:05:21.000Z",
+      "endedAt": "2026-10-20T00:08:35.000Z",
+      "durationMs": 194000,
+      "lastRun": {
+        "dir": "execu_2026-10-20_03-01-28",
+        "at": "2026-10-20T00:08:35.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/cashipment-030128-4bf6/screenshots/c2-02-login-stuck-me-500.png",
+          "caption": "c2-02-login-stuck-me-500"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the shipment total for a Canadian store item should show USD",
+          "status": "blocked",
+          "note": "Beta outage: every Mailbox login fails — GET /users/actions/me returns 500 \"Unknown error\" (abdelrhman@ and tj@, still 500 at 00:09 UTC). Re-run when beta is back"
+        }
+      ]
+    },
+    {
+      "name": "Charter C3: check that the receipt and statement PDF of a Canadian shipment should show USD",
+      "spec": "test/psm-12097/05-canadian-shipment.md",
+      "status": "blocked",
+      "session": "cashipment-030128-4bf6",
+      "startedAt": "2026-10-20T00:08:35.000Z",
+      "endedAt": "2026-10-20T00:08:42.000Z",
+      "durationMs": 7000,
+      "lastRun": {
+        "dir": "execu_2026-10-20_03-01-28",
+        "at": "2026-10-20T00:08:42.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the receipt and statement PDF of a Canadian shipment should show USD",
+          "status": "blocked",
+          "note": "Blocked by C2 (no shipment yet)"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": 35,
+      "severity": "Medium",
+      "title": "Receipt and billing-statement PDFs for a Canadian store show totals without \"USD\"",
+      "scenario": "Charter G3",
+      "decision": "Open",
+      "decisionNote": "Not filed",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login and log in as qa.psm12097.reg1@softxpertdev.com (account with only the Toronto store — Manager Country = Canada)",
+        "Click SETTINGS → Account Settings → \"Billing & Subscription\" (https://appbeta.postscanmail.com/settings/billing-statements)",
+        "Click the row \"10/19/2026 Monthly Subscription $10.00\" to expand it",
+        "Click \"Receipt\" and open \"Receipt # 156487471 Oct 2026.pdf\"",
+        "Click \"PDF\" and open \"Invoice # 156487471 Oct 2026.pdf\""
+      ],
+      "expected": "Totals show the identifier of the Canadian store: Receipt \"Amount Paid $10.00 USD\" / \"Amount Charged $10.00 USD\"; Invoice \"Current Charges $10.00 USD\" / \"Total Paid | Card $10.00 USD\" (AC: downloaded billing statements and receipts display the identifier based on the associated store).",
+      "actual": "Receipt: \"Amount Paid $10.00\", \"Summary $10.00\", \"Amount Charged $10.00\". Invoice: \"Price $10.00\", \"Current Charges $10.00\", \"Total Paid | Card $10.00\". \"USD\" appears nowhere. Amounts are correct ($10.00 charged = displayed \"$10.00 USD / mo\").",
+      "evidence": [
+        "bugs/screenshots/register-194509-fc41-G3-11-billing-statement-expanded.png",
+        "bugs/screenshots/register-194509-fc41-G3-receipt.pdf",
+        "bugs/screenshots/register-194509-fc41-G3-statement.pdf",
+        "bugs/screenshots/register-194509-fc41-G3-receipt-pdftotext.log",
+        "bugs/screenshots/register-194509-fc41-G3-statement-pdftotext.log"
+      ],
+      "shot": "bugs/screenshots/register-194509-fc41-G3-11-billing-statement-expanded.png",
+      "shotCaption": "Toronto-only account: Billing Statements row whose receipt/invoice PDFs lack USD"
+    },
+    {
+      "id": 36,
+      "severity": "Low",
+      "title": "Canadian \"Starting at $NN USD/month\" store price is cut off on small screens (Add Address and registration)",
+      "scenario": "Charters P6, G4",
+      "decision": "Filed",
+      "decisionNote": "PSM-12505 — nader.hany, Low, sprint R93 S2",
+      "steps": [
+        "Set the browser window to 375 × 812 (or use a phone)",
+        "Open https://appbeta.postscanmail.com/login and log in as abdelrhman@softxpertdev.com",
+        "Click SETTINGS → Account Settings → \"Manage Addresses\" (https://appbeta.postscanmail.com/settings/addresses) → \"Add Address\"",
+        "Click \"Non US Locations\" and look at the \"Starting at\" price on the Vancouver and Montreal cards",
+        "Same in registration: open https://appbeta.postscanmail.com/registration?store=1533&address=2621&plan=20565 logged out → \"Add More Addresses\" → \"Non US Locations\""
+      ],
+      "expected": "The full price \"$15 USD/month\" / \"$25 USD/month\" is visible on every screen size.",
+      "actual": "At 375 px (and 768 px in registration) the text is truncated with an ellipsis: \"$15 USD/...\", \"$25 USD/...\", \"$10 USD/...\" — the billing period is lost and there is no tooltip. At 1280 px in registration it wraps mid-word \"USD/m\" / \"onth\". Non-Canadian \"$30/month\" fits; the longer USD string overflows the price column (p.store-address, overflow hidden, text 100 px in a 74–84 px box).",
+      "evidence": [
+        "bugs/screenshots/plans-194509-fc41-P6-nonus-cards-375x812.png",
+        "bugs/screenshots/register-194509-fc41-G4-375-nonus-page1-prices.png",
+        "bugs/screenshots/register-194509-fc41-G4-1280-nonus-page1.png",
+        "bugs/screenshots/plans-194509-fc41-P6-nonus-cards-responsive.log"
+      ],
+      "shot": "bugs/screenshots/plans-194509-fc41-P6-nonus-cards-375x812.png",
+      "shotCaption": "Add Address at 375 px: \"$15 USD/...\" truncated",
+      "jira": "PSM-12505"
+    }
+  ]
+}

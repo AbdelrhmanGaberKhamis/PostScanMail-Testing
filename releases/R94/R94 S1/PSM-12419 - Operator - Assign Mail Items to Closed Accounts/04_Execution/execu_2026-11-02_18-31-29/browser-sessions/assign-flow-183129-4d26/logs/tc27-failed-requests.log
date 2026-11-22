@@ -1,0 +1,1 @@
+5. [GET] https://ml-api-beta.maillabs.com/api/v2/item-carriers/2/image => [FAILED] net::ERR_BLOCKED_BY_ORB

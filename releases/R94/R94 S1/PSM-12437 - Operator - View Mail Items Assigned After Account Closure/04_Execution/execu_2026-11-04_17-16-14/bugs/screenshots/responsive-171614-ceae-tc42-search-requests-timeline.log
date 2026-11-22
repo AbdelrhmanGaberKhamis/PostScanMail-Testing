@@ -1,0 +1,63 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=responsive-171614-ceae eval () => performance.getEntriesByType('resource').filter(r=>/accounts\?/.test(r.name)).map(r=>({search:(r.name.match(/filter_full_name_or_mailbox_number=[^&]*/)||['(no search param)'])[0], startedAt:new Date(performance.timeOrigin+r.startTime).toISOString(), durMs:Math.round(r.duration)}))
+### Result
+[
+  {
+    "search": "(no search param)",
+    "startedAt": "2026-11-04T15:41:06.882Z",
+    "durMs": 4691
+  },
+  {
+    "search": "filter_full_name_or_mailbox_number=20666",
+    "startedAt": "2026-11-04T15:43:46.287Z",
+    "durMs": 1880
+  },
+  {
+    "search": "(no search param)",
+    "startedAt": "2026-11-04T15:44:30.348Z",
+    "durMs": 69118
+  },
+  {
+    "search": "filter_full_name_or_mailbox_number=20666",
+    "startedAt": "2026-11-04T15:46:29.886Z",
+    "durMs": 1349
+  },
+  {
+    "search": "filter_full_name_or_mailbox_number=22446",
+    "startedAt": "2026-11-04T15:46:47.881Z",
+    "durMs": 927
+  },
+  {
+    "search": "(no search param)",
+    "startedAt": "2026-11-04T15:47:22.578Z",
+    "durMs": 2468
+  },
+  {
+    "search": "filter_full_name_or_mailbox_number=22446",
+    "startedAt": "2026-11-04T15:50:36.652Z",
+    "durMs": 1188
+  },
+  {
+    "search": "(no search param)",
+    "startedAt": "2026-11-04T15:50:45.364Z",
+    "durMs": 2522
+  },
+  {
+    "search": "filter_full_name_or_mailbox_number=20666",
+    "startedAt": "2026-11-04T15:50:47.886Z",
+    "durMs": 1056
+  },
+  {
+    "search": "(no search param)",
+    "startedAt": "2026-11-04T15:51:11.534Z",
+    "durMs": 4028
+  }
+]
+### Ran Playwright code
+```js
+await page.evaluate('() => performance.getEntriesByType(\'resource\').filter(r=>/accounts\\?/.test(r.name)).map(r=>({search:(r.name.match(/filter_full_name_or_mailbox_number=[^&]*/)||[\'(no search param)\'])[0], startedAt:new Date(performance.timeOrigin+r.startTime).toISOString(), durMs:Math.round(r.duration)}))');
+```
+
+UI actions (UTC, approx): 15:47:2x click X (search cleared, unfiltered request fired); ~15:48:2x fill "20666" -> NO request, grid stayed at 20 unfiltered cards while box shows 20666;
+15:49:5x click X again (no request), fill "20666" -> NO request; fill "22446" -> request fired, 1 card; fill "" + type "20666" -> request fired, 1 card;
+15:50:4x click X -> unfiltered request fired; fill "20666" -> NO request (box 20666, 20 cards). Reproduced 2 of 2 deliberate repros.

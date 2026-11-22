@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12352 — Connected state — abdelrhman@ (already connected to Zapier) — 2026-10-14",
+  "date": "2026-10-14",
+  "run": {
+    "startedAt": "2026-10-14T15:14:40.000Z",
+    "endedAt": "2026-10-14T15:19:15.553Z",
+    "durationMs": 64942,
+    "mode": "Sequential",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/mail/inbox",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "connected-181428-4299",
+        "spec": "test/psm-12352",
+        "label": "connected"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-14_15-02-19",
+        "what": "Case 1, sequential (Account Owner sees Integrations)",
+        "at": "12:02–12:03",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_15-17-21",
+        "what": "Full parallel run, 9 executors (all runnable cases)",
+        "at": "12:17–12:28",
+        "cases": 37
+      },
+      {
+        "dir": "execu_2026-10-14_16-22-04",
+        "what": "Re-run: Operator remote login (correct host) + Figma (token fixed)",
+        "at": "13:22–13:31",
+        "cases": 4
+      },
+      {
+        "dir": "execu_2026-10-14_17-02-50",
+        "what": "Operator rule update: Zapier menu + direct-URL check",
+        "at": "14:02–14:04",
+        "cases": 2
+      },
+      {
+        "dir": "execu_2026-10-14_17-31-18",
+        "what": "D4 re-check before Jira update (PSM-12488)",
+        "at": "14:31",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_18-14-28",
+        "what": "Connected state with abdelrhman@ (already connected to Zapier) + cross-account isolation",
+        "at": "15:14–15:20",
+        "cases": 5
+      },
+      {
+        "dir": "execu_2026-10-14_18-35-03",
+        "what": "D15 re-check before Jira filing (PSM-12490)",
+        "at": "15:35",
+        "cases": 1
+      }
+    ],
+    "scope": "run",
+    "label": "Connected state — abdelrhman@ (already connected to Zapier)",
+    "description": "Connected-state cases using abdelrhman@softxpertdev.com, which is already connected to Zapier, plus cross-account isolation with tj@.",
+    "note": "<strong>Connected state works</strong> and another account cannot see it. New bugs: D14 (broken empty Details page for an ID outside the account) and D15 (“Disable Zaps” label)."
+  },
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "failed": 0,
+    "blocked": 1,
+    "warnings": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that the system should display the connected state instead of the initial state when a Zapier connection exists",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the connected state instead of the initial state when a Zapier connection exists",
+          "status": "passed",
+          "note": "Connected badge, totals (26/1/5/21) and Zapier Connections table shown for abdelrhman@ (account 600811)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:15:10.000Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c1-zapier-connected-page.png",
+          "caption": "c1-zapier-connected-page"
+        }
+      ],
+      "startedAt": "2026-10-14T15:14:40.000Z",
+      "endedAt": "2026-10-14T15:15:10.000Z",
+      "durationMs": 30000
+    },
+    {
+      "name": "check that the system should not display \"Connect with Zapier\" when a Zapier connection exists",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display \"Connect with Zapier\" when a Zapier connection exists",
+          "status": "passed",
+          "note": "No Connect with Zapier button in the connected state"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:15:15.000Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c1-zapier-connected-page.png",
+          "caption": "c1-zapier-connected-page"
+        }
+      ],
+      "startedAt": "2026-10-14T15:15:10.000Z",
+      "endedAt": "2026-10-14T15:15:15.000Z",
+      "durationMs": 5000
+    },
+    {
+      "name": "check that the system should keep the connected state after logging out and logging in again",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should keep the connected state after logging out and logging in again",
+          "status": "passed",
+          "note": "Still Connected after logout + login"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:18:58.534Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c4-connected-after-relogin.png",
+          "caption": "c4-connected-after-relogin"
+        }
+      ],
+      "startedAt": "2026-10-14T15:18:45.611Z",
+      "endedAt": "2026-10-14T15:18:58.534Z",
+      "durationMs": 12923
+    },
+    {
+      "name": "check that the system should not display another customer account Zapier connection",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display another customer account Zapier connection",
+          "status": "passed",
+          "note": "tj@ (account 377) sees the initial state; abdelrhman Details URL returns 404 (no data leak) but the page renders a broken empty shell (D14)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:19:15.553Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c5-tj-zapier-initial.png",
+          "caption": "c5-tj-zapier-initial"
+        },
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c6-tj-opens-other-account-details.png",
+          "caption": "c6-tj-opens-other-account-details"
+        }
+      ],
+      "startedAt": "2026-10-14T15:18:58.534Z",
+      "endedAt": "2026-10-14T15:19:15.553Z",
+      "durationMs": 17019
+    },
+    {
+      "name": "check that the system should display the Zapier connected state page matching the Figma design",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should display the Zapier connected state page matching the Figma design",
+          "status": "blocked",
+          "note": "Figma API rate limit (HTTP 429) at 15:20 UTC; connected design is in section Screens > Zapier (9053:117079). Retry later."
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:20:00.000Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c1-zapier-connected-page.png",
+          "caption": "c1-zapier-connected-page"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": 14,
+      "title": "Zapier Details page for a user outside the account renders a broken empty page instead of a not-found message",
+      "severity": "Low",
+      "scenario": "check that the system should not display another customer account Zapier connection",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"",
+        "Paste https://appbeta.postscanmail.com/settings/integrations/zapier/577211 in the address bar and press Enter (577211 is a user of another customer account; any ID not in your account works)",
+        "Open DevTools (F12) → Network and look at the automation-trigger-subscriptions calls"
+      ],
+      "expected": "A clear \"not found / no access\" message or a redirect back to the Zapier page; no empty Details layout.",
+      "actual": "The API correctly returns 404 (no data leaked), but the page still renders the Details layout: empty breadcrumb \"Zapier /\", a stray \"57\" avatar, Total/Active/Disable Zaps all 0 and an empty Connected Zaps table. No error message is shown.",
+      "evidence": [
+        "bugs/screenshots/connected-181428-4299-c6-tj-opens-other-account-details.png",
+        "bugs/screenshots/connected-181428-4299-connected-console.log"
+      ],
+      "shot": "bugs/screenshots/connected-181428-4299-c6-tj-opens-other-account-details.png",
+      "shotCaption": "tj@ opens another account user Details URL",
+      "jira": "PSM-12489"
+    },
+    {
+      "id": 15,
+      "title": "Zapier connected state labels: \"Disable Zaps\" should be \"Disabled Zaps\" (and \"4 Usage\" reads incorrectly)",
+      "severity": "Low",
+      "scenario": "check that the system should display the Zapier connected state UI elements correctly",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the password, then click \"Log in\"",
+        "Click \"SETTINGS\" → scroll to \"Integrations\" → click \"Zapier\" (account already connected to Zapier)",
+        "Read the fourth counter card",
+        "Click \"Details\" on the Zapier Connections row and read the counter cards and the \"Usage\" column"
+      ],
+      "expected": "Counter label reads \"Disabled Zaps\"; usage reads naturally, e.g. \"4 uses\" (or a \"Usage\" column with just the number).",
+      "actual": "Counter label reads \"Disable Zaps\" on both the Zapier page and the Details page; Usage column shows values like \"4 Usage\", \"17 Usage\".",
+      "evidence": [
+        "bugs/screenshots/d15verify-183503-cb17-D15-zapier-page-disable-zaps.png",
+        "bugs/screenshots/d15verify-183503-cb17-D15-details-labels.png",
+        "bugs/screenshots/connected-181428-4299-c1-zapier-connected-page.png",
+        "bugs/screenshots/connected-181428-4299-c2-zapier-details.png"
+      ],
+      "shot": "bugs/screenshots/d15verify-183503-cb17-D15-details-labels.png",
+      "shotCaption": "Details page: \"Disable Zaps\" and \"N Usage\" outlined (re-checked 15:35 UTC)",
+      "jira": "PSM-12490"
+    }
+  ]
+}

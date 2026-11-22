@@ -1,0 +1,13 @@
+Receipt From PostScan Mail                        Receipt #c77pwz9a
+                                                     Payment Method
+Amount Paid                          Date Paid            CC - 1111
+    $10.00                  Oct 25,2026 11:40 AM
+                                                            $10.00
+Summary                                                     $10.00
+
+QA PSM12097
+
+Amount Charged
+
+                            1 of 1
+

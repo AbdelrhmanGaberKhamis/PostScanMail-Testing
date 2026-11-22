@@ -1,0 +1,2 @@
+GET https://ml-api-beta.maillabs.com/api/v2/items/6185757/actions/history?page=1
+REQUEST FAILED: This operation was aborted

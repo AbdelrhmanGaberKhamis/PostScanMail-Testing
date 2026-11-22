@@ -1,0 +1,65 @@
+{
+ "cards": 1,
+ "title": [
+  "",
+  "20666",
+  "Samir Chehade"
+ ],
+ "fields": [
+  {
+   "label": "Area ID",
+   "value": "B4",
+   "cls": "data",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "1",
+   "fontWeight": "400",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": false
+  },
+  {
+   "label": "Business Name",
+   "value": "Multiple Sister Businesses",
+   "cls": "data",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "1",
+   "fontWeight": "400",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": true
+  },
+  {
+   "label": "Closing Date",
+   "value": "2024-06-18 08:30:23",
+   "cls": "data",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "1",
+   "fontWeight": "400",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": false
+  },
+  {
+   "label": "Total mail items",
+   "value": "16",
+   "cls": "data font-weight-bold",
+   "color": "rgb(33, 37, 41)",
+   "opacity": "1",
+   "fontWeight": "700",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": false
+  },
+  {
+   "label": "New Items After Closing",
+   "value": "11",
+   "cls": "data  assign-after-closing",
+   "color": "rgb(0, 123, 255)",
+   "opacity": "1",
+   "fontWeight": "600",
+   "cursor": "auto",
+   "tag": "SPAN",
+   "isLink": false
+  }
+ ]
+}

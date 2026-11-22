@@ -1,0 +1,4 @@
+1. [POST] https://ml-api-stage.maillabs.com/api/v2/operations/actions/complete-assign?_=1794140278516 => [200] 
+2. [GET] https://ml-api-stage.maillabs.com/api/v2/service-sites/101/operations/actions/pending-operations-counts?_=1794140278930 => [200] 
+{"barcodes":["1108121715"],"user_id":151754,"ids":[21742246],"user_alias_id":242564,"sender_names":["QA PSM-12419"],"carrier_ids":[1]}
+{"status":1,"data":true}

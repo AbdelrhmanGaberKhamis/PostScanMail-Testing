@@ -1,0 +1,7 @@
+Operator remote tab (anaheim-admin -> abdelrhman@softxpertdev.com), 2026-10-14T16:34:24Z
+1) page.goto /settings/integrations/zapier -> final URL /mail/inbox; responses matching automation-trigger|zapier: GET 200 document https://appbeta.postscanmail.com/settings/integrations/zapier only; NO automation-trigger-subscriptions API call
+2) page.goto /settings/integrations/zapier/577211 -> navigations: /settings/integrations/zapier/577211 -> /mail/inbox; NO automation-trigger-subscriptions API call; Zap text on page: false
+3) control: page.goto /settings/developer-api -> stays on /settings/developer-api (guard is Zapier-specific)
+4) SPA popstate to /settings/integrations/zapier/577211 and /settings/integrations/zapier -> both end on /mail/inbox, no Zap text, no automation-trigger-subscriptions calls
+grep automation-trigger in requests list for current page:
+(none)

@@ -1,0 +1,8 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s07-ta6-193951-9374 requests
+### Result
+1. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/account-store-subscriptions/all-account-store-subscriptions?with_closed_account_store_subscriptions=1&is_allowed_for_reopen=1&_=1794506247201 => [200] 
+2. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/actions/reopen-account?_=1794506262935 => [200] 
+3. [GET] https://managerbeta.postscanmail.com/assets/images/favicon/android-icon-192x192.png => [200] 
+4. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/account-store-subscriptions?with_deleted=0&with_plan=1&with_store=1&with_address=1&with_users=1&page=1&per_page=10&with_brand_store=1&with_account_store_subscription_close_request=1&with_latest_hipaa_subscription=1&with_active_account_plan_subscription=1&with_latest_account_store_subscription=1&with_active_subscriptions=1&_=1794506273104 => [200] 
+5. [GET] https://managerbeta.postscanmail.com/assets/images/favicon/android-icon-192x192.png => [200] 

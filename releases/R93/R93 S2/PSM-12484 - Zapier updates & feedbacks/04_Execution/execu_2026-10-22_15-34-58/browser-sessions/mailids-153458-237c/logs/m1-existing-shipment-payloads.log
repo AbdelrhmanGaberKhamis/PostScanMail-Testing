@@ -1,0 +1,471 @@
+# M1 — existing shipment-type payloads from https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers (captured 2026-10-22T12:38:14.204Z, 805 rows over 81 pages). Secrets (Zapier hook path, URL signatures) redacted.
+
+## 2026-10-21 10:09:34 AM | ship_items.shipped | subscription 1751 | HTTP 200
+# mail_ids JSON type: array (elements: object{mail_id:string})
+{
+  "automation_trigger_subscription_id": 1751,
+  "trigger_key": "ship_items.shipped",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "tracking_number": null,
+    "address_id": 20457,
+    "shipment_address_line1": "Canada1",
+    "shipment_address_line2": "",
+    "shipment_address_city": "Canada",
+    "shipment_address_state": "",
+    "shipment_address_zip_code": "21320",
+    "shipment_address_country_code": "BN",
+    "shipment_destination_address_line1": "39 Tiba Street Al Raml",
+    "shipment_destination_address_line2": null,
+    "shipment_destination_city": "Alexandria",
+    "shipment_destination_state": "Alexandria",
+    "shipment_destination_zip_code": null,
+    "shipment_destination_country_code": "EG",
+    "shipment_carrier": "FedEx",
+    "shipping_method": "FedEx International Priority®",
+    "duties_and_taxes_paid": "On delivery",
+    "duties_and_taxes_amount": null,
+    "shipment_total_cost": 87.83,
+    "shipping_cost": 87.83,
+    "shipping_label": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/353292/shipping-label?signature=[REDACTED]",
+    "commercial_invoice": null,
+    "user": "don't touch Abdelrhman",
+    "mailbox_number": "2673",
+    "mail_ids": [
+      {
+        "mail_id": "100044"
+      }
+    ],
+    "shipment_status": "Shipped"
+  }
+}
+
+## 2026-10-20 10:35:01 PM | ship_items.requested | subscription 1749 | HTTP 200
+# mail_ids JSON type: array (elements: object{mail_id:string})
+{
+  "automation_trigger_subscription_id": 1749,
+  "trigger_key": "ship_items.requested",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "tracking_number": "794894622271",
+    "address_id": 20457,
+    "shipment_address_line1": "Canada1",
+    "shipment_address_line2": "",
+    "shipment_address_city": "Canada",
+    "shipment_address_state": "",
+    "shipment_address_zip_code": "21320",
+    "shipment_address_country_code": "BN",
+    "shipment_destination_address_line1": "101-154 54E Av E",
+    "shipment_destination_address_line2": null,
+    "shipment_destination_city": "Blainville",
+    "shipment_destination_state": "QC",
+    "shipment_destination_zip_code": "J7C 0J6",
+    "shipment_destination_country_code": "CA",
+    "shipment_carrier": "FedEx",
+    "shipping_method": "FedEx International Priority®",
+    "duties_and_taxes_paid": "Upfront",
+    "duties_and_taxes_amount": 0,
+    "shipment_total_cost": 64.97,
+    "shipping_cost": 64.97,
+    "requested_at": "2026-10-20T22:34:53+00:00",
+    "requested_by": "don't touch Abdelrhman",
+    "shipping_label": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/353296/shipping-label?signature=[REDACTED]",
+    "commercial_invoice": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/353296/commercial-invoice?signature=[REDACTED]",
+    "user": "don't touch Abdelrhman",
+    "mailbox_number": "2673",
+    "mail_ids": [
+      {
+        "mail_id": "100043"
+      }
+    ]
+  }
+}
+
+## 2026-10-20 10:03:02 PM | ship_items.requested | subscription 1749 | HTTP 200
+# mail_ids JSON type: array (elements: object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string})
+{
+  "automation_trigger_subscription_id": 1749,
+  "trigger_key": "ship_items.requested",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "tracking_number": "794894611057",
+    "address_id": 20457,
+    "shipment_address_line1": "Canada1",
+    "shipment_address_line2": "",
+    "shipment_address_city": "Canada",
+    "shipment_address_state": "",
+    "shipment_address_zip_code": "21320",
+    "shipment_address_country_code": "BN",
+    "shipment_destination_address_line1": "39 Tiba Street Al Raml",
+    "shipment_destination_address_line2": null,
+    "shipment_destination_city": "Alexandria",
+    "shipment_destination_state": "Alexandria",
+    "shipment_destination_zip_code": null,
+    "shipment_destination_country_code": "EG",
+    "shipment_carrier": "FedEx",
+    "shipping_method": "FedEx International Priority®",
+    "duties_and_taxes_paid": "Upfront",
+    "duties_and_taxes_amount": 19.32,
+    "shipment_total_cost": 163.57,
+    "shipping_cost": 144.25,
+    "requested_at": "2026-10-20T22:02:53+00:00",
+    "requested_by": "don't touch Abdelrhman",
+    "shipping_label": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/353290/shipping-label?signature=[REDACTED]",
+    "commercial_invoice": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/353290/commercial-invoice?signature=[REDACTED]",
+    "user": "don't touch Abdelrhman",
+    "mailbox_number": "2673",
+    "mail_ids": [
+      {
+        "mail_id": "100041"
+      },
+      {
+        "mail_id": "100042"
+      },
+      {
+        "mail_id": "100043"
+      },
+      {
+        "mail_id": "100044"
+      }
+    ]
+  }
+}
+
+## 2026-10-20 10:16:54 PM | ship_items.canceled | subscription 1750 | HTTP 200
+# mail_ids JSON type: array (elements: object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string})
+{
+  "automation_trigger_subscription_id": 1750,
+  "trigger_key": "ship_items.canceled",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "shipment_id": 353290,
+    "shipment_address_line1": "Canada1",
+    "shipment_address_line2": "",
+    "shipment_address_city": "Canada",
+    "shipment_address_state": "",
+    "shipment_address_zip_code": "21320",
+    "shipment_address_country_code": "BN",
+    "shipment_destination_address_line1": "39 Tiba Street Al Raml",
+    "shipment_destination_address_line2": null,
+    "shipment_destination_city": "Alexandria",
+    "shipment_destination_state": "Alexandria",
+    "shipment_destination_zip_code": null,
+    "shipment_destination_country_code": "EG",
+    "shipment_carrier": "FedEx",
+    "shipping_method": "FedEx International Priority®",
+    "mail_ids": [
+      {
+        "mail_id": "100041"
+      },
+      {
+        "mail_id": "100042"
+      },
+      {
+        "mail_id": "100043"
+      },
+      {
+        "mail_id": "100044"
+      }
+    ],
+    "canceled_at": "2026-10-20T22:16:50+00:00",
+    "canceled_by": "don't touch Abdelrhman",
+    "shipment_status": "Forward Canceled",
+    "user": "don't touch Abdelrhman",
+    "mailbox_number": "2673"
+  }
+}
+
+## 2026-10-20 04:23:08 PM | consolidation.completed | subscription 1739 | HTTP 200
+# mail_ids JSON type: array (elements: object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string}, object{mail_id:string})
+{
+  "automation_trigger_subscription_id": 1739,
+  "trigger_key": "consolidation.completed",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "mail_id": "C-858310",
+    "completed_at": "2026-10-20T16:23:07+00:00",
+    "completed_by": "Operator",
+    "address_id": 1004,
+    "content_pdf": null,
+    "user": "Nada Rabea1",
+    "mailbox_number": "16436",
+    "mail_type": "Package",
+    "status": "Assign Complete",
+    "mail_ids": [
+      {
+        "mail_id": "858290"
+      },
+      {
+        "mail_id": "858291"
+      },
+      {
+        "mail_id": "858292"
+      },
+      {
+        "mail_id": "858293"
+      },
+      {
+        "mail_id": "858294"
+      },
+      {
+        "mail_id": "858295"
+      },
+      {
+        "mail_id": "858296"
+      },
+      {
+        "mail_id": "858297"
+      },
+      {
+        "mail_id": "858298"
+      },
+      {
+        "mail_id": "858299"
+      },
+      {
+        "mail_id": "858300"
+      },
+      {
+        "mail_id": "858301"
+      },
+      {
+        "mail_id": "858302"
+      },
+      {
+        "mail_id": "858303"
+      },
+      {
+        "mail_id": "858304"
+      },
+      {
+        "mail_id": "858305"
+      },
+      {
+        "mail_id": "858306"
+      },
+      {
+        "mail_id": "858307"
+      },
+      {
+        "mail_id": "858308"
+      },
+      {
+        "mail_id": "858309"
+      }
+    ]
+  }
+}
+
+## 2026-10-14 01:43:06 PM | ship_items.requested | subscription 969 | HTTP 200
+# mail_ids JSON type: array (elements: object{mail_id:string})
+{
+  "automation_trigger_subscription_id": 969,
+  "trigger_key": "ship_items.requested",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "tracking_number": "8668530220",
+    "address_id": 1023,
+    "shipment_address_line1": "PO Box 8547",
+    "shipment_address_line2": null,
+    "shipment_address_city": "Boston",
+    "shipment_address_state": "MA",
+    "shipment_address_zip_code": "02114",
+    "shipment_address_country_code": "US",
+    "shipment_destination_address_line1": "An der B 1 1",
+    "shipment_destination_address_line2": null,
+    "shipment_destination_city": "Schellerten",
+    "shipment_destination_state": "",
+    "shipment_destination_zip_code": "31174",
+    "shipment_destination_country_code": "DE",
+    "shipment_carrier": "DHL Express",
+    "shipping_method": "EXPRESS 12:00",
+    "duties_and_taxes_paid": "On delivery",
+    "duties_and_taxes_amount": null,
+    "shipment_total_cost": 312.72,
+    "shipping_cost": 312.72,
+    "requested_at": "2026-10-14T13:42:59+00:00",
+    "requested_by": "Operator",
+    "shipping_label": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/352074/shipping-label?signature=[REDACTED]",
+    "commercial_invoice": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/352074/commercial-invoice?signature=[REDACTED]",
+    "user": "Mostafa Ahmed",
+    "mailbox_number": "38166",
+    "mail_ids": [
+      {
+        "mail_id": "857968"
+      }
+    ]
+  }
+}
+
+## 2026-10-12 11:45:07 AM | ship_items.shipped | subscription 1056 | HTTP 200
+# mail_ids JSON type: string
+{
+  "automation_trigger_subscription_id": 1056,
+  "trigger_key": "ship_items.shipped",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "tracking_number": null,
+    "address_id": 1004,
+    "shipment_address_line1": "1950 W Corporate Way",
+    "shipment_address_line2": "Anaheim 2",
+    "shipment_address_city": "Anaheim",
+    "shipment_address_state": "CA",
+    "shipment_address_zip_code": "92801",
+    "shipment_address_country_code": "US",
+    "shipment_destination_address_line1": "39 Tiba Street Al Raml",
+    "shipment_destination_address_line2": "Address Line 2(optional)",
+    "shipment_destination_city": "Alexandria",
+    "shipment_destination_state": "State(optional)",
+    "shipment_destination_zip_code": "25050",
+    "shipment_destination_country_code": "EG",
+    "shipment_carrier": "USPS",
+    "shipping_method": "USPS First Class Mail International",
+    "duties_and_taxes_paid": "On delivery",
+    "duties_and_taxes_amount": null,
+    "shipment_total_cost": 27.16,
+    "shipping_cost": 27.16,
+    "shipping_label": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/351673/shipping-label?signature=[REDACTED]",
+    "commercial_invoice": null,
+    "user": "Abdelrhman Is Testing",
+    "mailbox_number": "32924",
+    "mail_ids": "857906,857907,857908,857909,857910,857911,857912,857913",
+    "shipment_status": "Shipped"
+  }
+}
+
+## 2026-10-12 11:27:24 AM | ship_items.requested | subscription 970 | HTTP 200
+# mail_ids JSON type: string
+{
+  "automation_trigger_subscription_id": 970,
+  "trigger_key": "ship_items.requested",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "tracking_number": "LJ000000005US",
+    "address_id": 1004,
+    "shipment_address_line1": "1950 W Corporate Way",
+    "shipment_address_line2": "Anaheim 2",
+    "shipment_address_city": "Anaheim",
+    "shipment_address_state": "CA",
+    "shipment_address_zip_code": "92801",
+    "shipment_address_country_code": "US",
+    "shipment_destination_address_line1": "39 Tiba Street Al Raml",
+    "shipment_destination_address_line2": "Address Line 2(optional)",
+    "shipment_destination_city": "Alexandria",
+    "shipment_destination_state": "State(optional)",
+    "shipment_destination_zip_code": "25050",
+    "shipment_destination_country_code": "EG",
+    "shipment_carrier": "USPS",
+    "shipping_method": "USPS First Class Mail International",
+    "duties_and_taxes_paid": "On delivery",
+    "duties_and_taxes_amount": null,
+    "shipment_total_cost": 27.16,
+    "shipping_cost": 27.16,
+    "requested_at": "2026-10-12T11:27:20+00:00",
+    "requested_by": "Abdelrhman Is Testing",
+    "shipping_label": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/shipments/351673/shipping-label?signature=[REDACTED]",
+    "commercial_invoice": null,
+    "user": "Abdelrhman Is Testing",
+    "mailbox_number": "32924",
+    "mail_ids": "857906,857907,857908,857909,857910,857911,857912,857913"
+  }
+}
+
+## 2026-10-11 04:09:00 PM | ship_items.canceled | subscription 971 | HTTP 200
+# mail_ids JSON type: string
+{
+  "automation_trigger_subscription_id": 971,
+  "trigger_key": "ship_items.canceled",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "shipment_id": 351457,
+    "shipment_address_line1": "1950 W Corporate Way",
+    "shipment_address_line2": "Anaheim 2",
+    "shipment_address_city": "Anaheim",
+    "shipment_address_state": "CA",
+    "shipment_address_zip_code": "92801",
+    "shipment_address_country_code": "US",
+    "shipment_destination_address_line1": "39 Tiba Street Al Raml",
+    "shipment_destination_address_line2": null,
+    "shipment_destination_city": "Alexandria",
+    "shipment_destination_state": "",
+    "shipment_destination_zip_code": "",
+    "shipment_destination_country_code": "EG",
+    "shipment_carrier": "USPS",
+    "shipping_method": "USPS First Class Mail International",
+    "mail_ids": "857876,857877,857878,857879,857880",
+    "canceled_at": "2026-10-11T16:08:58+00:00",
+    "canceled_by": "Operator",
+    "shipment_status": "Forward Canceled",
+    "user": "Abdelrhman Is Testing",
+    "mailbox_number": "32924"
+  }
+}
+
+## 2026-10-12 06:51:52 PM | consolidation.completed | subscription 1055 | HTTP 200
+# mail_ids JSON type: MISSING
+{
+  "automation_trigger_subscription_id": 1055,
+  "trigger_key": "consolidation.completed",
+  "target_url": "https://hooks.zapier.com/hooks/standard/[REDACTED]/",
+  "payload": {
+    "mail_id": "857925",
+    "completed_at": "2026-10-12T18:51:51+00:00",
+    "completed_by": "Manager",
+    "address_id": 1004,
+    "content_pdf": "https://ml-api-beta.maillabs.com/api/v2/webhooks/automation/items/6156828/pdf-content?signature=[REDACTED]",
+    "user": "Steven Schreiber",
+    "mailbox_number": "28298",
+    "mail_type": "Large Envelope",
+    "status": "Assign Complete",
+    "mail_barcodes": [
+      {
+        "barcode": "857735"
+      },
+      {
+        "barcode": "857736"
+      },
+      {
+        "barcode": "857737"
+      },
+      {
+        "barcode": "857738"
+      },
+      {
+        "barcode": "857739"
+      },
+      {
+        "barcode": "857740"
+      },
+      {
+        "barcode": "857741"
+      },
+      {
+        "barcode": "857742"
+      },
+      {
+        "barcode": "857743"
+      },
+      {
+        "barcode": "857744"
+      },
+      {
+        "barcode": "857745"
+      },
+      {
+        "barcode": "857746"
+      },
+      {
+        "barcode": "857747"
+      },
+      {
+        "barcode": "857748"
+      },
+      {
+        "barcode": "857749"
+      },
+      {
+        "barcode": "857750"
+      }
+    ]
+  }
+}

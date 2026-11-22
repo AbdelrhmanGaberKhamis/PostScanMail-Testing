@@ -1,0 +1,11 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=zapier-185358-8242 console error
+### Result
+Total messages: 4 (Errors: 4, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792599585209:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/stores/6/actions/favicon?_=1792599585210:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6209614/images/2070858647_6ac42982c10b1?_=1792599587010:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6242801/images/974920061_6aceb082757bd?_=1792599587009:0
+### Events
+- New console entries: .playwright-cli\console-2026-10-21T16-19-08-219Z.log#L51-L54

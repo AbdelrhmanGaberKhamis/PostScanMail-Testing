@@ -1,0 +1,6 @@
+### Result
+"Manage Mailboxes\nFilter Mailboxes\n Add Mailbox\nName\nEmail\nUSPS Form 1583\nAdministrator\nActive\nconnect no zaps\nconnectwithno@softxpertdev.com\nYes\nYes\nFreedom Insurance Services, Inc.\nsupport@softxpertdev.com\nNo\nYes\nMolly Greene\nmollylgreene@softxpertdev.com\nNo\nYes\nQA PSM12088 1\nqa.psm12088.1@softxpertdev.com\nNo\nNo\nQA PSM12088 A4\nqa.psm12088.a4@softxpertdev.com\nNo\nNo\nQA PSM12088 A5\nqa.psm12088.a5@softxpertdev.com\nNo\nNo\nQA PSM12088 A6\nqa.psm12088.a6@softxpertdev.com\nNo\nNo\nQA PSM12088 R2\nqa.psm12088.r2@softxpertdev.com\nNo\nNo\nrevoked test\nrevoked@softxpertdev.com\nYes\nNo\ntesting zapier\ntestingmore@softxpertdev.com\nYes\nYes\ntesting zapier1\ntestingmore1@softxpertdev.com\nYes\nNo\nThomas middle name Ferguson\ntj@softxpertdev.com\nYes\nYes"
+### Ran Playwright code
+```js
+await (async (page) => { const h = page.getByRole('heading', { name: 'Manage Mailboxes' }); const t = await h.evaluate(e => e.parentElement.parentElement.innerText); return t; })(page);
+```

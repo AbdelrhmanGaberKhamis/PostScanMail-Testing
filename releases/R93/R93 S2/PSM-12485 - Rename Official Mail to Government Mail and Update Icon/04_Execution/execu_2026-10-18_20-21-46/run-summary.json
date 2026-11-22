@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12485 ui-check — 2026-10-18",
+  "date": "2026-10-18",
+  "run": {
+    "startedAt": "2026-10-18T17:21:46.000Z",
+    "endedAt": "2026-10-18T17:25:00.000Z",
+    "durationMs": 194000,
+    "mode": "sequential",
+    "environment": "beta",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "uicheck-202146-9db8",
+        "spec": "ui-check",
+        "label": "uicheck"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    }
+  },
+  "summary": {
+    "total": 2,
+    "passed": 0,
+    "failed": 2,
+    "blocked": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that the system should display the new government building icon for Government Mail items in the Inbox",
+      "spec": "ui-check (image baseline)",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "the system should display the new government building icon for Government Mail items in the Inbox",
+          "status": "failed",
+          "note": "ui-check vs Jira attachment: different drawing (3 classical columns + stepped base vs 4 plain bars + rounded base; blue vs black) — D27"
+        }
+      ],
+      "session": "uicheck-202146-9db8",
+      "startedAt": "2026-10-18T17:21:46.000Z",
+      "endedAt": "2026-10-18T17:25:00.000Z",
+      "durationMs": 194000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_20-21-46",
+        "at": "2026-10-18T17:25:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/uicheck-202146-9db8/screenshots/icon-mailbox-closed-8x-actual.png",
+          "caption": "icon-mailbox-closed-8x-actual"
+        }
+      ]
+    },
+    {
+      "name": "check that operator should see the government building icon for Government Mail in the Operator app",
+      "spec": "ui-check (image baseline)",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "operator should see the government building icon for Government Mail in the Operator app",
+          "status": "failed",
+          "note": "ui-check vs Jira attachment: different drawing; Operator blue also differs from Mailbox blue — D27, D32"
+        }
+      ],
+      "session": "uicheck-202146-9db8",
+      "startedAt": "2026-10-18T17:21:46.000Z",
+      "endedAt": "2026-10-18T17:25:00.000Z",
+      "durationMs": 194000,
+      "lastRun": {
+        "dir": "execu_2026-10-18_20-21-46",
+        "at": "2026-10-18T17:25:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/uicheck-202146-9db8/screenshots/icon-operator-closed-8x-actual.png",
+          "caption": "icon-operator-closed-8x-actual"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": 27,
+      "title": "Government Mail icon is not the attached government building icon (different drawing and colour)",
+      "severity": "Medium",
+      "scenario": "check that the system should display the new government building icon for Government Mail items in the Inbox",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Open the \"TEST\" folder (https://appbeta.postscanmail.com/mail/610327) or Inbox page 7",
+        "Look at the classification icon on a Government Mail row (e.g. Mail ID 858248 or 100509) and zoom in (Ctrl +)",
+        "Open https://appbeta.postscanmail.com/assets/images/icons/items/government-mail.svg in a new tab",
+        "Compare it with the attachment \"image (102).png\" on PSM-12485",
+        "Repeat with the Operator asset https://operatorbeta.postscanmail.com/assets/img/icons/government-mail.svg"
+      ],
+      "expected": "The icon is the attached government building icon: 4 plain columns, small pediment, single rounded base, dark colour (or as confirmed by design).",
+      "actual": "A different building icon: 3 classical columns, wide pediment, stepped base, blue (Mailbox) / light blue (Operator).",
+      "evidence": [
+        "bugs/screenshots/uicheck-202146-9db8-icon-ui-check-baseline.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-mailbox-closed-8x-actual.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-operator-closed-8x-actual.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-closed-in-row-actual.png"
+      ],
+      "shot": "bugs/screenshots/uicheck-202146-9db8-icon-ui-check-baseline.png",
+      "shotCaption": "icon-ui-check-baseline.png"
+    },
+    {
+      "id": 32,
+      "title": "Government Mail icon colour differs between Mailbox and Operator",
+      "severity": "Low",
+      "scenario": "check that operator should see the government building icon for Government Mail in the Operator app",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/assets/images/icons/items/government-mail.svg",
+        "Open https://operatorbeta.postscanmail.com/assets/img/icons/government-mail.svg",
+        "Compare the colours side by side"
+      ],
+      "expected": "Same colour in both apps (per design).",
+      "actual": "Mailbox mid blue vs Operator light blue.",
+      "evidence": [
+        "bugs/screenshots/uicheck-202146-9db8-icon-mailbox-closed-8x-actual.png",
+        "bugs/screenshots/uicheck-202146-9db8-icon-operator-closed-8x-actual.png"
+      ],
+      "shot": "bugs/screenshots/uicheck-202146-9db8-icon-mailbox-closed-8x-actual.png",
+      "shotCaption": "icon-mailbox-closed-8x-actual.png"
+    }
+  ]
+}

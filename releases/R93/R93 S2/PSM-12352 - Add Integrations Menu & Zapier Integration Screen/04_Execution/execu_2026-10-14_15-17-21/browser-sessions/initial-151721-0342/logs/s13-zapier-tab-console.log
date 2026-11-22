@@ -1,0 +1,13 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=initial-151721-0342 console error
+### Result
+Total messages: 19 (Errors: 0, Warnings: 6)
+Returning 0 messages for level "error"
+
+### Open tabs
+- 0: [Zapier Integration - PostScan Mail](https://appbeta.postscanmail.com/settings/integrations/zapier)
+- 1: (current) [Zapier: Automate AI Workflows, Agents, and Apps](https://zapier.com/)
+### Page
+- Page URL: https://zapier.com/
+- Page Title: Zapier: Automate AI Workflows, Agents, and Apps
+- Console: 0 errors, 6 warnings

@@ -1,0 +1,4 @@
+### Result
+"{\"title\":\"PostScan Mailbox - Please Wait...\",\"txt\":\"P L E A S E   W A I T\",\"ev\":[\"+130ms FAILED https://ml-api-beta.maillabs.com/api/v2/stores net::ERR_ABORTED\",\"+14479ms FAILED https://ml-api-beta.maillabs.com/api/v2/stores net::ERR_CONNECTION_TIMED_OUT\"]}"
+### Result
+"{\"at\":\"2026-10-14T16:44:02.632Z\",\"title\":\"PostScan Mailbox - Please Wait...\",\"ev\":[]}"

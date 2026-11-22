@@ -1,0 +1,35 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=setup-185358-8242 console error
+### Result
+Total messages: 10 (Errors: 10, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231:0
+[ERROR] Failed to initialize Beacon AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.We (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:11499)
+    at v.invokeTask (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:7175)
+    at M.runTask (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:2570)
+    at m.invokeTask [as invoke] (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:8226)
+    at Z (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:20834)
+    at N (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:21127)
+    at XMLHttpRequest.B (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:21393)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.We (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:11499)
+    at v.invokeTask (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:7175)
+    at M.runTask (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:2570)
+    at m.invokeTask [as invoke] (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:8226)
+    at Z (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:20834)
+    at N (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:21127)
+    at XMLHttpRequest.B (https://operator-prestage.postscanmail.com/polyfills.5f5cfd89d2f579b5.js:1:21393)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6250233/images/2098025326_6ad00352c5236:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6250464/images/1840021024_6ad0042072d5d:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6083946/images/1828355512_6a9747f64679e:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6250463/images/222608172_6ad0042072d5c:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6255840/images/3884963_6ad14ecaca2a3:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-prestage.maillabs.com/api/v2/items/6255841/images/2035188311_6ad14ecaca2a5:0

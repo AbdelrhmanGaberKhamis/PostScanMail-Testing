@@ -1,0 +1,8 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=cashipping-121842-310e run-code async page => JSON.stringify(page.__net)
+### Result
+"[\"POST https://ml-api-prestage.maillabs.com/api/v2/items/actions/ship 200 {\\\"status\\\":1,\\\"data\\\":[6256993]}\"]"
+### Ran Playwright code
+```js
+await (async page => JSON.stringify(page.__net))(page);
+```

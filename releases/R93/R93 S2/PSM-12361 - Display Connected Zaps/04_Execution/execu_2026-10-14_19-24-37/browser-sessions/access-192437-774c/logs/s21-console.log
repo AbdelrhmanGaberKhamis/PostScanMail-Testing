@@ -1,0 +1,7 @@
+### Result
+Total messages: 4 (Errors: 4, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1791995481296:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1791995481296:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/accounts/377/automation-trigger-subscriptions/summary?integration_id=1&user_id=577211&_=1791995482071:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/accounts/377/automation-trigger-subscriptions/users/577211?integration_id=1&page=1&per_page=5&status=active&_=1791995482071:0

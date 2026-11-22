@@ -1,0 +1,51 @@
+### Result
+{
+  "url": "https://operator-prestage.postscanmail.com/reports/closed-accounts",
+  "hdrActive": "Mailbox | Customer | Business Name | Closing Date*[fa  fa-caret-down] | Total mail items | New Items After Closing",
+  "hdrOrder": [
+    "",
+    "Mailbox",
+    "Area ID",
+    "Customer",
+    "Business Name",
+    "Closing Date",
+    "Total mail items",
+    "New Items After Closing"
+  ],
+  "n": 20,
+  "rows": [
+    "24888 ; 2022-10-24 12:09:03 ; 9 ; 1 ; rgb(0, 123, 255) ; 600 ;  ; nolink ; auto",
+    "15448 ; 2024-01-23 08:30:43 ; 5 ; 1 ; rgb(0, 123, 255) ; 600 ;  ; nolink ; auto",
+    "17733 ; 2024-01-24 08:30:29 ; 9 ; 1 ; rgb(0, 123, 255) ; 600 ;  ; nolink ; auto",
+    "83819 ; 2024-05-21 08:31:25 ; 2 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "20666 ; 2024-06-18 08:30:23 ; 5 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "22446 ; 2024-07-30 05:30:17 ; 1 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "31013 ; 2024-08-10 05:30:26 ; 186 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "21615 ; 2024-08-10 05:30:40 ; 13 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "26098 ; 2024-08-13 05:31:10 ; 3 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "41696 ; 2024-08-14 05:31:17 ; 4 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "21265 ; 2024-08-15 05:31:33 ; 9 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "29780 ; 2024-08-21 05:30:57 ; 2 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "32846 ; 2024-08-24 05:30:46 ; 5 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "24356 ; 2024-09-01 05:45:34 ; 5 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "55283 ; 2024-09-02 05:44:03 ; 3 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "28697 ; 2024-09-16 05:30:42 ; 9 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "29155 ; 2024-09-26 05:30:57 ; 10 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "34410 ; 2024-09-26 05:31:04 ; 11 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "16299 ; 2024-10-08 05:31:01 ; 2 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto",
+    "98115 ; 2024-10-12 05:30:49 ; 24 ; 0 ; rgb(197, 197, 197) ; 400 ; zeroCls ; nolink ; auto"
+  ],
+  "totalColor": "rgb(33, 37, 41)",
+  "dateColor": "rgb(33, 37, 41)",
+  "pager": "none"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => { const rows=[...document.querySelectorAll(\'.row.nohover\')]; return {url: location.href, hdrActive: [...document.querySelectorAll(\'.grid-header a\')].map(a=>a.textContent.trim()+(a.classList.contains(\'active\')?\'*\':\'\')+(a.querySelector(\'i\')?(\'[\'+a.querySelector(\'i\').className.replace(/ng-\\S+/g,\'\').trim()+\']\'):\'\')).join(\' | \'), hdrOrder:[...document.querySelector(\'.grid-header\').children].map(c=>c.textContent.trim()), n: rows.length, rows: rows.map(r=>{const c=r.querySelectorAll(\'.count-col\'); const n=c[1]; const cs=getComputedStyle(n); return [r.querySelector(\'.mailbox\').textContent.trim(), r.querySelector(\'.col-date\').textContent.trim(), c[0].textContent.trim(), n.textContent.trim(), cs.color, cs.fontWeight, n.className.includes(\'zero\')?\'zeroCls\':\'\', n.querySelector(\'a\')?\'LINK\':\'nolink\', cs.cursor].join(\' ; \')}), totalColor: rows[0]?getComputedStyle(rows[0].querySelectorAll(\'.count-col\')[0]).color:\'\', dateColor: rows[0]?getComputedStyle(rows[0].querySelector(\'.col-date\')).color:\'\', pager: (document.querySelector(\'pagination, .pagination, ngb-pagination, app-pagination\')||{innerText:\'none\'}).innerText.replace(/\\s+/g,\' \').slice(0,200)} }');
+```
+### Page
+- Page URL: https://operator-prestage.postscanmail.com/reports/closed-accounts
+- Page Title: PostScan Mail Operator
+- Console: 4 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-05T14-06-56-429Z.log#L1-L24

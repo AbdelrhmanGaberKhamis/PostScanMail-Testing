@@ -1,0 +1,118 @@
+### Page
+- Page URL: https://operatorbeta.postscanmail.com/reports/closed-accounts
+- Page Title: PostScan Mail Operator
+- Console: 10 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e33]:
+    - banner [ref=e34]:
+      - generic [ref=e35]:
+        - img "Postscan Mail" [ref=e37]
+        - generic [ref=e38]:
+          - generic [ref=e41] [cursor=pointer]:
+            - img "Notifications" [ref=e145]
+            - generic [ref=e146]: "80"
+          - generic [ref=e43] [cursor=pointer]:
+            - generic [ref=e45]: ShipDesk
+            - generic [ref=e47]: Operator
+          - generic [ref=e50]:
+            - button "anaheim admin" [ref=e52] [cursor=pointer]
+            - generic [ref=e54]: PostScan Mail
+        - list [ref=e59]:
+          - listitem [ref=e60]:
+            - link "Mail" [ref=e61] [cursor=pointer]:
+              - /url: /mail
+          - listitem [ref=e62]:
+            - link "Customers" [ref=e63] [cursor=pointer]:
+              - /url: /customers
+          - listitem [ref=e64]:
+            - link "Reports" [ref=e65] [cursor=pointer]:
+              - /url: /reports
+          - listitem [ref=e66]:
+            - link "Settings" [ref=e67] [cursor=pointer]:
+              - /url: /settings
+    - generic:    
+    - generic [ref=e68]:
+      - list [ref=e687]:
+        - listitem [ref=e688]:
+          - link "Operations" [ref=e689] [cursor=pointer]:
+            - /url: /reports/operations
+        - listitem [ref=e690]:
+          - link "Statements" [ref=e691] [cursor=pointer]:
+            - /url: /reports/statements
+        - listitem [ref=e692]:
+          - link "Quarterly Report" [ref=e693] [cursor=pointer]:
+            - /url: /reports/quarterly-report
+        - listitem [ref=e694]:
+          - link "Closed Accounts" [ref=e695] [cursor=pointer]:
+            - /url: /reports/closed-accounts
+        - listitem [ref=e696]:
+          - generic [ref=e697] [cursor=pointer]:
+            - generic [ref=e698]:
+              - text: Shipping powered by
+              - strong [ref=e699]: ShipDesk
+            - generic [ref=e700]: 
+      - generic [ref=e760]:
+        - heading "Closed Accounts " [level=1] [ref=e761]:
+          - text: Closed Accounts
+          - generic "The following customers have been automatically closed due to non-payment, you will need to manually recycle their mail items." [ref=e762] [cursor=pointer]: 
+        - generic [ref=e764]:
+          - generic [ref=e765]: Search
+          - generic [ref=e766]:
+            - textbox "Search" [active] [ref=e767]:
+              - /placeholder: "Mailbox or Name "
+              - text: Mina Kim
+            - button "" [ref=e3285] [cursor=pointer]
+        - button "Discard Selected (0)" [disabled] [ref=e769]
+        - text: 
+        - generic [ref=e770]:
+          - generic [ref=e771]:
+            - generic [ref=e772]:
+              - checkbox [ref=e773]
+              - generic [ref=e774]: 
+            - generic [ref=e776]: Mailbox
+            - generic [ref=e778]: Area ID
+            - generic [ref=e779]: Customer
+            - generic [ref=e781]: Business Name
+            - generic [ref=e784] [cursor=pointer]:
+              - text: Closing Date
+              - generic [aria-hidden] [ref=e785]: 
+            - generic [ref=e786]: Total mail items
+            - generic [ref=e788]: New Items After Closing
+          - generic [ref=e3288]:
+            - generic [ref=e3289]:
+              - checkbox [ref=e3290]
+              - generic [ref=e3291]: 
+            - link "22446" [ref=e3295] [cursor=pointer]:
+              - /url: /customers/226876
+            - link "Mina Kim" [ref=e3299] [cursor=pointer]:
+              - /url: /customers/226876
+            - link "Callytally" [ref=e3302] [cursor=pointer]:
+              - /url: /customers/226876
+            - generic [ref=e3303]: 2024-07-30 05:30:17
+            - generic [ref=e3304]: "1"
+            - generic [ref=e3305]: "0"
+            - button "Discard" [ref=e3307] [cursor=pointer]
+          - navigation "..." [ref=e3310]:
+            - generic [ref=e3311]: 1 - 1 of 1
+            - generic [ref=e3312]:
+              - generic [ref=e3313]: 
+              - navigation "Pagination" [ref=e3317]:
+                - list [ref=e3318]:
+                  - listitem [ref=e3319]:
+                    - generic [ref=e3320]:
+                      - text: Prev
+                      - generic [ref=e3321]: page
+                  - listitem [ref=e3322]:
+                    - generic [ref=e3323]:
+                      - generic [ref=e3324]: You're on page
+                      - text: "1"
+                  - listitem [ref=e3325]:
+                    - generic [ref=e3326]:
+                      - text: Next
+                      - generic [ref=e3327]: page
+              - generic [ref=e3328]: 
+          - text: 
+  - text: 
+```

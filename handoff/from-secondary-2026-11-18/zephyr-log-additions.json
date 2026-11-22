@@ -1,0 +1,35 @@
+[
+  {
+    "date": "2026-11-18",
+    "source": "secondary PC (tools/zephyr.js push-cases, approved by the tester)",
+    "story": "PSM-12725",
+    "action": "push-cases",
+    "folder": "R94 S2 Team C/PSM-12725 Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation",
+    "folderId": 62283682,
+    "count": 45,
+    "keys": "PSM-T38727..PSM-T38758, PSM-T38761..PSM-T38773 (TC-01..TC-45)",
+    "labels": "<scenario>, <type>, cmp-Storage-Fees",
+    "link": "COVERAGE → PSM-12725"
+  },
+  {
+    "date": "2026-11-18",
+    "source": "secondary PC",
+    "story": "PSM-12725",
+    "action": "push-cases (RTM gap closers)",
+    "folderId": 62283682,
+    "count": 2,
+    "keys": "PSM-T38774 (TC-46), PSM-T38775 (TC-47)"
+  },
+  {
+    "date": "2026-11-18",
+    "source": "secondary PC",
+    "story": "PSM-12725",
+    "action": "create-cycle",
+    "cycle": "PSM-R7",
+    "name": "PSM-12725 - Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation",
+    "cycleFolder": "R94 S2 Team C (new TEST_CYCLE folder, id 62283734)",
+    "executions": 47,
+    "status": "Not Executed",
+    "link": "RELATED → PSM-12725"
+  }
+]

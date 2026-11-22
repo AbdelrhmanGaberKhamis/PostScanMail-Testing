@@ -1,0 +1,5 @@
+Attempt 1 (~2026-10-14T16:40Z), while opening Developer Dashboard > Logs > Request > Api Request (filtered url=automation, 15:40-16:40 UTC) to open the entries for the deleted mailbox's Zap creation:
+page.goto: net::ERR_CONNECTION_TIMED_OUT at https://ml-api-beta.maillabs.com/developer-dashboard/logs/request/api?from_date=2026-10-14T15:40&to_date=2026-10-14T16:40&url=automation
+Follow-up: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers
+curl polling (connect timeout ~21 s, HTTP 000) every ~21 s from 16:41:18Z to 16:47:44Z: ml-api-beta.maillabs.com (98.93.164.254) never answered; appbeta.postscanmail.com/login answered 200 in ~0.5 s throughout.
+Attempt 2 (retry, 2026-10-14T16:48:13Z): see s15-retry-attempt2.log -> Error: net::ERR_CONNECTION_TIMED_OUT at https://ml-api-beta.maillabs.com/developer-dashboard

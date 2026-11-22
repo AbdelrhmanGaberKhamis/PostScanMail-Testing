@@ -1,0 +1,49 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=perf-171614-ceae run-code --filename=releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/04_Execution/execu_2026-11-04_17-16-14/browser-sessions/perf-171614-ceae/logs/tc60-reload.js
+### Result
+"[\n {\n  \"run\": 1,\n  \"startUTC\": \"2026-11-04T15:52:46.876Z\",\n  \"status\": 200,\n  \"splashUntilAppShellMs\": 1042,\n  \"requestFiredAfterReloadMs\": 656,\n  \"requestDurationMs\": 5658,\n  \"ttfbMs\": 5500,\n  \"reloadToRowsVisibleMs\": 6588,\n  \"appShellToRowsVisibleMs\": 5546,\n  \"requestStartToRowsVisibleMs\": 5932,\n  \"visibleRows\": 20,\n  \"firstRow\": \"29590 `Nicola Tewhare Tewhare Publishing 2016-12-27 23:15:37 4 4 Discard\"\n },\n {\n  \"run\": 2,\n  \"startUTC\": \"2026-11-04T15:52:55.470Z\",\n  \"status\": 200,\n  \"splashUntilAppShellMs\": 967,\n  \"requestFiredAfterReloadMs\": 580,\n  \"requestDurationMs\": 3903,\n  \"ttfbMs\": 3743,\n  \"reloadToRowsVisibleMs\": 4758,\n  \"appShellToRowsVisibleMs\": 3791,\n  \"requestStartToRowsVisibleMs\": 4178,\n  \"visibleRows\": 20,\n  \"firstRow\": \"29590 `Nicola Tewhare Tewhare Publishing 2016-12-27 23:15:37 4 4 Discard\"\n },\n {\n  \"run\": 3,\n  \"startUTC\": \"2026-11-04T15:53:02.235Z\",\n  \"status\": 200,\n  \"splashUntilAppShellMs\": 967,\n  \"requestFiredAfterReloadMs\": 786,\n  \"requestDurationMs\": 2895,\n  \"ttfbMs\": 2735,\n  \"reloadToRowsVisibleMs\": 3950,\n  \"appShellToRowsVisibleMs\": 2983,\n  \"requestStartToRowsVisibleMs\": 3164,\n  \"visibleRows\": 20,\n  \"firstRow\": \"29590 `Nicola Tewhare Tewhare Publishing 2016-12-27 23:15:37 4 4 Discard\"\n }\n]"
+### Ran Playwright code
+```js
+await (async (page) => {
+  const rowSel = '.d-desktop-block .row.nohover:has(.discard-col)';
+  const runs = [];
+  for (let i = 1; i <= 3; i++) {
+    const r = { run: i, startUTC: new Date().toISOString() };
+    let reqStartAbs = null;
+    const onReq = req => { if (/service-sites\/101\/accounts\?/.test(req.url()) && reqStartAbs === null) reqStartAbs = Date.now(); };
+    page.on('request', onReq);
+    const respP = page.waitForResponse(x => /service-sites\/101\/accounts\?/.test(x.url()) && x.request().method() === 'GET', { timeout: 120000 });
+    const t0 = Date.now();
+    await page.reload({ waitUntil: 'commit' });
+    await page.getByRole('link', { name: 'Reports', exact: true }).waitFor({ state: 'visible', timeout: 120000 });
+    const tBoot = Date.now();
+    const resp = await respP;
+    await resp.finished();
+    const tResp = Date.now();
+    const tm = resp.request().timing();
+    await page.locator(rowSel).first().waitFor({ state: 'visible', timeout: 120000 });
+    const tRows = Date.now();
+    page.off('request', onReq);
+    r.status = resp.status();
+    r.splashUntilAppShellMs = tBoot - t0;
+    r.requestFiredAfterReloadMs = reqStartAbs ? reqStartAbs - t0 : null;
+    r.requestDurationMs = Math.round(tm.responseEnd - tm.requestStart);
+    r.ttfbMs = Math.round(tm.responseStart - tm.requestStart);
+    r.reloadToRowsVisibleMs = tRows - t0;
+    r.appShellToRowsVisibleMs = tRows - tBoot;
+    r.requestStartToRowsVisibleMs = reqStartAbs ? tRows - reqStartAbs : null;
+    r.visibleRows = await page.locator(rowSel).count();
+    r.firstRow = (await page.locator(rowSel).first().innerText()).replace(/\s+/g, ' ');
+    runs.push(r);
+    await page.waitForTimeout(2000);
+  }
+  return JSON.stringify(runs, null, 1);
+}
+)(page);
+```
+### Page
+- Page URL: https://operatorbeta.postscanmail.com/reports/closed-accounts
+- Page Title: PostScan Mail Operator
+- Console: 7 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-04T15-50-06-449Z.log#L31-L147

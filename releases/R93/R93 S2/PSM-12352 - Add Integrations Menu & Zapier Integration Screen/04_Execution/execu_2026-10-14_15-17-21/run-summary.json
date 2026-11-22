@@ -1,0 +1,1876 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12352 Integrations & Zapier — beta — 2026-10-14",
+  "date": "2026-10-14",
+  "run": {
+    "startedAt": "2026-10-14T12:02:19.000Z",
+    "endedAt": "2026-10-14T15:35:39.768Z",
+    "durationMs": 894598,
+    "mode": "parallel",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/mail/inbox",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "run-150219-d658",
+        "spec": "zephyr CSV (sequential, case 1)",
+        "label": "run"
+      },
+      {
+        "session": "owner-151721-0342",
+        "spec": "01-owner-access.md",
+        "label": "owner"
+      },
+      {
+        "session": "admin-151721-0342",
+        "spec": "02-admin-access.md",
+        "label": "admin"
+      },
+      {
+        "session": "operator-151721-0342",
+        "spec": "03-operator-remote.md",
+        "label": "operator"
+      },
+      {
+        "session": "manager-151721-0342",
+        "spec": "04-manager-remote.md",
+        "label": "manager"
+      },
+      {
+        "session": "subuser-151721-0342",
+        "spec": "05-subuser-authz.md",
+        "label": "subuser"
+      },
+      {
+        "session": "initial-151721-0342",
+        "spec": "06-initial-state.md",
+        "label": "initial"
+      },
+      {
+        "session": "uifigma-151721-0342",
+        "spec": "07-ui-text-figma.md",
+        "label": "uifigma"
+      },
+      {
+        "session": "auth-151721-0342",
+        "spec": "08-auth-session.md",
+        "label": "auth"
+      },
+      {
+        "session": "responsive-151721-0342",
+        "spec": "09-responsive-mobile.md",
+        "label": "responsive"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-14_15-02-19",
+        "what": "Case 1, sequential (Account Owner sees Integrations)",
+        "at": "12:02–12:03",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_15-17-21",
+        "what": "Full parallel run, 9 executors (all runnable cases)",
+        "at": "12:17–12:28",
+        "cases": 37
+      },
+      {
+        "dir": "execu_2026-10-14_16-22-04",
+        "what": "Re-run: Operator remote login (correct host) + Figma (token fixed)",
+        "at": "13:22–13:31",
+        "cases": 4
+      },
+      {
+        "dir": "execu_2026-10-14_17-02-50",
+        "what": "Operator rule update: Zapier menu + direct-URL check",
+        "at": "14:02–14:04",
+        "cases": 2
+      },
+      {
+        "dir": "execu_2026-10-14_17-31-18",
+        "what": "D4 re-check before Jira update (PSM-12488)",
+        "at": "14:31",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_18-14-28",
+        "what": "Connected state with abdelrhman@ (already connected to Zapier) + cross-account isolation",
+        "at": "15:14–15:20",
+        "cases": 5
+      },
+      {
+        "dir": "execu_2026-10-14_18-35-03",
+        "what": "D15 re-check before Jira filing (PSM-12490)",
+        "at": "15:35",
+        "cases": 1
+      }
+    ]
+  },
+  "summary": {
+    "total": 58,
+    "passed": 41,
+    "failed": 5,
+    "blocked": 8,
+    "warnings": 2,
+    "naDescoped": 2,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that user should see the Integrations section when logged in as Account Owner",
+      "spec": "zephyr CSV (sequential case 1)",
+      "status": "passed",
+      "session": "run-150219-d658",
+      "startedAt": "2026-10-14T12:02:19.000Z",
+      "endedAt": "2026-10-14T12:03:37.000Z",
+      "durationMs": 78000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/run-150219-d658/screenshots/s01-owner-integrations-section.png",
+          "caption": "s01-owner-integrations-section"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should see the Integrations section when logged in as Account Owner",
+          "status": "passed",
+          "note": "Integrations is a group in the SETTINGS side menu (Developer API, Zapier)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-02-19",
+        "at": "2026-10-14T12:03:37.000Z"
+      }
+    },
+    {
+      "name": "check that operator should see the Integrations section when remotely logged into a customer account",
+      "spec": "test/psm-12352/03-operator-remote.md",
+      "status": "passed",
+      "session": "operator-162204-01a3",
+      "startedAt": "2026-10-14T13:22:56.000Z",
+      "endedAt": "2026-10-14T13:24:46.000Z",
+      "durationMs": 110000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-162204-01a3/screenshots/s2-remote-inbox.png",
+          "caption": "s2-remote-inbox"
+        },
+        {
+          "path": "browser-sessions/operator-162204-01a3/screenshots/s2-remote-settings-integrations-no-zapier.png",
+          "caption": "s2-remote-settings-integrations-no-zapier"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "operator should see the Integrations section when remotely logged into a customer account",
+          "status": "passed",
+          "note": "Integrations group shown in the remote session (Developer API). Re-evaluated under the 2026-10-14 rule: Operators must not access Zapier."
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_16-22-04",
+        "at": "2026-10-14T13:24:46.000Z"
+      }
+    },
+    {
+      "name": "check that manager should see the Integrations section when remotely logged into a customer account",
+      "spec": "test/psm-12352/04-manager-remote.md",
+      "status": "failed",
+      "session": "manager-151721-0342",
+      "startedAt": "2026-10-14T12:18:14.370Z",
+      "endedAt": "2026-10-14T12:21:30.764Z",
+      "durationMs": 196394,
+      "screenshots": [
+        {
+          "path": "browser-sessions/manager-151721-0342/screenshots/s3-customer-profile.png",
+          "caption": "s3-customer-profile"
+        },
+        {
+          "path": "browser-sessions/manager-151721-0342/screenshots/s3-remote-login-tab.png",
+          "caption": "s3-remote-login-tab"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "manager should see the Integrations section when remotely logged into a customer account",
+          "status": "failed",
+          "note": "Remote Login tab landed on Mailbox /login instead of an authenticated session"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:21:30.764Z"
+      }
+    },
+    {
+      "name": "check that user should see Zapier listed under the Integrations section",
+      "spec": "test/psm-12352/01-owner-access.md",
+      "status": "passed",
+      "session": "owner-151721-0342",
+      "startedAt": "2026-10-14T12:18:14.427Z",
+      "endedAt": "2026-10-14T12:19:20.306Z",
+      "durationMs": 65879,
+      "screenshots": [
+        {
+          "path": "browser-sessions/owner-151721-0342/screenshots/s4-integrations-zapier-listed.png",
+          "caption": "s4-integrations-zapier-listed"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should see Zapier listed under the Integrations section",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:19:20.306Z"
+      }
+    },
+    {
+      "name": "check that user should open the Zapier page when selecting Zapier as Account Owner",
+      "spec": "test/psm-12352/01-owner-access.md",
+      "status": "passed",
+      "session": "owner-151721-0342",
+      "startedAt": "2026-10-14T12:19:29.834Z",
+      "endedAt": "2026-10-14T12:19:50.878Z",
+      "durationMs": 21044,
+      "screenshots": [
+        {
+          "path": "browser-sessions/owner-151721-0342/screenshots/s5-zapier-page.png",
+          "caption": "s5-zapier-page"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should open the Zapier page when selecting Zapier as Account Owner",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:19:50.878Z"
+      }
+    },
+    {
+      "name": "check that operator should not see Zapier under the Integrations section when remotely logged into a customer account",
+      "spec": "test/psm-12352/03-operator-remote.md",
+      "status": "passed",
+      "session": "opzapier-170250-5fab",
+      "startedAt": "2026-10-14T14:03:10.000Z",
+      "endedAt": "2026-10-14T14:03:30.000Z",
+      "durationMs": 20000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/opzapier-170250-5fab/screenshots/op1-remote-settings-integrations-menu.png",
+          "caption": "op1-remote-settings-integrations-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "operator should not see Zapier under Integrations (remote session)",
+          "status": "passed",
+          "note": "Integrations lists only Developer API (is_switched=1)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_17-02-50",
+        "at": "2026-10-14T14:03:30.000Z"
+      }
+    },
+    {
+      "name": "check that the system should block operator from opening the Zapier page via direct URL when remotely logged into a customer account",
+      "spec": "test/psm-12352/03-operator-remote.md",
+      "status": "failed",
+      "session": "opzapier-170250-5fab",
+      "startedAt": "2026-10-14T14:03:30.000Z",
+      "endedAt": "2026-10-14T14:04:14.000Z",
+      "durationMs": 44000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/opzapier-170250-5fab/screenshots/op2-remote-direct-zapier-url.png",
+          "caption": "op2-remote-direct-zapier-url"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "system should block operator from the Zapier page via direct URL",
+          "status": "failed",
+          "note": "Zapier page opens with an enabled Connect with Zapier button; automation-trigger-subscriptions APIs return 200"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_17-02-50",
+        "at": "2026-10-14T14:04:14.000Z"
+      }
+    },
+    {
+      "name": "check that manager should open the Zapier page when remotely logged into a customer account",
+      "spec": "test/psm-12352/04-manager-remote.md",
+      "status": "blocked",
+      "session": "manager-151721-0342",
+      "startedAt": "2026-10-14T12:21:30.764Z",
+      "endedAt": "2026-10-14T12:21:36.755Z",
+      "durationMs": 5991,
+      "screenshots": [],
+      "blockedBy": "check that manager should see the Integrations section when remotely logged into a customer account",
+      "steps": [
+        {
+          "desc": "manager should open the Zapier page when remotely logged into a customer account",
+          "status": "blocked",
+          "note": "No remote session"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:21:36.755Z"
+      }
+    },
+    {
+      "name": "check that the system should keep the user on the Zapier page after refreshing the browser",
+      "spec": "test/psm-12352/01-owner-access.md",
+      "status": "passed",
+      "session": "owner-151721-0342",
+      "startedAt": "2026-10-14T12:19:57.998Z",
+      "endedAt": "2026-10-14T12:20:14.303Z",
+      "durationMs": 16305,
+      "screenshots": [
+        {
+          "path": "browser-sessions/owner-151721-0342/screenshots/s8-zapier-after-reload.png",
+          "caption": "s8-zapier-after-reload"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should keep the user on the Zapier page after refreshing the browser",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:20:14.303Z"
+      }
+    },
+    {
+      "name": "check that user should open the Zapier page directly via URL when authorized",
+      "spec": "test/psm-12352/01-owner-access.md",
+      "status": "passed",
+      "session": "owner-151721-0342",
+      "startedAt": "2026-10-14T12:20:22.336Z",
+      "endedAt": "2026-10-14T12:20:32.833Z",
+      "durationMs": 10497,
+      "screenshots": [
+        {
+          "path": "browser-sessions/owner-151721-0342/screenshots/s9-zapier-direct-url.png",
+          "caption": "s9-zapier-direct-url"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should open the Zapier page directly via URL when authorized",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:20:32.833Z"
+      }
+    },
+    {
+      "name": "check that user should return to the Integrations section using the browser back button from the Zapier page",
+      "spec": "test/psm-12352/01-owner-access.md",
+      "status": "passed",
+      "session": "owner-151721-0342",
+      "startedAt": "2026-10-14T12:20:42.811Z",
+      "endedAt": "2026-10-14T12:21:19.246Z",
+      "durationMs": 36435,
+      "screenshots": [
+        {
+          "path": "browser-sessions/owner-151721-0342/screenshots/s10-after-back-mouse-moved.png",
+          "caption": "s10-after-back-mouse-moved"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should return to the Integrations section using the browser back button from the Zapier page",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:21:19.246Z"
+      }
+    },
+    {
+      "name": "check that the system should display the initial Zapier connection content when no connection exists",
+      "spec": "test/psm-12352/06-initial-state.md",
+      "status": "passed",
+      "session": "initial-151721-0342",
+      "startedAt": "2026-10-14T12:18:14.814Z",
+      "endedAt": "2026-10-14T12:19:39.034Z",
+      "durationMs": 84220,
+      "screenshots": [
+        {
+          "path": "browser-sessions/initial-151721-0342/screenshots/s11-zapier-initial-state.png",
+          "caption": "s11-zapier-initial-state"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the initial Zapier connection content when no connection exists",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:19:39.034Z"
+      }
+    },
+    {
+      "name": "check that user should see the \"Connect with Zapier\" action in the initial state",
+      "spec": "test/psm-12352/06-initial-state.md",
+      "status": "passed",
+      "session": "initial-151721-0342",
+      "startedAt": "2026-10-14T12:19:50.354Z",
+      "endedAt": "2026-10-14T12:19:52.820Z",
+      "durationMs": 2466,
+      "screenshots": [
+        {
+          "path": "browser-sessions/initial-151721-0342/screenshots/s12-connect-button.png",
+          "caption": "s12-connect-button"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should see the \"Connect with Zapier\" action in the initial state",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:19:52.820Z"
+      }
+    },
+    {
+      "name": "check that user should be redirected to the Zapier website when clicking \"Connect with Zapier\"",
+      "spec": "test/psm-12352/06-initial-state.md",
+      "status": "passed",
+      "session": "initial-151721-0342",
+      "startedAt": "2026-10-14T12:20:00.927Z",
+      "endedAt": "2026-10-14T12:20:42.480Z",
+      "durationMs": 41553,
+      "screenshots": [
+        {
+          "path": "browser-sessions/initial-151721-0342/screenshots/s13-zapier-website.png",
+          "caption": "s13-zapier-website"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should be redirected to the Zapier website when clicking \"Connect with Zapier\"",
+          "status": "passed",
+          "note": "Opens https://zapier.com/ (generic home page) in a new tab — see defect on AC \"initiate the connection process\""
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:20:42.480Z"
+      }
+    },
+    {
+      "name": "check that the system should not create a Zapier connection by only opening the Zapier page",
+      "spec": "test/psm-12352/06-initial-state.md",
+      "status": "passed",
+      "session": "initial-151721-0342",
+      "startedAt": "2026-10-14T12:20:42.498Z",
+      "endedAt": "2026-10-14T12:21:08.552Z",
+      "durationMs": 26054,
+      "screenshots": [
+        {
+          "path": "browser-sessions/initial-151721-0342/screenshots/s14-zapier-reopened-initial-state.png",
+          "caption": "s14-zapier-reopened-initial-state"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should not create a Zapier connection by only opening the Zapier page",
+          "status": "passed",
+          "note": "PostScan Mail side only; Zapier-side check blocked (no QA Zapier account)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:21:08.552Z"
+      }
+    },
+    {
+      "name": "check that the system should keep the initial state when the user cancels the connection on the Zapier website",
+      "spec": "test/psm-12352/06-initial-state.md",
+      "status": "passed",
+      "session": "initial-151721-0342",
+      "startedAt": "2026-10-14T12:21:16.332Z",
+      "endedAt": "2026-10-14T12:21:27.145Z",
+      "durationMs": 10813,
+      "screenshots": [
+        {
+          "path": "browser-sessions/initial-151721-0342/screenshots/s15-after-cancel-initial-state.png",
+          "caption": "s15-after-cancel-initial-state"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should keep the initial state when the user cancels the connection on the Zapier website",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:21:27.145Z"
+      }
+    },
+    {
+      "name": "check that the system should not open multiple Zapier sessions when \"Connect with Zapier\" is clicked repeatedly",
+      "spec": "test/psm-12352/06-initial-state.md",
+      "status": "failed",
+      "session": "initial-151721-0342",
+      "startedAt": "2026-10-14T12:21:34.786Z",
+      "endedAt": "2026-10-14T12:22:00.482Z",
+      "durationMs": 25696,
+      "screenshots": [
+        {
+          "path": "browser-sessions/initial-151721-0342/screenshots/s16-app-after-3-clicks.png",
+          "caption": "s16-app-after-3-clicks"
+        },
+        {
+          "path": "browser-sessions/initial-151721-0342/screenshots/s16-third-zapier-tab.png",
+          "caption": "s16-third-zapier-tab"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should not open multiple Zapier sessions when \"Connect with Zapier\" is clicked repeatedly",
+          "status": "failed",
+          "note": "3 rapid clicks opened 3 zapier.com tabs; button never disables"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:22:00.482Z"
+      }
+    },
+    {
+      "name": "check that the system should redirect an unauthenticated user to login when opening the Integrations URL",
+      "spec": "test/psm-12352/08-auth-session.md",
+      "status": "passed",
+      "session": "auth-151721-0342",
+      "startedAt": "2026-10-14T12:22:04.395Z",
+      "endedAt": "2026-10-14T12:23:00.300Z",
+      "durationMs": 55905,
+      "screenshots": [
+        {
+          "path": "browser-sessions/auth-151721-0342/screenshots/s17-integrations-redirect-login.png",
+          "caption": "s17-integrations-redirect-login"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should redirect an unauthenticated user to login when opening the Integrations URL",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:23:00.300Z"
+      }
+    },
+    {
+      "name": "check that the system should redirect an unauthenticated user to login when opening the Zapier URL",
+      "spec": "test/psm-12352/08-auth-session.md",
+      "status": "passed",
+      "session": "auth-151721-0342",
+      "startedAt": "2026-10-14T12:23:09.962Z",
+      "endedAt": "2026-10-14T12:23:26.310Z",
+      "durationMs": 16348,
+      "screenshots": [
+        {
+          "path": "browser-sessions/auth-151721-0342/screenshots/s18-zapier-redirect-login.png",
+          "caption": "s18-zapier-redirect-login"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should redirect an unauthenticated user to login when opening the Zapier URL",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:23:26.310Z"
+      }
+    },
+    {
+      "name": "check that the system should return the user to the Zapier page after logging in from a Zapier direct link",
+      "spec": "test/psm-12352/08-auth-session.md",
+      "status": "passed",
+      "session": "auth-151721-0342",
+      "startedAt": "2026-10-14T12:23:32.210Z",
+      "endedAt": "2026-10-14T12:24:16.371Z",
+      "durationMs": 44161,
+      "screenshots": [
+        {
+          "path": "browser-sessions/auth-151721-0342/screenshots/s19-landing-after-login.png",
+          "caption": "s19-landing-after-login"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should return the user to the Zapier page after logging in from a Zapier direct link",
+          "status": "passed",
+          "note": "Lands on /mail/inbox (deep link not preserved; allowed by spec)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:24:16.371Z"
+      }
+    },
+    {
+      "name": "check that the system should not show the Zapier page via browser back after logout",
+      "spec": "test/psm-12352/08-auth-session.md",
+      "status": "passed",
+      "session": "auth-151721-0342",
+      "startedAt": "2026-10-14T12:24:21.141Z",
+      "endedAt": "2026-10-14T12:25:35.638Z",
+      "durationMs": 74497,
+      "screenshots": [
+        {
+          "path": "browser-sessions/auth-151721-0342/screenshots/s20-after-back.png",
+          "caption": "s20-after-back"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should not show the Zapier page via browser back after logout",
+          "status": "passed",
+          "note": "WebSocket CLOSING/CLOSED console error on logout (Low defect)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:25:35.638Z"
+      }
+    },
+    {
+      "name": "check that the system should remove operator access to Integrations when the remote login session ends",
+      "spec": "test/psm-12352/03-operator-remote.md",
+      "status": "passed",
+      "session": "operator-162204-01a3",
+      "startedAt": "2026-10-14T13:25:41.000Z",
+      "endedAt": "2026-10-14T13:26:10.000Z",
+      "durationMs": 29000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/operator-162204-01a3/screenshots/s21-direct-zapier-after-logout.png",
+          "caption": "s21-direct-zapier-after-logout"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should remove operator access to Integrations when the remote login session ends",
+          "status": "passed",
+          "note": "After logout the Zapier URL redirects to /login"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_16-22-04",
+        "at": "2026-10-14T13:26:10.000Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Integrations menu item with correct icon and label",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "passed",
+      "session": "uifigma-151721-0342",
+      "startedAt": "2026-10-14T12:21:12.036Z",
+      "endedAt": "2026-10-14T12:23:08.935Z",
+      "durationMs": 116899,
+      "screenshots": [
+        {
+          "path": "browser-sessions/uifigma-151721-0342/screenshots/s22-integrations-menu-scrolled.png",
+          "caption": "s22-integrations-menu-scrolled"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Integrations menu item with correct icon and label",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:23:08.935Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Zapier item in the Integrations section with logo and name",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "passed",
+      "session": "uifigma-151721-0342",
+      "startedAt": "2026-10-14T12:23:19.216Z",
+      "endedAt": "2026-10-14T12:23:26.183Z",
+      "durationMs": 6967,
+      "screenshots": [
+        {
+          "path": "browser-sessions/uifigma-151721-0342/screenshots/s23-zapier-link-clicked.png",
+          "caption": "s23-zapier-link-clicked"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Zapier item in the Integrations section with logo and name",
+          "status": "passed",
+          "note": "Menu item is text-only (no logo) — needs design confirmation"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:23:26.183Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Zapier initial state UI elements correctly",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "passed",
+      "session": "uifigma-151721-0342",
+      "startedAt": "2026-10-14T12:23:48.589Z",
+      "endedAt": "2026-10-14T12:24:15.812Z",
+      "durationMs": 27223,
+      "screenshots": [
+        {
+          "path": "browser-sessions/uifigma-151721-0342/screenshots/s24-zapier-initial-state.png",
+          "caption": "s24-zapier-initial-state"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Zapier initial state UI elements correctly",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:24:15.812Z"
+      }
+    },
+    {
+      "name": "check that the system should highlight the Integrations menu item as active on the Zapier page",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "passed",
+      "session": "uifigma-151721-0342",
+      "startedAt": "2026-10-14T12:24:24.864Z",
+      "endedAt": "2026-10-14T12:24:34.282Z",
+      "durationMs": 9418,
+      "screenshots": [
+        {
+          "path": "browser-sessions/uifigma-151721-0342/screenshots/s25-zapier-active-menu.png",
+          "caption": "s25-zapier-active-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should highlight the Integrations menu item as active on the Zapier page",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:24:34.282Z"
+      }
+    },
+    {
+      "name": "check that the system should show hover and pointer states on the \"Connect with Zapier\" button",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "passed",
+      "session": "uifigma-151721-0342",
+      "startedAt": "2026-10-14T12:24:43.688Z",
+      "endedAt": "2026-10-14T12:24:47.310Z",
+      "durationMs": 3622,
+      "screenshots": [
+        {
+          "path": "browser-sessions/uifigma-151721-0342/screenshots/s26-connect-button-hover.png",
+          "caption": "s26-connect-button-hover"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should show hover and pointer states on the \"Connect with Zapier\" button",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:24:47.310Z"
+      }
+    },
+    {
+      "name": "check that the system should display correct English text on the Integrations and Zapier pages",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "failed",
+      "session": "d4verify-173118-ca83",
+      "startedAt": "2026-10-14T14:31:29.525Z",
+      "endedAt": "2026-10-14T14:31:39.445Z",
+      "durationMs": 9920,
+      "screenshots": [
+        {
+          "path": "browser-sessions/d4verify-173118-ca83/screenshots/D4-bullet-highlighted.png",
+          "caption": "D4-bullet-highlighted (re-check)"
+        },
+        {
+          "path": "browser-sessions/uifigma-151721-0342/screenshots/s27-zapier-text.png",
+          "caption": "s27-zapier-text"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display correct English text on the Integrations and Zapier pages",
+          "status": "failed",
+          "note": "Re-checked 14:31 UTC: still “No custom development connect in minutes, no code required.” (D4, PSM-12488)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_17-31-18",
+        "at": "2026-10-14T14:31:39.445Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Zapier page responsively on common desktop resolutions",
+      "spec": "test/psm-12352/09-responsive-mobile.md",
+      "status": "passed",
+      "session": "responsive-151721-0342",
+      "startedAt": "2026-10-14T12:22:56.003Z",
+      "endedAt": "2026-10-14T12:25:03.373Z",
+      "durationMs": 127370,
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s28-zapier-1920x1080.png",
+          "caption": "s28-zapier-1920x1080"
+        },
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s28-zapier-1366x768.png",
+          "caption": "s28-zapier-1366x768"
+        },
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s28-zapier-1280x720.png",
+          "caption": "s28-zapier-1280x720"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Zapier page responsively on common desktop resolutions",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:25:03.373Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Zapier page responsively on tablet resolution",
+      "spec": "test/psm-12352/09-responsive-mobile.md",
+      "status": "passed",
+      "session": "responsive-151721-0342",
+      "startedAt": "2026-10-14T12:25:03.388Z",
+      "endedAt": "2026-10-14T12:25:16.366Z",
+      "durationMs": 12978,
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s29-zapier-768x1024.png",
+          "caption": "s29-zapier-768x1024"
+        },
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s29-zapier-1024x768.png",
+          "caption": "s29-zapier-1024x768"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Zapier page responsively on tablet resolution",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:25:16.366Z"
+      }
+    },
+    {
+      "name": "check that the system should keep the Zapier page usable at 200% browser zoom",
+      "spec": "test/psm-12352/09-responsive-mobile.md",
+      "status": "passed",
+      "session": "responsive-151721-0342",
+      "startedAt": "2026-10-14T12:25:36.961Z",
+      "endedAt": "2026-10-14T12:25:45.690Z",
+      "durationMs": 8729,
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s30-zapier-640x360-button.png",
+          "caption": "s30-zapier-640x360-button"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should keep the Zapier page usable at 200% browser zoom",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:25:45.690Z"
+      }
+    },
+    {
+      "name": "check that user should access Integrations from the mobile navigation menu",
+      "spec": "test/psm-12352/09-responsive-mobile.md",
+      "status": "passed",
+      "session": "responsive-151721-0342",
+      "startedAt": "2026-10-14T12:25:54.415Z",
+      "endedAt": "2026-10-14T12:27:08.191Z",
+      "durationMs": 73776,
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s31-integrations-in-mobile-menu.png",
+          "caption": "s31-integrations-in-mobile-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should access Integrations from the mobile navigation menu",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:27:08.191Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Zapier page correctly in mobile view",
+      "spec": "test/psm-12352/09-responsive-mobile.md",
+      "status": "passed",
+      "session": "responsive-151721-0342",
+      "startedAt": "2026-10-14T12:27:14.070Z",
+      "endedAt": "2026-10-14T12:27:27.005Z",
+      "durationMs": 12935,
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s32-zapier-375x667.png",
+          "caption": "s32-zapier-375x667"
+        },
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s32-zapier-360x800.png",
+          "caption": "s32-zapier-360x800"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Zapier page correctly in mobile view",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:27:27.005Z"
+      }
+    },
+    {
+      "name": "check that user should be redirected to Zapier when tapping \"Connect with Zapier\" in mobile view",
+      "spec": "test/psm-12352/09-responsive-mobile.md",
+      "status": "passed",
+      "session": "responsive-151721-0342",
+      "startedAt": "2026-10-14T12:27:42.774Z",
+      "endedAt": "2026-10-14T12:28:03.454Z",
+      "durationMs": 20680,
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s33-zapier-com-landing.png",
+          "caption": "s33-zapier-com-landing"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should be redirected to Zapier when tapping \"Connect with Zapier\" in mobile view",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:28:03.454Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Zapier page correctly in mobile landscape orientation",
+      "spec": "test/psm-12352/09-responsive-mobile.md",
+      "status": "passed",
+      "session": "responsive-151721-0342",
+      "startedAt": "2026-10-14T12:28:13.748Z",
+      "endedAt": "2026-10-14T12:28:22.538Z",
+      "durationMs": 8790,
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-151721-0342/screenshots/s34-zapier-844x390-button.png",
+          "caption": "s34-zapier-844x390-button"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Zapier page correctly in mobile landscape orientation",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:28:22.538Z"
+      }
+    },
+    {
+      "name": "check that user should see the Integrations section when logged in as Admin",
+      "spec": "test/psm-12352/02-admin-access.md",
+      "status": "passed",
+      "session": "admin-151721-0342",
+      "startedAt": "2026-10-14T12:18:14.015Z",
+      "endedAt": "2026-10-14T12:20:27.292Z",
+      "durationMs": 133277,
+      "screenshots": [
+        {
+          "path": "browser-sessions/admin-151721-0342/screenshots/a1-settings-integrations-menu.png",
+          "caption": "a1-settings-integrations-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should see the Integrations section when logged in as Admin",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:20:27.292Z"
+      }
+    },
+    {
+      "name": "check that user should open the Zapier page when selecting Zapier as Admin",
+      "spec": "test/psm-12352/02-admin-access.md",
+      "status": "passed",
+      "session": "admin-151721-0342",
+      "startedAt": "2026-10-14T12:20:32.586Z",
+      "endedAt": "2026-10-14T12:20:58.335Z",
+      "durationMs": 25749,
+      "screenshots": [
+        {
+          "path": "browser-sessions/admin-151721-0342/screenshots/a2-zapier-page.png",
+          "caption": "a2-zapier-page"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should open the Zapier page when selecting Zapier as Admin",
+          "status": "passed",
+          "note": "Initial state shown"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:20:58.335Z"
+      }
+    },
+    {
+      "name": "check that user should see only their own Zapier connection state as Admin",
+      "spec": "test/psm-12352/02-admin-access.md",
+      "status": "blocked",
+      "session": "admin-151721-0342",
+      "startedAt": "2026-10-14T12:21:05.016Z",
+      "endedAt": "2026-10-14T12:21:32.135Z",
+      "durationMs": 27119,
+      "screenshots": [
+        {
+          "path": "browser-sessions/admin-151721-0342/screenshots/a3-zapier-admin-own-state.png",
+          "caption": "a3-zapier-admin-own-state"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "user should see only their own Zapier connection state as Admin",
+          "status": "blocked",
+          "note": "Admin sees own (initial) state; cross-user part blocked — no QA Zapier account"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:21:32.135Z"
+      }
+    },
+    {
+      "name": "check that the system should hide the Integrations section from a Regular Sub-user",
+      "spec": "test/psm-12352/05-subuser-authz.md",
+      "status": "passed",
+      "session": "subuser-151721-0342",
+      "startedAt": "2026-10-14T12:18:17.985Z",
+      "endedAt": "2026-10-14T12:21:02.935Z",
+      "durationMs": 164950,
+      "screenshots": [
+        {
+          "path": "browser-sessions/subuser-151721-0342/screenshots/u1-settings-menu.png",
+          "caption": "u1-settings-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should hide the Integrations section from a Regular Sub-user",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:21:02.935Z"
+      }
+    },
+    {
+      "name": "check that the system should block a Regular Sub-user from opening the Integrations page via direct URL",
+      "spec": "test/psm-12352/05-subuser-authz.md",
+      "status": "passed",
+      "session": "subuser-151721-0342",
+      "startedAt": "2026-10-14T12:21:15.122Z",
+      "endedAt": "2026-10-14T12:21:46.158Z",
+      "durationMs": 31036,
+      "screenshots": [
+        {
+          "path": "browser-sessions/subuser-151721-0342/screenshots/u2-integrations-direct-url.png",
+          "caption": "u2-integrations-direct-url"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should block a Regular Sub-user from opening the Integrations page via direct URL",
+          "status": "passed",
+          "note": "Redirected away; /settings/integrations is /notfound for every role (not a real page)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:21:46.158Z"
+      }
+    },
+    {
+      "name": "check that the system should block a Regular Sub-user from opening the Zapier page via direct URL",
+      "spec": "test/psm-12352/05-subuser-authz.md",
+      "status": "passed",
+      "session": "subuser-151721-0342",
+      "startedAt": "2026-10-14T12:21:46.173Z",
+      "endedAt": "2026-10-14T12:22:21.965Z",
+      "durationMs": 35792,
+      "screenshots": [
+        {
+          "path": "browser-sessions/subuser-151721-0342/screenshots/u3-zapier-direct-url.png",
+          "caption": "u3-zapier-direct-url"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should block a Regular Sub-user from opening the Zapier page via direct URL",
+          "status": "passed",
+          "note": "Redirect to /mail/inbox (default page); blocked client-side"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:22:21.965Z"
+      }
+    },
+    {
+      "name": "check that the system should block a Regular Sub-user from opening any integration via direct URL",
+      "spec": "test/psm-12352/05-subuser-authz.md",
+      "status": "passed",
+      "session": "subuser-151721-0342",
+      "startedAt": "2026-10-14T12:22:21.980Z",
+      "endedAt": "2026-10-14T12:22:39.253Z",
+      "durationMs": 17273,
+      "screenshots": [
+        {
+          "path": "browser-sessions/subuser-151721-0342/screenshots/u4-developer-api-direct-url.png",
+          "caption": "u4-developer-api-direct-url"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should block a Regular Sub-user from opening any integration via direct URL",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:22:39.253Z"
+      }
+    },
+    {
+      "name": "check that the system should prevent a Regular Sub-user from managing Zapier connections",
+      "spec": "test/psm-12352/05-subuser-authz.md",
+      "status": "passed",
+      "session": "subuser-151721-0342",
+      "startedAt": "2026-10-14T12:22:46.261Z",
+      "endedAt": "2026-10-14T12:23:11.173Z",
+      "durationMs": 24912,
+      "screenshots": [
+        {
+          "path": "browser-sessions/subuser-151721-0342/screenshots/u5-zapier-direct-final.png",
+          "caption": "u5-zapier-direct-final"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should prevent a Regular Sub-user from managing Zapier connections",
+          "status": "passed"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_15-17-21",
+        "at": "2026-10-14T12:23:11.173Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Zapier initial state page matching the Figma design",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "warning",
+      "session": "figma-162204-01a3",
+      "startedAt": "2026-10-14T13:22:41.705Z",
+      "endedAt": "2026-10-14T13:24:02.024Z",
+      "durationMs": 80319,
+      "screenshots": [
+        {
+          "path": "browser-sessions/figma-162204-01a3/screenshots/F1-ui-check-baseline.png",
+          "caption": "F1-ui-check-baseline"
+        },
+        {
+          "path": "browser-sessions/figma-162204-01a3/screenshots/F1-ui-check-actual.png",
+          "caption": "F1-ui-check-actual"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Zapier initial state page matching the Figma design",
+          "status": "warning",
+          "note": "Page content matches frame \"Zapier\"; shell drift (banner, User Settings items, menu typography)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_16-22-04",
+        "at": "2026-10-14T13:24:02.024Z"
+      }
+    },
+    {
+      "name": "check that the system should display the Integrations section matching the Figma design",
+      "spec": "test/psm-12352/07-ui-text-figma.md",
+      "status": "failed",
+      "session": "figma-162204-01a3",
+      "startedAt": "2026-10-14T13:24:02.039Z",
+      "endedAt": "2026-10-14T13:24:34.322Z",
+      "durationMs": 32283,
+      "screenshots": [
+        {
+          "path": "browser-sessions/figma-162204-01a3/screenshots/F2-ui-check-baseline.png",
+          "caption": "F2-ui-check-baseline"
+        },
+        {
+          "path": "browser-sessions/figma-162204-01a3/screenshots/F2-ui-check-actual.png",
+          "caption": "F2-ui-check-actual"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the system should display the Integrations section matching the Figma design",
+          "status": "failed",
+          "note": "Design lists only Zapier under Integrations; live shows Developer API + Zapier"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_16-22-04",
+        "at": "2026-10-14T13:24:34.322Z"
+      }
+    },
+    {
+      "name": "check that the system should hide the Integrations section after an Admin is changed to a Regular Sub-user",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "the system should hide the Integrations section after an Admin is changed to a Regular Sub-user",
+          "status": "na",
+          "note": "Descoped: mutates shared users during a parallel run"
+        }
+      ],
+      "lastRun": null
+    },
+    {
+      "name": "check that the system should show the Integrations section after a Regular Sub-user is changed to Admin",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "the system should show the Integrations section after a Regular Sub-user is changed to Admin",
+          "status": "na",
+          "note": "Descoped: mutates shared users during a parallel run"
+        }
+      ],
+      "lastRun": null
+    },
+    {
+      "name": "check that the system should keep the initial state when a Zap is created but not published",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should keep the initial state when a Zap is created but not published",
+          "status": "blocked",
+          "note": "No QA Zapier account"
+        }
+      ],
+      "lastRun": null
+    },
+    {
+      "name": "check that the system should display the connected state after a Zap is created and published",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should display the connected state after a Zap is created and published",
+          "status": "blocked",
+          "note": "No QA Zapier account"
+        }
+      ],
+      "lastRun": null
+    },
+    {
+      "name": "check that the system should display the connected state instead of the initial state when a Zapier connection exists",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should display the connected state instead of the initial state when a Zapier connection exists",
+          "status": "passed",
+          "note": "Connected badge, totals (26/1/5/21) and Zapier Connections table shown for abdelrhman@ (account 600811)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:15:10.000Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c1-zapier-connected-page.png",
+          "caption": "c1-zapier-connected-page"
+        }
+      ],
+      "startedAt": "2026-10-14T15:14:40.000Z",
+      "endedAt": "2026-10-14T15:15:10.000Z",
+      "durationMs": 30000
+    },
+    {
+      "name": "check that the system should not display \"Connect with Zapier\" when a Zapier connection exists",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display \"Connect with Zapier\" when a Zapier connection exists",
+          "status": "passed",
+          "note": "No Connect with Zapier button in the connected state"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:15:15.000Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c1-zapier-connected-page.png",
+          "caption": "c1-zapier-connected-page"
+        }
+      ],
+      "startedAt": "2026-10-14T15:15:10.000Z",
+      "endedAt": "2026-10-14T15:15:15.000Z",
+      "durationMs": 5000
+    },
+    {
+      "name": "check that the system should keep the connected state after logging out and logging in again",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should keep the connected state after logging out and logging in again",
+          "status": "passed",
+          "note": "Still Connected after logout + login"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:18:58.534Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c4-connected-after-relogin.png",
+          "caption": "c4-connected-after-relogin"
+        }
+      ],
+      "startedAt": "2026-10-14T15:18:45.611Z",
+      "endedAt": "2026-10-14T15:18:58.534Z",
+      "durationMs": 12923
+    },
+    {
+      "name": "check that user should see only their own Zapier connection state as Account Owner",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "user should see only their own Zapier connection state as Account Owner",
+          "status": "blocked",
+          "note": "Needs Admin with a published Zap (QA Zapier account)"
+        }
+      ],
+      "lastRun": null
+    },
+    {
+      "name": "check that the system should not display another customer account Zapier connection",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the system should not display another customer account Zapier connection",
+          "status": "passed",
+          "note": "tj@ (account 377) sees the initial state; abdelrhman Details URL returns 404 (no data leak) but the page renders a broken empty shell (D14)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:19:15.553Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c5-tj-zapier-initial.png",
+          "caption": "c5-tj-zapier-initial"
+        },
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c6-tj-opens-other-account-details.png",
+          "caption": "c6-tj-opens-other-account-details"
+        }
+      ],
+      "startedAt": "2026-10-14T15:18:58.534Z",
+      "endedAt": "2026-10-14T15:19:15.553Z",
+      "durationMs": 17019
+    },
+    {
+      "name": "check that user should manage their own Zapier connection independently from other users",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "user should manage their own Zapier connection independently from other users",
+          "status": "blocked",
+          "note": "Needs Zap creation (QA Zapier account)"
+        }
+      ],
+      "lastRun": null
+    },
+    {
+      "name": "check that the system should log the user out after session timeout on the Zapier page",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should log the user out after session timeout on the Zapier page",
+          "status": "blocked",
+          "note": "Session timeout duration unknown"
+        }
+      ],
+      "lastRun": null
+    },
+    {
+      "name": "check that the system should display the Zapier connected state UI elements correctly",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "warning",
+      "steps": [
+        {
+          "desc": "the system should display the Zapier connected state UI elements correctly",
+          "status": "warning",
+          "note": "Re-checked 15:35 UTC: layout and data correct; \"Disable Zaps\" and \"N Usage\" still wrong (D15, PSM-12490)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-35-03",
+        "at": "2026-10-14T15:35:39.768Z"
+      },
+      "session": "d15verify-183503-cb17",
+      "screenshots": [
+        {
+          "path": "browser-sessions/d15verify-183503-cb17/screenshots/D15-details-labels.png",
+          "caption": "D15-details-labels (re-check)"
+        },
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c1-zapier-connected-page.png",
+          "caption": "c1-zapier-connected-page"
+        },
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c2-zapier-details.png",
+          "caption": "c2-zapier-details"
+        },
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c3-details-filter-all.png",
+          "caption": "c3-details-filter-all"
+        }
+      ],
+      "startedAt": "2026-10-14T15:35:21.485Z",
+      "endedAt": "2026-10-14T15:35:39.768Z",
+      "durationMs": 18283
+    },
+    {
+      "name": "check that the system should display the Zapier connected state page matching the Figma design",
+      "spec": "zephyr/PSM-12352_Integrations_Zapier_Zephyr.csv",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "the system should display the Zapier connected state page matching the Figma design",
+          "status": "blocked",
+          "note": "Figma API rate limit (HTTP 429) at 15:20 UTC; connected design is in section Screens > Zapier (9053:117079). Retry later."
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_18-14-28",
+        "at": "2026-10-14T15:20:00.000Z"
+      },
+      "session": "connected-181428-4299",
+      "screenshots": [
+        {
+          "path": "browser-sessions/connected-181428-4299/screenshots/c1-zapier-connected-page.png",
+          "caption": "c1-zapier-connected-page"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": 1,
+      "title": "Remote Login (Manager and Operator) falls back to the Mailbox login page and can stay stuck there",
+      "severity": "High",
+      "scenario": "check that manager should see the Integrations section when remotely logged into a customer account",
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/ and log in with anaheim-admin@softxpertdev.com and the Operator password",
+        "Click \"Customers\" in the top navigation",
+        "In the \"Mailbox, Name or Email\" search box type tj@softxpertdev.com and press Enter",
+        "On the result row (Mailbox 22850, Thomas Ferguson) click the \"Remote Login\" icon in the last column",
+        "Watch the new browser tab that opens: it shows \"Please Wait...\" at /remote-login, then the Mailbox login page",
+        "Wait 30 seconds and note whether the tab moves on to the Inbox or stays on the login form",
+        "Repeat steps 4-6 three to five times (the failure is intermittent)",
+        "Manager variant: open https://managerbeta.postscanmail.com/, log in as helmy, Customers → search tj@softxpertdev.com → click \"Thomas Ferguson\" → click the green \"Remote Login\" button (top right of the Profile tab) and watch the new tab"
+      ],
+      "expected": "The new tab ends authenticated in the customer's Mailbox inbox",
+      "actual": "Manager: the remote tab /remote-login redirected to /login with no session (1/1). Operator (re-run): the tab routes to /login about 2 s after the click and reaches /mail/inbox at about 5 s in 2 of 3 attempts; in 1 of 3 it stayed on the login form for over 30 s with auth_token stored and is_switched=1. The token is sent once by postMessage after a fixed 3 s, so a race is suspected.",
+      "evidence": [
+        "bugs/screenshots/manager-151721-0342-s3-customer-profile.png",
+        "bugs/screenshots/manager-151721-0342-s3-remote-login-tab.png",
+        "bugs/screenshots/manager-151721-0342-s3-mailbox-remote-tab-state.log",
+        "bugs/screenshots/operator-162204-01a3-remote-login-timeline.log",
+        "bugs/screenshots/operator-162204-01a3-supp-remote-login-stuck-on-login.png"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Operator can open the Zapier page via direct URL in a remote session (Operators must not access Zapier)",
+      "severity": "High",
+      "scenario": "check that the system should block operator from opening the Zapier page via direct URL when remotely logged into a customer account",
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/ and log in with anaheim-admin@softxpertdev.com and the Operator password",
+        "Click \"Customers\" in the top navigation",
+        "In the \"Search\" box type tj@softxpertdev.com and press Enter",
+        "On the result row (Mailbox 22850, Thomas Ferguson) click the \"Remote Login\" icon in the last column",
+        "In the new tab wait until the customer Inbox loads (it may pass through the login page for ~2 s)",
+        "Click \"SETTINGS\" and scroll to \"Integrations\": note that only \"Developer API\" is listed",
+        "In the same tab paste https://appbeta.postscanmail.com/settings/integrations/zapier in the address bar and press Enter",
+        "Optional: open DevTools (F12) → Network and filter by automation-trigger-subscriptions"
+      ],
+      "expected": "Operators must not access the Zapier page: the direct URL is blocked (401 / redirect to the default page), no Zapier content or \"Connect with Zapier\" button is shown, and the Zapier data endpoints reject the operator session.",
+      "actual": "The full Zapier page opens (title \"Zapier Integration - PostScan Mail\") with an enabled \"Connect with Zapier\" button. GET /accounts/377/automation-trigger-subscriptions and /summary return 200 for the operator session. Only the menu item is hidden.",
+      "evidence": [
+        "bugs/screenshots/opzapier-170250-5fab-op1-remote-settings-integrations-menu.png",
+        "bugs/screenshots/opzapier-170250-5fab-op2-remote-direct-zapier-url.png"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "\"Connect with Zapier\" opens the generic zapier.com home page instead of starting the connection process",
+      "severity": "Medium",
+      "scenario": "check that user should be redirected to the Zapier website when clicking \"Connect with Zapier\"",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Click the \"Connect with Zapier\" button in the \"Ready to connect?\" panel",
+        "Look at the new tab that opens and its URL"
+      ],
+      "expected": "Per AC: redirect to Zapier \"to initiate the connection process\" (PostScan Mail app / invite / auth page)",
+      "actual": "New tab opens https://zapier.com/ marketing home page; no PostScan Mail app or connect flow. Needs product confirmation of the intended URL.",
+      "evidence": [
+        "bugs/screenshots/initial-151721-0342-s13-zapier-website.png",
+        "bugs/screenshots/initial-151721-0342-s13-network.log"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Clicking \"Connect with Zapier\" repeatedly opens multiple Zapier tabs",
+      "severity": "Medium",
+      "scenario": "check that the system should not open multiple Zapier sessions when \"Connect with Zapier\" is clicked repeatedly",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Click the \"Connect with Zapier\" button three times quickly",
+        "Count the browser tabs that opened"
+      ],
+      "expected": "One Zapier tab; button disabled / debounced while redirecting",
+      "actual": "3 new zapier.com tabs open; button stays enabled",
+      "evidence": [
+        "bugs/screenshots/initial-151721-0342-s16-app-after-3-clicks.png",
+        "bugs/screenshots/initial-151721-0342-s16-third-zapier-tab.png",
+        "bugs/screenshots/initial-151721-0342-s16-tab-list.log"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Zapier page bullet is a run-on sentence: \"No custom development connect in minutes, no code required.\"",
+      "severity": "Low",
+      "scenario": "check that the system should display correct English text on the Integrations and Zapier pages",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Read the fifth bullet in the benefits list under the page description"
+      ],
+      "expected": "\"No custom development — connect in minutes, no code required.\" (punctuated)",
+      "actual": "\"No custom development connect in minutes, no code required.\"",
+      "evidence": [
+        "bugs/screenshots/d4verify-173118-ca83-D4-bullet-highlighted.png",
+        "bugs/screenshots/d4verify-173118-ca83-D4-zapier-page-full.png",
+        "bugs/screenshots/uifigma-151721-0342-s27-zapier-text.png"
+      ],
+      "jira": "PSM-12488",
+      "shot": "bugs/screenshots/d4verify-173118-ca83-D4-bullet-highlighted.png",
+      "shotCaption": "Fifth bullet outlined in red (re-checked 14:31 UTC)"
+    },
+    {
+      "id": 6,
+      "title": "Zapier tab is opened without noopener (window.opener exposed to zapier.com)",
+      "severity": "Low",
+      "scenario": "check that user should be redirected to the Zapier website when clicking \"Connect with Zapier\"",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Click \"Connect with Zapier\"",
+        "In the new zapier.com tab open DevTools (F12) → Console",
+        "Type window.opener and press Enter"
+      ],
+      "expected": "false (rel=\"noopener\" / window.open with noopener)",
+      "actual": "true",
+      "evidence": [
+        "bugs/screenshots/initial-151721-0342-s13-network.log"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Hard-coded <br> in the Zapier description leaves an orphan \"about\" line on tablet/mobile",
+      "severity": "Low",
+      "scenario": "check that the system should display the Zapier page correctly in mobile view",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Open DevTools (F12) → toggle device toolbar (Ctrl+Shift+M)",
+        "Choose a 375 x 667 (iPhone SE) or 768 x 1024 (iPad) viewport",
+        "Read the page description under the \"Zapier\" heading"
+      ],
+      "expected": "Description wraps naturally",
+      "actual": "\"...get notified / about / events in your account.\"",
+      "evidence": [
+        "bugs/screenshots/responsive-151721-0342-s29-zapier-768x1024.png",
+        "bugs/screenshots/responsive-151721-0342-s32-zapier-375x667.png"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Console error \"WebSocket is already in CLOSING or CLOSED state\" on logout",
+      "severity": "Low",
+      "scenario": "check that the system should not show the Zapier page via browser back after logout",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Open DevTools (F12) → Console and clear it",
+        "Click the account name in the top-right header, then click \"Logout\"",
+        "Check the Console right after the logout"
+      ],
+      "expected": "No JS errors",
+      "actual": "[ERROR] WebSocket is already in CLOSING or CLOSED state (672.ea7d918c0ddcb99f.js)",
+      "evidence": [
+        "bugs/screenshots/auth-151721-0342-s20-console.log"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Run-wide console errors: 404s on store logo/favicon, mail item images, Zoho, and HelpScout Beacon init",
+      "severity": "Low",
+      "scenario": "check that user should see the Integrations section when logged in as Account Owner",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Open DevTools (F12) → Console and Network",
+        "Log in with tj@softxpertdev.com and the Account Owner password",
+        "Wait for the Inbox to load and check the Console for red errors and the Network tab for 404 responses"
+      ],
+      "expected": "No console errors",
+      "actual": "404: ml-api-beta …/stores/6/actions/logo & favicon, …/items/<id>/images/…, cloudfront …/v1/Zoho; HelpScout \"Unable to Load Beacon\" (AxiosError 404)",
+      "evidence": [
+        "bugs/screenshots/run-150219-d658-s01-console.log",
+        "bugs/screenshots/run-150219-d658-s01-owner-integrations-section.png"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Login page reCAPTCHA shows \"ERROR for site owner: Invalid domain for site key\"",
+      "severity": "Low",
+      "scenario": "observed on every Mailbox login (outside PSM-12352 scope)",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Look at the reCAPTCHA badge in the bottom-right corner of the login page (hover over it if collapsed)"
+      ],
+      "expected": "reCAPTCHA valid for the appbeta domain",
+      "actual": "Invalid domain for site key (login still works)",
+      "evidence": [
+        "bugs/screenshots/manager-151721-0342-s3-remote-login-tab.png"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Integrations menu shows \"Developer API\", which the Figma design does not include",
+      "severity": "Low",
+      "scenario": "check that the system should display the Integrations section matching the Figma design",
+      "steps": [
+        "Open the Figma design: https://www.figma.com/design/u3jJviqKhCntT2uNoNXRJg/PostScan-Mail---Mailbox-Web?node-id=9034-112265",
+        "Look at the \"Integrations\" group in the left side menu of the frame",
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email: tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"; if \"Share Your Feedback\" appears close it with X",
+        "Click \"SETTINGS\" at the bottom of the left side menu",
+        "In the settings side menu scroll down to the \"Integrations\" group",
+        "Click \"Zapier\" (page opens at https://appbeta.postscanmail.com/settings/integrations/zapier)",
+        "Compare the \"Integrations\" group items in the app with the Figma frame"
+      ],
+      "expected": "Design: Integrations has a single sub-item, Zapier (active)",
+      "actual": "Live: Developer API and Zapier. The Figma frame may be outdated; confirm with design before filing.",
+      "evidence": [
+        "bugs/screenshots/figma-162204-01a3-F2-ui-check-baseline.png",
+        "bugs/screenshots/figma-162204-01a3-F2-ui-check-actual.png"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Zapier Details page for a user outside the account renders a broken empty page instead of a not-found message",
+      "severity": "Low",
+      "scenario": "check that the system should not display another customer account Zapier connection",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email tj@softxpertdev.com and the Account Owner password, then click \"Log in\"",
+        "If the \"Account Security\" (2FA) popup appears click \"Cancel\"",
+        "Paste https://appbeta.postscanmail.com/settings/integrations/zapier/577211 in the address bar and press Enter (577211 is a user of another customer account; any ID not in your account works)",
+        "Open DevTools (F12) → Network and look at the automation-trigger-subscriptions calls"
+      ],
+      "expected": "A clear \"not found / no access\" message or a redirect back to the Zapier page; no empty Details layout.",
+      "actual": "The API correctly returns 404 (no data leaked), but the page still renders the Details layout: empty breadcrumb \"Zapier /\", a stray \"57\" avatar, Total/Active/Disable Zaps all 0 and an empty Connected Zaps table. No error message is shown.",
+      "evidence": [
+        "bugs/screenshots/connected-181428-4299-c6-tj-opens-other-account-details.png",
+        "bugs/screenshots/connected-181428-4299-connected-console.log"
+      ],
+      "shot": "bugs/screenshots/connected-181428-4299-c6-tj-opens-other-account-details.png",
+      "shotCaption": "tj@ opens another account user Details URL",
+      "jira": "PSM-12489"
+    },
+    {
+      "id": 15,
+      "title": "Zapier connected state labels: \"Disable Zaps\" should be \"Disabled Zaps\" (and \"4 Usage\" reads incorrectly)",
+      "severity": "Low",
+      "scenario": "check that the system should display the Zapier connected state UI elements correctly",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the password, then click \"Log in\"",
+        "Click \"SETTINGS\" → scroll to \"Integrations\" → click \"Zapier\" (account already connected to Zapier)",
+        "Read the fourth counter card",
+        "Click \"Details\" on the Zapier Connections row and read the counter cards and the \"Usage\" column"
+      ],
+      "expected": "Counter label reads \"Disabled Zaps\"; usage reads naturally, e.g. \"4 uses\" (or a \"Usage\" column with just the number).",
+      "actual": "Counter label reads \"Disable Zaps\" on both the Zapier page and the Details page; Usage column shows values like \"4 Usage\", \"17 Usage\".",
+      "evidence": [
+        "bugs/screenshots/d15verify-183503-cb17-D15-zapier-page-disable-zaps.png",
+        "bugs/screenshots/d15verify-183503-cb17-D15-details-labels.png",
+        "bugs/screenshots/connected-181428-4299-c1-zapier-connected-page.png",
+        "bugs/screenshots/connected-181428-4299-c2-zapier-details.png"
+      ],
+      "shot": "bugs/screenshots/d15verify-183503-cb17-D15-details-labels.png",
+      "shotCaption": "Details page: \"Disable Zaps\" and \"N Usage\" outlined (re-checked 15:35 UTC)",
+      "jira": "PSM-12490"
+    }
+  ]
+}

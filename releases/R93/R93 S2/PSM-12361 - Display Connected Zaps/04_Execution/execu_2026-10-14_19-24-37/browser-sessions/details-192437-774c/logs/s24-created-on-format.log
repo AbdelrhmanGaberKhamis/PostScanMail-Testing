@@ -1,0 +1,30 @@
+ 1 p1 "Oct 13, 2026 4:40 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+ 2 p1 "Oct 13, 2026 2:33 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+ 3 p1 "Oct 13, 2026 2:32 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+ 4 p1 "Oct 13, 2026 2:26 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+ 5 p1 "Oct 12, 2026 1:33 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+ 6 p2 "Oct 11, 2026 5:21 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+ 7 p2 "Oct 11, 2026 2:08 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+ 8 p2 "Oct 11, 2026 1:05 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+ 9 p2 "Oct 5, 2026 12:44 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+10 p2 "Sep 30, 2026 4:58 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+11 p3 "Sep 30, 2026 4:28 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+12 p3 "Sep 30, 2026 4:08 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+13 p3 "Sep 30, 2026 3:03 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+14 p3 "Sep 30, 2026 3:03 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+15 p3 "Sep 30, 2026 3:03 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+16 p4 "Sep 30, 2026 3:03 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+17 p4 "Sep 27, 2026 12:16 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+18 p4 "Sep 27, 2026 12:14 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+19 p4 "Sep 27, 2026 12:09 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+20 p4 "Sep 24, 2026 12:39 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+21 p5 "Sep 23, 2026 5:06 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+22 p5 "Sep 22, 2026 7:40 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+23 p5 "Sep 22, 2026 7:39 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+24 p5 "Sep 22, 2026 7:16 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+25 p5 "Sep 22, 2026 6:00 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+26 p6 "Sep 22, 2026 12:42 PM" matches MM/DD/YYYY HH:MM AM/PM: false | matches observed MMM D, YYYY h:mm AM/PM: true
+Created on: matching expected = 0 / not matching = 26 of 26
+Observed format: "MMM D, YYYY" (date line) + "h:mm AM/PM" (time line, no zero padding), e.g. "Oct 13, 2026" / "4:40 PM"
+### Result
+"[{\"created\":\"<div  class=\\\"created-date ng-star-inserted\\\">Oct 13, 2026</div><div  class=\\\"created-time ng-star-inserted\\\">4:40 PM</div>\"},{\"created\":\"<div  class=\\\"created-date ng-star-inserted\\\">Oct 13, 2026</div><div  class=\\\"created-time ng-star-inserted\\\">2:33 PM</div>\"},{\"created\":\"<div  class=\\\"created-date ng-star-inserted\\\">Oct 13, 2026</div><div  class=\\\"created-time ng-star-inserted\\\">2:32 PM</div>\"},{\"created\":\"<div  class=\\\"created-date ng-star-inserted\\\">Oct 13, 2026</div><div  class=\\\"created-time ng-star-inserted\\\">2:26 PM</div>\"},{\"created\":\"<div  class=\\\"created-date ng-star-inserted\\\">Oct 12, 2026</div><div  class=\\\"created-time ng-star-inserted\\\">1:33 PM</div>\"}]"

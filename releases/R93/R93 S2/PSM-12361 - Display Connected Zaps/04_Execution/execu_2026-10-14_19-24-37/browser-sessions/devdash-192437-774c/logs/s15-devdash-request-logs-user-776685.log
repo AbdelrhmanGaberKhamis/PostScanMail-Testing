@@ -1,0 +1,12 @@
+### Result
+"=== logs/request?user_id=776685\nHDR Time | Request | Duration (milliseconds)\npages=1\n=== logs/request/user?user_id=776685\nHDR Time | Request | Duration (milliseconds)\n2026-10-14 03:58:26 PM | api/v2/users/actions/logout | 34.719\n2026-10-14 03:57:56 PM | api/v2/users/actions/me | 51.185\n2026-10-14 03:57:56 PM | api/v2/oauth/actions/authorize | 60.98\n2026-10-14 03:57:55 PM | api/v2/users/actions/activate | 50.086\n2026-10-14 03:57:54 PM | api/broadcasting/auth | 27.673\n2026-10-14 03:57:53 PM | api/v2/users/actions/me | 52.572\n2026-10-14 03:57:53 PM | api/v2/users/actions/me | 52.969\npages=1"
+### Ran Playwright code
+```js
+await (async (page) => { const out=[]; for (const u of ['logs/request?user_id=776685','logs/request/user?user_id=776685']){ let url='https://ml-api-beta.maillabs.com/developer-dashboard/'+u; let g=0; out.push('=== '+u); let hdr=null; while(url && g<15){ g++; await page.goto(url); const x=await page.evaluate(()=>({hdr:[...document.querySelectorAll('table thead th')].map(t=>t.innerText.trim()), rows:[...document.querySelectorAll('table tbody tr')].filter(tr=>tr.children.length>2).map(tr=>[...tr.children].map(td=>td.innerText.trim().replace(/\s+/g,' ').slice(0,160)).join(' | ')), next:(document.querySelector('.pagination a[rel=next]')||{}).href||null})); if(!hdr){hdr=x.hdr; out.push('HDR '+hdr.join(' | '));} out.push(...x.rows); url=x.next; } out.push('pages='+g); } return out.join('\n'); })(page);
+```
+### Page
+- Page URL: https://ml-api-beta.maillabs.com/developer-dashboard/logs/request/user?user_id=776685
+- Page Title: User Request Logs
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T16-34-56-090Z.log#L85-L86

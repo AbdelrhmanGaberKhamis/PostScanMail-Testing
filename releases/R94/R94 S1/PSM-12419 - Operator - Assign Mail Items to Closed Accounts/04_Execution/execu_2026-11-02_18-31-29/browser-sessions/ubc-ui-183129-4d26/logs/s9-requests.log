@@ -1,0 +1,8 @@
+### Result
+1. [GET] https://ml-api-beta.maillabs.com/api/v2/users/4194?with_latest_account_store_subscription=true&with_closed_account=true&service_site_id=101&_=1793637929427 => [200] 
+2. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+4. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/pending-operations-counts?_=1793637929799 => [200] 
+5. [GET] https://ml-api-beta.maillabs.com/api/v2/item-carriers?_=1793637929799 => [200] 
+6. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+
+Note: 1 static request not shown, run with --static option to see it.

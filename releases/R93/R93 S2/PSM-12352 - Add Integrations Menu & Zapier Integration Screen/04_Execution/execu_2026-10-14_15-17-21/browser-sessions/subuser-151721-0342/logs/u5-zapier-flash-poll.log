@@ -1,0 +1,10 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=subuser-151721-0342 run-code async (page) => { const seen=[]; await page.goto('https://appbeta.postscanmail.com/settings/integrations/zapier',{waitUntil:'commit'}); for(let i=0;i<40;i++){ const s=await page.evaluate(()=>({u:location.pathname, z:[...document.querySelectorAll('body *:not(style):not(script)')].filter(e=>e.children.length===0&&e.offsetParent&&/zapier|connect with/i.test(e.textContent)).map(e=>e.textContent.trim().slice(0,60))})).catch(e=>({err:String(e).slice(0,80)})); seen.push(JSON.stringify(s)); await page.waitForTimeout(200);} return [...new Set(seen)].join(' || '); }
+### Result
+"{\"u\":\"/settings/integrations/zapier\",\"z\":[]} || {\"u\":\"/mail/inbox\",\"z\":[]}"
+### Ran Playwright code
+```js
+await (async (page) => { const seen=[]; await page.goto('https://appbeta.postscanmail.com/settings/integrations/zapier',{waitUntil:'commit'}); for(let i=0;i<40;i++){ const s=await page.evaluate(()=>({u:location.pathname, z:[...document.querySelectorAll('body *:not(style):not(script)')].filter(e=>e.children.length===0&&e.offsetParent&&/zapier|connect with/i.test(e.textContent)).map(e=>e.textContent.trim().slice(0,60))})).catch(e=>({err:String(e).slice(0,80)})); seen.push(JSON.stringify(s)); await page.waitForTimeout(200);} return [...new Set(seen)].join(' || '); })(page);
+```
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T12-18-19-215Z.log#L53-L56

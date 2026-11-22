@@ -1,0 +1,63 @@
+{
+  "name": "psm12707-op_role",
+  "description": "PSM-12707 — Operator qa.psm12419.op@softxpertdev.com (Operator role, site 101)",
+  "baseUrl": "https://ml-api-beta.maillabs.com/api/v2",
+  "auth": {
+    "type": "bearer",
+    "tokenEnv": "PSM_TOKEN_OP_ROLE_12707"
+  },
+  "requests": [
+    {
+      "name": "closed-report-search",
+      "description": "PSM-12707 Closed Accounts grid filtered by mailbox number or name",
+      "method": "GET",
+      "path": "/service-sites/{site}/account-store-subscriptions?page=1&filter_full_name_or_mailbox_number={search}",
+      "params": [
+        "site",
+        "search"
+      ]
+    },
+    {
+      "name": "recycle-account-items",
+      "description": "PSM-12707 Discard from Closed Accounts (sets items directly to Discard/Recycle Complete); DESTRUCTIVE",
+      "method": "POST",
+      "path": "/operations/actions/recycle-account-items",
+      "params": [
+        "account_ids"
+      ],
+      "body": {
+        "account_ids": {
+          "$param": "account_ids",
+          "type": "json"
+        }
+      }
+    },
+    {
+      "name": "lock-operation",
+      "description": "Lock a mail operation (Discard request) before processing",
+      "method": "POST",
+      "path": "/operations/actions/lock",
+      "params": [
+        "op_id"
+      ],
+      "body": {
+        "ids": [
+          {
+            "$param": "op_id",
+            "type": "integer"
+          }
+        ],
+        "paginate": false
+      }
+    },
+    {
+      "name": "item-history",
+      "description": "Item status history with mail operations",
+      "method": "GET",
+      "path": "/items/{item_id}/actions/history?page=1",
+      "params": [
+        "item_id"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+GET closed report with Mailbox user token (tj@, users/actions/auth 200):
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"f2369640-db71-11f1-b07b-6f03706e3549"}]}
+HTTP 403
+
+POST recycle-account-items with Mailbox token:
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"f27c8a20-db71-11f1-a910-7760793cb41a"}]}
+HTTP 403

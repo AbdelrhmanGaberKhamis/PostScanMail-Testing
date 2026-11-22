@@ -1,0 +1,15 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=stgadmin-143816-31fd run-code async page => { const bad=[]; page.on('response', r => { if (r.status()>=400) bad.push(r.status()+' '+r.url().split('?')[0]); }); await page.locator('a[href="/settings/developer-api"]').first().click(); await page.waitForTimeout(5000); const u1=page.url(); const t1=(await page.locator('body').innerText()).match(/Zapier\n([\s\S]{0,500})/)?.[1]; return JSON.stringify({u1, t1, bad}); }
+### Result
+"{\"u1\":\"https://appstage.postscanmail.com/settings/developer-api\",\"t1\":\"\\nHere is your mailing address:\\n\\n1950 W Corporate Way PMB 22850\\n\\n\\nAnaheim, CA 92801\\n\\n\\nINBOX\\nGet the Mobile App\\nDeveloper API\\nAPI Keys\\nGenerate a New API Key\\nGenerate Key\\nRemaining 5 of 5 active API keys.\\nYou haven't generated any API keys yet.\",\"bad\":[]}"
+### Ran Playwright code
+```js
+await (async page => { const bad=[]; page.on('response', r => { if (r.status()>=400) bad.push(r.status()+' '+r.url().split('?')[0]); }); await page.locator('a[href="/settings/developer-api"]').first().click(); await page.waitForTimeout(5000); const u1=page.url(); const t1=(await page.locator('body').innerText()).match(/Zapier\n([\s\S]{0,500})/)?.[1]; return JSON.stringify({u1, t1, bad}); })(page);
+```
+### Open tabs
+- 0: (current) [Developer API - PostScan Mail](https://appstage.postscanmail.com/settings/developer-api)
+- 1: [PostScan Mail Manager](https://managerstage.postscanmail.com/dashboard/customers/377)
+### Page
+- Page URL: https://appstage.postscanmail.com/settings/developer-api
+- Page Title: Developer API - PostScan Mail
+- Console: 2 errors, 0 warnings

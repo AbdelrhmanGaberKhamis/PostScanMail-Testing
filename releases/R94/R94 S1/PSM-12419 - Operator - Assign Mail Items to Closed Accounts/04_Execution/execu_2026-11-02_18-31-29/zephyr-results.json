@@ -1,0 +1,467 @@
+[
+  {
+    "key": "PSM-T37976",
+    "status": "Pass",
+    "comment": "Header Mailbox | Customer | Status | upload icon; ui-check (reference) PASS + warning (column widths/pill colours, see D38). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37977",
+    "status": "Pass",
+    "comment": "29590 → \"`Nicola Tewhare\" and \"Tewhare Publishing\" both show the red \"Closed\" pill. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37978",
+    "status": "Pass",
+    "comment": "Suspended \"Jamie Syed\" 22987 and Active \"Kenneth Hurd\" 89166 show no label. Payment Issue part not verifiable (no status-3 account at store 101). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37979",
+    "status": "Pass",
+    "comment": "Pending dropdown: red \"Closed\" (rgb 210,55,65) before 29590. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37980",
+    "status": "Pass",
+    "comment": "Flagged dropdown shows the Closed label. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37981",
+    "status": "Pass",
+    "comment": "Returned dropdown shows the Closed label. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37982",
+    "status": "Pass",
+    "comment": "Mailbox 33103: all 9 recipients show \"Closed\". Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37983",
+    "status": "Pass",
+    "comment": "Shortened at 1024 px with …; title attribute holds the full name. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37984",
+    "status": "Pass",
+    "comment": "Pending dropdown: title tooltip with the full name. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37985",
+    "status": "Pass",
+    "comment": "Flagged dropdown: title tooltip with the full name. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37986",
+    "status": "Pass",
+    "comment": "Returned dropdown: title tooltip with the full name. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37987",
+    "status": "Pass",
+    "comment": "A→Z (case-insensitive) with Closed rows mixed in; leading punctuation follows MySQL collation. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37988",
+    "status": "Pass",
+    "comment": "Mailbox 10043: accounts 1771 and 73846, all Closed, A→Z. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37989",
+    "status": "Pass",
+    "comment": "Re-tested with mailbox 23690 (spec data \"Rhonda Hurd\" is Transferred): Closed \"Daniel Tull\" + Active \"Julie Kahler\"/\"Specialized Psychology Services, LLC\", same number, A→Z. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37990",
+    "status": "Pass",
+    "comment": "Load More appends page 2 (5 per page); labels and A→Z kept. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37991",
+    "status": "Pass",
+    "comment": "\"There are no records to display.\" / dropdown \"No Results.\" Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37992",
+    "status": "Pass",
+    "comment": "\"Tewhare\" returns the Closed recipient with the pill. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37993",
+    "status": "Pass",
+    "comment": "29590 returns the Closed recipient. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37994",
+    "status": "Pass",
+    "comment": "Pending popup by name. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37995",
+    "status": "Pass",
+    "comment": "Pending popup by mailbox number. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37996",
+    "status": "Pass",
+    "comment": "Flagged popup by name and number. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37997",
+    "status": "Pass",
+    "comment": "Returned popup by name and number. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37998",
+    "status": "Pass",
+    "comment": "\"tewh\", \"TEWHARE\", \"2959\" all include 29590 Closed. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T37999",
+    "status": "Pass",
+    "comment": "Upload & Assign → upload 200, lock 200, complete-assign 200; new item 6181431 (barcode 858382) on 29590. (Weight candidate D45.) Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38000",
+    "status": "Pass",
+    "comment": "Pending item 6181299 assigned; toast \"Mail assigned to `Nicola Tewhare - 29590.\" Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38001",
+    "status": "Pass",
+    "comment": "Flagged item 6181316 assigned. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38002",
+    "status": "Pass",
+    "comment": "Returned item 6127844 assigned. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38003",
+    "status": "Pass",
+    "comment": "Still Closed (UI pill + API account_status 0; DB unchanged). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38004",
+    "status": "Pass",
+    "comment": "No discard/recycle request; Mail Management shows \"Item Assigned\" (DB: only upload + assign operations). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38005",
+    "status": "Pass",
+    "comment": "Count went 0 → 5 → 7, rising exactly with the assignments (incl. 2 API assignments). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38006",
+    "status": "Pass",
+    "comment": "Requirement updated 2026-11-05 (no notification for Closed accounts): no New Mail email while Closed for item 6181304 (account 2670) nor for the 12 recipient-type items (accounts 809453 and 377, 2026-11-03). Note: suppression relies on a User not found exception (see PSM-12603). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38007",
+    "status": "Pass",
+    "comment": "Re-test 2026-11-05 (PSM-12603 fixed): item 6182310 assigned 12:28:10 UTC to Closed account 3915 (29590, alias 6630) -> no PushNotificationEvent, no AssignedItemsEvent, no New Mail email (only ActionEvent / statistics / lock events). Active control 809453 item 6181462 still got its push and email. Evidence: ../execu_2026-11-05_13-39-36/browser-sessions/notif-retest-142853-9c4d/ Bug PSM-12603. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38271",
+    "status": "Pass",
+    "comment": "Active account 377: item 6181314 (858281) assigned 2026-11-03 23:47:17 → New Mail email to support@ 23:47:21 (Success), AssignedItemsEvent Before→After, push event as before; control 2026-11-02 item 6181303 → email 16:42:53. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38008",
+    "status": "Pass",
+    "comment": "Closed & Deleted 6033 (15541) never listed. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38009",
+    "status": "Pass",
+    "comment": "Inactive 1220 (30094) never listed. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38010",
+    "status": "Blocked",
+    "comment": "Completion run: no Payment Issue account at store 101 and no Manager/Operator action can set status 3. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38011",
+    "status": "Pass",
+    "comment": "Suspended and Active (Justin Miller 10009) listed without labels and selectable; Active assign verified in TC-47. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38012",
+    "status": "Pass",
+    "comment": "Completion run: Active account 173 with only its Store 6 subscription closed (mailbox 28298) is not labelled Closed; it is not listed at all (question raised). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38013",
+    "status": "Pass",
+    "comment": "\"fdgdfg\" (removed 2014-05-14, account closed 2014-11-03) not listed. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38014",
+    "status": "Pass",
+    "comment": "Account 2670 reopened in tab 2, then Assign in tab 1 succeeded. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38015",
+    "status": "Pass",
+    "comment": "Follow-up 2026-11-03: existing Closed & Deleted account 550048 (mailbox 15318) is not found by mailbox, names or business name; direct complete-assign of item 20810366 -> 404 \"User not found\"; item stays Pending (no new deletion needed). Evidence: ../execu_2026-11-02_22-09-44/api-checks/tc40-assign-550048.txt Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38016",
+    "status": "Pass",
+    "comment": "Mocked 500 → inline error, item stays Pending, account still Closed (DB: item unassigned). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38017",
+    "status": "Pass",
+    "comment": "Item 6181304 assigned while Closed shows in the owner Inbox after reopen. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38018",
+    "status": "Pass",
+    "comment": "Bulk Upload has no recipient lookup; unchanged. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38019",
+    "status": "Pass",
+    "comment": "No Closed label on Mail Management / Search Mail. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38020",
+    "status": "Pass",
+    "comment": "Customers list keeps its existing status display. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38021",
+    "status": "Pass",
+    "comment": "Double-click sent one complete-assign; one assignment. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38022",
+    "status": "Pass",
+    "comment": "403 \"Operation not allowed\" + \"1 item has already been assigned.\"; no second assignment (extra toast D44). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38023",
+    "status": "Pass",
+    "comment": "No session → login page, no API calls. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38024",
+    "status": "Pass",
+    "comment": "After logout both URLs → login page. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38025",
+    "status": "Pass",
+    "comment": "Logout in another tab closes the popup and redirects; item stays Pending; old token → 404 (known). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38026",
+    "status": "Pass",
+    "comment": "Back after logout keeps the login page, no data. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38027",
+    "status": "Blocked",
+    "comment": "Only roles exist (Admin / Operator), no upload/assign permission or setting; Operator-role menu not checkable: new QA operator 107240 has no password. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38028",
+    "status": "Blocked",
+    "comment": "QA operator qa.psm12419.op@softxpertdev.com created (id 107240) but no password can be set (invite/reset by email only), so it cannot log in. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38029",
+    "status": "Pass",
+    "comment": "UI: mailbox 40 (store 1022) never listed; API: other-store-only Closed 599316 not returned and assign rejected 403. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38030",
+    "status": "Pass",
+    "comment": "1920/1366/1024: aligned, pill not cut, no overlap. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38031",
+    "status": "Pass",
+    "comment": "1024: upload form usable. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38032",
+    "status": "Pass",
+    "comment": "Dropdown at 1366/1024: no overlap, ellipsis, Load More reachable. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38033",
+    "status": "Pass",
+    "comment": "390 px: card layout, Closed pill visible. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38034",
+    "status": "Pass",
+    "comment": "Re-test 2026-11-05 (D37 fixed): at 390x844, 360x740 and 412x915 the red \"Closed\" label and the full mailbox number 29590 fit inside the dropdown (status 52/52 px, mailbox 56/56 px, 10 px to the edge); long names truncate with an ellipsis; 1366x768 unchanged. Evidence: ../execu_2026-11-05_13-39-36/browser-sessions/d37-retest-133936-6f70/ Bug draft D37 (not filed). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38035",
+    "status": "Pass",
+    "comment": "At 390 px the long name wraps and is fully visible. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38036",
+    "status": "Pass",
+    "comment": "Colours/columns differ from Figma 1965-1339, but the user confirmed the design is wrong and the system colours apply (D38 withdrawn). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38037",
+    "status": "Pass",
+    "comment": "ui-check reference PASS (name left, red Closed, number right, Load More). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38039",
+    "status": "Pass",
+    "comment": "Columns and Discard match Figma 1965-1010; the \"New Items After Closing\" label belongs to another story (D39 out of scope). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38040",
+    "status": "Pass",
+    "comment": "search 29590 with filter 1,0,2,3 → 200, alias 6630 account_status 0, mailbox 29590. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38041",
+    "status": "Pass",
+    "comment": "Closed & Deleted 6033 not returned with filter 0 or 1,0,2,3. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38042",
+    "status": "Pass",
+    "comment": "Inactive 1220 not returned with 1,0,2,3 (returned only when -1 is requested explicitly — note). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38043",
+    "status": "Pass",
+    "comment": "No filter and [1,2,3] → no Closed rows. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38044",
+    "status": "Pass",
+    "comment": "Mobile headers without filter → no Closed rows. Note: server still honours an explicit filter 0 from a mobile client. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38045",
+    "status": "Pass",
+    "comment": "Pages 1–2 A→Z for letters/digits; leading punctuation in MySQL collation order. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38046",
+    "status": "Pass",
+    "comment": "lock + complete-assign {ids, user_id 4194, user_alias_id 6630, carrier_ids [1]} → 200; op left Returned list. (Without lock → 403 code 91.) Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38047",
+    "status": "Pass",
+    "comment": "After assign: account_status 0, closed_at 2016-12-27 23:15:37, allow_reopen 1, subscription_status 0, deactivated_at unchanged. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38048",
+    "status": "Pass",
+    "comment": "Assign to Closed & Deleted 6033 → 404 \"User not found\". Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38049",
+    "status": "Pass",
+    "comment": "Other store: GET service-sites/1022/users-aliases → 403; assign to other-store-only Closed 599316 → 403 \"Unauthorized access\". Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38050",
+    "status": "Pass",
+    "comment": "No token → 401 \"User not authenticated\" (search + assign). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38051",
+    "status": "Fail",
+    "comment": "Invalid / forged token → 404 \"Invalid token\" instead of 401 (known behaviour accepted on PSM-12088; no new bug). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38052",
+    "status": "Pass",
+    "comment": "Mailbox tokens (owner, admin, sub-user, not-eligible, suspended): assign → 403; search → 404 \"Operator not found\"; no data exposed. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38053",
+    "status": "Pass",
+    "comment": "Two parallel assigns → one 200, one 403 code 91. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38054",
+    "status": "Pass",
+    "comment": "Missing fields / bad ids / bad carrier / foreign alias → 422 or 404 with messages; per_page 21 → 422. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38055",
+    "status": "Pass",
+    "comment": "item 6181299/6181316/6127844/6181300/6181431: assigned_user_alias_id 6630, assigned_at set, assigned_by 188, is_assigned_by_ocr 0. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38056",
+    "status": "Pass",
+    "comment": "account 3915: account_status 0, closed_at 2016-12-27 23:15:37, allow_reopen 1, deleted_at NULL — unchanged. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38057",
+    "status": "Pass",
+    "comment": "account_instore_subscription 3625 (29590): subscription_status 0, deactivated_at 2016-12-27 23:15:37; no new row. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38058",
+    "status": "Pass",
+    "comment": "mail_operation for the items: only upload (27) and assign (14, status 60); no discard/recycle operation. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38059",
+    "status": "Pass",
+    "comment": "3915 eligible (status 0, info kept) → returned; 6033 (is_delete_account_info 1) → not returned. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38060",
+    "status": "Pass",
+    "comment": "Mailbox 23690: account 66 Closed + 526007 Active (subscription 1); both shown in search. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38061",
+    "status": "Pass",
+    "comment": "Failed item 6181302: assigned_user_alias_id NULL; account 3915 still 0. Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38062",
+    "status": "Pass",
+    "comment": "\"fdgdfg\" deleted_at 2014-05-14 < closed_at 2014-11-03 → not listed (UI TC-38). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38063",
+    "status": "Not Executed",
+    "comment": "Performance skipped in this run (user decision 2026-11-02). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38064",
+    "status": "Not Executed",
+    "comment": "Performance skipped in this run (user decision 2026-11-02). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38065",
+    "status": "Not Executed",
+    "comment": "Performance skipped in this run (user decision 2026-11-02). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38066",
+    "status": "Not Executed",
+    "comment": "Performance skipped in this run (user decision 2026-11-02). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38067",
+    "status": "Not Executed",
+    "comment": "Performance skipped in this run (user decision 2026-11-02). Run execu_2026-11-02_18-31-29."
+  },
+  {
+    "key": "PSM-T38068",
+    "status": "Not Executed",
+    "comment": "Performance skipped in this run (user decision 2026-11-02). Run execu_2026-11-02_18-31-29."
+  }
+]

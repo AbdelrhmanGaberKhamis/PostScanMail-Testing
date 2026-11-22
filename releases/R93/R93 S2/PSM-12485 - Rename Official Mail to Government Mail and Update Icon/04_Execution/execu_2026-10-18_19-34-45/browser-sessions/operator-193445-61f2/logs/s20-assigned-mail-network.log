@@ -1,0 +1,17 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=operator-193445-61f2 run-code async (page) => { const r=[]; page.on('response', res => { if (/ml-api/.test(res.url())) r.push(res.status()+' '+res.url().replace(/item_mail_last_status_id%5B%5D=\d+&/g,'').slice(0,250)); }); page.on('requestfailed', q => r.push('FAILED '+q.url().slice(0,200)+' '+(q.failure()&&q.failure().errorText))); await page.reload(); await page.waitForTimeout(40000); const t = await page.evaluate(()=>document.querySelector('app-root').innerText.split('Mail ID').slice(-1)[0].replace(/\n/g,' | ').slice(0,400)); return t+' @@@ '+r.join(' @@@ '); }
+### Result
+" @@@ FAILED https://ml-api-beta.maillabs.com/api/v2/service-sites/101/items?item_mail_last_status_id%5B%5D=60&item_mail_last_status_id%5B%5D=1&item_mail_last_status_id%5B%5D=3&item_mail_last_status_id%5B%5D=4&ite net::ERR_ABORTED @@@ FAILED https://ml-api-beta.maillabs.com/api/broadcasting/auth net::ERR_ABORTED"
+### Ran Playwright code
+```js
+await (async (page) => { const r=[]; page.on('response', res => { if (/ml-api/.test(res.url())) r.push(res.status()+' '+res.url().replace(/item_mail_last_status_id%5B%5D=\d+&/g,'').slice(0,250)); }); page.on('requestfailed', q => r.push('FAILED '+q.url().slice(0,200)+' '+(q.failure()&&q.failure().errorText))); await page.reload(); await page.waitForTimeout(40000); const t = await page.evaluate(()=>document.querySelector('app-root').innerText.split('Mail ID').slice(-1)[0].replace(/\n/g,' | ').slice(0,400)); return t+' @@@ '+r.join(' @@@ '); })(page);
+```
+### Open tabs
+- 0: (current) [PostScan Mail Operator](https://operatorbeta.postscanmail.com/mail/manage/assigned-mail)
+- 1: [Search - PostScan Mail](https://appbeta.postscanmail.com/mail/search)
+### Page
+- Page URL: https://operatorbeta.postscanmail.com/mail/manage/assigned-mail
+- Page Title: PostScan Mail Operator
+- Console: 3 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-18T17-02-15-976Z.log#L40-L52

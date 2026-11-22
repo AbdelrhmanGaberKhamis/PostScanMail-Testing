@@ -1,0 +1,43 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=assign-03-173611-583f request 1
+### Result
+#1 [POST] https://ml-api-beta.maillabs.com/api/v2/operations/actions/complete-assign?_=1795363088313
+
+  General
+    status:    [200] 
+    duration:  1852ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL21sLWFwaS1iZXRhLm1haWxsYWJzLmNvbS9hcGkvdjIvb3BlcmF0b3JzL2FjdGlvbnMvYXV0aCIsImlhdCI6MTc5NTM2MTk5NSwiZXhwIjoxNzk1MzY1NTk1LCJuYmYiOjE3OTUzNjE5OTUsImp0aSI6IkhhWnAxS0NvSGFEN2Rnb1EiLCJzdWIiOjE4OCwicHJ2IjoiMmMxMDYxNjJhOWU2ZWQ4YjY0OTdmZWI3NzhlM2UwMDc3MzRmOThiNCIsInByb3ZpZGVyIjoib3BlcmF0b3JzIn0.Pbshq3tkkhqd8QoUYETYLp_t8P3cybFRNhDGXGADUG0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Sun, 22 Nov 2026 15:58:10 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    server: nginx
+    x-ratelimit-remaining: 247
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+    x-frame-options: SAMEORIGIN
+    x-xss-protection: 1; mode=block
+
+Run `request-body 1` to read the request body.
+Run `response-body 1` to read the response body.

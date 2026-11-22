@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12088 Mailbox eligibility — beta — 2026-10-19",
+  "date": "2026-10-19",
+  "run": {
+    "startedAt": "2026-10-19T14:28:06.000Z",
+    "endedAt": "2026-10-19T15:43:40.000Z",
+    "durationMs": 837000,
+    "mode": "parallel",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/settings/manage-mailboxes",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "mailbox-172735-70f1",
+        "spec": "test/psm-12088/01-mailbox-eligibility.md",
+        "label": "mailbox"
+      },
+      {
+        "session": "remote-172735-70f1",
+        "spec": "test/psm-12088/02-remote-login.md",
+        "label": "remote"
+      },
+      {
+        "session": "api-180243-488d",
+        "spec": "test/psm-12088/03-api-eligibility.md",
+        "label": "api"
+      },
+      {
+        "session": "adminremote-180243-488d",
+        "spec": "test/psm-12088/04-admin-and-remote-api.md",
+        "label": "adminremote"
+      },
+      {
+        "session": "xcheck-183036-821c",
+        "spec": "test/psm-12088 (re-check, run 3)",
+        "label": "xcheck"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "story": {
+      "key": "PSM-12088",
+      "title": "Restrict mailbox creation based on active sub-mailboxes",
+      "pageTitle": "PSM-12088 Mailbox Eligibility Run",
+      "sourceCsv": "test/psm-12088 (exploratory charters — no Zephyr cases, per user)",
+      "lede": "Exploratory UI + API execution of PSM-12088 (no Zephyr cases, as requested): eligibility by active sub-mailboxes, the unavailable Add Mailbox and its message, existing mailboxes, server-side enforcement of POST /api/v2/accounts/{id}/users (eligibility, roles, cross-account, auth, validation, race), and Manager / Operator remote sessions. Definition (user): an active sub-mailbox is any non-owner mailbox with Active = Yes.",
+      "hero": "browser-sessions/mailbox-172735-70f1/screenshots/c2-abdelrhman-after-click-add.png",
+      "heroCaption": "Not-eligible account (abdelrhman@): greyed-out Add Mailbox with the not-eligible message",
+      "verdictNotes": [
+        "<strong>Rule enforced in UI and API — 1 High bug open (PSM-12504).</strong> Not-eligible and suspended accounts cannot add a mailbox (UI greyed out with the message; API 403, nothing created). Eligible owners, Admin sub-users and Manager remote sessions can. Cross-account, non-admin, no-token and double-submit attempts are all refused. Open: an Operator remote session can still add a mailbox through the API (D34, High — filed as PSM-12504, live bug); the not-eligible button is disabled only by CSS (D33, Low).",
+        "Accepted / out of scope (user, 2026-10-19): new sub-users start inactive (intended); API returns the generic \"Unauthorized access\" instead of the eligibility text; invalid token → 404; duplicate email → 403; HTML in names already logged; Operator remote has no Manage Mailboxes by design. Test mailboxes are kept inactive in tj@'s account 377."
+      ],
+      "bugLede": "2 open bugs: D34 High — filed as PSM-12504 (live, priority Highest, Amr Ibrahim mohamed); D33 Low — not filed. Template reports are in bugs/reports/ of each run folder.",
+      "areaRules": [
+        [
+          "01-mailbox|Charter [1-6]:",
+          "Mailbox (customer UI)"
+        ],
+        [
+          "03-api|Charter A",
+          "API (server-side)"
+        ],
+        [
+          "02-remote|04-admin|Charter R",
+          "Remote login & staff"
+        ]
+      ],
+      "areaOrder": [
+        "Mailbox (customer UI)",
+        "API (server-side)",
+        "Remote login & staff"
+      ],
+      "acs": [
+        [
+          "ok",
+          "Account can create a mailbox only with at least one active sub-mailbox",
+          "UI and API: tj@ / testingmore@ can; abdelrhman@ and suspended guyst.victor@ cannot (403)."
+        ],
+        [
+          "ok",
+          "Add Mailbox unavailable when not eligible",
+          "Greyed out, does nothing (styled-disabled only — D33)."
+        ],
+        [
+          "ok",
+          "Message “Sorry, the account is not eligible to add a new mailbox at this time.”",
+          "Shown in the web app tooltip. API returns generic \"Unauthorized access\" — accepted by the user."
+        ],
+        [
+          "ok",
+          "Existing mailboxes and their status unchanged",
+          "Before/after lists identical apart from the added test mailboxes."
+        ],
+        [
+          "ok",
+          "Manager remote login follows the same rule",
+          "UI and API: not eligible → blocked; eligible → allowed."
+        ],
+        [
+          "bad",
+          "Operator remote login follows the same rule",
+          "UI has no Manage Mailboxes (by design), but the API lets an Operator remote token add a mailbox to an eligible account — D34 (PSM-12504)."
+        ],
+        [
+          "ok",
+          "Mobile / API returns a rejection",
+          "403, nothing created, for every not-eligible path (generic message accepted)."
+        ],
+        [
+          "ok",
+          "Server-side safety",
+          "Cross-account create/read, non-admin, extra fields (active, is_main_user), no token, double submit — all handled."
+        ]
+      ],
+      "blockers": [
+        [
+          "Descoped (user)",
+          3,
+          "Charter 5 skipped; R3/R4 — Operators have no Manage Mailboxes by design.",
+          "—",
+          "—"
+        ]
+      ]
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-19_17-27-35",
+        "what": "Run 1 — parallel exploratory run: Mailbox eligibility + remote login (UI)",
+        "at": "14:28–14:42",
+        "cases": 8
+      },
+      {
+        "dir": "execu_2026-10-19_18-02-43",
+        "what": "Run 2 — API charters A1–A12 + Admin re-run (testingmore@) + remote-session API checks R6–R8",
+        "at": "15:03–15:17",
+        "cases": 16
+      },
+      {
+        "dir": "execu_2026-10-19_18-30-36",
+        "what": "Run 3 — re-checks: HTML in names, Operator-token claims, R7 reproduced",
+        "at": "15:30–15:44",
+        "cases": 1
+      }
+    ]
+  },
+  "summary": {
+    "total": 26,
+    "passed": 21,
+    "failed": 1,
+    "blocked": 0,
+    "warnings": 1,
+    "naDescoped": 3,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "Charter 1: check that an eligible account (tj@, 4 active sub-mailboxes) can add a mailbox",
+      "spec": "test/psm-12088/01-mailbox-eligibility.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "an eligible account (tj@, 4 active sub-mailboxes) can add a mailbox",
+          "status": "passed",
+          "note": "Add Mailbox enabled; qa.psm12088.1@ created (200). New mailbox is created Active = No — intended (user, 2026-10-19)"
+        }
+      ],
+      "session": "mailbox-172735-70f1",
+      "startedAt": "2026-10-19T14:28:37.000Z",
+      "endedAt": "2026-10-19T14:31:14.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_17-27-35",
+        "at": "2026-10-19T14:31:14.000Z"
+      },
+      "durationMs": 157000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/mailbox-172735-70f1/screenshots/c1-tj-after-add.png",
+          "caption": "c1-tj-after-add"
+        }
+      ]
+    },
+    {
+      "name": "Charter 2: check that an account without an active sub-mailbox (abdelrhman@) cannot add a mailbox",
+      "spec": "test/psm-12088/01-mailbox-eligibility.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "an account without an active sub-mailbox (abdelrhman@) cannot add a mailbox",
+          "status": "passed",
+          "note": "Button greyed out; tooltip \"Sorry, the account is not eligible to add a new mailbox at this time.\"; click/Enter/Space open nothing and send no request (styled-disabled only: D33)"
+        }
+      ],
+      "session": "mailbox-172735-70f1",
+      "startedAt": "2026-10-19T14:31:23.000Z",
+      "endedAt": "2026-10-19T14:32:57.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_17-27-35",
+        "at": "2026-10-19T14:32:57.000Z"
+      },
+      "durationMs": 94000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/mailbox-172735-70f1/screenshots/c2-abdelrhman-after-click-add.png",
+          "caption": "c2-abdelrhman-after-click-add"
+        }
+      ]
+    },
+    {
+      "name": "Charter 3: check that a suspended account without an active sub-mailbox (guyst.victor@) cannot add a mailbox",
+      "spec": "test/psm-12088/01-mailbox-eligibility.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "a suspended account without an active sub-mailbox (guyst.victor@) cannot add a mailbox",
+          "status": "passed",
+          "note": "Same as Charter 2; no suspension-specific message"
+        }
+      ],
+      "session": "mailbox-172735-70f1",
+      "startedAt": "2026-10-19T14:33:13.000Z",
+      "endedAt": "2026-10-19T14:34:31.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_17-27-35",
+        "at": "2026-10-19T14:34:31.000Z"
+      },
+      "durationMs": 78000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/mailbox-172735-70f1/screenshots/c3-guyst-after-click-add.png",
+          "caption": "c3-guyst-after-click-add"
+        }
+      ]
+    },
+    {
+      "name": "Charter 4: check that an Admin sub-user of an eligible account can add a mailbox",
+      "spec": "test/psm-12088/04-admin-and-remote-api.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "an Admin sub-user of an eligible account can add a mailbox",
+          "status": "passed",
+          "note": "Re-run as the real Admin testingmore@: Add Mailbox enabled, qa.psm12088.4@ created (200, user 801691), listed Active = No (intended); existing mailboxes unchanged"
+        }
+      ],
+      "session": "adminremote-180243-488d",
+      "startedAt": "2026-10-19T15:03:48.000Z",
+      "endedAt": "2026-10-19T15:07:32.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:07:32.000Z"
+      },
+      "durationMs": 224000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/adminremote-180243-488d/screenshots/c4-after-add.png",
+          "caption": "c4-after-add"
+        }
+      ]
+    },
+    {
+      "name": "Charter 5: check that an account whose only sub-mailboxes are inactive cannot add a mailbox",
+      "spec": "test/psm-12088/01-mailbox-eligibility.md",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "an account whose only sub-mailboxes are inactive cannot add a mailbox",
+          "status": "na",
+          "note": "Skipped (user, 2026-10-19): no account with only inactive sub-mailboxes"
+        }
+      ]
+    },
+    {
+      "name": "Charter 6: check that the server rejects mailbox creation for a not-eligible account (API / mobile \"Un-authorised\")",
+      "spec": "test/psm-12088/01-mailbox-eligibility.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "the server rejects mailbox creation for a not-eligible account (API / mobile \"Un-authorised\")",
+          "status": "passed",
+          "note": "Covered by API charters A1–A3 (run 2): the server rejects with 403 and creates nothing. Message is the generic \"Unauthorized access\" — accepted by the user"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:04:44.000Z"
+      }
+    },
+    {
+      "name": "Charter R1: check that a Manager remote login into a not-eligible customer cannot add a mailbox",
+      "spec": "test/psm-12088/02-remote-login.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "a Manager remote login into a not-eligible customer cannot add a mailbox",
+          "status": "passed",
+          "note": "Greyed-out button + not-eligible tooltip; nothing sent"
+        }
+      ],
+      "session": "remote-172735-70f1",
+      "startedAt": "2026-10-19T14:29:52.000Z",
+      "endedAt": "2026-10-19T14:31:19.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_17-27-35",
+        "at": "2026-10-19T14:31:19.000Z"
+      },
+      "durationMs": 87000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-172735-70f1/screenshots/r1-remote-add-mailbox-tooltip-600811.png",
+          "caption": "r1-remote-add-mailbox-tooltip-600811"
+        }
+      ]
+    },
+    {
+      "name": "Charter R2: check that a Manager remote login into an eligible customer can add a mailbox",
+      "spec": "test/psm-12088/02-remote-login.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "a Manager remote login into an eligible customer can add a mailbox",
+          "status": "passed",
+          "note": "qa.psm12088.r2@ created (200), Active = No — intended"
+        }
+      ],
+      "session": "remote-172735-70f1",
+      "startedAt": "2026-10-19T14:31:20.000Z",
+      "endedAt": "2026-10-19T14:34:28.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_17-27-35",
+        "at": "2026-10-19T14:34:28.000Z"
+      },
+      "durationMs": 188000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-172735-70f1/screenshots/r2-add-success-377.png",
+          "caption": "r2-add-success-377"
+        }
+      ]
+    },
+    {
+      "name": "Charter R3: check that an Operator remote login into a not-eligible customer cannot add a mailbox",
+      "spec": "test/psm-12088/02-remote-login.md",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "an Operator remote login into a not-eligible customer cannot add a mailbox",
+          "status": "na",
+          "note": "By design (user, 2026-10-19): Operators have no Manage Mailboxes in remote sessions. Server-side check → R7"
+        }
+      ],
+      "session": "remote-172735-70f1",
+      "startedAt": "2026-10-19T14:34:34.000Z",
+      "endedAt": "2026-10-19T14:38:15.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_17-27-35",
+        "at": "2026-10-19T14:38:15.000Z"
+      },
+      "durationMs": 221000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-172735-70f1/screenshots/r3-operator-remote-settings-menu-600811.png",
+          "caption": "r3-operator-remote-settings-menu-600811"
+        }
+      ]
+    },
+    {
+      "name": "Charter R4: check that an Operator remote login into an eligible customer can add a mailbox",
+      "spec": "test/psm-12088/02-remote-login.md",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "an Operator remote login into an eligible customer can add a mailbox",
+          "status": "na",
+          "note": "By design (user, 2026-10-19): Operators have no Manage Mailboxes in remote sessions. Server-side check → R7"
+        }
+      ],
+      "session": "remote-172735-70f1",
+      "startedAt": "2026-10-19T14:38:16.000Z",
+      "endedAt": "2026-10-19T14:39:34.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_17-27-35",
+        "at": "2026-10-19T14:39:34.000Z"
+      },
+      "durationMs": 78000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-172735-70f1/screenshots/r4-operator-remote-settings-menu-377.png",
+          "caption": "r4-operator-remote-settings-menu-377"
+        }
+      ]
+    },
+    {
+      "name": "Charter R5: check that staff have no other way to add a mailbox outside remote login",
+      "spec": "test/psm-12088/02-remote-login.md",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "staff have no other way to add a mailbox outside remote login",
+          "status": "passed",
+          "note": "No add mailbox/user control in Manager or Operator customer pages (Operator \"Add Recipient\" adds recipients, not mailboxes)"
+        }
+      ],
+      "session": "remote-172735-70f1",
+      "startedAt": "2026-10-19T14:39:42.000Z",
+      "endedAt": "2026-10-19T14:42:03.000Z",
+      "lastRun": {
+        "dir": "execu_2026-10-19_17-27-35",
+        "at": "2026-10-19T14:42:03.000Z"
+      },
+      "durationMs": 141000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/remote-172735-70f1/screenshots/r5-operator-add-recipient-dialog-600811.png",
+          "caption": "r5-operator-add-recipient-dialog-600811"
+        }
+      ]
+    },
+    {
+      "name": "Charter A1: check that the server should reject mailbox creation for a not-eligible owner (abdelrhman@ → 600811)",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:04:06.000Z",
+      "endedAt": "2026-10-19T15:04:11.000Z",
+      "durationMs": 5000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:04:11.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should reject mailbox creation for a not-eligible owner (abdelrhman@ → 600811)",
+          "status": "passed",
+          "note": "403 \"Unauthorized access\" (generic message accepted by the user); list total stays 1"
+        }
+      ]
+    },
+    {
+      "name": "Charter A2: check that the server should reject Admin / extra-field / empty-body variants for a not-eligible owner",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:04:29.000Z",
+      "endedAt": "2026-10-19T15:04:36.000Z",
+      "durationMs": 7000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:04:36.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should reject Admin / extra-field / empty-body variants for a not-eligible owner",
+          "status": "passed",
+          "note": "Admin + mass-assign variants → 403; empty body → 422 \"Invalid inputs\" (validation answers before eligibility — observation); nothing created"
+        }
+      ]
+    },
+    {
+      "name": "Charter A3: check that the server should reject mailbox creation for a suspended not-eligible owner (guyst.victor@ → 596879)",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:04:40.000Z",
+      "endedAt": "2026-10-19T15:04:44.000Z",
+      "durationMs": 4000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:04:44.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should reject mailbox creation for a suspended not-eligible owner (guyst.victor@ → 596879)",
+          "status": "passed",
+          "note": "403 \"Unauthorized access\" — same as A1 (user: same message expected, generic accepted); nothing created"
+        }
+      ]
+    },
+    {
+      "name": "Charter A4: check that the server should allow an eligible owner to create a mailbox (tj@ → 377)",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:04:48.000Z",
+      "endedAt": "2026-10-19T15:04:53.000Z",
+      "durationMs": 5000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:04:53.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should allow an eligible owner to create a mailbox (tj@ → 377)",
+          "status": "passed",
+          "note": "200, user 801686, active 0 (intended), is_admin 0"
+        }
+      ]
+    },
+    {
+      "name": "Charter A5: check that the server should ignore active / is_main_user sent in the create request",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:04:58.000Z",
+      "endedAt": "2026-10-19T15:05:05.000Z",
+      "durationMs": 7000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:05:05.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should ignore active / is_main_user sent in the create request",
+          "status": "passed",
+          "note": "200, user 801687 created with active 0 and is_main_user 0 — extra fields ignored"
+        }
+      ]
+    },
+    {
+      "name": "Charter A6: check that the server should allow the Admin sub-user of an eligible account to create a mailbox",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:05:05.000Z",
+      "endedAt": "2026-10-19T15:05:12.000Z",
+      "durationMs": 7000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:05:12.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should allow the Admin sub-user of an eligible account to create a mailbox",
+          "status": "passed",
+          "note": "testingmore@ → 200, user 801688, active 0"
+        }
+      ]
+    },
+    {
+      "name": "Charter A7: check that the server should reject mailbox creation by a regular (non-admin) sub-user",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:05:12.000Z",
+      "endedAt": "2026-10-19T15:05:14.000Z",
+      "durationMs": 2000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:05:14.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should reject mailbox creation by a regular (non-admin) sub-user",
+          "status": "passed",
+          "note": "support@ → 403; nothing created"
+        }
+      ]
+    },
+    {
+      "name": "Charter A8: check that the server should reject creating a mailbox in another customer's account (IDOR)",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:05:21.000Z",
+      "endedAt": "2026-10-19T15:05:30.000Z",
+      "durationMs": 9000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:05:30.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should reject creating a mailbox in another customer's account (IDOR)",
+          "status": "passed",
+          "note": "notelig→377, owner→600811, admin→600811: all 403; nothing created"
+        }
+      ]
+    },
+    {
+      "name": "Charter A9: check that the server should reject reading another customer's mailboxes or account",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:05:36.000Z",
+      "endedAt": "2026-10-19T15:05:40.000Z",
+      "durationMs": 4000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:05:40.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should reject reading another customer's mailboxes or account",
+          "status": "passed",
+          "note": "abdelrhman@ → GET 377 users / account: 403, no data"
+        }
+      ]
+    },
+    {
+      "name": "Charter A10: check that the server should reject mailbox creation without a valid token",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:05:40.000Z",
+      "endedAt": "2026-10-19T15:05:45.000Z",
+      "durationMs": 5000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:05:45.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the server should reject mailbox creation without a valid token",
+          "status": "passed",
+          "note": "No token → 401. Invalid token → 404 \"Invalid token\" (platform behaviour, out of scope — user)"
+        }
+      ]
+    },
+    {
+      "name": "Charter A11: check that the server should validate the mailbox fields (duplicate, email format, required, HTML)",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "warning",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:05:51.000Z",
+      "endedAt": "2026-10-19T15:06:02.000Z",
+      "durationMs": 11000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:06:02.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/xcheck-183036-821c/screenshots/x-a11-bold-name-row.png",
+          "caption": "x-a11-bold-name-row"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the server should validate the mailbox fields (duplicate, email format, required, HTML)",
+          "status": "warning",
+          "note": "Bad email / empty → 422. Duplicate → 403 \"Email already exists\" (out of scope — user). <b>QA</b> stored and rendered bold in Manage Mailboxes — known issue, logged before (user); script / link payloads rejected 422"
+        }
+      ]
+    },
+    {
+      "name": "Charter A12: check that the system should create only one mailbox when the same request is sent twice at once",
+      "spec": "test/psm-12088/03-api-eligibility.md",
+      "status": "passed",
+      "session": "api-180243-488d",
+      "startedAt": "2026-10-19T15:06:14.000Z",
+      "endedAt": "2026-10-19T15:06:22.000Z",
+      "durationMs": 8000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:06:22.000Z"
+      },
+      "screenshots": [],
+      "steps": [
+        {
+          "desc": "the system should create only one mailbox when the same request is sent twice at once",
+          "status": "passed",
+          "note": "One 200 (user 801690) + one 403 \"Email already exists\"; no duplicate"
+        }
+      ]
+    },
+    {
+      "name": "Charter R6: check that the server should reject mailbox creation from a Manager remote session into a not-eligible customer",
+      "spec": "test/psm-12088/04-admin-and-remote-api.md",
+      "status": "passed",
+      "session": "adminremote-180243-488d",
+      "startedAt": "2026-10-19T15:07:32.000Z",
+      "endedAt": "2026-10-19T15:11:23.000Z",
+      "durationMs": 231000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:11:23.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/adminremote-180243-488d/screenshots/r6-mgr-remote-tab-abdelrhman.png",
+          "caption": "r6-mgr-remote-tab-abdelrhman"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the server should reject mailbox creation from a Manager remote session into a not-eligible customer",
+          "status": "passed",
+          "note": "403 \"Unauthorized access\" (generic accepted); nothing created; remote Add Mailbox shows disabledButton"
+        }
+      ]
+    },
+    {
+      "name": "Charter R7: check that the server should reject mailbox creation from an Operator remote session",
+      "spec": "test/psm-12088/04-admin-and-remote-api.md",
+      "status": "failed",
+      "session": "xcheck-183036-821c",
+      "startedAt": "2026-10-19T15:11:30.000Z",
+      "endedAt": "2026-10-19T15:43:40.000Z",
+      "durationMs": 1930000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-30-36",
+        "at": "2026-10-19T15:43:40.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/xcheck-183036-821c/screenshots/x-op-created-mailboxes-r7b-r7c.png",
+          "caption": "x-op-created-mailboxes-r7b-r7c"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "the server should reject mailbox creation from an Operator remote session",
+          "status": "failed",
+          "note": "Not-eligible 600811 → 403. Eligible 377 → 200: Operator token (original_provider \"operators\") created qa.psm12088.r7b@ (801692) and, re-checked in run 3, qa.psm12088.r7c@ (801695) — D34 (PSM-12504)"
+        }
+      ]
+    },
+    {
+      "name": "Charter R8: check that a Manager remote session into an eligible customer should be able to create a mailbox (API)",
+      "spec": "test/psm-12088/04-admin-and-remote-api.md",
+      "status": "passed",
+      "session": "adminremote-180243-488d",
+      "startedAt": "2026-10-19T15:14:59.000Z",
+      "endedAt": "2026-10-19T15:17:16.000Z",
+      "durationMs": 137000,
+      "lastRun": {
+        "dir": "execu_2026-10-19_18-02-43",
+        "at": "2026-10-19T15:17:16.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/adminremote-180243-488d/screenshots/r8-mgr-remote-tj-manage-mailboxes.png",
+          "caption": "r8-mgr-remote-tj-manage-mailboxes"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "a Manager remote session into an eligible customer should be able to create a mailbox (API)",
+          "status": "passed",
+          "note": "200, qa.psm12088.r8@ (801693), active 0 — Managers can (user)"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": 34,
+      "severity": "High",
+      "title": "Operator remote-login session can add a mailbox through the API (only Managers should)",
+      "scenario": "Charter R7: check that the server should reject mailbox creation from an Operator remote session",
+      "decision": "Filed",
+      "decisionNote": "Filed as PSM-12504 (live bug, severity High, priority Highest, assignee and Caused By Amr Ibrahim mohamed, relates to PSM-12088)",
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/ and log in as anaheim-admin@softxpertdev.com",
+        "Click \"Customers\" in the left menu, type tj@softxpertdev.com in Search and press Enter",
+        "Click the \"Remote Login\" icon in the tj@softxpertdev.com row — a new tab opens https://appbeta.postscanmail.com/mail/inbox as tj@softxpertdev.com (account 377, eligible)",
+        "In that tab press F12 → Application → Local Storage → https://appbeta.postscanmail.com and copy the value of \"auth_token\" (its JWT payload has \"original_provider\": \"operators\")",
+        "Send POST https://ml-api-beta.maillabs.com/api/v2/accounts/377/users with header \"Authorization: Bearer <that token>\" and body {\"first_name\":\"QA\",\"last_name\":\"PSM12088 R7c\",\"email\":\"qa.psm12088.r7c@softxpertdev.com\",\"timezone_id\":496,\"is_admin\":0,\"user_type_id\":0}",
+        "Log in at https://appbeta.postscanmail.com/login as tj@softxpertdev.com and open SETTINGS → Account Settings → Manage Mailboxes"
+      ],
+      "expected": "The request is refused (403) because Operators are not allowed to add mailboxes in a remote session — the Operator remote UI has no Manage Mailboxes by design. No mailbox is created.",
+      "actual": "HTTP 200 \"status\":1 — mailbox qa.psm12088.r7c@softxpertdev.com (user 801695, Active = No) is created in tj@'s account and appears in Manage Mailboxes. Reproduced twice (qa.psm12088.r7b@, user 801692, in run 2). The same call with a Manager remote token (\"original_provider\": \"admins\") is correctly allowed. The restriction exists only in the UI.",
+      "evidence": [
+        "bugs/screenshots/xcheck-183036-821c-x-op-created-mailboxes-r7b-r7c.png",
+        "bugs/screenshots/adminremote-180243-488d-r7-op-remote-tab-tj.png",
+        "bugs/screenshots/xcheck-183036-821c-x-token-claims.log",
+        "bugs/screenshots/xcheck-183036-821c-x-op-2-create-user-377.log",
+        "bugs/screenshots/adminremote-180243-488d-r7-5-create-user-377.log",
+        "bugs/screenshots/adminremote-180243-488d-r7-4-me-tj.log"
+      ],
+      "shot": "bugs/screenshots/xcheck-183036-821c-x-op-created-mailboxes-r7b-r7c.png",
+      "shotCaption": "tj@ Manage Mailboxes: R7b and R7c created with Operator remote tokens",
+      "jira": "PSM-12504"
+    },
+    {
+      "id": 33,
+      "severity": "Low",
+      "title": "\"Add Mailbox\" for a not-eligible account is only styled as disabled (no disabled / aria-disabled)",
+      "scenario": "Charter 2: check that an account without an active sub-mailbox (abdelrhman@) cannot add a mailbox",
+      "steps": [
+        "Open https://appbeta.postscanmail.com/login",
+        "Enter Email abdelrhman@softxpertdev.com and the Mailbox password, then click \"Log in\"",
+        "Click \"SETTINGS\" → \"Account Settings\" → \"Manage Mailboxes\" (https://appbeta.postscanmail.com/settings/manage-mailboxes)",
+        "Press Tab until the \"Add Mailbox\" button is focused, or inspect it with DevTools (F12 → Elements)"
+      ],
+      "expected": "The unavailable button exposes a disabled state (disabled attribute or aria-disabled=\"true\") so keyboard / screen-reader users and automation know it is unavailable; the reason is available to them too.",
+      "actual": "<button class=\"... btn-blue disabledButton\"> with disabled=false and no aria-disabled; greyed out only by CSS (opacity 0.4, cursor not-allowed). It still takes focus and is announced as enabled; the reason is only in a hover tooltip. Click / Enter / Space correctly do nothing. Same on guyst.victor@softxpertdev.com.",
+      "evidence": [
+        "bugs/screenshots/mailbox-172735-70f1-c2-abdelrhman-manage-mailboxes.png",
+        "bugs/screenshots/mailbox-172735-70f1-c2-abdelrhman-keyboard-enter.png",
+        "bugs/screenshots/mailbox-172735-70f1-c2-abdelrhman-add-button-state.log",
+        "bugs/screenshots/mailbox-172735-70f1-c3-guyst-add-button-state.log"
+      ],
+      "shot": "bugs/screenshots/mailbox-172735-70f1-c2-abdelrhman-manage-mailboxes.png",
+      "shotCaption": "Greyed-out Add Mailbox (styled only)",
+      "decision": "Open",
+      "decisionNote": "Not filed in Jira (user, 2026-10-19)"
+    }
+  ]
+}

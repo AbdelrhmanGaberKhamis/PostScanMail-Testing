@@ -1,0 +1,4 @@
+POST https://ml-api-beta.maillabs.com/api/v2/accounts/377/account-store-subscriptions/actions/close => 200 (after cancelling shipments 352883, 352884)
+Request body: {"account_store_subscription_ids":[305]}
+Response body: {"status":1,"data":{"success":true,"mailbox_numbers":["22850"]}}
+Operator cancels: DELETE /api/v2/shipments/352883 => 200 {"status":1,"data":true}; DELETE /api/v2/shipments/352884 => 200

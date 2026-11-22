@@ -1,0 +1,23 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=cashipment-030128-4bf6 console error
+### Result
+Total messages: 8 (Errors: 7, Warnings: 1)
+Returning 7 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1792454826896:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792454826895:0
+[ERROR] Failed to load resource: the server responded with a status of 500 () @ https://ml-api-beta.maillabs.com/api/v2/users/actions/me?with_extra_data=1&with_account_store_subscription_international_stores_count=1&with_account_store_subscriptions_count=1&with_enabled_registered_agent_stores_count=1&_=1792454826898:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho:0
+[ERROR] Unable to Load Beacon @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] AxiosError: Request failed with status code 404
+    at Pe (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:51684)
+    at XMLHttpRequest.m [as __zone_symbol__ON_PROPERTYloadend] (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:56236)
+    at XMLHttpRequest.or (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:13245)
+    at v.invokeTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:8302)
+    at v.runTask (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:3361)
+    at v.invokeTask [as invoke] (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:9436)
+    at m (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23029)
+    at C (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23302)
+    at XMLHttpRequest.D (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:23581)
+    at ft.request (https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:1:64986) @ https://beacon-v2.helpscout.net/static/js/vendor.4969c740.js:0
+[ERROR] Failed to load resource: the server responded with a status of 500 () @ https://ml-api-beta.maillabs.com/api/v2/users/actions/me?with_extra_data=1&with_account_store_subscription_international_stores_count=1&with_account_store_subscriptions_count=1&with_enabled_registered_agent_stores_count=1&_=1792454876359:0

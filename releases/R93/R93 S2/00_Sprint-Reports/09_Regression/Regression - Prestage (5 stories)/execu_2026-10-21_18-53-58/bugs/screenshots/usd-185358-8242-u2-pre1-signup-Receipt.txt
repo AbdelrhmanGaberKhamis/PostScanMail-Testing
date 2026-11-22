@@ -1,0 +1,13 @@
+Receipt From PostScan Mail                        Receipt #m6cddjzd
+                                                     Payment Method
+Amount Paid                          Date Paid            CC - 1111
+    $10.00                  Oct 21,2026 04:02 PM
+                                                            $10.00
+Summary                                                     $10.00
+
+QA PSM12097
+
+Amount Charged
+
+                            1 of 1
+

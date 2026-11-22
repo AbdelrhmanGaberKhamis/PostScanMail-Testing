@@ -1,0 +1,4 @@
+POST https://ml-api-beta.maillabs.com/api/v2/accounts/377/account-store-subscriptions/actions/close => 403
+Request body: {"account_store_subscription_ids":[305]}
+Response body: {"status":0,"errors":[{"code":188,"msg":"Account has pending automated shipments","uuid":"3db5d7c0-d7dd-11f1-bf0c-c56a142fe5ed"}],"validation":{"automated shipment stores count":1},"extra_data":{"mailbox_numbers":["22850"]}}
+UI: no error message shown; page still shows Active

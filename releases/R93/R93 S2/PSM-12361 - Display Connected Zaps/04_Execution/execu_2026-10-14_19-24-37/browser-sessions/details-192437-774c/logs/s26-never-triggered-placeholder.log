@@ -1,0 +1,21 @@
+Rows with Last Triggered = N/A: 20 | invalid/empty date values: 0
+p1 New Mail Received Oct 13, 2026 2:33 PM -> Last Triggered "N/A" | usage N/A | (page-1 api: id 1142/1141/1140 last_dispatched_at=null, per backward walk)
+p1 New Mail Received Oct 13, 2026 2:32 PM -> Last Triggered "N/A" | usage N/A | (page-1 api: id 1142/1141/1140 last_dispatched_at=null, per backward walk)
+p1 New Mail Received Oct 13, 2026 2:26 PM -> Last Triggered "N/A" | usage N/A | (page-1 api: id 1142/1141/1140 last_dispatched_at=null, per backward walk)
+p2 Ship Items Requested Oct 11, 2026 1:05 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p2 Shred Mail Canceled Sep 30, 2026 4:58 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p3 Shred Mail Completed Sep 30, 2026 4:28 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p3 Shred Mail Requested Sep 30, 2026 4:08 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p3 Mail Item Moved To Folder Sep 30, 2026 3:03 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p3 New Mail Starred Sep 30, 2026 3:03 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p3 Discard Mail Requested Sep 30, 2026 3:03 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p4 Discard Mail Requested Sep 27, 2026 12:16 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p4 Shred Mail Requested Sep 27, 2026 12:14 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p4 Mail Item Moved To Folder Sep 27, 2026 12:09 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p4 New Mail Starred Sep 24, 2026 12:39 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p5 Mail Item Moved To Folder Sep 23, 2026 5:06 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p5 New Mail Received Sep 22, 2026 7:40 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p5 New Mail Starred Sep 22, 2026 7:39 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p5 New Mail Starred Sep 22, 2026 7:16 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p5 New Mail Received Sep 22, 2026 6:00 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0
+p6 New Mail Received Sep 22, 2026 12:42 PM -> Last Triggered "N/A" | usage N/A | api last_dispatched_at=null usage_count=0

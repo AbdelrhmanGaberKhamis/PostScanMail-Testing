@@ -1,0 +1,11 @@
+REQ: 1. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?per_page=20&page=1&search=30444&..._=1793638507556 => [200] 
+SEARCH: 30444
+30444 heba ghanem Closed | /mail/upload-mail/customer/402?user_alias_id=2545 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+30444 John Doe Closed | /mail/upload-mail/customer/86?user_alias_id=480 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+30444 John Doe Closed | /mail/upload-mail/customer/263?user_alias_id=667920 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+30444 Johnny Doe Closed | /mail/upload-mail/customer/402?user_alias_id=481 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+30444 pp pp Closed | /mail/upload-mail/customer/1380?user_alias_id=2673 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+30444 Zach Closed | /mail/upload-mail/customer/262?user_alias_id=667919 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+30444 Zach Turner 2 Closed | /mail/upload-mail/customer/280?user_alias_id=667922 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+30444 Zachariah Turner Closed | /mail/upload-mail/customer/86?user_alias_id=103 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+ROWS 8

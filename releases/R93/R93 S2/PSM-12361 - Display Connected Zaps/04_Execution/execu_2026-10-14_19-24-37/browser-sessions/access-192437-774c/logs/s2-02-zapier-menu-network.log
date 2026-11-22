@@ -1,0 +1,10 @@
+### Result
+"{\n \"url\": \"https://appbeta.postscanmail.com/settings/integrations/zapier\",\n \"responses\": [\n  \"200 GET xhr https://ml-api-beta.maillabs.com/api/v2/accounts/596879/automation-trigger-subscriptions?integration_id=1&page=1&per_page=5&_=1791995223812\",\n  \"200 GET xhr https://ml-api-beta.maillabs.com/api/v2/accounts/596879/automation-trigger-subscriptions/summary?integration_id=1&_=1791995223812\"\n ]\n}"
+### Ran Playwright code
+```js
+await (async (page) => { const r=[]; const h=(s)=>{ const t=s.request().resourceType(); if(['document','xhr','fetch'].includes(t)) r.push(s.status()+' '+s.request().method()+' '+t+' '+s.url()); }; page.on('response',h); await page.getByRole('link',{name:'Zapier',exact:true}).click(); await page.waitForLoadState('networkidle').catch(()=>{}); await page.waitForTimeout(4000); page.off('response',h); return JSON.stringify({url:page.url(), responses:r},null,1); })(page);
+```
+### Page
+- Page URL: https://appbeta.postscanmail.com/settings/integrations/zapier
+- Page Title: Zapier Integration - PostScan Mail
+- Console: 9 errors, 1 warnings

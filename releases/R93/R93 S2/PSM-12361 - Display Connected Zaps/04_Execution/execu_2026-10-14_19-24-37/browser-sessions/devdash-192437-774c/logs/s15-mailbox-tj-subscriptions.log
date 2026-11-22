@@ -1,0 +1,12 @@
+### Result
+"776684 ; 1230 ; New Mail Received ; new_mail_item.received ; 2026-10-14 15:55:29 ; active=true ; usage=0 ; last=null ; deleted=null\n155852 ; 1229 ; New Mail Received ; new_mail_item.received ; 2026-10-14 15:52:34 ; active=false ; usage=0 ; last=null ; deleted=2026-10-14 15:59:13\n155852 ; 1228 ; New Mail Received ; new_mail_item.received ; 2026-10-14 15:51:42 ; active=true ; usage=0 ; last=null ; deleted=null\n465 ; 1227 ; New Mail Received ; new_mail_item.received ; 2026-10-14 15:50:29 ; active=true ; usage=0 ; last=null ; deleted=null"
+### Ran Playwright code
+```js
+await (async (page) => { const r=[]; page.on('response', async resp => { const u=resp.url(); if(u.includes('automation-trigger-subscriptions/users/') && u.includes('status')===false){ try{ const j=JSON.parse(await resp.text()); for (const z of j.data.data) r.push([u.split('/users/')[1].split('?')[0], z.id,z.name,z.trigger_key,z.created_at,'active='+z.is_active,'usage='+z.usage_count,'last='+z.last_dispatched_at,'deleted='+z.deleted_at].join(' ; ')); }catch(e){ r.push('ERR '+u); } } }); for (const uid of [776684,155852,465]){ await page.goto('https://appbeta.postscanmail.com/settings/integrations/zapier'); await page.waitForTimeout(4000); await page.locator('a[href="/settings/integrations/zapier/'+uid+'"]').first().click(); await page.getByLabel('Status').waitFor(); await page.waitForTimeout(2500); await page.getByLabel('Status').selectOption('All'); await page.waitForTimeout(3000); } return r.join('\n'); })(page);
+```
+### Page
+- Page URL: https://appbeta.postscanmail.com/settings/integrations/zapier/465
+- Page Title: Zapier Integration - PostScan Mail
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T16-34-56-090Z.log#L54-L59

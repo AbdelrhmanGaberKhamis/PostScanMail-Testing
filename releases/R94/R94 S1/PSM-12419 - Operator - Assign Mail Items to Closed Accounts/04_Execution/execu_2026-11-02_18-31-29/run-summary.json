@@ -1,0 +1,3046 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12419 — Operator - Assign Mail Items to Closed Accounts (beta)",
+  "date": "2026-11-02",
+  "run": {
+    "startedAt": "2026-11-02T16:31:29.000Z",
+    "endedAt": "2026-11-02T17:58:00.000Z",
+    "durationMs": 3500000,
+    "mode": "parallel",
+    "environment": "beta",
+    "targetUrl": "https://operatorbeta.postscanmail.com/",
+    "loginMode": "fresh",
+    "sessions": {
+      "ubc-ui-183129-4d26": {
+        "label": "ubc-ui"
+      },
+      "assign-ui-183129-4d26": {
+        "label": "assign-ui"
+      },
+      "search-func-183129-4d26": {
+        "label": "search-func"
+      },
+      "assign-flow-183129-4d26": {
+        "label": "assign-flow"
+      },
+      "reopen-edge-183129-4d26": {
+        "label": "reopen-edge"
+      },
+      "auth-authz-183129-4d26": {
+        "label": "auth-authz"
+      },
+      "orchestrator-retest": {
+        "label": "orchestrator-retest"
+      }
+    },
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0",
+        "required": ">=20"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "story": {
+      "key": "PSM-12419",
+      "title": "Operator - Assign Mail Items to Closed Accounts",
+      "pageTitle": "PSM-12419 · Assign Mail to Closed Accounts · beta run",
+      "lede": "Beta, 93 Zephyr cases (cycle PSM-R1): 83 passed, 1 failed, 3 blocked, 6 performance cases skipped. The core feature works: Closed-account recipients are listed with a \"Closed\" label on Upload By Customer, Pending, Flagged and Returned, assignment succeeds and the account stays Closed.",
+      "verdictNotes": [
+        "2 open story defects: New Mail email not sent and push still dispatched for a Closed account (PSM-12603 / D47, Medium, includes D48); mobile number clipping (D37, will be fixed without a ticket). Live bugs filed: PSM-12601 (D40), PSM-12602 (D44).",
+        "Server-side rules hold: Closed & Deleted, Inactive and other-store accounts are excluded and rejected; Mailbox tokens cannot search or assign.",
+        "Still blocked: Payment Issue (no way to set status 3), operator roles (no password for an Operator-role login)."
+      ],
+      "acsTitle": "Acceptance criteria",
+      "acs": [
+        [
+          "ok",
+          "AC-02/05/09–11",
+          "Closed recipients listed with the label on all 4 screens"
+        ],
+        [
+          "ok",
+          "AC-08 / AC-G05",
+          "Closed & Deleted and Inactive hidden"
+        ],
+        [
+          "ok",
+          "AC-13–15 / AC-G01",
+          "Assignment works, normal mailbox item, account stays Closed (UI + API + DB)"
+        ],
+        [
+          "ok",
+          "AC-G04 / AC-07",
+          "A→Z sort, shared mailbox numbers shown with own status"
+        ],
+        [
+          "ok",
+          "AC-G09 / AC-G10",
+          "Reopen between search and assign; item in Inbox after reopen"
+        ],
+        [
+          "ok",
+          "AC-26",
+          "Figma: system colours apply (design wrong); report label belongs to another story"
+        ],
+        [
+          "bad",
+          "REQ-03",
+          "Mobile view clips the mailbox number (D37)"
+        ],
+        [
+          "bad",
+          "AC-22 / AC-G03",
+          "New Mail email not sent for a Closed account (D47); push event dispatched (D48)"
+        ],
+        [
+          "ok",
+          "AC-G06",
+          "Active account with only its store mailbox closed is not labelled Closed (not listed)"
+        ],
+        [
+          "block",
+          "AC-19/20",
+          "No Operator-role login available (roles only, no password setting)"
+        ],
+        [
+          "warn",
+          "REQ-05",
+          "Invalid token → 404 instead of 401 (known, accepted on PSM-12088)"
+        ]
+      ],
+      "blockers": [
+        "TC-35 / TC-03 part: no Payment Issue account at store 101 and no Manager/Operator action sets status 3.",
+        "TC-52/53: operators only have roles; the new QA operator (qa.psm12419.op@softxpertdev.com) has no password and none can be set from the UI."
+      ],
+      "bugLede": "Requirement change 2026-11-05: no notification at all for Closed accounts; PSM-12603 rewritten as the push bug (TC-32). User decisions 2026-11-03: D47 Medium (D48 merged), D37 fixed without a ticket, D38/D39/D41/D42/D43 withdrawn, D40 and D44 filed as live bugs (PSM-12601, PSM-12602).",
+      "areaRules": [
+        [
+          "upload-by-customer|TC-0[1-3]|TC-0[78]|TC-1[2-4]|TC-16",
+          "UI – Upload By Customer"
+        ],
+        [
+          "assign-dropdown",
+          "UI – Assign dropdown"
+        ],
+        [
+          "search-functional",
+          "Functional – search"
+        ],
+        [
+          "assign-flow",
+          "Functional – assignment"
+        ],
+        [
+          "reopen-edge",
+          "Functional – reopen / blocked"
+        ],
+        [
+          "auth-authz",
+          "Authentication / Authorization"
+        ],
+        [
+          "orchestrator re-test",
+          "UI – Upload By Customer"
+        ],
+        [
+          "API checks",
+          "API"
+        ],
+        [
+          "DB checks",
+          "Database"
+        ],
+        [
+          "performance",
+          "Performance (skipped)"
+        ]
+      ],
+      "areaOrder": [
+        "UI – Upload By Customer",
+        "UI – Assign dropdown",
+        "Functional – search",
+        "Functional – assignment",
+        "Functional – reopen / blocked",
+        "Authentication / Authorization",
+        "API",
+        "Database",
+        "Performance (skipped)"
+      ]
+    },
+    "history": [
+      {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:15:00.000Z",
+        "note": "First full run: 6 parallel browser executors + API (all role tokens) + DB (read-only)."
+      },
+      {
+        "dir": "execu_2026-11-02_19-44-52",
+        "at": "2026-11-02T17:58:00.000Z",
+        "note": "Completion run of blocked cases: TC-37 pass, TC-31/32 fail (D47, D48), TC-35/52/53 still blocked; TC-40 waits for approval (irreversible delete)."
+      },
+      {
+        "dir": "execu_2026-11-02_22-09-44",
+        "at": "2026-11-03T09:00:00.000Z",
+        "note": "Follow-up: D42 re-check (not reproducible); TC-40 pass on existing Closed & Deleted account 550048."
+      }
+    ]
+  },
+  "summary": {
+    "total": 93,
+    "passed": 83,
+    "failed": 1,
+    "blocked": 3,
+    "warnings": 0,
+    "viewMismatch": 0,
+    "flaky": 0,
+    "naDescoped": 6,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T37976",
+      "name": "PSM-T37976 [Operator][UI] check that operator should see a \"Status\" column on Upload New Mail → Upload By Customer",
+      "spec": "01-upload-by-customer-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see a \"Status\" column on Upload New Mail → Upload By Customer",
+          "status": "passed",
+          "note": "Header Mailbox | Customer | Status | upload icon; ui-check (reference) PASS + warning (column widths/pill colours, see D38)."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:35:21.000Z",
+      "endedAt": "2026-11-02T16:36:59.000Z",
+      "durationMs": 98000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:36:59.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s1-tc01-02-search-29590.png",
+          "caption": "s1-tc01-02-search-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T37977",
+      "name": "PSM-T37977 [Operator][UI] check that operator should see a red \"Closed\" label in the Status column for a Closed-account recipient on Upload By Customer",
+      "spec": "01-upload-by-customer-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see a red \"Closed\" label in the Status column for a Closed-account recipient on Upload By Customer",
+          "status": "passed",
+          "note": "29590 → \"`Nicola Tewhare\" and \"Tewhare Publishing\" both show the red \"Closed\" pill."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:35:21.000Z",
+      "endedAt": "2026-11-02T16:36:59.000Z",
+      "durationMs": 98000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:36:59.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s1-tc01-02-search-29590.png",
+          "caption": "s1-tc01-02-search-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T37978",
+      "name": "PSM-T37978 [Operator][UI] check that operator should see Active, Suspended and Payment Issue recipients without any status label on Upload By Customer",
+      "spec": "01-upload-by-customer-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see Active, Suspended and Payment Issue recipients without any status label on Upload By Customer",
+          "status": "passed",
+          "note": "Suspended \"Jamie Syed\" 22987 and Active \"Kenneth Hurd\" 89166 show no label. Payment Issue part not verifiable (no status-3 account at store 101)."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:36:59.000Z",
+      "endedAt": "2026-11-02T16:40:48.000Z",
+      "durationMs": 229000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:40:48.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s2-tc03-search-22987-suspended.png",
+          "caption": "s2-tc03-search-22987-suspended"
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T37979",
+      "name": "PSM-T37979 [Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Pending",
+      "spec": "02-assign-dropdown-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Pending",
+          "status": "passed",
+          "note": "Pending dropdown: red \"Closed\" (rgb 210,55,65) before 29590."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:35:21.000Z",
+      "endedAt": "2026-11-02T16:37:15.000Z",
+      "durationMs": 114000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:37:15.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc04-pending-29590-closed-label.png",
+          "caption": "tc04-pending-29590-closed-label"
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T37980",
+      "name": "PSM-T37980 [Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Flagged",
+      "spec": "02-assign-dropdown-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Flagged",
+          "status": "passed",
+          "note": "Flagged dropdown shows the Closed label."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:43:15.000Z",
+      "endedAt": "2026-11-02T16:44:29.000Z",
+      "durationMs": 74000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:44:29.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc05-flagged-29590-closed-label.png",
+          "caption": "tc05-flagged-29590-closed-label"
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T37981",
+      "name": "PSM-T37981 [Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Returned mail assignment",
+      "spec": "02-assign-dropdown-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Returned mail assignment",
+          "status": "passed",
+          "note": "Returned dropdown shows the Closed label."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:44:32.000Z",
+      "endedAt": "2026-11-02T16:45:48.000Z",
+      "durationMs": 76000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:45:48.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc06-returned-29590-closed-label.png",
+          "caption": "tc06-returned-29590-closed-label"
+        }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T37982",
+      "name": "PSM-T37982 [Operator][UI] check that operator should see the same Closed status on every recipient of the same Closed mailbox",
+      "spec": "01-upload-by-customer-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the same Closed status on every recipient of the same Closed mailbox",
+          "status": "passed",
+          "note": "Mailbox 33103: all 9 recipients show \"Closed\"."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:40:53.000Z",
+      "endedAt": "2026-11-02T16:41:05.000Z",
+      "durationMs": 12000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:41:05.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s3-tc07-search-33103.png",
+          "caption": "s3-tc07-search-33103"
+        }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T37983",
+      "name": "PSM-T37983 [Operator][UI] check that operator should see the full recipient name on hover over a shortened name on Upload By Customer",
+      "spec": "01-upload-by-customer-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name on Upload By Customer",
+          "status": "passed",
+          "note": "Shortened at 1024 px with …; title attribute holds the full name."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:41:12.000Z",
+      "endedAt": "2026-11-02T16:41:47.000Z",
+      "durationMs": 35000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:41:47.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s4-tc08-29631-1024-hover.png",
+          "caption": "s4-tc08-29631-1024-hover"
+        }
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T37984",
+      "name": "PSM-T37984 [Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Pending list",
+      "spec": "02-assign-dropdown-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Pending list",
+          "status": "passed",
+          "note": "Pending dropdown: title tooltip with the full name."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:37:19.000Z",
+      "endedAt": "2026-11-02T16:38:06.000Z",
+      "durationMs": 47000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:38:06.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc09-pending-29631-hover-fullname.png",
+          "caption": "tc09-pending-29631-hover-fullname"
+        }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T37985",
+      "name": "PSM-T37985 [Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Flagged list",
+      "spec": "02-assign-dropdown-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Flagged list",
+          "status": "passed",
+          "note": "Flagged dropdown: title tooltip with the full name."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:43:15.000Z",
+      "endedAt": "2026-11-02T16:44:29.000Z",
+      "durationMs": 74000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:44:29.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc10-flagged-29631-hover-fullname.png",
+          "caption": "tc10-flagged-29631-hover-fullname"
+        }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T37986",
+      "name": "PSM-T37986 [Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Returned mail assignment list",
+      "spec": "02-assign-dropdown-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Returned mail assignment list",
+          "status": "passed",
+          "note": "Returned dropdown: title tooltip with the full name."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:44:32.000Z",
+      "endedAt": "2026-11-02T16:45:48.000Z",
+      "durationMs": 76000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:45:48.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc11-returned-29631-hover-fullname.png",
+          "caption": "tc11-returned-29631-hover-fullname"
+        }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T37987",
+      "name": "PSM-T37987 [Operator][UI] check that operator should see search results sorted A→Z by name whatever the account status",
+      "spec": "01-upload-by-customer-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see search results sorted A→Z by name whatever the account status",
+          "status": "passed",
+          "note": "A→Z (case-insensitive) with Closed rows mixed in; leading punctuation follows MySQL collation."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:41:59.000Z",
+      "endedAt": "2026-11-02T16:42:47.000Z",
+      "durationMs": 48000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:42:47.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s5-tc12-search-pay-az.png",
+          "caption": "s5-tc12-search-pay-az"
+        }
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T37988",
+      "name": "PSM-T37988 [Operator][UI] check that operator should see two Closed accounts that share a released mailbox number listed in A→Z order, each with the Closed label",
+      "spec": "01-upload-by-customer-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see two Closed accounts that share a released mailbox number listed in A→Z order, each with the Closed label",
+          "status": "passed",
+          "note": "Mailbox 10043: accounts 1771 and 73846, all Closed, A→Z."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:42:47.000Z",
+      "endedAt": "2026-11-02T16:43:06.000Z",
+      "durationMs": 19000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:43:06.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s6-tc13-search-10043.png",
+          "caption": "s6-tc13-search-10043"
+        }
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T37989",
+      "name": "PSM-T37989 [Operator][UI] check that operator should see an Active and a Closed account that share a mailbox number, shown with the same number, different statuses and in A→Z order",
+      "spec": "orchestrator re-test",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see an Active and a Closed account that share a mailbox number, shown with the same number, different statuses and in A→Z order",
+          "status": "passed",
+          "note": "Re-tested with mailbox 23690 (spec data \"Rhonda Hurd\" is Transferred): Closed \"Daniel Tull\" + Active \"Julie Kahler\"/\"Specialized Psychology Services, LLC\", same number, A→Z."
+        }
+      ],
+      "session": "orchestrator-retest",
+      "startedAt": "2026-11-02T16:50:26.000Z",
+      "endedAt": "2026-11-02T16:50:56.000Z",
+      "durationMs": 30000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:50:56.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/orchestrator-retest/screenshots/tc14-retest-23690.png",
+          "caption": "tc14-retest-23690"
+        }
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T37990",
+      "name": "PSM-T37990 [Operator][UI] check that operator should see more Closed-account recipients with their label after clicking \"Load More\" in the recipient list",
+      "spec": "02-assign-dropdown-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see more Closed-account recipients with their label after clicking \"Load More\" in the recipient list",
+          "status": "passed",
+          "note": "Load More appends page 2 (5 per page); labels and A→Z kept."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:38:06.000Z",
+      "endedAt": "2026-11-02T16:38:49.000Z",
+      "durationMs": 43000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:38:49.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc15-after-load-more.png",
+          "caption": "tc15-after-load-more"
+        }
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T37991",
+      "name": "PSM-T37991 [Operator][UI] check that operator should see the existing empty state when the search matches no recipient",
+      "spec": "01-upload-by-customer-ui",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the existing empty state when the search matches no recipient",
+          "status": "passed",
+          "note": "\"There are no records to display.\" / dropdown \"No Results.\""
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:44:19.000Z",
+      "endedAt": "2026-11-02T16:44:56.000Z",
+      "durationMs": 37000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:44:56.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s8-tc16-empty-state.png",
+          "caption": "s8-tc16-empty-state"
+        }
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T37992",
+      "name": "PSM-T37992 [Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Upload By Customer",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Upload By Customer",
+          "status": "passed",
+          "note": "\"Tewhare\" returns the Closed recipient with the pill."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:35:25.000Z",
+      "endedAt": "2026-11-02T16:39:35.000Z",
+      "durationMs": 250000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:39:35.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc17-ubc-search-tewhare.png",
+          "caption": "tc17-ubc-search-tewhare"
+        }
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T37993",
+      "name": "PSM-T37993 [Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Upload By Customer",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Upload By Customer",
+          "status": "passed",
+          "note": "29590 returns the Closed recipient."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:35:25.000Z",
+      "endedAt": "2026-11-02T16:39:35.000Z",
+      "durationMs": 250000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:39:35.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc18-ubc-search-29590.png",
+          "caption": "tc18-ubc-search-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T37994",
+      "name": "PSM-T37994 [Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Assign Mail → Pending",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Assign Mail → Pending",
+          "status": "passed",
+          "note": "Pending popup by name."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:39:42.000Z",
+      "endedAt": "2026-11-02T16:41:59.000Z",
+      "durationMs": 137000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:41:59.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc19-pending-popup-tewhare.png",
+          "caption": "tc19-pending-popup-tewhare"
+        }
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T37995",
+      "name": "PSM-T37995 [Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Assign Mail → Pending",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Assign Mail → Pending",
+          "status": "passed",
+          "note": "Pending popup by mailbox number."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:39:42.000Z",
+      "endedAt": "2026-11-02T16:41:59.000Z",
+      "durationMs": 137000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:41:59.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc20-pending-popup-29590.png",
+          "caption": "tc20-pending-popup-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T37996",
+      "name": "PSM-T37996 [Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Assign Mail → Flagged",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Assign Mail → Flagged",
+          "status": "passed",
+          "note": "Flagged popup by name and number."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:42:02.000Z",
+      "endedAt": "2026-11-02T16:43:27.000Z",
+      "durationMs": 85000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:43:27.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc21-flagged-popup-29590.png",
+          "caption": "tc21-flagged-popup-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T37997",
+      "name": "PSM-T37997 [Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Returned mail assignment",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Returned mail assignment",
+          "status": "passed",
+          "note": "Returned popup by name and number."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:43:31.000Z",
+      "endedAt": "2026-11-02T16:45:08.000Z",
+      "durationMs": 97000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:45:08.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc22-returned-popup-29590.png",
+          "caption": "tc22-returned-popup-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T37998",
+      "name": "PSM-T37998 [Operator][Functional] check that operator should find a Closed-account recipient with a partial, case-insensitive name or a partial mailbox number",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find a Closed-account recipient with a partial, case-insensitive name or a partial mailbox number",
+          "status": "passed",
+          "note": "\"tewh\", \"TEWHARE\", \"2959\" all include 29590 Closed."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:45:15.000Z",
+      "endedAt": "2026-11-02T16:46:01.000Z",
+      "durationMs": 46000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:46:01.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc23-ubc-2959.png",
+          "caption": "tc23-ubc-2959"
+        }
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T37999",
+      "name": "PSM-T37999 [Operator][Functional] check that operator should upload a new mail item to a Closed-account recipient through Upload By Customer",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should upload a new mail item to a Closed-account recipient through Upload By Customer",
+          "status": "passed",
+          "note": "Upload & Assign → upload 200, lock 200, complete-assign 200; new item 6181431 (barcode 858382) on 29590. (Weight candidate D45.)"
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T17:04:50.000Z",
+      "endedAt": "2026-11-02T17:07:48.000Z",
+      "durationMs": 178000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:07:48.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc24-mail-management-858382.png",
+          "caption": "tc24-mail-management-858382"
+        }
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T38000",
+      "name": "PSM-T38000 [Operator][Functional] check that operator should assign a pending mail item to a Closed-account recipient on Assign Mail → Pending",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should assign a pending mail item to a Closed-account recipient on Assign Mail → Pending",
+          "status": "passed",
+          "note": "Pending item 6181299 assigned; toast \"Mail assigned to `Nicola Tewhare - 29590.\""
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:39:03.000Z",
+      "endedAt": "2026-11-02T16:42:41.000Z",
+      "durationMs": 218000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:42:41.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc25-after-assign-toast.png",
+          "caption": "tc25-after-assign-toast"
+        }
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T38001",
+      "name": "PSM-T38001 [Operator][Functional] check that operator should assign a flagged mail item to a Closed-account recipient on Assign Mail → Flagged",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should assign a flagged mail item to a Closed-account recipient on Assign Mail → Flagged",
+          "status": "passed",
+          "note": "Flagged item 6181316 assigned."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:42:45.000Z",
+      "endedAt": "2026-11-02T16:44:28.000Z",
+      "durationMs": 103000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:44:28.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc26-after-assign-toast.png",
+          "caption": "tc26-after-assign-toast"
+        }
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T38002",
+      "name": "PSM-T38002 [Operator][Functional] check that operator should assign a returned mail item to a Closed-account recipient",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should assign a returned mail item to a Closed-account recipient",
+          "status": "passed",
+          "note": "Returned item 6127844 assigned."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:44:31.000Z",
+      "endedAt": "2026-11-02T16:46:14.000Z",
+      "durationMs": 103000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:46:14.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc27-after-assign-toast.png",
+          "caption": "tc27-after-assign-toast"
+        }
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T38003",
+      "name": "PSM-T38003 [Operator][Functional] check that the system should keep the account Closed (not reopened or reactivated) after mail is assigned to it",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should keep the account Closed (not reopened or reactivated) after mail is assigned to it",
+          "status": "passed",
+          "note": "Still Closed (UI pill + API account_status 0; DB unchanged)."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:46:20.000Z",
+      "endedAt": "2026-11-02T16:47:04.000Z",
+      "durationMs": 44000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:47:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc28-ubc-29590-still-closed.png",
+          "caption": "tc28-ubc-29590-still-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T38004",
+      "name": "PSM-T38004 [Operator][Functional] check that the system should store the assigned item as a normal mailbox item without creating a recycle or discard request",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should store the assigned item as a normal mailbox item without creating a recycle or discard request",
+          "status": "passed",
+          "note": "No discard/recycle request; Mail Management shows \"Item Assigned\" (DB: only upload + assign operations)."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:47:04.000Z",
+      "endedAt": "2026-11-02T16:50:43.000Z",
+      "durationMs": 219000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:50:43.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc29-mail-management-858266.png",
+          "caption": "tc29-mail-management-858266"
+        }
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T38005",
+      "name": "PSM-T38005 [Operator][Functional] check that the system should add the item to the \"Assign after closing\" count in Reports → Closed Accounts",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should add the item to the \"Assign after closing\" count in Reports → Closed Accounts",
+          "status": "passed",
+          "note": "Count went 0 → 5 → 7, rising exactly with the assignments (incl. 2 API assignments)."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:35:27.000Z",
+      "endedAt": "2026-11-02T17:07:48.000Z",
+      "durationMs": 1941000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:07:48.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc30-part2-closed-accounts-29590-after.png",
+          "caption": "tc30-part2-closed-accounts-29590-after"
+        }
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T38006",
+      "name": "PSM-T38006 [Operator][Functional] check that the system should not send the New Mail Delivered email when mail is assigned to a Closed account",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should not send the New Mail Delivered email when mail is assigned to a Closed account",
+          "status": "passed",
+          "note": "Requirement updated 2026-11-05 (no notification for Closed accounts): no New Mail email while Closed for item 6181304 (account 2670) nor for the 12 recipient-type items (accounts 809453 and 377, 2026-11-03). Note: suppression relies on a User not found exception (see PSM-12603)."
+        }
+      ],
+      "session": "de",
+      "startedAt": "2026-11-02T17:46:39.000Z",
+      "endedAt": "2026-11-02T17:55:23.000Z",
+      "durationMs": 524000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:55:23.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_19-44-52/browser-sessions/deleted-email-194452-eb26/screenshots/tc31-11-email-new-mail-163700-164252.png",
+          "caption": "tc31-11-email-new-mail-163700-164252"
+        }
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38007",
+      "name": "PSM-T38007 [Operator][Functional] check that the system should not send a push or in-app notification when mail is assigned to a Closed account",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should not send a push or in-app notification when mail is assigned to a Closed account",
+          "status": "passed",
+          "note": "Re-test 2026-11-05 (PSM-12603 fixed): item 6182310 assigned 12:28:10 UTC to Closed account 3915 (29590, alias 6630) -> no PushNotificationEvent, no AssignedItemsEvent, no New Mail email (only ActionEvent / statistics / lock events). Active control 809453 item 6181462 still got its push and email. Evidence: ../execu_2026-11-05_13-39-36/browser-sessions/notif-retest-142853-9c4d/"
+        }
+      ],
+      "session": "de",
+      "startedAt": "2026-11-02T17:46:39.000Z",
+      "endedAt": "2026-11-02T17:55:23.000Z",
+      "durationMs": 524000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:55:23.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_19-44-52/browser-sessions/deleted-email-194452-eb26/screenshots/tc31-06-queued-events-assign-request.png",
+          "caption": "tc31-06-queued-events-assign-request"
+        }
+      ]
+    },
+    {
+      "id": "TC-93",
+      "key": "PSM-T38271",
+      "name": "PSM-T38271 [Operator][Functional] check that the system should keep sending the existing New Mail notifications when mail is assigned to an Active account",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should keep sending the existing New Mail notifications when mail is assigned to an Active account",
+          "status": "passed",
+          "note": "Active account 377: item 6181314 (858281) assigned 2026-11-03 23:47:17 → New Mail email to support@ 23:47:21 (Success), AssignedItemsEvent Before→After, push event as before; control 2026-11-02 item 6181303 → email 16:42:53."
+        }
+      ],
+      "session": "de",
+      "startedAt": "2026-11-02T17:46:39.000Z",
+      "endedAt": "2026-11-02T17:55:23.000Z",
+      "durationMs": 524000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:55:23.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38008",
+      "name": "PSM-T38008 [Operator][Functional] check that operator should not find recipients of a Closed & Deleted account by name or mailbox number",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should not find recipients of a Closed & Deleted account by name or mailbox number",
+          "status": "passed",
+          "note": "Closed & Deleted 6033 (15541) never listed."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:46:01.000Z",
+      "endedAt": "2026-11-02T16:47:39.000Z",
+      "durationMs": 98000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:47:39.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc33-ubc-15541.png",
+          "caption": "tc33-ubc-15541"
+        }
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T38009",
+      "name": "PSM-T38009 [Operator][Functional] check that operator should not find recipients of an Inactive account",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should not find recipients of an Inactive account",
+          "status": "passed",
+          "note": "Inactive 1220 (30094) never listed."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:47:47.000Z",
+      "endedAt": "2026-11-02T16:48:44.000Z",
+      "durationMs": 57000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:48:44.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc34-ubc-30094.png",
+          "caption": "tc34-ubc-30094"
+        }
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T38010",
+      "name": "PSM-T38010 [Operator][Functional] check that operator should find Payment Issue recipients as today, without a status label",
+      "type": "Functional",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find Payment Issue recipients as today, without a status label",
+          "status": "blocked",
+          "note": "Completion run: no Payment Issue account at store 101 and no Manager/Operator action can set status 3."
+        }
+      ],
+      "session": "md",
+      "startedAt": "2026-11-02T17:46:21.000Z",
+      "endedAt": "2026-11-02T17:50:41.000Z",
+      "durationMs": 260000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:50:41.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_19-44-52/browser-sessions/manager-data-194452-eb26/screenshots/tc35-manager-2670-profile-no-payment-issue-action.png",
+          "caption": "tc35-manager-2670-profile-no-payment-issue-action"
+        }
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T38011",
+      "name": "PSM-T38011 [Operator][Functional] check that operator should find and assign Active and Suspended recipients exactly as before",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should find and assign Active and Suspended recipients exactly as before",
+          "status": "passed",
+          "note": "Suspended and Active (Justin Miller 10009) listed without labels and selectable; Active assign verified in TC-47."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:48:53.000Z",
+      "endedAt": "2026-11-02T16:54:13.000Z",
+      "durationMs": 320000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:54:13.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc36-pending-selected-justin-miller.png",
+          "caption": "tc36-pending-selected-justin-miller"
+        }
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T38012",
+      "name": "PSM-T38012 [Operator][Functional] check that the system should not label a recipient as Closed when the account is Active but its mailbox at this store is closed",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should not label a recipient as Closed when the account is Active but its mailbox at this store is closed",
+          "status": "passed",
+          "note": "Completion run: Active account 173 with only its Store 6 subscription closed (mailbox 28298) is not labelled Closed; it is not listed at all (question raised)."
+        }
+      ],
+      "session": "md",
+      "startedAt": "2026-11-02T17:50:44.000Z",
+      "endedAt": "2026-11-02T17:57:40.000Z",
+      "durationMs": 416000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:57:40.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_19-44-52/browser-sessions/manager-data-194452-eb26/screenshots/tc37-operator-ubc-search-28298.png",
+          "caption": "tc37-operator-ubc-search-28298"
+        }
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T38013",
+      "name": "PSM-T38013 [Operator][Functional] check that the system should not list recipients that were removed before the account was closed",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should not list recipients that were removed before the account was closed",
+          "status": "passed",
+          "note": "\"fdgdfg\" (removed 2014-05-14, account closed 2014-11-03) not listed."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:54:27.000Z",
+      "endedAt": "2026-11-02T16:56:22.000Z",
+      "durationMs": 115000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:56:22.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc38-ubc-30444.png",
+          "caption": "tc38-ubc-30444"
+        }
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T38014",
+      "name": "PSM-T38014 [Operator][Functional] check that operator should assign successfully when the account is reopened between search and assign",
+      "spec": "05-reopen-edge",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should assign successfully when the account is reopened between search and assign",
+          "status": "passed",
+          "note": "Account 2670 reopened in tab 2, then Assign in tab 1 succeeded."
+        }
+      ],
+      "session": "reopen-edge-183129-4d26",
+      "startedAt": "2026-11-02T16:38:26.000Z",
+      "endedAt": "2026-11-02T16:43:22.000Z",
+      "durationMs": 296000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:43:22.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/reopen-edge-183129-4d26/screenshots/tc39-tab1-assign-after-reopen.png",
+          "caption": "tc39-tab1-assign-after-reopen"
+        }
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T38015",
+      "name": "PSM-T38015 [Operator][Functional] check that operator should get the existing error and the item should stay unassigned when the account is deleted between search and assign",
+      "spec": "05-reopen-edge",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should get the existing error and the item should stay unassigned when the account is deleted between search and assign",
+          "status": "passed",
+          "note": "Follow-up 2026-11-03: existing Closed & Deleted account 550048 (mailbox 15318) is not found by mailbox, names or business name; direct complete-assign of item 20810366 -> 404 \"User not found\"; item stays Pending (no new deletion needed). Evidence: ../execu_2026-11-02_22-09-44/api-checks/tc40-assign-550048.txt"
+        }
+      ],
+      "session": "reopen-edge-183129-4d26",
+      "startedAt": "2026-11-02T16:47:36.000Z",
+      "endedAt": "2026-11-02T16:47:36.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:47:36.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T38016",
+      "name": "PSM-T38016 [Operator][Functional] check that the system should keep the account Closed when assignment fails",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should keep the account Closed when assignment fails",
+          "status": "passed",
+          "note": "Mocked 500 → inline error, item stays Pending, account still Closed (DB: item unassigned)."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T17:02:43.000Z",
+      "endedAt": "2026-11-02T17:04:45.000Z",
+      "durationMs": 122000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:04:45.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc41-after-failed-assign.png",
+          "caption": "tc41-after-failed-assign"
+        }
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T38017",
+      "name": "PSM-T38017 [Operator][Functional] check that user should see the items assigned while the account was Closed in the same Inbox folder after the account is reopened",
+      "spec": "05-reopen-edge",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that user should see the items assigned while the account was Closed in the same Inbox folder after the account is reopened",
+          "status": "passed",
+          "note": "Item 6181304 assigned while Closed shows in the owner Inbox after reopen."
+        }
+      ],
+      "session": "reopen-edge-183129-4d26",
+      "startedAt": "2026-11-02T16:35:12.000Z",
+      "endedAt": "2026-11-02T16:47:36.000Z",
+      "durationMs": 744000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:47:36.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/reopen-edge-183129-4d26/screenshots/tc42p2-mailbox-inbox-2670.png",
+          "caption": "tc42p2-mailbox-inbox-2670"
+        }
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T38018",
+      "name": "PSM-T38018 [Operator][Functional] check that operator should not see Closed-account recipients on Upload New Mail → Bulk Upload",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should not see Closed-account recipients on Upload New Mail → Bulk Upload",
+          "status": "passed",
+          "note": "Bulk Upload has no recipient lookup; unchanged."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:56:27.000Z",
+      "endedAt": "2026-11-02T16:57:04.000Z",
+      "durationMs": 37000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:57:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc43-bulk-upload.png",
+          "caption": "tc43-bulk-upload"
+        }
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T38019",
+      "name": "PSM-T38019 [Operator][Functional] check that operator should not see Closed-account recipients on Search Mail and Mail Management",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should not see Closed-account recipients on Search Mail and Mail Management",
+          "status": "passed",
+          "note": "No Closed label on Mail Management / Search Mail."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:57:04.000Z",
+      "endedAt": "2026-11-02T16:59:36.000Z",
+      "durationMs": 152000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:59:36.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc44-assigned-mail-29590.png",
+          "caption": "tc44-assigned-mail-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T38020",
+      "name": "PSM-T38020 [Operator][Functional] check that the Customers list should keep its current behavior for Closed accounts",
+      "spec": "03-search-functional",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the Customers list should keep its current behavior for Closed accounts",
+          "status": "passed",
+          "note": "Customers list keeps its existing status display."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T16:59:36.000Z",
+      "endedAt": "2026-11-02T17:00:09.000Z",
+      "durationMs": 33000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:00:09.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc45-customers-29590.png",
+          "caption": "tc45-customers-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T38021",
+      "name": "PSM-T38021 [Operator][Functional] check that the system should create only one assignment when operator clicks Assign twice quickly",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should create only one assignment when operator clicks Assign twice quickly",
+          "status": "passed",
+          "note": "Double-click sent one complete-assign; one assignment."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:54:57.000Z",
+      "endedAt": "2026-11-02T16:56:38.000Z",
+      "durationMs": 101000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:56:38.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc46-after-dblclick.png",
+          "caption": "tc46-after-dblclick"
+        }
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T38022",
+      "name": "PSM-T38022 [Operator][Functional] check that operator should get the existing error when assigning an item that another operator already assigned in another tab",
+      "spec": "04-assign-flow",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should get the existing error when assigning an item that another operator already assigned in another tab",
+          "status": "passed",
+          "note": "403 \"Operation not allowed\" + \"1 item has already been assigned.\"; no second assignment (extra toast D44)."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:56:38.000Z",
+      "endedAt": "2026-11-02T17:02:40.000Z",
+      "durationMs": 362000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:02:40.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc47-tab1-after-assign.png",
+          "caption": "tc47-tab1-after-assign"
+        }
+      ]
+    },
+    {
+      "id": "TC-48",
+      "key": "PSM-T38023",
+      "name": "PSM-T38023 [Operator][Authentication] check that operator should be redirected to login when opening Upload By Customer without a session",
+      "spec": "06-auth-authz",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authentication] check that operator should be redirected to login when opening Upload By Customer without a session",
+          "status": "passed",
+          "note": "No session → login page, no API calls."
+        }
+      ],
+      "session": "auth-authz-183129-4d26",
+      "startedAt": "2026-11-02T16:34:44.000Z",
+      "endedAt": "2026-11-02T16:36:53.000Z",
+      "durationMs": 129000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:36:53.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/auth-authz-183129-4d26/screenshots/tc48-upload-customer-no-session.png",
+          "caption": "tc48-upload-customer-no-session"
+        }
+      ]
+    },
+    {
+      "id": "TC-49",
+      "key": "PSM-T38024",
+      "name": "PSM-T38024 [Operator][Authentication] check that operator should be redirected to login when opening Assign Mail without a session",
+      "spec": "06-auth-authz",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authentication] check that operator should be redirected to login when opening Assign Mail without a session",
+          "status": "passed",
+          "note": "After logout both URLs → login page."
+        }
+      ],
+      "session": "auth-authz-183129-4d26",
+      "startedAt": "2026-11-02T16:36:53.000Z",
+      "endedAt": "2026-11-02T16:38:43.000Z",
+      "durationMs": 110000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:38:43.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/auth-authz-183129-4d26/screenshots/tc49-after-logout-login-page.png",
+          "caption": "tc49-after-logout-login-page"
+        }
+      ]
+    },
+    {
+      "id": "TC-50",
+      "key": "PSM-T38025",
+      "name": "PSM-T38025 [Operator][Authentication] check that the system should reject assignment to a Closed account and redirect to login when the session expires while the assign popup is open",
+      "spec": "06-auth-authz",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authentication] check that the system should reject assignment to a Closed account and redirect to login when the session expires while the assign popup is open",
+          "status": "passed",
+          "note": "Logout in another tab closes the popup and redirects; item stays Pending; old token → 404 (known)."
+        }
+      ],
+      "session": "auth-authz-183129-4d26",
+      "startedAt": "2026-11-02T16:39:05.000Z",
+      "endedAt": "2026-11-02T16:50:40.000Z",
+      "durationMs": 695000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:50:40.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/auth-authz-183129-4d26/screenshots/tc50-after-relogin-still-pending.png",
+          "caption": "tc50-after-relogin-still-pending"
+        }
+      ]
+    },
+    {
+      "id": "TC-51",
+      "key": "PSM-T38026",
+      "name": "PSM-T38026 [Operator][Authentication] check that operator should not see Closed-account recipient data after logout via the browser Back button",
+      "spec": "06-auth-authz",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authentication] check that operator should not see Closed-account recipient data after logout via the browser Back button",
+          "status": "passed",
+          "note": "Back after logout keeps the login page, no data."
+        }
+      ],
+      "session": "auth-authz-183129-4d26",
+      "startedAt": "2026-11-02T16:50:51.000Z",
+      "endedAt": "2026-11-02T16:52:13.000Z",
+      "durationMs": 82000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:52:13.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/auth-authz-183129-4d26/screenshots/tc51-after-logout-back.png",
+          "caption": "tc51-after-logout-back"
+        }
+      ]
+    },
+    {
+      "id": "TC-52",
+      "key": "PSM-T38027",
+      "name": "PSM-T38027 [Operator][Authorization] check that operator without the upload/assign permission should not access Upload By Customer or Assign Mail",
+      "type": "Authorization",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "[Operator][Authorization] check that operator without the upload/assign permission should not access Upload By Customer or Assign Mail",
+          "status": "blocked",
+          "note": "Only roles exist (Admin / Operator), no upload/assign permission or setting; Operator-role menu not checkable: new QA operator 107240 has no password."
+        }
+      ],
+      "session": "op",
+      "startedAt": "2026-11-02T17:51:19.000Z",
+      "endedAt": "2026-11-02T17:53:02.000Z",
+      "durationMs": 103000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:53:02.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_19-44-52/browser-sessions/operators-194452-eb26/screenshots/tc52-add-operator-role-options.png",
+          "caption": "tc52-add-operator-role-options"
+        }
+      ]
+    },
+    {
+      "id": "TC-53",
+      "key": "PSM-T38028",
+      "name": "PSM-T38028 [Operator][Authorization] check that operator should assign to a Closed-account recipient without any additional permission",
+      "type": "Authorization",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "[Operator][Authorization] check that operator should assign to a Closed-account recipient without any additional permission",
+          "status": "blocked",
+          "note": "QA operator qa.psm12419.op@softxpertdev.com created (id 107240) but no password can be set (invite/reset by email only), so it cannot log in."
+        }
+      ],
+      "session": "op",
+      "startedAt": "2026-11-02T17:48:32.000Z",
+      "endedAt": "2026-11-02T17:51:19.000Z",
+      "durationMs": 167000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:51:19.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_19-44-52/browser-sessions/operators-194452-eb26/screenshots/tc53-login-attempt.png",
+          "caption": "tc53-login-attempt"
+        }
+      ]
+    },
+    {
+      "id": "TC-54",
+      "key": "PSM-T38029",
+      "name": "PSM-T38029 [Operator][Authorization] check that operator should not see Closed-account recipients that belong to another store",
+      "spec": "03-search-functional",
+      "type": "Authorization",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authorization] check that operator should not see Closed-account recipients that belong to another store",
+          "status": "passed",
+          "note": "UI: mailbox 40 (store 1022) never listed; API: other-store-only Closed 599316 not returned and assign rejected 403."
+        }
+      ],
+      "session": "search-func-183129-4d26",
+      "startedAt": "2026-11-02T17:00:09.000Z",
+      "endedAt": "2026-11-02T17:08:59.000Z",
+      "durationMs": 530000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:08:59.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/search-func-183129-4d26/screenshots/tc54-ubc-40.png",
+          "caption": "tc54-ubc-40"
+        }
+      ]
+    },
+    {
+      "id": "TC-55",
+      "key": "PSM-T38030",
+      "name": "PSM-T38030 [Operator][Responsiveness] check that Upload By Customer should display the Status column and Closed label without overlap at 1920×1080 and 1366×768",
+      "spec": "01-upload-by-customer-ui",
+      "type": "Responsiveness",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Responsiveness] check that Upload By Customer should display the Status column and Closed label without overlap at 1920×1080 and 1366×768",
+          "status": "passed",
+          "note": "1920/1366/1024: aligned, pill not cut, no overlap."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:44:56.000Z",
+      "endedAt": "2026-11-02T16:46:15.000Z",
+      "durationMs": 79000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:46:15.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s9-tc55-29590-1366x768.png",
+          "caption": "s9-tc55-29590-1366x768"
+        }
+      ]
+    },
+    {
+      "id": "TC-56",
+      "key": "PSM-T38031",
+      "name": "PSM-T38031 [Operator][Responsiveness] check that Upload By Customer should stay usable at tablet size 1024×768",
+      "spec": "01-upload-by-customer-ui",
+      "type": "Responsiveness",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Responsiveness] check that Upload By Customer should stay usable at tablet size 1024×768",
+          "status": "passed",
+          "note": "1024: upload form usable."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:44:56.000Z",
+      "endedAt": "2026-11-02T16:46:15.000Z",
+      "durationMs": 79000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:46:15.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s9-tc56-upload-form-1024.png",
+          "caption": "s9-tc56-upload-form-1024"
+        }
+      ]
+    },
+    {
+      "id": "TC-57",
+      "key": "PSM-T38032",
+      "name": "PSM-T38032 [Operator][Responsiveness] check that the assign popup recipient list should show the Closed label, mailbox number and long names without overlap at 1366×768 and 1024×768",
+      "spec": "02-assign-dropdown-ui",
+      "type": "Responsiveness",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Responsiveness] check that the assign popup recipient list should show the Closed label, mailbox number and long names without overlap at 1366×768 and 1024×768",
+          "status": "passed",
+          "note": "Dropdown at 1366/1024: no overlap, ellipsis, Load More reachable."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:40:16.000Z",
+      "endedAt": "2026-11-02T16:41:53.000Z",
+      "durationMs": 97000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:41:53.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc57-1024x768-payday.png",
+          "caption": "tc57-1024x768-payday"
+        }
+      ]
+    },
+    {
+      "id": "TC-58",
+      "key": "PSM-T38033",
+      "name": "PSM-T38033 [Operator][Mobile view] check that Upload By Customer should show the Closed label and keep the grid scrollable at 390×844",
+      "spec": "01-upload-by-customer-ui",
+      "type": "Mobile view",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Mobile view] check that Upload By Customer should show the Closed label and keep the grid scrollable at 390×844",
+          "status": "passed",
+          "note": "390 px: card layout, Closed pill visible."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:46:29.000Z",
+      "endedAt": "2026-11-02T16:47:34.000Z",
+      "durationMs": 65000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:47:34.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s10-tc58-mobile-390-search-29590.png",
+          "caption": "s10-tc58-mobile-390-search-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-59",
+      "key": "PSM-T38034",
+      "name": "PSM-T38034 [Operator][Mobile view] check that the Assign Mail recipient list should show the Closed label and mailbox number at 390×844",
+      "spec": "02-assign-dropdown-ui",
+      "type": "Mobile view",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Mobile view] check that the Assign Mail recipient list should show the Closed label and mailbox number at 390×844",
+          "status": "passed",
+          "note": "Re-test 2026-11-05 (D37 fixed): at 390x844, 360x740 and 412x915 the red \"Closed\" label and the full mailbox number 29590 fit inside the dropdown (status 52/52 px, mailbox 56/56 px, 10 px to the edge); long names truncate with an ellipsis; 1366x768 unchanged. Evidence: ../execu_2026-11-05_13-39-36/browser-sessions/d37-retest-133936-6f70/"
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:41:57.000Z",
+      "endedAt": "2026-11-02T16:43:12.000Z",
+      "durationMs": 75000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:43:12.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc59-mobile-dropdown-zoom-number-clipped.png",
+          "caption": "tc59-mobile-dropdown-zoom-number-clipped"
+        }
+      ]
+    },
+    {
+      "id": "TC-60",
+      "key": "PSM-T38035",
+      "name": "PSM-T38035 [Operator][Mobile view] check that operator should see the full recipient name by tapping a shortened name in mobile view",
+      "spec": "01-upload-by-customer-ui",
+      "type": "Mobile view",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Mobile view] check that operator should see the full recipient name by tapping a shortened name in mobile view",
+          "status": "passed",
+          "note": "At 390 px the long name wraps and is fully visible."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:46:29.000Z",
+      "endedAt": "2026-11-02T16:47:34.000Z",
+      "durationMs": 65000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:47:34.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s10-tc60-mobile-390-search-29631.png",
+          "caption": "s10-tc60-mobile-390-search-29631"
+        }
+      ]
+    },
+    {
+      "id": "TC-61",
+      "key": "PSM-T38036",
+      "name": "PSM-T38036 [Operator][Figma] check that Upload By Customer should match Figma frame 1965-1339 (Status header, Closed label color, shape and position)",
+      "spec": "01-upload-by-customer-ui",
+      "type": "Figma",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Figma] check that Upload By Customer should match Figma frame 1965-1339 (Status header, Closed label color, shape and position)",
+          "status": "passed",
+          "note": "Colours/columns differ from Figma 1965-1339, but the user confirmed the design is wrong and the system colours apply (D38 withdrawn)."
+        }
+      ],
+      "session": "ubc-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:47:43.000Z",
+      "endedAt": "2026-11-02T16:49:12.000Z",
+      "durationMs": 89000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:49:12.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/ubc-ui-183129-4d26/screenshots/s11-tc61-ui-check-actual.png",
+          "caption": "s11-tc61-ui-check-actual"
+        }
+      ]
+    },
+    {
+      "id": "TC-62",
+      "key": "PSM-T38037",
+      "name": "PSM-T38037 [Operator][Figma] check that the Assign Mail recipient list should match Figma frame 1965-1449 (red \"Closed\" text, mailbox number, Load More)",
+      "spec": "02-assign-dropdown-ui",
+      "type": "Figma",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Figma] check that the Assign Mail recipient list should match Figma frame 1965-1449 (red \"Closed\" text, mailbox number, Load More)",
+          "status": "passed",
+          "note": "ui-check reference PASS (name left, red Closed, number right, Load More)."
+        }
+      ],
+      "session": "assign-ui-183129-4d26",
+      "startedAt": "2026-11-02T16:39:00.000Z",
+      "endedAt": "2026-11-02T16:40:10.000Z",
+      "durationMs": 70000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:40:10.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-ui-183129-4d26/screenshots/tc62-ui-check-actual.png",
+          "caption": "tc62-ui-check-actual"
+        }
+      ]
+    },
+    {
+      "id": "TC-63",
+      "key": "PSM-T38039",
+      "name": "PSM-T38039 [Operator][Figma] check that Reports → Closed Accounts should match Figma frame 1965-1010 (\"Assign after closing\" column)",
+      "spec": "04-assign-flow",
+      "type": "Figma",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Figma] check that Reports → Closed Accounts should match Figma frame 1965-1010 (\"Assign after closing\" column)",
+          "status": "passed",
+          "note": "Columns and Discard match Figma 1965-1010; the \"New Items After Closing\" label belongs to another story (D39 out of scope)."
+        }
+      ],
+      "session": "assign-flow-183129-4d26",
+      "startedAt": "2026-11-02T16:35:27.000Z",
+      "endedAt": "2026-11-02T16:38:58.000Z",
+      "durationMs": 211000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:38:58.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-02_18-31-29/browser-sessions/assign-flow-183129-4d26/screenshots/tc30-63-ui-check-actual.png",
+          "caption": "tc30-63-ui-check-actual"
+        }
+      ]
+    },
+    {
+      "id": "TC-64",
+      "key": "PSM-T38040",
+      "name": "PSM-T38040 [Operator][API] check that the system should return Closed-account recipients, with Closed status and mailbox number, when the operator recipient search sends filter_account_status = [1, 0, 2, 3]",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return Closed-account recipients, with Closed status and mailbox number, when the operator recipient search sends filter_account_status = [1, 0, 2, 3]",
+          "status": "passed",
+          "note": "search 29590 with filter 1,0,2,3 → 200, alias 6630 account_status 0, mailbox 29590."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-65",
+      "key": "PSM-T38041",
+      "name": "PSM-T38041 [Operator][API] check that the system should not return Closed & Deleted account recipients even when status 0 is requested",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should not return Closed & Deleted account recipients even when status 0 is requested",
+          "status": "passed",
+          "note": "Closed & Deleted 6033 not returned with filter 0 or 1,0,2,3."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-66",
+      "key": "PSM-T38042",
+      "name": "PSM-T38042 [Operator][API] check that the system should not return Inactive account recipients from the recipient search API",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should not return Inactive account recipients from the recipient search API",
+          "status": "passed",
+          "note": "Inactive 1220 not returned with 1,0,2,3 (returned only when -1 is requested explicitly — note)."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-67",
+      "key": "PSM-T38043",
+      "name": "PSM-T38043 [Operator][API] check that the system should not return Closed recipients when the default filter [1, 2, 3] is used (OCR / AI matching)",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should not return Closed recipients when the default filter [1, 2, 3] is used (OCR / AI matching)",
+          "status": "passed",
+          "note": "No filter and [1,2,3] → no Closed rows."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-68",
+      "key": "PSM-T38044",
+      "name": "PSM-T38044 [Operator][API] check that the system should not return Closed recipients to the mobile app clients",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should not return Closed recipients to the mobile app clients",
+          "status": "passed",
+          "note": "Mobile headers without filter → no Closed rows. Note: server still honours an explicit filter 0 from a mobile client."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-69",
+      "key": "PSM-T38045",
+      "name": "PSM-T38045 [Operator][API] check that the system should return recipient search results sorted A→Z",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return recipient search results sorted A→Z",
+          "status": "passed",
+          "note": "Pages 1–2 A→Z for letters/digits; leading punctuation in MySQL collation order."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-70",
+      "key": "PSM-T38046",
+      "name": "PSM-T38046 [Operator][API] check that the system should assign an item to an eligible Closed-account recipient and return success with the item linked to that mailbox and recipient",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should assign an item to an eligible Closed-account recipient and return success with the item linked to that mailbox and recipient",
+          "status": "passed",
+          "note": "lock + complete-assign {ids, user_id 4194, user_alias_id 6630, carrier_ids [1]} → 200; op left Returned list. (Without lock → 403 code 91.)"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-71",
+      "key": "PSM-T38047",
+      "name": "PSM-T38047 [Operator][API] check that the system should leave the account status, closing date, reopen flag and subscription status unchanged after assignment",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should leave the account status, closing date, reopen flag and subscription status unchanged after assignment",
+          "status": "passed",
+          "note": "After assign: account_status 0, closed_at 2016-12-27 23:15:37, allow_reopen 1, subscription_status 0, deactivated_at unchanged."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-72",
+      "key": "PSM-T38048",
+      "name": "PSM-T38048 [Operator][API] check that the system should reject assignment to a Closed & Deleted account with the existing error",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should reject assignment to a Closed & Deleted account with the existing error",
+          "status": "passed",
+          "note": "Assign to Closed & Deleted 6033 → 404 \"User not found\"."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-73",
+      "key": "PSM-T38049",
+      "name": "PSM-T38049 [Operator][API] check that the system should reject assignment to a Closed account of another store",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should reject assignment to a Closed account of another store",
+          "status": "passed",
+          "note": "Other store: GET service-sites/1022/users-aliases → 403; assign to other-store-only Closed 599316 → 403 \"Unauthorized access\"."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-74",
+      "key": "PSM-T38050",
+      "name": "PSM-T38050 [Operator][API] check that the system should return 401 for the recipient search and assign APIs with no token",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return 401 for the recipient search and assign APIs with no token",
+          "status": "passed",
+          "note": "No token → 401 \"User not authenticated\" (search + assign)."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-75",
+      "key": "PSM-T38051",
+      "name": "PSM-T38051 [Operator][API] check that the system should return 401 for the recipient search and assign APIs with an invalid or expired token",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return 401 for the recipient search and assign APIs with an invalid or expired token",
+          "status": "failed",
+          "note": "Invalid / forged token → 404 \"Invalid token\" instead of 401 (known behaviour accepted on PSM-12088; no new bug)."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-76",
+      "key": "PSM-T38052",
+      "name": "PSM-T38052 [Operator][API] check that the system should reject a Mailbox customer token on the operator assign API",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should reject a Mailbox customer token on the operator assign API",
+          "status": "passed",
+          "note": "Mailbox tokens (owner, admin, sub-user, not-eligible, suspended): assign → 403; search → 404 \"Operator not found\"; no data exposed."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-77",
+      "key": "PSM-T38053",
+      "name": "PSM-T38053 [Operator][API] check that the system should create only one assignment for two identical assign requests",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should create only one assignment for two identical assign requests",
+          "status": "passed",
+          "note": "Two parallel assigns → one 200, one 403 code 91."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-78",
+      "key": "PSM-T38054",
+      "name": "PSM-T38054 [Operator][API] check that the system should keep the existing upload and assign error responses for invalid input (missing item or recipient ID)",
+      "spec": "API checks (orchestrator)",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should keep the existing upload and assign error responses for invalid input (missing item or recipient ID)",
+          "status": "passed",
+          "note": "Missing fields / bad ids / bad carrier / foreign alias → 422 or 404 with messages; per_page 21 → 422."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-02T16:38:00.000Z",
+      "endedAt": "2026-11-02T16:58:00.000Z",
+      "durationMs": 1200000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T16:58:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-79",
+      "key": "PSM-T38055",
+      "name": "PSM-T38055 [Operator][DB] check that the system should store the assignment on the item row after assigning to a Closed-account recipient",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the system should store the assignment on the item row after assigning to a Closed-account recipient",
+          "status": "passed",
+          "note": "item 6181299/6181316/6127844/6181300/6181431: assigned_user_alias_id 6630, assigned_at set, assigned_by 188, is_assigned_by_ocr 0."
+        }
+      ],
+      "session": "db",
+      "startedAt": "2026-11-02T17:10:00.000Z",
+      "endedAt": "2026-11-02T17:12:00.000Z",
+      "durationMs": 120000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:12:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-80",
+      "key": "PSM-T38056",
+      "name": "PSM-T38056 [Operator][DB] check that the system should keep the account row unchanged after mail is assigned to a Closed account",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the system should keep the account row unchanged after mail is assigned to a Closed account",
+          "status": "passed",
+          "note": "account 3915: account_status 0, closed_at 2016-12-27 23:15:37, allow_reopen 1, deleted_at NULL — unchanged."
+        }
+      ],
+      "session": "db",
+      "startedAt": "2026-11-02T17:10:00.000Z",
+      "endedAt": "2026-11-02T17:12:00.000Z",
+      "durationMs": 120000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:12:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-81",
+      "key": "PSM-T38057",
+      "name": "PSM-T38057 [Operator][DB] check that the system should not reactivate or create a store subscription for the Closed account",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the system should not reactivate or create a store subscription for the Closed account",
+          "status": "passed",
+          "note": "account_instore_subscription 3625 (29590): subscription_status 0, deactivated_at 2016-12-27 23:15:37; no new row."
+        }
+      ],
+      "session": "db",
+      "startedAt": "2026-11-02T17:10:00.000Z",
+      "endedAt": "2026-11-02T17:12:00.000Z",
+      "durationMs": 120000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:12:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-82",
+      "key": "PSM-T38058",
+      "name": "PSM-T38058 [Operator][DB] check that the system should not create a recycle or discard operation for the assigned item",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the system should not create a recycle or discard operation for the assigned item",
+          "status": "passed",
+          "note": "mail_operation for the items: only upload (27) and assign (14, status 60); no discard/recycle operation."
+        }
+      ],
+      "session": "db",
+      "startedAt": "2026-11-02T17:10:00.000Z",
+      "endedAt": "2026-11-02T17:12:00.000Z",
+      "durationMs": 120000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:12:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-83",
+      "key": "PSM-T38059",
+      "name": "PSM-T38059 [Operator][DB] check that the recipient search should match the DB eligibility rule for Closed accounts",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the recipient search should match the DB eligibility rule for Closed accounts",
+          "status": "passed",
+          "note": "3915 eligible (status 0, info kept) → returned; 6033 (is_delete_account_info 1) → not returned."
+        }
+      ],
+      "session": "db",
+      "startedAt": "2026-11-02T17:10:00.000Z",
+      "endedAt": "2026-11-02T17:12:00.000Z",
+      "durationMs": 120000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:12:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-84",
+      "key": "PSM-T38060",
+      "name": "PSM-T38060 [Operator][DB] check that the system should keep both subscriptions of a released mailbox number and show both in search",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the system should keep both subscriptions of a released mailbox number and show both in search",
+          "status": "passed",
+          "note": "Mailbox 23690: account 66 Closed + 526007 Active (subscription 1); both shown in search."
+        }
+      ],
+      "session": "db",
+      "startedAt": "2026-11-02T17:10:00.000Z",
+      "endedAt": "2026-11-02T17:12:00.000Z",
+      "durationMs": 120000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:12:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-85",
+      "key": "PSM-T38061",
+      "name": "PSM-T38061 [Operator][DB] check that a failed assignment should leave the item unassigned and the account Closed",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that a failed assignment should leave the item unassigned and the account Closed",
+          "status": "passed",
+          "note": "Failed item 6181302: assigned_user_alias_id NULL; account 3915 still 0."
+        }
+      ],
+      "session": "db",
+      "startedAt": "2026-11-02T17:10:00.000Z",
+      "endedAt": "2026-11-02T17:12:00.000Z",
+      "durationMs": 120000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:12:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-86",
+      "key": "PSM-T38062",
+      "name": "PSM-T38062 [Operator][DB] check that the system should not list recipients deactivated before the account closed",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the system should not list recipients deactivated before the account closed",
+          "status": "passed",
+          "note": "\"fdgdfg\" deleted_at 2014-05-14 < closed_at 2014-11-03 → not listed (UI TC-38)."
+        }
+      ],
+      "session": "db",
+      "startedAt": "2026-11-02T17:10:00.000Z",
+      "endedAt": "2026-11-02T17:12:00.000Z",
+      "durationMs": 120000,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": "2026-11-02T17:12:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-87",
+      "key": "PSM-T38063",
+      "name": "PSM-T38063 [Operator][Performance] check that the recipient search API with Closed included should respond within 2 s (p95) over 20 sequential searches",
+      "spec": "performance (skipped)",
+      "type": "Performance",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that the recipient search API with Closed included should respond within 2 s (p95) over 20 sequential searches",
+          "status": "na",
+          "note": "Performance skipped in this run (user decision 2026-11-02)."
+        }
+      ],
+      "session": "perf",
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": null
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-88",
+      "key": "PSM-T38064",
+      "name": "PSM-T38064 [Operator][Performance] check that the recipient search API should handle 20 concurrent operators within 3 s (p95) with no errors",
+      "spec": "performance (skipped)",
+      "type": "Performance",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that the recipient search API should handle 20 concurrent operators within 3 s (p95) with no errors",
+          "status": "na",
+          "note": "Performance skipped in this run (user decision 2026-11-02)."
+        }
+      ],
+      "session": "perf",
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": null
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-89",
+      "key": "PSM-T38065",
+      "name": "PSM-T38065 [Operator][Performance] check that Upload By Customer should load its first page within 3 s",
+      "spec": "performance (skipped)",
+      "type": "Performance",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that Upload By Customer should load its first page within 3 s",
+          "status": "na",
+          "note": "Performance skipped in this run (user decision 2026-11-02)."
+        }
+      ],
+      "session": "perf",
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": null
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-90",
+      "key": "PSM-T38066",
+      "name": "PSM-T38066 [Operator][Performance] check that the assign popup recipient search should show results within 2 s of typing",
+      "spec": "performance (skipped)",
+      "type": "Performance",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that the assign popup recipient search should show results within 2 s of typing",
+          "status": "na",
+          "note": "Performance skipped in this run (user decision 2026-11-02)."
+        }
+      ],
+      "session": "perf",
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": null
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-91",
+      "key": "PSM-T38067",
+      "name": "PSM-T38067 [Operator][Performance] check that the complete-assign API should respond within 2 s for a Closed-account recipient",
+      "spec": "performance (skipped)",
+      "type": "Performance",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that the complete-assign API should respond within 2 s for a Closed-account recipient",
+          "status": "na",
+          "note": "Performance skipped in this run (user decision 2026-11-02)."
+        }
+      ],
+      "session": "perf",
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": null
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-92",
+      "key": "PSM-T38068",
+      "name": "PSM-T38068 [Operator][Performance] check that paging through Closed recipients should stay within 2 s per page on deep pages",
+      "spec": "performance (skipped)",
+      "type": "Performance",
+      "status": "na",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that paging through Closed recipients should stay within 2 s per page on deep pages",
+          "status": "na",
+          "note": "Performance skipped in this run (user decision 2026-11-02)."
+        }
+      ],
+      "session": "perf",
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-02_18-31-29",
+        "at": null
+      },
+      "screenshots": []
+    }
+  ],
+  "defects": [
+    {
+      "id": 37,
+      "title": "[Operator][Assign Mail] Mailbox number is cut off in the recipient dropdown at mobile width (390 px) when the \"Closed\" label is shown",
+      "severity": "Medium",
+      "priority": "Medium",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38034 TC-59",
+      "status": "Fixed — re-tested 2026-11-05 (PASS)",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Set the browser to device mode 390 × 844 (Chrome DevTools > Toggle device toolbar > iPhone 12 Pro)",
+        "Click \"Assign Mail\" in the left menu (https://operatorbeta.postscanmail.com/mail/assign-mail) — Pending tab",
+        "Click any pending item card to open the item popup",
+        "In \"Mailbox or Recipient Name\" type 29590",
+        "Look at the right side of the rows \"`Nicola Tewhare\" and \"Tewhare Publishing\""
+      ],
+      "expected": "Recipient name, the red \"Closed\" label and the full mailbox number \"29590\" fit inside the dropdown width.",
+      "actual": "The number shows as \"2959\": the right column (.col-4.text-right.text-nowrap) is 88 px wide but its content is 104 px and runs past the dropdown edge (336 px vs 331 px). Desktop 1024/1366/1440 is fine.",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-ui-183129-4d26-tc59-mobile-dropdown-zoom-number-clipped.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-ui-183129-4d26-tc59-mobile-390x844-29590.png"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-ui-183129-4d26-tc59-mobile-dropdown-zoom-number-clipped.png"
+    },
+    {
+      "id": 38,
+      "title": "[Operator][Figma] Upload By Customer: \"Closed\" label colours, column widths and divider lines do not match Figma frame 1965-1339",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38036 TC-61",
+      "status": "Withdrawn — design wrong, system colours apply",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/ at 1440 × 900",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Upload New Mail\" in the left menu, then the \"Upload By Customer\" tab (https://operatorbeta.postscanmail.com/mail/upload-mail/customer)",
+        "Type 29590 in the Search box (\"Name or Mailbox\") and press Enter",
+        "Compare the \"`Nicola Tewhare\" row with Figma frame 1965-1339 (https://www.figma.com/design/oyfuaFqDlZ72OASHFyjsXu/PSM-Operator-web?node-id=1965-1339)"
+      ],
+      "expected": "Figma: \"Closed\" in red text (~#D23741) on a very light pink pill (~#FAEAEB); Mailbox column widest (~33%), Customer ~27%, Status ~27%, narrow upload-icon column at the right edge; light grey divider lines.",
+      "actual": "Label text #721C24 on #F8D7DA (Bootstrap alert-danger); four equal columns (~293 px each at 1440): Status starts at x=833 (Figma ~947), upload icon at x=1125 (Figma ~1269); header/row divider lines are solid #CFCFCF instead of the lighter two-tone grey of the design.",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/ubc-ui-183129-4d26-s11-tc61-ui-check-actual.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/ubc-ui-183129-4d26-s11-tc61-ui-check-baseline.png"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/ubc-ui-183129-4d26-s11-tc61-ui-check-actual.png"
+    },
+    {
+      "id": 39,
+      "title": "[Operator][Reports] Closed Accounts column is labelled \"New Items After Closing\" instead of \"Assign after closing\" (Figma 1965-1010)",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38039 TC-63",
+      "status": "Withdrawn — out of scope (another story)",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu (https://operatorbeta.postscanmail.com/reports/closed-accounts)",
+        "Read the header of the column after \"Total mail items\""
+      ],
+      "expected": "Header \"Assign after closing\" (Figma 1965-1010).",
+      "actual": "Header \"New Items After Closing\" (wraps onto two lines). The count itself is correct (0 → 5 → 7 for mailbox 29590 as items were assigned).",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc30-63-ui-check-actual.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc30-63-ui-check-baseline.png"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc30-63-ui-check-actual.png"
+    },
+    {
+      "id": 47,
+      "title": "[Operator][Notifications] A push notification is dispatched when mail is assigned to a Closed account (no notification expected)",
+      "severity": "Medium",
+      "priority": "Medium",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38007 TC-32",
+      "status": "Fixed — re-tested 2026-11-05 (PASS)",
+      "jira": "PSM-12603",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Assign Mail\" (https://operatorbeta.postscanmail.com/mail/assign-mail) and open any Pending item card",
+        "In \"Mailbox or Recipient Name\" search a Closed account whose owner has an email (in this run: mailbox 17167 \"??Sammy Dean\", account 2670, before it was reopened), select it, choose Carrier USPS and click \"Assign\"",
+        "Open https://ml-api-beta.maillabs.com/developer-dashboard and log in as admin",
+        "Open Logs > Email, filter Subject \"New Mail\" and the minutes after the assignment, click Get",
+        "Open Logs > Queued Events for the complete-assign request id (here 8a563e94706e89922bbc3b777bdc99b781d8786b)"
+      ],
+      "expected": "One \"PostScan Mail - New Mail Delivered\" email for the item is sent to the account owner (AC-22, AC-G03).",
+      "actual": "No email row for item 6181304 (Mail ID 858271) to any address between 16:37 and 16:42 UTC; AssignedItemsEvent / ActionEvent show \"Before job processing\" 3 times and never \"After job processing\". The control assignment after reopen (item 6181303, 16:42:52) sent the email at 16:42:53.",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/deleted-email-194452-eb26-tc31-11-email-new-mail-163700-164252.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/deleted-email-194452-eb26-tc31-06-queued-events-assign-request.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/deleted-email-194452-eb26-tc31-12-email-new-mail-163700-164300-control.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/deleted-email-194452-eb26-tc31-queued-events-assign-request.log"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/deleted-email-194452-eb26-tc31-11-email-new-mail-163700-164252.png"
+    },
+    {
+      "id": 48,
+      "title": "[Operator][Notifications] A push notification event is dispatched for mail assigned to a Closed account (AC-G03: no push), confirm",
+      "severity": "Medium",
+      "priority": "Medium",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38007 TC-32",
+      "status": "Merged into D47 / PSM-12603 (fixed together)",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Assign a Pending item to a Closed-account recipient (e.g. mailbox 17167 before reopen) as in D47",
+        "Open https://ml-api-beta.maillabs.com/developer-dashboard (admin) > Logs > Queued Events for that complete-assign request id"
+      ],
+      "expected": "No PushNotificationEvent for a Closed account.",
+      "actual": "PushNotificationEvent 6ae8bc5704619 dispatched at 16:37:43 with item_ids \"6181304\", userIdArr [2976].",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/deleted-email-194452-eb26-tc31-07-queued-events-assign-request-p2.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/deleted-email-194452-eb26-tc31-06-queued-events-assign-request.png"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/deleted-email-194452-eb26-tc31-07-queued-events-assign-request-p2.png"
+    },
+    {
+      "id": 40,
+      "title": "[Operator][Login] Wrong password returns HTTP 500 \"Unknown error\" from the operator auth API",
+      "severity": "Medium",
+      "priority": "Medium",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38028 TC-53",
+      "status": "Filed (live bug)",
+      "jira": "PSM-12601",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"stephanie@softxpertdev.com\" (an existing operator) and a wrong password, e.g. \"wrong-pass-1\"",
+        "Click \"Log in\"",
+        "Open DevTools > Network and look at POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth"
+      ],
+      "expected": "401 or 422 with an invalid-credentials error; no server error.",
+      "actual": "HTTP 500 {\"status\":0,\"errors\":[{\"code\":10,\"msg\":\"Unknown error\"}]}; console \"Failed to load resource … 500\". Reproduced on stephanie@ and zitlalli@.",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/auth-authz-183129-4d26-tc53-stephanie-login-invalid.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/auth-authz-183129-4d26-tc53-invalid-login-500.log"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/auth-authz-183129-4d26-tc53-stephanie-login-invalid.png"
+    },
+    {
+      "id": 41,
+      "title": "[Operator][Customers] Reopen Account submits an invalid stored email and fails with 422; the Email field is disabled until the request fails",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38014 TC-39",
+      "status": "Withdrawn — out of scope",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Customers\" and search a Closed account whose email is not a valid address (account 2670 / mailbox 17167 had \"stakieddine\" before it was reopened in this run)",
+        "Click the customer row, then \"Reopen Account\"",
+        "In the dialog (Email field disabled) click \"Reopen Account\""
+      ],
+      "expected": "The dialog validates the email first or lets the operator edit it from the start; no 422 round-trip.",
+      "actual": "POST /api/v2/service-sites/101/accounts/2670/actions/reopen-account → 422 \"The email must be a valid email address.\" (console error); only then the field becomes editable with \"Invalid email address.\"",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/reopen-edge-183129-4d26-tc39-tab2-reopen-result.png",
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/reopen-edge-183129-4d26-tc39-reopen-account-422.log"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/reopen-edge-183129-4d26-tc39-tab2-reopen-result.png"
+    },
+    {
+      "id": 42,
+      "title": "[Operator][Customers] Customer profile shows \"Closed By: undefined undefined\" for a Closed account",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38014 TC-39",
+      "status": "Withdrawn — not reproducible (5 Closed accounts checked)",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Customers\", search a Closed customer with no recorded closer (e.g. mailbox 17167 before reopen)",
+        "Open the customer profile and look at the Account panel \"Closed By\" line"
+      ],
+      "expected": "The closer's name, or \"N/A\" / \"-\".",
+      "actual": "\"Closed By: undefined undefined\".",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/reopen-edge-183129-4d26-tc39-tab2-customer-2670-closed.png"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/reopen-edge-183129-4d26-tc39-tab2-customer-2670-closed.png"
+    },
+    {
+      "id": 43,
+      "title": "[Operator][Assign Mail] Carrier logos do not load (net::ERR_BLOCKED_BY_ORB) — broken image next to USPS/UPS",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38002 TC-27",
+      "status": "Withdrawn — OK on other servers, out of scope",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Returned\" in the left menu (https://operatorbeta.postscanmail.com/mail/returned-mail)",
+        "Click any card that has a carrier (e.g. Mail ID 857598)",
+        "Look at the Carrier field and DevTools > Network"
+      ],
+      "expected": "Carrier logos load.",
+      "actual": "GET https://ml-api-beta.maillabs.com/api/v2/item-carriers/{1,2,3,4,5}/image fail with net::ERR_BLOCKED_BY_ORB; broken image icon.",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc27-after-assign-toast.png"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc27-after-assign-toast.png"
+    },
+    {
+      "id": 44,
+      "title": "[Operator][Assign Mail] Two contradictory error toasts when the item was already assigned in another tab",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38022 TC-47",
+      "status": "Filed (live bug)",
+      "jira": "PSM-12602",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Open https://operatorbeta.postscanmail.com/mail/assign-mail in two tabs and open the same Pending card in both",
+        "In tab 2 select any recipient and click \"Assign\"",
+        "In tab 1 type 29590, select \"`Nicola Tewhare\" and click \"Assign\""
+      ],
+      "expected": "Only \"1 item has already been assigned.\"",
+      "actual": "\"Mail could not be assigned. Please try again later.\" appears together with \"1 item has already been assigned.\" (API 403 code 91).",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc47-tab1-after-assign.png"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc47-tab1-after-assign.png"
+    },
+    {
+      "id": 45,
+      "title": "[Operator][Upload By Customer] Weight shown as 1 oz in the form is saved as 1.28 oz (candidate — needs confirmation)",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12419",
+      "scenario": "PSM-T37999 TC-24",
+      "status": "Candidate — re-verify",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Upload New Mail\" > \"Upload By Customer\", search 29590 and click the upload icon of \"`Nicola Tewhare\"",
+        "Choose \"Envelope\", click Browse and attach any image (weight pre-fills 0 lbs 1 oz, carrier USPS)",
+        "Click \"Upload & Assign\"",
+        "Open \"Mail Management\" > \"Search Mail\" and search the new Mail ID (858382 in this run)"
+      ],
+      "expected": "Weight 1 oz.",
+      "actual": "Weight 1.28 oz (API item_mail.weight 0.08 lb).",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc24-mail-management-858382.png"
+      ],
+      "shot": "../execu_2026-11-02_18-31-29/bugs/screenshots/assign-flow-183129-4d26-tc24-mail-management-858382.png"
+    },
+    {
+      "id": 46,
+      "title": "[Operator] Console error \"WebSocket is already in CLOSING or CLOSED state\" on every logout",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12419",
+      "scenario": "PSM-T38026 TC-51",
+      "status": "Draft — not filed",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Open https://operatorbeta.postscanmail.com/mail/upload-mail/customer",
+        "Open DevTools > Console",
+        "Click \"anaheim admin\" (user menu) > \"Log out\""
+      ],
+      "expected": "No console errors.",
+      "actual": "[ERROR] WebSocket is already in CLOSING or CLOSED state. (672.8c0ec2ba8e7caa56.js) on all 4 logouts.",
+      "evidence": [
+        "../execu_2026-11-02_18-31-29/bugs/screenshots/auth-authz-183129-4d26-tc51-console.log"
+      ]
+    }
+  ]
+}

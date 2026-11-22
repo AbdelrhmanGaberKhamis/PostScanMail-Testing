@@ -1,0 +1,3 @@
+POST /accounts/814119/actions/subscribe
+{"store_id":6,"plan_id":7663,"address_id":1004}
+{"status":1,"data":true}

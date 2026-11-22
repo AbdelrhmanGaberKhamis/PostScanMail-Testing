@@ -1,0 +1,9 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=setup-135121-8294 console error
+### Result
+Total messages: 4 (Errors: 4, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-stage.maillabs.com/api/v2/stores/6/actions/favicon?_=1792928207874:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-stage.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792928207873:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-stage.maillabs.com/api/v2/items/6175848/images/2106618309_6aba84317358c?_=1792928209436:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-stage.maillabs.com/api/v2/items/6234846/images/195224732_6accf604a897a?_=1792928209434:0

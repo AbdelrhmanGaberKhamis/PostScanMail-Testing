@@ -1,0 +1,4 @@
+### Result
+Total messages: 1 (Errors: 1, Warnings: 0)
+
+[ERROR] WebSocket is already in CLOSING or CLOSED state. @ https://operatorbeta.postscanmail.com/672.8c0ec2ba8e7caa56.js:0

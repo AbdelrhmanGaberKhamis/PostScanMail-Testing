@@ -1,0 +1,23 @@
+page: https://managerbeta.postscanmail.com/dashboard/stores-list
+inputs: text|Store Name, Store ID, City, Support Phone or Support Email||searchStores ; checkbox|||assign-all-stores ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store ; checkbox|||assign-store
+headers: 
+search "Canada":
+  
+search "Toronto":
+  
+[24181] expanded: 
+[24181] edit page https://managerbeta.postscanmail.com/dashboard/stores-list country: {"labels":[],"fields":[]}
+[1533] expanded: 
+[1533] edit page https://managerbeta.postscanmail.com/dashboard/stores-list country: {"labels":[],"fields":[]}
+[1299] expanded: 
+[1299] edit page https://managerbeta.postscanmail.com/dashboard/stores-list country: {"labels":[],"fields":[]}
+[24181] edit url https://managerbeta.postscanmail.com/dashboard/stores-list/24181/edit
+   {"vals":[],"sel":[],"body":[]}
+[1533] edit url https://managerbeta.postscanmail.com/dashboard/stores-list/1533/edit
+   {"vals":[],"sel":[],"body":[]}
+[1299] edit url https://managerbeta.postscanmail.com/dashboard/stores-list/1299/edit
+   {"vals":[],"sel":[],"body":[]}
+[24181] fields: Business Name=test | Street Address=on | PO Box=on | Country=Brunei Darussalam | Address=Canada1 | City=Canada | Postal Code (optional)=21320 | Time Zone=Canada/Atlantic
+[1533] fields: Business Name=PostScan Mail | Street Address=on | PO Box=on | Country=Canada | Address=133 Richmond St W Ste 207 | City=Toronto | State (optional)=ON | Postal Code (optional)=M5H 2L3 | Time Zone=Canada/Eastern
+[1299] fields: Business Name=Beavership Canada | Street Address=on | PO Box=on | Country=Canada | Address=107-1025 King St E | City=Cambridge | State (optional)=ON | Postal Code (optional)=N3H 3P5 | Time Zone=America/Toronto
+[668] fields: Business Name=Phantom Couriers | Street Address=on | PO Box=on | Country=Canada | Address=329 Howe St | City=Vancouver | State (optional)=BC | Postal Code (optional)=V6C 3N2 | Time Zone=America/Vancouver

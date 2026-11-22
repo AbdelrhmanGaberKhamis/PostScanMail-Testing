@@ -1,0 +1,5 @@
+"HEADER: Mailbox | Customer | Status | \nROWS: 3\n10043 | Luxega | Closed | /customers/64215 | /mail/upload-mail/customer/43174?user_alias_id=69684 [label inline-block/visible/rgb(114, 28, 36)]\n10043 | Nam Pham | Closed | /customers/64215 | /mail/upload-mail/customer/43174?user_alias_id=52383 [label inline-block/visible/rgb(114, 28, 36)]\n10043 | Ryan Downing | Closed | /customers/10043 | /mail/upload-mail/customer/2019?user_alias_id=3542 [label inline-block/visible/rgb(114, 28, 36)]\nLOADMORE: 0"
+req#47 total 3
+10043 | Luxega | acct | 64215 | acct_status | 0 | sub_status | 0 | store | 6 | del | 0
+10043 | Nam Pham | acct | 64215 | acct_status | 0 | sub_status | 0 | store | 6 | del | 0
+10043 | Ryan Downing | acct | 10043 | acct_status | 0 | sub_status | 0 | store | 6 | del | 0

@@ -1,0 +1,10 @@
+### Result
+Total messages: 7 (Errors: 7, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792342423069:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1792342423071:0
+[ERROR] Failed to load resource: the server responded with a status of 429 () @ https://ml-api-beta.maillabs.com/api/v2/items/6110322/images/943981218_6ab2ab8c5394f?_=1792342453661:0
+[ERROR] Failed to load resource: the server responded with a status of 429 () @ https://ml-api-beta.maillabs.com/api/v2/items/6110327/images/1994910403_6ab2adea9bd58?_=1792342453657:0
+[ERROR] Failed to load resource: the server responded with a status of 429 () @ https://ml-api-beta.maillabs.com/api/v2/items/6110325/images/713921902_6ab2ad9451462?_=1792342453660:0
+[ERROR] Failed to load resource: the server responded with a status of 429 () @ https://ml-api-beta.maillabs.com/api/v2/items/6110301/images/628376973_6ab266835e010?_=1792342453662:0
+[ERROR] Failed to load resource: the server responded with a status of 429 () @ https://ml-api-beta.maillabs.com/api/v2/items/6110300/images/131059936_6ab265db58994?_=1792342453663:0

@@ -1,0 +1,16 @@
+2026-11-04T21:40:10.440Z ERR locator.waitFor: Timeout 120000ms exceeded.
+2026-11-04T21:45:31.909Z ERR locator.waitFor: Timeout 300000ms exceeded.
+2026-11-04T21:46:21.219Z inputs ["text:Mailbox or Name ","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:","checkbox:"]
+2026-11-04T21:46:31.031Z r1-1-typed-20666: rows 0, new requests ["20666"]
+2026-11-04T21:46:49.098Z r1-2-x-clear: rows 36, new requests ["(none)"]
+2026-11-04T21:46:58.926Z r1-3-typed-again-20666: rows 0, new requests ["20666"]
+2026-11-04T21:47:16.997Z r1-4-x-clear: rows 36, new requests ["(none)"]
+2026-11-04T21:47:26.069Z r1-5-ctrlv-20666: rows 36, new requests []
+2026-11-04T21:47:44.130Z r1-6-x-clear: rows 36, new requests []
+2026-11-04T21:47:53.954Z r2-1-typed-20666: rows 0, new requests ["20666"]
+2026-11-04T21:48:12.027Z r2-2-x-clear: rows 36, new requests ["(none)"]
+2026-11-04T21:48:21.860Z r2-3-typed-again-20666: rows 0, new requests ["20666"]
+2026-11-04T21:48:39.926Z r2-4-x-clear: rows 36, new requests ["(none)"]
+2026-11-04T21:48:48.993Z r2-5-ctrlv-20666: rows 36, new requests []
+2026-11-04T21:49:07.059Z r2-6-x-clear: rows 36, new requests []
+2026-11-04T21:49:07.090Z summary (rows after search; 1 = filtered correctly): {"typed-1":0,"paste-1":36,"typed-2":0,"paste-2":36}

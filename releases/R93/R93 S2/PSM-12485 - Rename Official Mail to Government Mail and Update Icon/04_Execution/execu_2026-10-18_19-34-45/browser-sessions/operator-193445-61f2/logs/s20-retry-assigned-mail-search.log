@@ -1,0 +1,8 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=operator-193445-61f2 run-code async (page) => { const r=[]; page.on('response', async res => { if (/service-sites\/101\/items\?/.test(res.url())) { let n=''; try { const j=await res.json(); n='total='+(j.data&&j.data.total); } catch(e){} r.push(res.status()+' '+n+' '+res.url().replace(/item_mail_last_status_id%5B%5D=\d+&/g,'').slice(0,300)); } }); await page.getByPlaceholder('Name, Mailbox, or Mail ID').fill('32924'); await page.keyboard.press('Enter'); await page.waitForTimeout(45000); const t = await page.evaluate(()=>document.querySelector('app-root').innerText.split('Mail ID').slice(-1)[0].replace(/\n/g,' | ').slice(0,900)); return t+' @@@ '+r.join(' @@@ '); }
+### Result
+"  | L | O | A | D | I | N | G |   | C | U | S | T | O | M | E | R | S @@@ "
+### Ran Playwright code
+```js
+await (async (page) => { const r=[]; page.on('response', async res => { if (/service-sites\/101\/items\?/.test(res.url())) { let n=''; try { const j=await res.json(); n='total='+(j.data&&j.data.total); } catch(e){} r.push(res.status()+' '+n+' '+res.url().replace(/item_mail_last_status_id%5B%5D=\d+&/g,'').slice(0,300)); } }); await page.getByPlaceholder('Name, Mailbox, or Mail ID').fill('32924'); await page.keyboard.press('Enter'); await page.waitForTimeout(45000); const t = await page.evaluate(()=>document.querySelector('app-root').innerText.split('Mail ID').slice(-1)[0].replace(/\n/g,' | ').slice(0,900)); return t+' @@@ '+r.join(' @@@ '); })(page);
+```

@@ -1,0 +1,22 @@
+Bill to:                                        Mailbox Address
+Abdelrhman
+Abdelrhman Gaber                                1950 W Corporate Way PMB 32924
+test                                            Anaheim 2
+test, AL 541312                                 Anaheim, CA 92801
+
+Invoice# 156474817                                    Date: 10/18/2026
+                                                Price
+   Item Description                             $5.12
+
+   Forwarding
+
+                             Summary            $0.00
+                                                $5.12
+                             Previous Balance   $0.00
+                             Current Charges
+                             Credit Applied     $5.12
+
+                             Total Paid | Card
+
+                     1 of 1
+

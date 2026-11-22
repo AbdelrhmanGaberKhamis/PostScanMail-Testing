@@ -1,0 +1,23 @@
+{
+  "enabledPlugins": {
+    "agentex@elgazzar-plugins": true,
+    "postman@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "elgazzar-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "MhmdElGazzar/elgazzar-plugins"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "autoUpdatesChannel": "latest",
+  "theme": "auto",
+  "switchModelsOnFlag": true,
+  "agentPushNotifEnabled": true
+}

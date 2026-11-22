@@ -1,0 +1,12 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s08-ta5-193951-9374 requests
+### Result
+3. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/814104/actions/close-account => [200] 
+4. [POST] https://doorbell.io/api/applications/Zoho/submit?key=Zoho => [404] 
+5. [POST] https://ml-api-beta.maillabs.com/api/v2/users/actions/logout => [200] 
+16. [GET] https://accounts.google.com/gsi/button?type=icon&click_listener=()%3D%3E%7Bthis.token%3D%22%22%2Cthis._login.prototype.socialLogin()%7D&is_fedcm_supported=false&client_id=733257905196-m1e2648skrtulhkojtfkrcbjqldndmfc.apps.googleusercontent.com&iframe_id=gsi_199246_172465&cas=xiTRGqkrW16XaeqnK2j4wteE73q589D6AmAS%2BIA5Ko0 => [FAILED] net::ERR_ABORTED
+22. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/Zoho => [404] 
+23. [GET] https://connect.facebook.net/app_config/json/1724488054590752/ => [200] 
+29. [POST] https://play.google.com/log?format=json&hasfast=true&authuser=0 => [200] 
+
+Note: 22 static requests not shown, run with --static option to see them.

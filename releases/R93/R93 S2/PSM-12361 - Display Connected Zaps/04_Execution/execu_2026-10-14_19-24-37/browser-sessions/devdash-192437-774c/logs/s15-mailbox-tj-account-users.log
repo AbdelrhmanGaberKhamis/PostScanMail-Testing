@@ -1,0 +1,8 @@
+### Result
+"page 1/1 total=7\n776687 ; connect no zaps ; connectwithno@softxpertdev.com ; active=1 ; deleted=null ; deactivation=null ; created=2026-10-14 16:05:45\n18026 ; Freedom Insurance Services, Inc. ; support@softxpertdev.com ; active=1 ; deleted=null ; deactivation=null ; created=2019-12-03 23:10:19\n155852 ; Molly Greene ; mollylgreene@softxpertdev.com ; active=1 ; deleted=null ; deactivation=null ; created=2024-01-21 20:55:48\n776688 ; revoked test ; revoked@softxpertdev.com ; active=0 ; deleted=null ; deactivation=null ; created=2026-10-14 16:12:08\n776684 ; testing zapier ; testingmore@softxpertdev.com ; active=1 ; deleted=null ; deactivation=null ; created=2026-10-14 15:46:13\n776686 ; testing zapier1 ; testingmore1@softxpertdev.com ; active=0 ; deleted=null ; deactivation=null ; created=2026-10-14 16:04:07\n465 ; Thomas Ferguson ; tj@softxpertdev.com ; active=1 ; deleted=null ; deactivation=null ; created=2017-01-27 12:42:37"
+### Ran Playwright code
+```js
+await (async (page) => { const r=[]; page.on('response', async resp => { const u=resp.url(); if(u.includes('/accounts/377/users?')){ try{ const j=JSON.parse(await resp.text()); r.push('page '+j.data.current_page+'/'+j.data.last_page+' total='+j.data.total); for (const x of j.data.data) r.push([x.user_code_num,x.full_name,x.email,'active='+x.active,'deleted='+x.deleted,'deactivation='+x.deactivation_date,'created='+x.created_at].join(' ; ')); }catch(e){ r.push('ERR'); } } }); await page.reload(); await page.waitForTimeout(7000); return r.join('\n'); })(page);
+```
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T16-34-56-090Z.log#L60-L61

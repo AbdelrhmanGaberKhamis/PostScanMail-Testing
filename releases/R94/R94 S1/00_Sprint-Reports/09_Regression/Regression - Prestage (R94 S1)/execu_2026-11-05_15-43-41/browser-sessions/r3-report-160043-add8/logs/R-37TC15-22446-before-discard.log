@@ -1,0 +1,26 @@
+### Result
+{
+  "url": "https://operator-prestage.postscanmail.com/reports/closed-accounts",
+  "hdrActive": "Mailbox | Customer | Business Name | Closing Date*[fa  fa-caret-down] | Total mail items | New Items After Closing",
+  "hdrOrder": [
+    "",
+    "Mailbox",
+    "Area ID",
+    "Customer",
+    "Business Name",
+    "Closing Date",
+    "Total mail items",
+    "New Items After Closing"
+  ],
+  "n": 1,
+  "rows": [
+    "22446 ; 2024-07-30 05:30:17 ; 2 ; 1 ; rgb(0, 123, 255) ; 600 ;  ; nolink ; auto"
+  ],
+  "totalColor": "rgb(33, 37, 41)",
+  "dateColor": "rgb(33, 37, 41)",
+  "pager": "none"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => { const rows=[...document.querySelectorAll(\'.row.nohover\')]; return {url: location.href, hdrActive: [...document.querySelectorAll(\'.grid-header a\')].map(a=>a.textContent.trim()+(a.classList.contains(\'active\')?\'*\':\'\')+(a.querySelector(\'i\')?(\'[\'+a.querySelector(\'i\').className.replace(/ng-\\S+/g,\'\').trim()+\']\'):\'\')).join(\' | \'), hdrOrder:[...document.querySelector(\'.grid-header\').children].map(c=>c.textContent.trim()), n: rows.length, rows: rows.map(r=>{const c=r.querySelectorAll(\'.count-col\'); const n=c[1]; const cs=getComputedStyle(n); return [r.querySelector(\'.mailbox\').textContent.trim(), r.querySelector(\'.col-date\').textContent.trim(), c[0].textContent.trim(), n.textContent.trim(), cs.color, cs.fontWeight, n.className.includes(\'zero\')?\'zeroCls\':\'\', n.querySelector(\'a\')?\'LINK\':\'nolink\', cs.cursor].join(\' ; \')}), totalColor: rows[0]?getComputedStyle(rows[0].querySelectorAll(\'.count-col\')[0]).color:\'\', dateColor: rows[0]?getComputedStyle(rows[0].querySelector(\'.col-date\')).color:\'\', pager: (document.querySelector(\'pagination, .pagination, ngb-pagination, app-pagination\')||{innerText:\'none\'}).innerText.replace(/\\s+/g,\' \').slice(0,200)} }');
+```

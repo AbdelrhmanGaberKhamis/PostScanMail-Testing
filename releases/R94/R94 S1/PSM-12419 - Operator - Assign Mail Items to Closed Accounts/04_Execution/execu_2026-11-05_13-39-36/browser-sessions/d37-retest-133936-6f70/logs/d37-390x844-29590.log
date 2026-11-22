@@ -1,0 +1,39 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=d37-retest-133936-6f70 run-code --filename=releases/R94 S1/PSM-12419 - Operator - Assign Mail Items to Closed Accounts/04_Execution/execu_2026-11-05_13-39-36/browser-sessions/d37-retest-133936-6f70/logs/d37-measure.js
+### Result
+"{\n \"viewport\": {\n  \"width\": 390,\n  \"height\": 844\n },\n \"frames\": [\n  {\n   \"url\": \"https://operatorbeta.postscanmail.com/mail/assign-mail\",\n   \"innerWidth\": 390,\n   \"rows\": [\n    {\n     \"rowText\": \"`Nicola Tewhare | Closed | 29590\",\n     \"rowClass\": \"result-cls row ng-star-inserted\",\n     \"colClass\": \"text-color result-status text-nowrap\",\n     \"col\": {\n      \"width\": 52,\n      \"scrollWidth\": 52,\n      \"left\": 211.8,\n      \"right\": 263.8,\n      \"overflow\": \"visible\",\n      \"whiteSpace\": \"nowrap\"\n     },\n     \"row\": {\n      \"width\": 265,\n      \"scrollWidth\": 265,\n      \"right\": 319.8\n     },\n     \"dropdownList\": {\n      \"cls\": \"search-results custom-scrollbar ng-star-inserted\",\n      \"width\": 270,\n      \"scrollWidth\": 270,\n      \"right\": 329.8\n     },\n     \"clippingAncestor\": {\n      \"cls\": \"search-results custom-scrollbar ng-star-inserted\",\n      \"overflow\": \"hidden\",\n      \"right\": 329.8\n     },\n     \"leaves\": [\n      {\n       \"text\": \"`Nicola Tewhare\",\n       \"cls\": \"text-color col truncate\",\n       \"w\": 157,\n       \"sw\": 157,\n       \"left\": 55.2,\n       \"right\": 211.8,\n       \"display\": \"block\",\n       \"visibility\": \"visible\",\n       \"color\": \"rgb(0, 0, 0)\",\n       \"overflow\": \"hidden\",\n       \"textOverflow\": \"ellipsis\",\n       \"insideCol\": false,\n       \"insideList\": true,\n       \"insideClipAncestor\": true\n      },\n      {\n       \"text\": \"Closed\",\n       \"cls\": \"closed-status ng-star-inserted\",\n       \"w\": 0,\n       \"sw\": 0,\n       \"left\": 212.2,\n       \"right\": 255.8,\n       \"display\": \"inline\",\n       \"visibility\": \"visible\",\n       \"color\": \"rgb(210, 55, 65)\",\n       \"overflow\": \"visible\",\n       \"textOverflow\": \"clip\",\n       \"insideCol\": true,\n       \"insideList\": true,\n       \"insideClipAncestor\": true\n      },\n      {\n       \"text\": \"29590\",\n       \"cls\": \"text-color result-mailbox text-nowrap\",\n       \"w\": 56,\n       \"sw\": 56,\n       \"left\": 263.8,\n       \"right\": 319.8,\n       \"display\": \"block\",\n       \"visibility\": \"visible\",\n       \"color\": \"rgb(0, 0, 0)\",\n       \"overflow\": \"visible\",\n       \"textOverflow\": \"clip\",\n       \"insideCol\": false,\n       \"insideList\": true,\n       \"insideClipAncestor\": true\n      }\n     ]\n    },\n    {\n     \"rowText\": \"Tewhare Publishing | Closed | 29590\",\n     \"rowClass\": \"result-cls row ng-star-inserted\",\n     \"colClass\": \"text-color result-status text-nowrap\",\n     \"col\": {\n      \"width\": 52,\n      \"scrollWidth\": 52,\n      \"left\": 211.8,\n      \"right\": 263.8,\n      \"overflow\": \"visible\",\n      \"whiteSpace\": \"nowrap\"\n     },\n     \"row\": {\n      \"width\": 265,\n      \"scrollWidth\": 265,\n      \"right\": 319.8\n     },\n     \"dropdownList\": {\n      \"cls\": \"search-results custom-scrollbar ng-star-inserted\",\n      \"width\": 270,\n      \"scrollWidth\": 270,\n      \"right\": 329.8\n     },\n     \"clippingAncestor\": {\n      \"cls\": \"search-results custom-scrollbar ng-star-inserted\",\n      \"overflow\": \"hidden\",\n      \"right\": 329.8\n     },\n     \"leaves\": [\n      {\n       \"text\": \"Tewhare Publishing\",\n       \"cls\": \"text-color col truncate\",\n       \"w\": 157,\n       \"sw\": 157,\n       \"left\": 55.2,\n       \"right\": 211.8,\n       \"display\": \"block\",\n       \"visibility\": \"visible\",\n       \"color\": \"rgb(0, 0, 0)\",\n       \"overflow\": \"hidden\",\n       \"textOverflow\": \"ellipsis\",\n       \"insideCol\": false,\n       \"insideList\": true,\n       \"insideClipAncestor\": true\n      },\n      {\n       \"text\": \"Closed\",\n       \"cls\": \"closed-status ng-star-inserted\",\n       \"w\": 0,\n       \"sw\": 0,\n       \"left\": 212.2,\n       \"right\": 255.8,\n       \"display\": \"inline\",\n       \"visibility\": \"visible\",\n       \"color\": \"rgb(210, 55, 65)\",\n       \"overflow\": \"visible\",\n       \"textOverflow\": \"clip\",\n       \"insideCol\": true,\n       \"insideList\": true,\n       \"insideClipAncestor\": true\n      },\n      {\n       \"text\": \"29590\",\n       \"cls\": \"text-color result-mailbox text-nowrap\",\n       \"w\": 56,\n       \"sw\": 56,\n       \"left\": 263.8,\n       \"right\": 319.8,\n       \"display\": \"block\",\n       \"visibility\": \"visible\",\n       \"color\": \"rgb(0, 0, 0)\",\n       \"overflow\": \"visible\",\n       \"textOverflow\": \"clip\",\n       \"insideCol\": false,\n       \"insideList\": true,\n       \"insideClipAncestor\": true\n      }\n     ]\n    }\n   ]\n  }\n ]\n}"
+### Ran Playwright code
+```js
+await (async page => {
+  const out = { viewport: page.viewportSize(), frames: [] };
+  for (const f of page.frames()) {
+    const r = await f.evaluate(() => {
+      const inp = [...document.querySelectorAll('input')].find(i => (i.placeholder||'').includes('Mailbox') || (i.getAttribute('aria-label')||'').includes('Mailbox') || i.value && /^\d{5}$|[A-Za-z]/.test(i.value) && i.closest('.modal'));
+      const closed = [...document.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.trim() === 'Closed' && e.closest('.modal, [role=dialog]'));
+      if (!closed.length) return null;
+      const rows = closed.map(c => {
+        const row = c.closest('[class*=cursor], .dropdown-item, li, .row') || c.parentElement.parentElement;
+        const col = c.closest('.col-4') || c.parentElement;
+        let dd = row; while (dd && dd.parentElement && getComputedStyle(dd).overflow === 'visible' && getComputedStyle(dd).overflowY === 'visible') dd = dd.parentElement;
+        const listBox = row.parentElement;
+        const rb = row.getBoundingClientRect(), cb = col.getBoundingClientRect(), lb = listBox.getBoundingClientRect(), db = dd.getBoundingClientRect();
+        const leaves = [...row.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.trim());
+        return {
+          rowText: row.innerText.replace(/\n/g,' | '),
+          rowClass: row.className, colClass: col.className,
+          col: { width: col.clientWidth, scrollWidth: col.scrollWidth, left: Math.round(cb.left*10)/10, right: Math.round(cb.right*10)/10, overflow: getComputedStyle(col).overflow, whiteSpace: getComputedStyle(col).whiteSpace },
+          row: { width: row.clientWidth, scrollWidth: row.scrollWidth, right: Math.round(rb.right*10)/10 },
+          dropdownList: { cls: listBox.className, width: listBox.clientWidth, scrollWidth: listBox.scrollWidth, right: Math.round(lb.right*10)/10 },
+          clippingAncestor: { cls: dd.className, overflow: getComputedStyle(dd).overflow, right: Math.round(db.right*10)/10 },
+          leaves: leaves.map(e => { const b = e.getBoundingClientRect(); const s = getComputedStyle(e); return { text: e.textContent.trim(), cls: e.className, w: e.clientWidth, sw: e.scrollWidth, left: Math.round(b.left*10)/10, right: Math.round(b.right*10)/10, display: s.display, visibility: s.visibility, color: s.color, overflow: s.overflow, textOverflow: s.textOverflow,
+            insideCol: b.right <= cb.right + 0.5 && b.left >= cb.left - 0.5, insideList: b.right <= lb.right + 0.5, insideClipAncestor: b.right <= db.right + 0.5 }; }),
+        };
+      });
+      return { url: location.href, innerWidth: window.innerWidth, rows };
+    }).catch(e => 'err ' + e.message);
+    if (r) out.frames.push(r);
+  }
+  return JSON.stringify(out, null, 1);
+}
+)(page);
+```

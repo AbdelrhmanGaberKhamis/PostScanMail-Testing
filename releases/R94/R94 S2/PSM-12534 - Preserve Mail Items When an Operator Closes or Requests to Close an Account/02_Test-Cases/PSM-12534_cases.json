@@ -1,0 +1,3228 @@
+[
+  {
+    "id": "TC-01",
+    "covers": [
+      "AC-03",
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\"",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Reload the customer profile",
+        "data": "N/A",
+        "expected": "Account status is Closed and the Anaheim subscription shows Closed with today's closing date (UTC)"
+      }
+    ]
+  },
+  {
+    "id": "TC-02",
+    "covers": [
+      "AC-03"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has 3 assigned items with no request (I-1 Assign Complete, I-2 Assign Complete, I-3 Scan Complete).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "History ends with \"Assign Complete\""
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Assign Complete\"; no \"Recycle Pending\" or \"Recycle Complete\" entry was added"
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "Status is still \"Assign Complete\"; no Recycle entry"
+      },
+      {
+        "action": "Open Search Mail, search item I-3 and open its popup → History",
+        "data": "Item barcode: I-3",
+        "expected": "Status is still \"Scan Complete\"; no Recycle entry"
+      },
+      {
+        "action": "Open Requests → Recycle and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No Recycle request exists for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-03",
+    "covers": [
+      "AC-G04"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should cancel the customer's pending Scan request when the operator closes the account",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has item I-1 with a pending Scan request created by the customer in Mailbox (status \"Scan Pending\").",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Requests → Scan and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Item I-1 is listed with status \"Scan Pending\""
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "The request status is \"Scan Canceled\" and no new Recycle request was created by the closure"
+      },
+      {
+        "action": "Open Requests → Scan again and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Item I-1 is no longer in the pending queue"
+      }
+    ]
+  },
+  {
+    "id": "TC-04",
+    "covers": [
+      "AC-G04"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should cancel the customer's pending Shred request when the operator closes the account",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has item I-1 with a pending Shred request created by the customer in Mailbox (status \"Shred Pending\").",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Requests → Shred and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Item I-1 is listed with status \"Shred Pending\""
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "The request status is \"Shred Canceled\" and no new Recycle request was created by the closure"
+      },
+      {
+        "action": "Open Requests → Shred again and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Item I-1 is no longer in the pending queue"
+      }
+    ]
+  },
+  {
+    "id": "TC-05",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the customer's pending Discard request should stay \"Recycle Pending\" when the operator closes the account",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has item I-1 with a pending Discard request created by the customer in Mailbox (status \"Recycle Pending\").",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Requests → Recycle and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Item I-1 is listed with status \"Recycle Pending\""
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Recycle Pending\" (not canceled) and no extra Recycle request was created by the closure"
+      },
+      {
+        "action": "Open Requests → Recycle again and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Item I-1 is still listed in the pending Recycle queue"
+      }
+    ]
+  },
+  {
+    "id": "TC-06",
+    "covers": [
+      "AC-01",
+      "AC-02",
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should not be able to close an account with a pending automated shipment and the account and items should stay unchanged",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has item I-1 with a pending automated shipment (Forward Pending) and item I-2 with a pending Scan.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\", enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 blocked closure",
+        "expected": "An error is displayed saying the account has pending automated shipments; the dialog does not report success"
+      },
+      {
+        "action": "Reload the customer profile",
+        "data": "N/A",
+        "expected": "Account status is still Active and the subscription is still Active"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Forward Pending\""
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "Status is still \"Scan Pending\" (not canceled)"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox in Closed Accounts",
+        "data": "Mailbox: 16680",
+        "expected": "No row is returned for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-07",
+    "covers": [
+      "AC-01",
+      "AC-02"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should not be able to close an account with an in-progress operation and the account and items should stay unchanged",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has item I-1 with a Scan request that a second operator session has locked (status \"Scan In Progress\").",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\", enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 in-progress",
+        "expected": "An error is displayed saying the account has pending/in-progress operations; no success message"
+      },
+      {
+        "action": "Reload the customer profile",
+        "data": "N/A",
+        "expected": "Account status is still Active"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Scan In Progress\""
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox in Closed Accounts",
+        "data": "Mailbox: 16680",
+        "expected": "No row is returned for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-08",
+    "covers": [
+      "REQ-08",
+      "AC-G08"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has 4 items at Anaheim: 2 Assign Complete, 1 Scan Complete, 1 with a pending Scan.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No row is returned (account still Active)"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox again",
+        "data": "Mailbox: 16680",
+        "expected": "One row for TA-1 with today's Closing Date and Total mail items = 4"
+      }
+    ]
+  },
+  {
+    "id": "TC-09",
+    "covers": [
+      "AC-02",
+      "REQ-08"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that an account whose closure was rejected should not appear in Reports → Closed Accounts",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has a pending automated shipment, so the closure is rejected.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\", enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 rejected",
+        "expected": "An error about pending automated shipments is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No row is returned for TA-1"
+      },
+      {
+        "action": "Open the customer profile again",
+        "data": "Mailbox: 16680",
+        "expected": "Account status is still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-10",
+    "covers": [
+      "AC-G08",
+      "AC-G04"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that Total mail items should count every item still at the store after closure with only Discard requests left pending and exclude recycled, shipped and picked-up items",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has 6 items at Anaheim: 2 Assign Complete, 1 Scan Pending (I-3), 1 Recycle Complete (discarded before), 1 Forward Complete (shipped before), 1 Pickup Completed.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Boundary",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-3 and open its popup → History",
+        "data": "Item barcode: I-3",
+        "expected": "The Scan request is \"Scan Canceled\"; the item has no pending request"
+      },
+      {
+        "action": "Open Requests (all pending queues) and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No pending request exists for TA-1 (it had no Discard request; only Discard requests may stay pending)"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "One row for TA-1 is displayed"
+      },
+      {
+        "action": "Read Total mail items for TA-1",
+        "data": "N/A",
+        "expected": "Total mail items = 3 (2 Assign Complete + I-3); recycled, shipped and picked-up items are not counted"
+      }
+    ]
+  },
+  {
+    "id": "TC-11",
+    "covers": [
+      "REQ-08",
+      "REQ-06"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that \"New Items After Closing\" should show 0 right after closure and count only items assigned later",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has 2 assigned items before closure. A pending upload item exists at Anaheim for assignment after closure.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "TA-1 row shows Total mail items = 2 and New Items After Closing = 0"
+      },
+      {
+        "action": "Go to Mail → Assign Mail and assign the pending upload item to TA-1",
+        "data": "Recipient: QA Psm12534 (mailbox 16680)",
+        "expected": "The item is assigned to the Closed account successfully"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox again",
+        "data": "Mailbox: 16680",
+        "expected": "TA-1 row shows Total mail items = 3 and New Items After Closing = 1"
+      }
+    ]
+  },
+  {
+    "id": "TC-12",
+    "covers": [
+      "AC-04",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should send a close request and see \"Your request has been sent successfully.\"",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The close-request confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 close request",
+        "expected": "The message \"Your request has been sent successfully.\" is displayed and the account status stays Active"
+      },
+      {
+        "action": "Reload the customer profile",
+        "data": "N/A",
+        "expected": "Account status is Active and the profile shows a pending close request"
+      }
+    ]
+  },
+  {
+    "id": "TC-13",
+    "covers": [
+      "AC-04",
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should create no Discard request and change no item status while the close request is pending",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. TA-1 has item I-1 Assign Complete and item I-2 with a pending Scan.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The close-request confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 close request",
+        "expected": "The message \"Your request has been sent successfully.\" is displayed and the account status stays Active"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Assign Complete\"; no Recycle entry"
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "Status is still \"Scan Pending\" (not canceled yet)"
+      },
+      {
+        "action": "Open Requests → Recycle and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No Recycle request exists for TA-1"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No row is returned for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-14",
+    "covers": [
+      "AC-04",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Manager][Functional] check that Super Admin should confirm the operator's close request from the customer profile and the account should become Closed",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. The operator has already sent a close request for TA-1.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Manager portal",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Enter the Super Admin credentials and click \"Login\"",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Store List page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" and search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "TA-1 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The profile shows the pending close request with the operator's reason"
+      },
+      {
+        "action": "Click \"Close Account\" and confirm the close",
+        "data": "N/A",
+        "expected": "A success message is displayed and the account status changes to Closed"
+      },
+      {
+        "action": "Reload the customer profile",
+        "data": "N/A",
+        "expected": "Account and Anaheim subscription are Closed; the close request is no longer pending"
+      }
+    ]
+  },
+  {
+    "id": "TC-15",
+    "covers": [
+      "AC-04",
+      "AC-G04",
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Manager][Functional] check that items should be preserved after the Manager confirms the close request with no system Recycle, pending Scan and Shred canceled and the customer Discard still pending",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. TA-1 has I-1 Assign Complete, I-2 Scan Pending, I-3 Shred Pending, I-4 Recycle Pending (customer). The operator has sent a close request.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Manager portal",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Enter the Super Admin credentials and click \"Login\"",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Store List page is displayed"
+      },
+      {
+        "action": "Open Customers → TA-1 profile, click \"Close Account\" and confirm",
+        "data": "Mailbox: 16680",
+        "expected": "The account becomes Closed"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Assign Complete\"; no Recycle entry"
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "Status is \"Scan Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-3 and open its popup → History",
+        "data": "Item barcode: I-3",
+        "expected": "Status is \"Shred Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-4 and open its popup → History",
+        "data": "Item barcode: I-4",
+        "expected": "Status is still \"Recycle Pending\" (not canceled); no new Recycle request"
+      }
+    ]
+  },
+  {
+    "id": "TC-16",
+    "covers": [
+      "AC-01",
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should not be able to send a second close request while one is pending",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. The operator has already sent a close request for TA-1 (still pending).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\", enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 duplicate",
+        "expected": "An error \"Customer account [QA Psm12534 - 16680] already has a pending close request.\" is displayed"
+      },
+      {
+        "action": "Reload the customer profile",
+        "data": "N/A",
+        "expected": "Only one pending close request exists and the account is still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-17",
+    "covers": [
+      "AC-02",
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "title": "[Manager][Functional] check that a rejected close request should leave the account, its subscription and its items unchanged",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. The operator has sent a close request for TA-1, which has I-1 Assign Complete and I-2 Scan Pending.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Manager portal",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Enter the Super Admin credentials and click \"Login\"",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Store List page is displayed"
+      },
+      {
+        "action": "Open Customers → TA-1 profile and reject / cancel the pending close request",
+        "data": "Mailbox: 16680",
+        "expected": "The close request is removed and the account stays Active"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Assign Complete\""
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "Status is still \"Scan Pending\""
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No row is returned for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-18",
+    "covers": [
+      "REQ-08",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the account should appear in Reports → Closed Accounts only after the Manager confirms the close request",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. TA-1 has 3 items at Anaheim; the operator has sent a close request.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No row is returned while the request is pending"
+      },
+      {
+        "action": "In Manager, open TA-1 profile, click \"Close Account\" and confirm",
+        "data": "Manager username: helmy, password: 1234",
+        "expected": "The account becomes Closed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox again",
+        "data": "Mailbox: 16680",
+        "expected": "One row for TA-1 with today's Closing Date and Total mail items = 3"
+      }
+    ]
+  },
+  {
+    "id": "TC-19",
+    "covers": [
+      "AC-06",
+      "AC-G07"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should close only their own store's subscription of a multi-store account while the account stays Active at the other store",
+    "preconditions": "Setting 70 = 1 for Anaheim (instore 6, site 101) and Albuquerque (instore 920, site 1022). Test account TA-M is Active with one subscription at Anaheim (mailbox A) and one at Albuquerque (mailbox B), Form 1583 = Accepted at both. Operators anaheim-admin@ and albuquerque-admin@softxpertdev.com are active.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: <mailbox A>",
+        "expected": "The customer with mailbox <mailbox A> is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - <mailbox A>] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Reload the customer profile",
+        "data": "N/A",
+        "expected": "The Anaheim subscription is Closed and the account status is still Active"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Albuquerque operator and click \"Login\"",
+        "data": "email: albuquerque-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: <mailbox B>",
+        "expected": "The customer with mailbox <mailbox B> is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      }
+    ]
+  },
+  {
+    "id": "TC-20",
+    "covers": [
+      "AC-07"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that closing at store A should not change the statuses of the account's items at store B",
+    "preconditions": "Setting 70 = 1 for Anaheim (instore 6, site 101) and Albuquerque (instore 920, site 1022). Test account TA-M is Active with one subscription at Anaheim (mailbox A) and one at Albuquerque (mailbox B), Form 1583 = Accepted at both. Operators anaheim-admin@ and albuquerque-admin@softxpertdev.com are active. At Albuquerque, TA-M has item B-1 Assign Complete and B-2 Scan Pending.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: <mailbox A>",
+        "expected": "The customer with mailbox <mailbox A> is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - <mailbox A>] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Albuquerque operator and click \"Login\"",
+        "data": "email: albuquerque-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Search Mail, search item B-1 and open its popup → History",
+        "data": "Item barcode: B-1",
+        "expected": "Status is still \"Assign Complete\"; no Recycle entry"
+      },
+      {
+        "action": "Open Search Mail, search item B-2 and open its popup → History",
+        "data": "Item barcode: B-2",
+        "expected": "Status is still \"Scan Pending\" (not canceled)"
+      }
+    ]
+  },
+  {
+    "id": "TC-21",
+    "covers": [
+      "AC-06",
+      "REQ-08"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that each store's Closed Accounts report should show only its own items and count for a multi-store account",
+    "preconditions": "Setting 70 = 1 for Anaheim (instore 6, site 101) and Albuquerque (instore 920, site 1022). Test account TA-M is Active with one subscription at Anaheim (mailbox A) and one at Albuquerque (mailbox B), Form 1583 = Accepted at both. Operators anaheim-admin@ and albuquerque-admin@softxpertdev.com are active. TA-M has 3 items at Anaheim and 2 at Albuquerque. Both subscriptions are closed by their store operators.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search mailbox A",
+        "data": "Mailbox: <mailbox A>",
+        "expected": "TA-M row shows Total mail items = 3"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Albuquerque operator and click \"Login\"",
+        "data": "email: albuquerque-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search mailbox B",
+        "data": "Mailbox: <mailbox B>",
+        "expected": "TA-M row shows Total mail items = 2"
+      }
+    ]
+  },
+  {
+    "id": "TC-22",
+    "covers": [
+      "AC-08",
+      "AC-09"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 was closed by the operator and has 3 preserved items at Anaheim (Total mail items = 3).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "TA-1 row shows Total mail items = 3"
+      },
+      {
+        "action": "Click \"Discard\" on the TA-1 row",
+        "data": "N/A",
+        "expected": "The existing Discard confirmation dialog opens"
+      },
+      {
+        "action": "Click \"Confirm\"",
+        "data": "N/A",
+        "expected": "A success message is displayed; TA-1 row shows Total mail items = 0"
+      },
+      {
+        "action": "Open Requests → Recycle and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Exactly 3 Recycle requests exist, one per preserved item of TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-23",
+    "covers": [
+      "AC-09"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that discarding one closed account should not affect other closed accounts' items",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). Closed accounts TA-1 (3 items) and TA-2 (2 items) are listed in Closed Accounts at Anaheim.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Click \"Discard\" on the TA-1 row and confirm",
+        "data": "Mailbox: 16680",
+        "expected": "TA-1 Total mail items = 0"
+      },
+      {
+        "action": "Search TA-2's mailbox",
+        "data": "Mailbox: <TA-2 mailbox>",
+        "expected": "TA-2 still shows Total mail items = 2"
+      },
+      {
+        "action": "Open Requests → Recycle and filter by TA-2's mailbox",
+        "data": "Mailbox: <TA-2 mailbox>",
+        "expected": "No Recycle request exists for TA-2"
+      }
+    ]
+  },
+  {
+    "id": "TC-24",
+    "covers": [
+      "AC-09"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that discarding a multi-store closed account should not affect its items at the other store",
+    "preconditions": "Setting 70 = 1 for Anaheim (instore 6, site 101) and Albuquerque (instore 920, site 1022). Test account TA-M is Active with one subscription at Anaheim (mailbox A) and one at Albuquerque (mailbox B), Form 1583 = Accepted at both. Operators anaheim-admin@ and albuquerque-admin@softxpertdev.com are active. Both subscriptions of TA-M are closed; 3 items at Anaheim, 2 at Albuquerque.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Click \"Discard\" on the TA-M row (mailbox A) and confirm",
+        "data": "Mailbox: <mailbox A>",
+        "expected": "TA-M row at Anaheim shows Total mail items = 0"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Albuquerque operator and click \"Login\"",
+        "data": "email: albuquerque-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search mailbox B",
+        "data": "Mailbox: <mailbox B>",
+        "expected": "TA-M row at Albuquerque still shows Total mail items = 2 and no Recycle request exists for its items"
+      }
+    ]
+  },
+  {
+    "id": "TC-25",
+    "covers": [
+      "AC-08"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that \"Discard Selected\" should discard the eligible items of every selected closed account",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). Closed accounts TA-1 (3 items) and TA-2 (2 items) are listed at Anaheim.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Select the TA-1 and TA-2 rows",
+        "data": "Mailboxes: 16680, <TA-2 mailbox>",
+        "expected": "The button shows \"Discard Selected (2)\""
+      },
+      {
+        "action": "Click \"Discard Selected (2)\" and confirm",
+        "data": "N/A",
+        "expected": "A success message is displayed; both rows show Total mail items = 0"
+      },
+      {
+        "action": "Open Requests → Recycle and filter by each mailbox",
+        "data": "Mailboxes: 16680, <TA-2 mailbox>",
+        "expected": "3 Recycle requests for TA-1 and 2 for TA-2"
+      }
+    ]
+  },
+  {
+    "id": "TC-26",
+    "covers": [
+      "AC-08"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that cancelling the Discard confirmation should create no Recycle request",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). Closed account TA-1 has 3 preserved items at Anaheim.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Click \"Discard\" on the TA-1 row",
+        "data": "Mailbox: 16680",
+        "expected": "The Discard confirmation dialog opens"
+      },
+      {
+        "action": "Click \"Cancel\"",
+        "data": "N/A",
+        "expected": "The dialog closes; TA-1 still shows Total mail items = 3"
+      },
+      {
+        "action": "Open Requests → Recycle and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No Recycle request exists for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-27",
+    "covers": [
+      "AC-G11"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the activity/action log should record the operator closure with no Recycle entries",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Click \"Reports\" → \"Activity Log\" and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "An entry shows the account / store subscription closed by anaheim-admin@ with the reason and time (UTC)"
+      },
+      {
+        "action": "Check the log entries after the closure entry",
+        "data": "N/A",
+        "expected": "No Recycle / Discard entries were logged by the closure"
+      }
+    ]
+  },
+  {
+    "id": "TC-28",
+    "covers": [
+      "AC-G12"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that an account closed before the release should keep its existing Discard requests",
+    "preconditions": "An Anaheim account closed before the PSM-12534 release (e.g. a Closed account from Closed Accounts with Closing Date before the release) has system Recycle requests. Operator anaheim-admin@ is active.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Regression",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the old closed account",
+        "data": "Mailbox: <old closed mailbox>",
+        "expected": "The row is displayed with its Closing Date before the release"
+      },
+      {
+        "action": "Open Search Mail, search item <old item> and open its popup → History",
+        "data": "Item barcode: <old item>",
+        "expected": "Its Recycle request created at the old closure is still present with the same status"
+      },
+      {
+        "action": "Compare Total mail items before and after the deployment",
+        "data": "N/A",
+        "expected": "The count is unchanged (no migration)"
+      }
+    ]
+  },
+  {
+    "id": "TC-29",
+    "covers": [
+      "REQ-05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should see \"already closed\" when closing an account that is already Closed",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 was closed in another browser tab after the profile was opened here.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Edge",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "In a second tab, close TA-1 from the same profile",
+        "data": "Reason: QA PSM-12534 first close",
+        "expected": "The second tab shows the success message"
+      },
+      {
+        "action": "In the first tab, click \"Close Account\", enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 second close",
+        "expected": "An error \"Customer account [QA Psm12534 - 16680] is already closed.\" is displayed"
+      },
+      {
+        "action": "Open Closed Accounts and search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Exactly one row for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-30",
+    "covers": [
+      "REQ-05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that double-clicking Close should create only one closure",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Edge",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\", enter a reason and double-click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 double click",
+        "expected": "One success message is displayed"
+      },
+      {
+        "action": "Reload the profile and open Activity Log",
+        "data": "Mailbox: 16680",
+        "expected": "Exactly one closure entry; the account is Closed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Exactly one row for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-31",
+    "covers": [
+      "REQ-03"
+    ],
+    "type": "Functional",
+    "title": "[Manager][Functional] check that reopening an operator-closed account should return the items with only their Discard requests still pending and remove the account from Closed Accounts",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 had I-1 Assign Complete, I-2 Scan Pending and I-3 Recycle Pending (customer Discard) before it was closed by the operator (I-2's Scan was canceled by the closure; I-3's Discard stayed pending).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Manager portal",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Enter the Super Admin credentials and click \"Login\"",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Store List page is displayed"
+      },
+      {
+        "action": "Open Customers → TA-1 profile and click \"Reopen Account\"",
+        "data": "Mailbox: 16680",
+        "expected": "The account becomes Active"
+      },
+      {
+        "action": "Log in to Mailbox as TA-1 and open Inbox",
+        "data": "URL: https://appbeta.postscanmail.com/login, email: qa.psm12534@softxpertdev.com, password: 12345678",
+        "expected": "I-1, I-2 and I-3 are listed; I-2 shows its Scan as canceled (not pending) and I-3 still shows its Discard as pending"
+      },
+      {
+        "action": "Open the Requests / pending operations view in Mailbox",
+        "data": "N/A",
+        "expected": "Only I-3's Discard request is pending for TA-1; new requests can be created on I-1 and I-2"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No row is returned for TA-1"
+      }
+    ]
+  },
+  {
+    "id": "TC-32",
+    "covers": [
+      "REQ-04"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that user's self-closure should keep the current automatic Discard behavior",
+    "preconditions": "test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) has 2 assigned items with no request; no pending shipment.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Regression",
+    "steps": [
+      {
+        "action": "Open the Mailbox app and log in as TA-1",
+        "data": "URL: https://appbeta.postscanmail.com/login, email: qa.psm12534@softxpertdev.com, password: 12345678",
+        "expected": "Inbox is displayed"
+      },
+      {
+        "action": "Go to Settings → Account and click \"Close Account\"",
+        "data": "N/A",
+        "expected": "The close-account confirmation is displayed"
+      },
+      {
+        "action": "Confirm the closure",
+        "data": "N/A",
+        "expected": "The account is closed and the user is logged out"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "The current (pre-story) behavior applies: a Recycle request was created by the closure, as before the release"
+      }
+    ]
+  },
+  {
+    "id": "TC-33",
+    "covers": [
+      "REQ-04"
+    ],
+    "type": "Functional",
+    "title": "[Manager][Functional] check that the system auto-closure should keep the current automatic Discard behavior",
+    "preconditions": "Test account TA-S is Suspended past its suspension period at Anaheim and has 2 assigned items. Developer Dashboard (admin / 1234) access is available.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Regression",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard → Commands and run the renewal / closure command for TA-S",
+        "data": "Account: TA-S, date past the suspension period",
+        "expected": "The command finishes and TA-S becomes Closed by the system"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "The current (pre-story) behavior applies: a Recycle request was created by the system closure"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search TA-S mailbox",
+        "data": "Mailbox: <TA-S mailbox>",
+        "expected": "TA-S row is displayed with its Closing Date"
+      }
+    ]
+  },
+  {
+    "id": "TC-34",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that operator should see the Close Account dialog with the reason field and the Confirm / Cancel buttons in direct mode",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\"",
+        "data": "N/A",
+        "expected": "A dialog opens with a title, a reason text field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click \"Cancel\"",
+        "data": "N/A",
+        "expected": "The dialog closes and the account is still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-35",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that operator should see the close-request dialog and its labels in request mode",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\"",
+        "data": "N/A",
+        "expected": "The dialog opens with a reason field and Confirm / Cancel buttons; the wording describes sending a request to PSM"
+      },
+      {
+        "action": "Click \"Cancel\"",
+        "data": "N/A",
+        "expected": "The dialog closes; no close request is created"
+      }
+    ]
+  },
+  {
+    "id": "TC-36",
+    "covers": [
+      "AC-G10"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that the closure confirmation text should not promise automatic recycling of mail items",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" and read the dialog text",
+        "data": "N/A",
+        "expected": "The text does not say the remaining mail items will be recycled / discarded automatically"
+      },
+      {
+        "action": "Click \"Cancel\"",
+        "data": "N/A",
+        "expected": "The dialog closes"
+      }
+    ]
+  },
+  {
+    "id": "TC-37",
+    "covers": [
+      "REQ-08"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that the closed account's row in Closed Accounts should show Mailbox, Customer, Closing Date and Total mail items correctly",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 was closed by the operator today with 3 items.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "One row for TA-1 is displayed"
+      },
+      {
+        "action": "Check the row values",
+        "data": "N/A",
+        "expected": "Mailbox = 16680, Customer = QA Psm12534, Closing Date = today (UTC), Total mail items = 3, New Items After Closing = 0, Discard action available"
+      }
+    ]
+  },
+  {
+    "id": "TC-38",
+    "covers": [
+      "AC-10",
+      "AC-G09",
+      "REQ-08"
+    ],
+    "type": "Responsiveness",
+    "title": "[Operator][Responsiveness] check that Reports → Closed Accounts should display the account and its counts correctly at 1024 and 768 px",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 is closed with 3 preserved items.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Responsiveness, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Resize the browser window",
+        "data": "Viewport: 1024 × 768",
+        "expected": "The layout adapts with no overlapping or cut-off columns"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "TA-1 row shows Total mail items = 3, same as on desktop"
+      },
+      {
+        "action": "Resize the browser window and check again",
+        "data": "Viewport: 768 × 1024",
+        "expected": "All columns are reachable (scroll if needed) and values are unchanged"
+      }
+    ]
+  },
+  {
+    "id": "TC-39",
+    "covers": [
+      "AC-10",
+      "AC-G09"
+    ],
+    "type": "Mobile view",
+    "title": "[Operator][Mobile view] check that operator should close an account from the customer profile at 375 px width",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Mobile view, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal at mobile width",
+        "data": "URL: https://operatorbeta.postscanmail.com/, viewport: 375 × 812",
+        "expected": "The login page fits the screen"
+      },
+      {
+        "action": "Log in as the Anaheim operator",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "The Requests page is displayed in the mobile layout"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is unchanged and no Recycle request was created"
+      }
+    ]
+  },
+  {
+    "id": "TC-40",
+    "covers": [
+      "AC-10",
+      "AC-G09",
+      "REQ-08"
+    ],
+    "type": "Mobile view",
+    "title": "[Operator][Mobile view] check that operator should discard preserved items from Closed Accounts at 375 px with the same counts as on desktop",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 is closed with 3 preserved items.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Mobile view, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal at mobile width",
+        "data": "URL: https://operatorbeta.postscanmail.com/, viewport: 375 × 812",
+        "expected": "The login page fits the screen"
+      },
+      {
+        "action": "Log in as the Anaheim operator",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "The Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "TA-1 shows Total mail items = 3"
+      },
+      {
+        "action": "Tap \"Discard\" on TA-1 and confirm",
+        "data": "N/A",
+        "expected": "A success message is displayed and Total mail items = 0"
+      }
+    ]
+  },
+  {
+    "id": "TC-41",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Authentication",
+    "title": "[Operator][Authentication] check that an operator whose session expired should be sent to login when clicking Close and the account should stay Active",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Authentication, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Remove the auth token from browser storage (simulates an expired session)",
+        "data": "DevTools → Local Storage → delete the auth token",
+        "expected": "N/A visible change"
+      },
+      {
+        "action": "Click \"Close Account\", enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 expired session",
+        "expected": "The request is refused (401) and the operator is redirected to the login page"
+      },
+      {
+        "action": "Log in again and open TA-1 profile",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Account status is still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-42",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Authentication",
+    "title": "[Operator][Authentication] check that a logged-out user opening Reports → Closed Accounts by URL should be redirected to login",
+    "preconditions": "No operator session is active in the browser.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Authentication, Negative",
+    "steps": [
+      {
+        "action": "Open the Closed Accounts URL directly",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The user is redirected to the Operator login page"
+      },
+      {
+        "action": "Log in as the Anaheim operator",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds"
+      },
+      {
+        "action": "Open the Closed Accounts URL again",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC-43",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "Authorization",
+    "title": "[Operator][Authorization] check that an operator of another store should not find or close the account in the Customers list",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has a subscription at Anaheim only.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Authorization, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Albuquerque operator and click \"Login\"",
+        "data": "email: albuquerque-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" and search TA-1's mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "No customer is found"
+      },
+      {
+        "action": "Open the Anaheim customer profile URL of TA-1 directly",
+        "data": "URL: Operator customer profile of TA-1",
+        "expected": "Access is refused (not found / unauthorized) and no Close Account action is shown"
+      },
+      {
+        "action": "Log in as the Anaheim operator and open TA-1 profile",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Account status is still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-44",
+    "covers": [
+      "REQ-02",
+      "AC-06",
+      "REQ-08"
+    ],
+    "type": "Authorization",
+    "title": "[Operator][Authorization] check that an operator of another store should not see the closed account in their Closed Accounts report",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 (Anaheim only) was closed by the Anaheim operator.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Authorization, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Albuquerque operator and click \"Login\"",
+        "data": "email: albuquerque-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search TA-1's mailbox and name",
+        "data": "Search: 16680, QA Psm12534",
+        "expected": "No row is returned"
+      }
+    ]
+  },
+  {
+    "id": "TC-45",
+    "covers": [
+      "AC-03",
+      "AC-G01"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has I-1 Assign Complete.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close with the Bearer token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 200 {\"status\":1,\"data\":{\"success\":true,\"mailbox_numbers\":[\"16680\"]}}"
+      },
+      {
+        "action": "Send GET /service-sites/101/accounts?filter_full_name_or_mailbox_number=16680",
+        "data": "Bearer operator token",
+        "expected": "TA-1 is returned with account_status 0 (Closed)"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Assign Complete\"; no Recycle request"
+      }
+    ]
+  },
+  {
+    "id": "TC-46",
+    "covers": [
+      "AC-04",
+      "AC-G02"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return success for a close request and create a close-request record without changing items",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. TA-1 has I-1 Assign Complete.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close with the Bearer token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 200 {\"status\":1,\"data\":{\"success\":true,...}}"
+      },
+      {
+        "action": "Send GET /service-sites/101/accounts?filter_account_number=16680&with_account_store_subscription_close_request=1",
+        "data": "Bearer operator token",
+        "expected": "The account is still Active and its subscription has a pending close request"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Assign Complete\""
+      }
+    ]
+  },
+  {
+    "id": "TC-47",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return 403 code 188 when closing with a pending automated shipment",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has a pending automated shipment.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close with the Bearer token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 403 {\"errors\":[{\"code\":188,\"msg\":\"Account has pending automated shipments\"}],\"extra_data\":{\"mailbox_numbers\":[\"16680\"]}}"
+      },
+      {
+        "action": "Send GET /service-sites/101/accounts?filter_full_name_or_mailbox_number=16680",
+        "data": "Bearer operator token",
+        "expected": "TA-1 is still Active"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Shipment item is still \"Forward Pending\""
+      }
+    ]
+  },
+  {
+    "id": "TC-48",
+    "covers": [
+      "AC-G03"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should reject a duplicate close request with error code 9438",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. A close request for TA-1 is already pending.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close again with the Bearer token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 4xx with error code 9438 (ACCOUNT_STORE_SUBSCRIPTION_CLOSE_REQUEST_ALREADY_EXISTS)"
+      },
+      {
+        "action": "Check the account in the Operator Customers list",
+        "data": "Mailbox: 16680",
+        "expected": "Still Active with one pending close request"
+      }
+    ]
+  },
+  {
+    "id": "TC-49",
+    "covers": [
+      "REQ-05"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should reject closing an already-Closed account",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 is already Closed.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close with the Bearer token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 4xx with the ACCOUNT_CLOSED error code and no change"
+      },
+      {
+        "action": "Send GET /service-sites/101/accounts?filter_account_statuses[]=0&filter_full_name_or_mailbox_number=16680",
+        "data": "Bearer operator token",
+        "expected": "One TA-1 record, closed_at unchanged"
+      }
+    ]
+  },
+  {
+    "id": "TC-50",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return 401 for the close endpoint without a token",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST close with no Authorization header",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 401"
+      },
+      {
+        "action": "Send POST close with an invalid token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, Authorization: Bearer invalid.token",
+        "expected": "HTTP 401 (or 404 as for other invalid tokens)"
+      },
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send GET /service-sites/101/accounts?filter_full_name_or_mailbox_number=16680",
+        "data": "Bearer operator token",
+        "expected": "TA-1 is still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-51",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should reject another store's operator token on the close endpoint and close nothing",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has a subscription at Anaheim only.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"albuquerque-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close for TA-1 with the Albuquerque token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 403 / 404; no closure"
+      },
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send GET /service-sites/101/accounts?filter_full_name_or_mailbox_number=16680",
+        "data": "Bearer Anaheim operator token",
+        "expected": "TA-1 is still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-52",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should reject a customer token on the operator close and recycle endpoints",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 and a closed account TA-2 exist at Anaheim.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST /users/actions/auth as TA-1",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/users/actions/auth, body: {\"username\":\"qa.psm12534@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true,\"brand_id\":6}",
+        "expected": "HTTP 200 with a customer token"
+      },
+      {
+        "action": "Send POST close with the customer token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 401 / 403; no closure"
+      },
+      {
+        "action": "Send POST /operations/actions/recycle-account-items with the customer token",
+        "data": "body: {\"account_ids\":[<TA-2 account id>]}",
+        "expected": "HTTP 401 / 403; no Recycle request created"
+      },
+      {
+        "action": "Check TA-1 in the Operator Customers list",
+        "data": "Mailbox: 16680",
+        "expected": "TA-1 is still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-53",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should reject a subscription ID that belongs to another account and close nothing",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 and TA-2 are Active at Anaheim.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close for TA-1 with TA-2's subscription id",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-2 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 4xx (ACCOUNT_STORE_SUBSCRIPTION_NOT_FOUND 9412 or validation error)"
+      },
+      {
+        "action": "Check TA-1 and TA-2 in the Customers list",
+        "data": "Mailboxes: 16680, <TA-2 mailbox>",
+        "expected": "Both are still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-54",
+    "covers": [
+      "AC-01"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return 422 when account_store_subscription_ids is missing",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close without account_store_subscription_ids",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 422 with a validation error for account_store_subscription_ids"
+      },
+      {
+        "action": "Send POST close with an empty array",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[]}",
+        "expected": "HTTP 422"
+      },
+      {
+        "action": "Check TA-1 in the Customers list",
+        "data": "Mailbox: 16680",
+        "expected": "Still Active"
+      }
+    ]
+  },
+  {
+    "id": "TC-55",
+    "covers": [
+      "AC-09"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that recycle-account-items should create Recycle requests only for the operator's store items of the selected account",
+    "preconditions": "Setting 70 = 1 for Anaheim (instore 6, site 101) and Albuquerque (instore 920, site 1022). Test account TA-M is Active with one subscription at Anaheim (mailbox A) and one at Albuquerque (mailbox B), Form 1583 = Accepted at both. Operators anaheim-admin@ and albuquerque-admin@softxpertdev.com are active. Both subscriptions of TA-M are closed; 3 items at Anaheim, 2 at Albuquerque.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST /operations/actions/recycle-account-items with the Anaheim token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items, body: {\"account_ids\":[<TA-M account id>]}",
+        "expected": "HTTP 200"
+      },
+      {
+        "action": "Send the closed-accounts list request for site 101 and search mailbox A",
+        "data": "GET /service-sites/101/accounts?filter_account_statuses[]=0&filter_full_name_or_mailbox_number=<mailbox A>",
+        "expected": "items_count = 0 for TA-M"
+      },
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"albuquerque-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send the closed-accounts list request for site 1022 and search mailbox B",
+        "data": "GET /service-sites/1022/accounts?filter_account_statuses[]=0&filter_full_name_or_mailbox_number=<mailbox B>",
+        "expected": "items_count = 2 for TA-M (unchanged)"
+      }
+    ]
+  },
+  {
+    "id": "TC-56",
+    "covers": [
+      "REQ-08",
+      "AC-G08"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the Closed Accounts list API should return items_count equal to all of the account's items at the store",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 was closed with 3 items still at the store (one had a canceled Scan).",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send the Closed Accounts list request",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_statuses[]=0&filter_subscription_statuses[]=5&with_items_count=1&filter_full_name_or_mailbox_number=16680",
+        "expected": "HTTP 200 with one TA-1 record"
+      },
+      {
+        "action": "Read items_count and new_items_after_closing_count",
+        "data": "N/A",
+        "expected": "items_count = 3 and new_items_after_closing_count = 0"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Search the mailbox in the UI",
+        "data": "Mailbox: 16680",
+        "expected": "The UI shows the same values"
+      }
+    ]
+  },
+  {
+    "id": "TC-57",
+    "covers": [
+      "AC-04",
+      "AC-G04",
+      "AC-G05"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should cancel pending customer requests except Discard and create no Recycle request after the Manager confirms a close request",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. TA-1 has I-1 Assign Complete, I-2 Scan Pending, I-3 Recycle Pending (customer). The operator sent a close request via API.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close (request mode)",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 200 success:true; account still Active"
+      },
+      {
+        "action": "In Manager, open TA-1 profile, click \"Close Account\" and confirm",
+        "data": "Manager username: helmy, password: 1234",
+        "expected": "The account becomes Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "Status is \"Scan Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-3 and open its popup → History",
+        "data": "Item barcode: I-3",
+        "expected": "Status is still \"Recycle Pending\" (not canceled)"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Assign Complete\"; no Recycle request"
+      }
+    ]
+  },
+  {
+    "id": "TC-58",
+    "covers": [
+      "AC-G04",
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should cancel every pending request except Discard when the operator closes an account that has all request types pending",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has 7 items, each with a different pending customer request created in Mailbox: I-1 Scan Pending, I-2 Rescan Pending, I-3 Shred Pending, I-4 Recycle Pending (Discard), I-5 Local Pickup Pending, I-6 + I-7 Consolidation Pending; plus I-8 with a pending Return request (where the store allows it). No automated shipment is pending.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Requests and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Pending Scan, Rescan, Shred, Recycle, Pickup, Consolidation and Return requests are listed for TA-1"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is \"Scan Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "The Rescan request is canceled"
+      },
+      {
+        "action": "Open Search Mail, search item I-3 and open its popup → History",
+        "data": "Item barcode: I-3",
+        "expected": "Status is \"Shred Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-4 and open its popup → History",
+        "data": "Item barcode: I-4",
+        "expected": "Status is still \"Recycle Pending\" (not canceled)"
+      },
+      {
+        "action": "Open Search Mail, search item I-5 and open its popup → History",
+        "data": "Item barcode: I-5",
+        "expected": "Status is \"Pickup Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-6 and open its popup → History",
+        "data": "Item barcode: I-6",
+        "expected": "The Consolidation request (I-6 + I-7) is canceled"
+      },
+      {
+        "action": "Open Search Mail, search item I-8 and open its popup → History",
+        "data": "Item barcode: I-8",
+        "expected": "The Return request is canceled"
+      },
+      {
+        "action": "Open Requests (every pending queue) and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Only I-4's Discard request is still pending for TA-1; every other request type is canceled and no Recycle request was created by the closure"
+      }
+    ]
+  },
+  {
+    "id": "TC-59",
+    "covers": [
+      "AC-04",
+      "AC-G04",
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Manager][Functional] check that the system should cancel every pending request except Discard when the Manager confirms the close request of an account that has all request types pending",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 0 for Anaheim (instore 6) → close-request mode. Operator anaheim-admin@softxpertdev.com and Manager Super Admin helmy are active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only, with Form 1583 = Accepted. TA-1 has 7 items, each with a different pending customer request created in Mailbox: I-1 Scan Pending, I-2 Rescan Pending, I-3 Shred Pending, I-4 Recycle Pending (Discard), I-5 Local Pickup Pending, I-6 + I-7 Consolidation Pending; plus I-8 with a pending Return request (where the store allows it). No automated shipment is pending. The operator has sent a close request for TA-1.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Manager portal",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Enter the Super Admin credentials and click \"Login\"",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Store List page is displayed"
+      },
+      {
+        "action": "Open Customers → TA-1 profile, click \"Close Account\" and confirm",
+        "data": "Mailbox: 16680",
+        "expected": "The account becomes Closed"
+      },
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is \"Scan Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "The Rescan request is canceled"
+      },
+      {
+        "action": "Open Search Mail, search item I-3 and open its popup → History",
+        "data": "Item barcode: I-3",
+        "expected": "Status is \"Shred Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-4 and open its popup → History",
+        "data": "Item barcode: I-4",
+        "expected": "Status is still \"Recycle Pending\" (not canceled)"
+      },
+      {
+        "action": "Open Search Mail, search item I-5 and open its popup → History",
+        "data": "Item barcode: I-5",
+        "expected": "Status is \"Pickup Canceled\""
+      },
+      {
+        "action": "Open Search Mail, search item I-6 and open its popup → History",
+        "data": "Item barcode: I-6",
+        "expected": "The Consolidation request (I-6 + I-7) is canceled"
+      },
+      {
+        "action": "Open Search Mail, search item I-8 and open its popup → History",
+        "data": "Item barcode: I-8",
+        "expected": "The Return request is canceled"
+      },
+      {
+        "action": "Open Requests (every pending queue) and filter by the mailbox",
+        "data": "Mailbox: 16680",
+        "expected": "Only I-4's Discard request is still pending for TA-1; every other request type is canceled and no Recycle request was created by the closure"
+      }
+    ]
+  },
+  {
+    "id": "TC-60",
+    "covers": [
+      "AC-03",
+      "AC-G04"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that only Discard operations should stay pending for the closed account after closure and no Recycle request should be created",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has 7 items, each with a different pending customer request created in Mailbox: I-1 Scan Pending, I-2 Rescan Pending, I-3 Shred Pending, I-4 Recycle Pending (Discard), I-5 Local Pickup Pending, I-6 + I-7 Consolidation Pending; plus I-8 with a pending Return request (where the store allows it). No automated shipment is pending.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"anaheim-admin@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send GET pending operations for site 101 filtered by the account",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?status_ids[]=<pending status ids>&filter_account_number=16680",
+        "expected": "HTTP 200; 8 pending operations are returned for TA-1"
+      },
+      {
+        "action": "Send POST close with the Bearer token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-1 account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-1 subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 200 {\"status\":1,\"data\":{\"success\":true,\"mailbox_numbers\":[\"16680\"]}}"
+      },
+      {
+        "action": "Send the same pending-operations request again",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?status_ids[]=<pending status ids>&filter_account_number=16680",
+        "expected": "HTTP 200; exactly 1 pending operation for TA-1 (I-4 Recycle Pending); all other operations are canceled"
+      },
+      {
+        "action": "Send GET Recycle operations for the account",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?status_ids[]=<Recycle Pending / Complete ids>&filter_account_number=16680",
+        "expected": "Only the customer Recycle on I-4 exists, still pending; no Recycle request was created by the closure"
+      }
+    ]
+  },
+  {
+    "id": "TC-61",
+    "covers": [
+      "AC-G04",
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should close an account with a pending shipment at a manual-shipment store and the pending shipment should be canceled",
+    "preconditions": "Store DEMO (instore 8, service site 111) uses the Mailbox Manual Shipping Label (display_shipment_rates = 0) and closes directly (setting 70 not set). Its operator Rafik.mclad@softxpertdev.com has password 12345678 (set in Manager). Test account TA-D is Active at DEMO with Form 1583 = Accepted; item D-1 has a pending manual shipment request (Forward Pending) and D-2 has no request.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the DEMO operator",
+        "data": "email: Rafik.mclad@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Open Requests → Ship and filter by TA-D mailbox",
+        "data": "Mailbox: <TA-D mailbox>",
+        "expected": "D-1 is listed with status \"Forward Pending\""
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: <TA-D mailbox>",
+        "expected": "The customer with mailbox <TA-D mailbox> is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - <TA-D mailbox>] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item D-1 and open its popup → History",
+        "data": "Item barcode: D-1",
+        "expected": "Status is \"Forward Canceled\"; no label or charge was created"
+      },
+      {
+        "action": "Open Search Mail, search item D-2 and open its popup → History",
+        "data": "Item barcode: D-2",
+        "expected": "Status is still \"Assign Complete\"; no Recycle request"
+      },
+      {
+        "action": "Open Requests → Ship again and filter by TA-D mailbox",
+        "data": "Mailbox: <TA-D mailbox>",
+        "expected": "D-1 is no longer in the pending Ship queue"
+      }
+    ]
+  },
+  {
+    "id": "TC-62",
+    "covers": [
+      "AC-G04",
+      "AC-G06"
+    ],
+    "type": "API",
+    "title": "[Operator][API] check that the system should return 200 for a close with a pending manual shipment and the shipment request should be canceled",
+    "preconditions": "Store DEMO (instore 8, service site 111) uses the Mailbox Manual Shipping Label (display_shipment_rates = 0) and closes directly (setting 70 not set). Its operator Rafik.mclad@softxpertdev.com has password 12345678 (set in Manager). Test account TA-D is Active at DEMO with Form 1583 = Accepted; item D-1 has a pending manual shipment request (Forward Pending) and D-2 has no request.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Send POST /operators/actions/auth to get an operator token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth, body: {email: \"Rafik.mclad@softxpertdev.com\", password: \"12345678\", rememberMe: true}",
+        "expected": "HTTP 200 with a token string in data"
+      },
+      {
+        "action": "Send POST close for TA-D with the Bearer token",
+        "data": "https://ml-api-beta.maillabs.com/api/v2/accounts/<TA-D account id>/account-store-subscriptions/actions/close, body: {\"account_store_subscription_ids\":[<TA-D subscription id>],\"close_account_store_subscription_reason\":\"QA PSM-12534\"}",
+        "expected": "HTTP 200 success:true (no code 188, because the shipment is manual)"
+      },
+      {
+        "action": "Send GET pending Ship operations for site 111 filtered by TA-D",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/service-sites/111/operations?status_ids[]=17&filter_account_number=<TA-D mailbox>",
+        "expected": "HTTP 200; 0 pending Forward operations for TA-D"
+      },
+      {
+        "action": "Open Search Mail, search item D-1 and open its popup → History",
+        "data": "Item barcode: D-1",
+        "expected": "Status is \"Forward Canceled\""
+      }
+    ]
+  },
+  {
+    "id": "TC-63",
+    "covers": [
+      "AC-03",
+      "AC-04",
+      "REQ-07"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that an operator with the Operator role should close an account with the same preservation result as an Admin operator",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). Operator user OP-R with the Operator role (non-admin) exists at Anaheim (site 101), password 12345678 set in Manager. TA-1 has I-1 Assign Complete and I-2 Scan Pending.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the Operator-role user",
+        "data": "email: <OP-R email>, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open Search Mail, search item I-1 and open its popup → History",
+        "data": "Item barcode: I-1",
+        "expected": "Status is still \"Assign Complete\"; no Recycle request"
+      },
+      {
+        "action": "Open Search Mail, search item I-2 and open its popup → History",
+        "data": "Item barcode: I-2",
+        "expected": "Status is \"Scan Canceled\""
+      },
+      {
+        "action": "Repeat steps 3–6 in request mode (setting 70 = 0) on test account TA-2",
+        "data": "Mailbox: <TA-2 mailbox>",
+        "expected": "The message \"Your request has been sent successfully.\" is displayed; items unchanged until the Manager confirms"
+      }
+    ]
+  },
+  {
+    "id": "TC-64",
+    "covers": [
+      "AC-08",
+      "AC-09",
+      "REQ-07"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that an operator with the Operator role should discard preserved items from Closed Accounts only for their own store",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). Operator user OP-R with the Operator role (non-admin) exists at Anaheim (site 101), password 12345678 set in Manager. TA-1 is Closed with 3 preserved items at Anaheim; multi-store TA-M is closed at Anaheim and Albuquerque.",
+    "priority": "High",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the Operator-role user",
+        "data": "email: <OP-R email>, password: 12345678",
+        "expected": "Login succeeds"
+      },
+      {
+        "action": "Click \"Reports\" in the top menu, then \"Closed Accounts\"",
+        "data": "URL: https://operatorbeta.postscanmail.com/reports/closed-accounts",
+        "expected": "The Closed Accounts report is displayed with the \"Mailbox or Name\" search and the grid"
+      },
+      {
+        "action": "Click \"Discard\" on the TA-1 row and confirm",
+        "data": "Mailbox: 16680",
+        "expected": "A success message is displayed; TA-1 Total mail items = 0"
+      },
+      {
+        "action": "Click \"Discard\" on the TA-M row and confirm",
+        "data": "Mailbox: <mailbox A>",
+        "expected": "TA-M Total mail items at Anaheim = 0"
+      },
+      {
+        "action": "Log in as the Albuquerque operator and open Closed Accounts",
+        "data": "email: albuquerque-admin@softxpertdev.com, password: 12345678",
+        "expected": "TA-M at Albuquerque still shows its 2 items; no Recycle request was created for them"
+      }
+    ]
+  },
+  {
+    "id": "TC-65",
+    "covers": [
+      "AC-G10"
+    ],
+    "type": "UI",
+    "title": "[Operator][UI] check that the closure email sent after an operator closure should not promise automatic recycling of mail items",
+    "preconditions": "Store setting 70 \"operator_can_close_account_store_subscription\" = 1 for Anaheim (instore 6, service site 101) → direct close. Operator anaheim-admin@softxpertdev.com is active. test account TA-1 (e.g. qa.psm12534@softxpertdev.com, mailbox 16680) is an Active account at Anaheim only (created in Manager, activated via Remote Login, Form 1583 = Accepted, password 12345678). TA-1 has 2 assigned items. Developer Dashboard (admin / 1234) access is available to read Logs → Email.",
+    "priority": "Medium",
+    "component": "PSM-12534 Preserve Mail Items on Operator Closure",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator portal",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Enter the credentials of the Anaheim operator and click \"Login\"",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Requests page is displayed"
+      },
+      {
+        "action": "Click \"Customers\" in the top menu and search the mailbox number",
+        "data": "Mailbox: 16680",
+        "expected": "The customer with mailbox 16680 is listed with status Active"
+      },
+      {
+        "action": "Open the customer profile",
+        "data": "N/A",
+        "expected": "The customer profile opens with the \"Close Account\" action available"
+      },
+      {
+        "action": "Click \"Close Account\" on the customer profile",
+        "data": "N/A",
+        "expected": "The Close Account confirmation dialog opens with a reason field and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Enter a reason and click \"Confirm\"",
+        "data": "Reason: QA PSM-12534 closure",
+        "expected": "A success message \"Account [QA Psm12534 - 16680] has been closed.\" is displayed and the profile shows status Closed"
+      },
+      {
+        "action": "Open the Developer Dashboard → Logs → Email and search the TA-1 email",
+        "data": "Email: qa.psm12534@softxpertdev.com",
+        "expected": "The account-closure email sent at the closure time (UTC) is listed"
+      },
+      {
+        "action": "Open the closure email and read its body",
+        "data": "N/A",
+        "expected": "The email does not say that the remaining mail items will be recycled / discarded automatically"
+      },
+      {
+        "action": "Check the rest of the email content",
+        "data": "N/A",
+        "expected": "Account name and mailbox 16680 are correct; the wording matches the current template apart from any recycling promise"
+      }
+    ]
+  }
+]

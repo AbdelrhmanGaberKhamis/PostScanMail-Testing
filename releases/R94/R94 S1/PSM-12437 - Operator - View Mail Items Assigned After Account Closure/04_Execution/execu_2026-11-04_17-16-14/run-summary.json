@@ -1,0 +1,2251 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12437 — Operator - View Mail Items Assigned After Account Closure (beta)",
+  "date": "2026-11-04",
+  "run": {
+    "startedAt": "2026-11-04T15:16:14.000Z",
+    "endedAt": "2026-11-04T16:10:00.000Z",
+    "durationMs": 3226000,
+    "mode": "parallel",
+    "environment": "beta",
+    "targetUrl": "https://operatorbeta.postscanmail.com/",
+    "loginMode": "fresh",
+    "sessions": {
+      "ui-171614-ceae": {
+        "label": "ui"
+      },
+      "counts-171614-ceae": {
+        "label": "counts"
+      },
+      "sorting-171614-ceae": {
+        "label": "sorting"
+      },
+      "assign-171614-ceae": {
+        "label": "assign"
+      },
+      "discard-171614-ceae": {
+        "label": "discard"
+      },
+      "reclose-171614-ceae": {
+        "label": "reclose"
+      },
+      "authz-171614-ceae": {
+        "label": "authz"
+      },
+      "responsive-171614-ceae": {
+        "label": "responsive"
+      },
+      "api-171614-ceae": {
+        "label": "api"
+      },
+      "perf-171614-ceae": {
+        "label": "perf"
+      },
+      "orchestrator-retest": {
+        "label": "orchestrator-retest"
+      },
+      "db-checks": {
+        "label": "db-checks"
+      },
+      "recheck-123342-ef11": {
+        "label": "recheck-123342-ef11"
+      }
+    },
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true
+      },
+      "curl": {
+        "ok": true
+      }
+    },
+    "story": {
+      "key": "PSM-12437",
+      "title": "Operator - View Mail Items Assigned After Account Closure",
+      "pageTitle": "PSM-12437 · Closed Accounts: New Items After Closing · beta run",
+      "lede": "Beta, 67 Zephyr cases (cycle \"PSM-12437 - beta run\"): 64 passed, 3 failed, 0 blocked, 0 flaky. The feature works: the \"New Items After Closing\" count is correct in the UI, API and DB, Discard clears both counts, sorting works like the other columns, and the count restarts after a reopen + re-close.",
+      "verdictNotes": [
+        "Filed: PSM-12630 (D53, 0 grey, Low) — verified FIXED 2026-11-05; PSM-12631 (D51, live: Requests API exposes customers 2FA secrets, High, Amr Ibrahim mohamed); PSM-12636 (D50, live: pasted search after × not applied, Low, Amr Ibrahim mohamed).",
+        "D49 withdrawn (system-wide header wrap), D52 deferred (performance, ignore for now).",
+        "Server rules hold: other stores 403, Mailbox / remote customer tokens 403, no token 401, invalid sort 422; Discard needs an Operator token."
+      ],
+      "acsTitle": "Acceptance criteria",
+      "acs": [
+        [
+          "ok",
+          "AC-01/02/03/04",
+          "Column shown; count = items assigned after closing; separate from Total (Total = before + after)"
+        ],
+        [
+          "ok",
+          "AC-05/06 / AC-G05",
+          "Count updates after assign + refresh/navigation; 0 when nothing new"
+        ],
+        [
+          "ok",
+          "AC-07 / AC-G01/G03",
+          "Discard (row, selected, API) recycles all items; both counts 0; discarded items not counted"
+        ],
+        [
+          "ok",
+          "AC-08–13 / AC-G06",
+          "Sorting asc/desc across pages, with search, default + reset (first click ascending like all columns)"
+        ],
+        [
+          "ok",
+          "AC-14/15",
+          "Layout, search, pagination, selection unchanged"
+        ],
+        [
+          "ok",
+          "AC-16 / AC-G07",
+          "Store scoping in UI and API (other stores 403)"
+        ],
+        [
+          "ok",
+          "AC-G02 / AC-G10",
+          "Count from the closed date (= store closing); restarts after reopen + re-close"
+        ],
+        [
+          "ok",
+          "AC-G09",
+          "Count not clickable"
+        ],
+        [
+          "ok",
+          "AC-G08 / REQ-04",
+          "Labels and colours match (0 grey fixed — PSM-12630 verified)"
+        ],
+        [
+          "warn",
+          "REQ-05",
+          "Report load up to 14 s, sort/search ~5 s (D52 deferred)"
+        ],
+        [
+          "ok",
+          "REQ-01/02/06",
+          "Login redirect, expired token, role tokens 403, validation 422"
+        ],
+        [
+          "ok",
+          "AC-16 (multi-store)",
+          "Count and Discard limited to the logged-in store (TC-32/33, store 1022 seeded)"
+        ]
+      ],
+      "blockers": [
+        "TC-33: no multi-store Closed account has items at another store; items cannot be seeded at another store with the store-101 operator.",
+        "All blocked/flaky cases resolved on the 2026-11-05 re-check: TC-14 pass, TC-51 complete, TC-33 pass (store-1022 operator albuquerque-admin@softxpertdev.com used to seed data)."
+      ],
+      "bugLede": "User decisions: D53 filed as PSM-12630 (verified fixed 2026-11-05), D51 live bug PSM-12631, D50 live bug PSM-12636, D49 withdrawn, D52 deferred. Suggested assignee / Caused By for story bugs: Nada Rabea (Technical Document PSM-12438, Development PSM-12439, Code Refine PSM-12440).",
+      "areaRules": [
+        [
+          "01-ui-layout|TC-44",
+          "UI / Figma"
+        ],
+        [
+          "02-counts",
+          "Functional – counts & search"
+        ],
+        [
+          "03-sorting",
+          "Functional – sorting, paging, selection"
+        ],
+        [
+          "04-assign",
+          "Functional – count update"
+        ],
+        [
+          "05-discard",
+          "Functional – Discard"
+        ],
+        [
+          "06-reopen",
+          "Functional – reopen / re-close"
+        ],
+        [
+          "07-auth|TC-35",
+          "Authentication / Authorization"
+        ],
+        [
+          "08-responsive",
+          "Responsiveness / Mobile view"
+        ],
+        [
+          "09-api",
+          "API (every role token)"
+        ],
+        [
+          "DB checks",
+          "Database (read-only)"
+        ],
+        [
+          "10-performance",
+          "Performance"
+        ]
+      ],
+      "areaOrder": [
+        "UI / Figma",
+        "Functional – counts & search",
+        "Functional – sorting, paging, selection",
+        "Functional – count update",
+        "Functional – Discard",
+        "Functional – reopen / re-close",
+        "Authentication / Authorization",
+        "Responsiveness / Mobile view",
+        "API (every role token)",
+        "Database (read-only)",
+        "Performance"
+      ]
+    },
+    "history": [
+      {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T16:10:00.000Z",
+        "note": "10 parallel executors (browser, API with every role token, ui-check) + API follow-up + orchestrator DB checks and re-tests (TC-35, TC-44)."
+      },
+      {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T10:56:00.000Z",
+        "note": "Re-check: PSM-12630 verified fixed (TC-44 Pass), TC-14 Pass (was flaky), TC-51 Manager-remote token 403 (complete), TC-33 Pass (multi-store discard with store-1022 data)."
+      }
+    ]
+  },
+  "summary": {
+    "total": 67,
+    "passed": 64,
+    "failed": 3,
+    "blocked": 0,
+    "warnings": 0,
+    "viewMismatch": 0,
+    "flaky": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T38204",
+      "name": "PSM-T38204 [Operator][UI] check that operator should see a \"New Items After Closing\" column in Reports → Closed Accounts",
+      "spec": "01-ui-layout",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see a \"New Items After Closing\" column in Reports → Closed Accounts",
+          "status": "passed",
+          "note": "Header \"New Items After Closing\"; all 20 rows show whole numbers (no blank/null)."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:22:46.000Z",
+      "endedAt": "2026-11-04T15:23:22.000Z",
+      "durationMs": 36000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:23:22.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc01-new-items-column-page1.png",
+          "caption": "tc01-new-items-column-page1"
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T38205",
+      "name": "PSM-T38205 [Operator][UI] check that operator should see \"New Items After Closing\" right after \"Total mail items\" and before the Discard button",
+      "spec": "01-ui-layout",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see \"New Items After Closing\" right after \"Total mail items\" and before the Discard button",
+          "status": "passed",
+          "note": "Order: checkbox, Mailbox, Area ID, Customer, Business Name, Closing Date, Total mail items, New Items After Closing, Discard."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:23:22.000Z",
+      "endedAt": "2026-11-04T15:23:25.000Z",
+      "durationMs": 3000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:23:25.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc02-column-order.png",
+          "caption": "tc02-column-order"
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T38206",
+      "name": "PSM-T38206 [Operator][UI] check that operator should still see the \"Total mail items\" header unchanged",
+      "spec": "01-ui-layout",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should still see the \"Total mail items\" header unchanged",
+          "status": "passed",
+          "note": "\"Total mail items\" unchanged and sortable (sort_by=73)."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:23:36.000Z",
+      "endedAt": "2026-11-04T15:25:05.000Z",
+      "durationMs": 89000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:25:05.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc03-total-sorted.png",
+          "caption": "tc03-total-sorted"
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T38207",
+      "name": "PSM-T38207 [Operator][UI] check that operator should see a 0 count in grey and not as a link",
+      "spec": "01-ui-layout",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see a 0 count in grey and not as a link",
+          "status": "passed",
+          "note": "22446: 0 shown grey (class new-items-after-closing-zero, opacity 0.45), no pointer, click opens nothing."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:25:05.000Z",
+      "endedAt": "2026-11-04T15:25:45.000Z",
+      "durationMs": 40000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:25:45.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc04-zero-grey-not-link.png",
+          "caption": "tc04-zero-grey-not-link"
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T38208",
+      "name": "PSM-T38208 [Operator][UI] check that operator should see each row's count aligned under the new header",
+      "spec": "01-ui-layout",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see each row's count aligned under the new header",
+          "status": "passed",
+          "note": "20666: 16 / 11, each value under its own header."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:25:57.000Z",
+      "endedAt": "2026-11-04T15:26:50.000Z",
+      "durationMs": 53000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:26:50.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc05-counts-aligned-20666.png",
+          "caption": "tc05-counts-aligned-20666"
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T38209",
+      "name": "PSM-T38209 [Operator][UI] check that the \"New Items After Closing\" header should not wrap and 3-digit counts should fit",
+      "spec": "01-ui-layout",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that the \"New Items After Closing\" header should not wrap and 3-digit counts should fit",
+          "status": "passed",
+          "note": "At 1440 px the header wraps onto 2 lines like the other long headers in the system (user: not a bug, D49 withdrawn). 3-digit Total 187 fits."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:27:11.000Z",
+      "endedAt": "2026-11-04T15:35:36.000Z",
+      "durationMs": 505000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:35:36.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc06-header-wraps-1440.png",
+          "caption": "tc06-header-wraps-1440"
+        }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T38210",
+      "name": "PSM-T38210 [Operator][UI] check that operator should see the sort indicator on the new header when it is sorted",
+      "spec": "01-ui-layout",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that operator should see the sort indicator on the new header when it is sorted",
+          "status": "passed",
+          "note": "Arrow style matches the other columns and follows the active column. First click sorts ascending, like every existing column (user decision: PASS; TC expectation to correct)."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:35:45.000Z",
+      "endedAt": "2026-11-04T15:39:06.000Z",
+      "durationMs": 201000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:39:06.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc07-new-items-sorted-click2.png",
+          "caption": "tc07-new-items-sorted-click2"
+        }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T38211",
+      "name": "PSM-T38211 [Operator][Functional] check that the system should show the number of items assigned after the account closed date",
+      "spec": "02-counts",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should show the number of items assigned after the account closed date",
+          "status": "passed",
+          "note": "20666: New 11 = API new_items_after_closing_count 11; closed_at = deactivated_at = 2024-06-18 08:30:23. Profile has no item list."
+        }
+      ],
+      "session": "counts-171614-ceae",
+      "startedAt": "2026-11-04T15:19:49.000Z",
+      "endedAt": "2026-11-04T15:26:44.000Z",
+      "durationMs": 415000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:26:44.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/counts-171614-ceae/screenshots/tc08-search-20666.png",
+          "caption": "tc08-search-20666"
+        }
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T38212",
+      "name": "PSM-T38212 [Operator][Functional] check that the system should show New Items After Closing separately from Total mail items",
+      "spec": "02-counts",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should show New Items After Closing separately from Total mail items",
+          "status": "passed",
+          "note": "Total 16 and New 11 in two separate columns."
+        }
+      ],
+      "session": "counts-171614-ceae",
+      "startedAt": "2026-11-04T15:26:55.000Z",
+      "endedAt": "2026-11-04T15:26:58.000Z",
+      "durationMs": 3000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:26:58.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/counts-171614-ceae/screenshots/tc09-total-vs-new-20666.png",
+          "caption": "tc09-total-vs-new-20666"
+        }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T38213",
+      "name": "PSM-T38213 [Operator][Functional] check that Total mail items should equal items before closing plus items assigned after closing",
+      "spec": "02-counts",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that Total mail items should equal items before closing plus items assigned after closing",
+          "status": "passed",
+          "note": "20666: 16 = 5 before + 11 after; 29590: 2 / 2 (New ≤ Total)."
+        }
+      ],
+      "session": "counts-171614-ceae",
+      "startedAt": "2026-11-04T15:27:06.000Z",
+      "endedAt": "2026-11-04T15:27:21.000Z",
+      "durationMs": 15000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:27:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/counts-171614-ceae/screenshots/tc10-step1-20666-16-11.png",
+          "caption": "tc10-step1-20666-16-11"
+        }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T38214",
+      "name": "PSM-T38214 [Operator][Functional] check that the count should go up by 1 after an item is assigned to the closed account and the page is refreshed",
+      "spec": "04-assign-update",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the count should go up by 1 after an item is assigned to the closed account and the page is refreshed",
+          "status": "passed",
+          "note": "Assigned Mail ID 858282 to 29590 (complete-assign 200) → after F5 Total 2→3, New 2→3; API 3 / 3."
+        }
+      ],
+      "session": "assign-171614-ceae",
+      "startedAt": "2026-11-04T15:19:53.000Z",
+      "endedAt": "2026-11-04T15:31:26.000Z",
+      "durationMs": 693000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:31:26.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/assign-171614-ceae/screenshots/tc11-4-after-assign-refresh-29590.png",
+          "caption": "tc11-4-after-assign-refresh-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T38215",
+      "name": "PSM-T38215 [Operator][Functional] check that the count should update after leaving the report and returning to it",
+      "spec": "04-assign-update",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the count should update after leaving the report and returning to it",
+          "status": "passed",
+          "note": "Assigned op 20811003 via API, navigated Mail → Reports → Closed Accounts (no F5) → New 3→4."
+        }
+      ],
+      "session": "assign-171614-ceae",
+      "startedAt": "2026-11-04T15:31:27.000Z",
+      "endedAt": "2026-11-04T15:32:38.000Z",
+      "durationMs": 71000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:32:38.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/assign-171614-ceae/screenshots/tc12-4-after-nav-back-29590.png",
+          "caption": "tc12-4-after-nav-back-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T38216",
+      "name": "PSM-T38216 [Operator][Functional] check that the system should show 0 for a closed account with no items assigned after closing",
+      "spec": "02-counts",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should show 0 for a closed account with no items assigned after closing",
+          "status": "passed",
+          "note": "22446 Mina Kim: Total 1, New \"0\" (grey, not blank)."
+        }
+      ],
+      "session": "counts-171614-ceae",
+      "startedAt": "2026-11-04T15:27:21.000Z",
+      "endedAt": "2026-11-04T15:27:35.000Z",
+      "durationMs": 14000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:27:35.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/counts-171614-ceae/screenshots/tc13-search-22446-zero.png",
+          "caption": "tc13-search-22446-zero"
+        }
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T38217",
+      "name": "PSM-T38217 [Operator][Functional] check that the system should not count items assigned before the account closed date (boundary)",
+      "spec": "re-check 2026-11-05",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the system should not count items assigned before the account closed date (boundary)",
+          "status": "passed",
+          "note": "Re-check 2026-11-05 (one attempt): 20666 Closing Date 2024-06-18 08:30:23, Total 16 / New 11; API items_count − new = 5 (items before closing not counted). (First run: FLAKY — API aborted once.)"
+        }
+      ],
+      "session": "recheck-123342-ef11",
+      "startedAt": "2026-11-05T10:40:00.000Z",
+      "endedAt": "2026-11-05T10:47:00.000Z",
+      "durationMs": 420000,
+      "lastRun": {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T10:47:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_12-33-42/browser-sessions/recheck-123342-ef11/screenshots/tc14-recheck-search-20666.png",
+          "caption": "tc14-recheck-search-20666"
+        }
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T38218",
+      "name": "PSM-T38218 [Operator][Functional] check that operator should discard all remaining items of a row and both counts should become 0",
+      "spec": "05-discard",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that operator should discard all remaining items of a row and both counts should become 0",
+          "status": "passed",
+          "note": "31013 (187 / 1): dialog \"Discard Account Mail Items … cannot be undone\"; recycle-account-items [25894] 200 (14.5 s) → account no longer listed (0 / 0)."
+        }
+      ],
+      "session": "discard-171614-ceae",
+      "startedAt": "2026-11-04T15:23:00.000Z",
+      "endedAt": "2026-11-04T15:25:03.000Z",
+      "durationMs": 123000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:25:03.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/discard-171614-ceae/screenshots/tc15-after-f5-31013.png",
+          "caption": "tc15-after-f5-31013"
+        }
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T38219",
+      "name": "PSM-T38219 [Operator][Functional] check that cancelling the Discard confirmation should leave both counts unchanged",
+      "spec": "05-discard",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that cancelling the Discard confirmation should leave both counts unchanged",
+          "status": "passed",
+          "note": "Cancel closes the dialog, no recycle request; 20666 still 16 / 11."
+        }
+      ],
+      "session": "discard-171614-ceae",
+      "startedAt": "2026-11-04T15:20:46.000Z",
+      "endedAt": "2026-11-04T15:22:56.000Z",
+      "durationMs": 130000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:22:56.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/discard-171614-ceae/screenshots/tc16-after-f5-20666.png",
+          "caption": "tc16-after-f5-20666"
+        }
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T38220",
+      "name": "PSM-T38220 [Operator][Functional] check that Discard Selected for 2 accounts should set both rows' counts to 0",
+      "spec": "05-discard",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that Discard Selected for 2 accounts should set both rows' counts to 0",
+          "status": "passed",
+          "note": "Discard Selected (2) for 21615 + 21759: dialog \"Discard Accounts Mail Items\", success alert, both no longer listed."
+        }
+      ],
+      "session": "discard-171614-ceae",
+      "startedAt": "2026-11-04T15:31:37.000Z",
+      "endedAt": "2026-11-04T15:34:23.000Z",
+      "durationMs": 166000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:34:23.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/discard-171614-ceae/screenshots/tc17-after-confirm.png",
+          "caption": "tc17-after-confirm"
+        }
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T38221",
+      "name": "PSM-T38221 [Operator][Functional] check that discarded items should no longer be counted in New Items After Closing",
+      "spec": "05-discard",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that discarded items should no longer be counted in New Items After Closing",
+          "status": "passed",
+          "note": "After the discard, a new item (858284) assigned to 31013 → Total 1 / New 1: discarded items not counted."
+        }
+      ],
+      "session": "discard-171614-ceae",
+      "startedAt": "2026-11-04T15:25:11.000Z",
+      "endedAt": "2026-11-04T15:30:51.000Z",
+      "durationMs": 340000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:30:51.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/discard-171614-ceae/screenshots/tc18-closed-accounts-31013.png",
+          "caption": "tc18-closed-accounts-31013"
+        }
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T38222",
+      "name": "PSM-T38222 [Operator][Functional] check that Discard should create Recycle requests only for the logged-in store",
+      "spec": "05-discard",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that Discard should create Recycle requests only for the logged-in store",
+          "status": "passed",
+          "note": "Discard requests are created and completed at once at store 101; Reports → Operations Discard: 21615 = 14, 21759 = 2, 31013 = 189 (as expected)."
+        }
+      ],
+      "session": "discard-171614-ceae",
+      "startedAt": "2026-11-04T15:34:28.000Z",
+      "endedAt": "2026-11-04T15:43:41.000Z",
+      "durationMs": 553000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:43:41.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/discard-171614-ceae/screenshots/tc19-operations-report-31013.png",
+          "caption": "tc19-operations-report-31013"
+        }
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T38223",
+      "name": "PSM-T38223 [Operator][Functional] check that ascending sort should list accounts from the lowest to the highest new-items count",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that ascending sort should list accounts from the lowest to the highest new-items count",
+          "status": "passed",
+          "note": "Ascending (sort_by=183 asc): values never decrease, first rows 0. Reached on the first click (app-wide behaviour, user decision: PASS)."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:29:42.000Z",
+      "endedAt": "2026-11-04T15:31:44.000Z",
+      "durationMs": 122000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:31:44.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc20-new-items-first-click.png",
+          "caption": "tc20-new-items-first-click"
+        }
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T38224",
+      "name": "PSM-T38224 [Operator][Functional] check that descending sort should list accounts from the highest to the lowest new-items count",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that descending sort should list accounts from the highest to the lowest new-items count",
+          "status": "passed",
+          "note": "Descending (second click): 11, 11, 4, 1 … 0; highest = 11."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:31:44.000Z",
+      "endedAt": "2026-11-04T15:32:46.000Z",
+      "durationMs": 62000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:32:46.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc21-new-items-desc.png",
+          "caption": "tc21-new-items-desc"
+        }
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T38225",
+      "name": "PSM-T38225 [Operator][Functional] check that the sort should apply across all pages (page 2 continues the order)",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the sort should apply across all pages (page 2 continues the order)",
+          "status": "passed",
+          "note": "Page 2 continues the descending order (≤ last value of page 1)."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:32:46.000Z",
+      "endedAt": "2026-11-04T15:33:37.000Z",
+      "durationMs": 51000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:33:37.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc22-page2-desc.png",
+          "caption": "tc22-page2-desc"
+        }
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T38226",
+      "name": "PSM-T38226 [Operator][Functional] check that sorting by the new column should work together with a search",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that sorting by the new column should work together with a search",
+          "status": "passed",
+          "note": "Search \"mona\" + sort both directions: filtered rows only, search kept."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:33:37.000Z",
+      "endedAt": "2026-11-04T15:34:56.000Z",
+      "durationMs": 79000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:34:56.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc23-search-sort-click2.png",
+          "caption": "tc23-search-sort-click2"
+        }
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T38227",
+      "name": "PSM-T38227 [Operator][Functional] check that the report should open sorted by Closing Date by default",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the report should open sorted by Closing Date by default",
+          "status": "passed",
+          "note": "Default Closing Date ascending (sort_by=125 asc); new column without arrow."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:27:19.000Z",
+      "endedAt": "2026-11-04T15:29:38.000Z",
+      "durationMs": 139000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:29:38.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc24-default-sort.png",
+          "caption": "tc24-default-sort"
+        }
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T38228",
+      "name": "PSM-T38228 [Operator][Functional] check that the sort should reset to the default after leaving and returning to the report",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the sort should reset to the default after leaving and returning to the report",
+          "status": "passed",
+          "note": "After Mail → back to the report: Closing Date ascending again."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:37:20.000Z",
+      "endedAt": "2026-11-04T15:38:30.000Z",
+      "durationMs": 70000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:38:30.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc25-after-return-default.png",
+          "caption": "tc25-after-return-default"
+        }
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T38229",
+      "name": "PSM-T38229 [Operator][Functional] check that sorting other columns should still work after sorting the new column",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that sorting other columns should still work after sorting the new column",
+          "status": "passed",
+          "note": "Total, Business Name and Closing Date still sort; arrow follows the column (first click ascending everywhere, user decision: PASS)."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:38:30.000Z",
+      "endedAt": "2026-11-04T15:40:38.000Z",
+      "durationMs": 128000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:40:38.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc26-total-sort.png",
+          "caption": "tc26-total-sort"
+        }
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T38230",
+      "name": "PSM-T38230 [Operator][Functional] check that searching by mailbox number should show the correct counts",
+      "spec": "02-counts",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that searching by mailbox number should show the correct counts",
+          "status": "passed",
+          "note": "Search 20666 → 1 row 16 / 11; clear (×) → full list, page 1, Closing Date asc; no empty search parameter sent."
+        }
+      ],
+      "session": "counts-171614-ceae",
+      "startedAt": "2026-11-04T15:28:51.000Z",
+      "endedAt": "2026-11-04T15:29:36.000Z",
+      "durationMs": 45000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:29:36.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/counts-171614-ceae/screenshots/tc27-step1-search-20666-one-row.png",
+          "caption": "tc27-step1-search-20666-one-row"
+        }
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T38231",
+      "name": "PSM-T38231 [Operator][Functional] check that searching by customer name should show the correct counts",
+      "spec": "02-counts",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that searching by customer name should show the correct counts",
+          "status": "passed",
+          "note": "\"Mina Kim\" → 22446 1 / 0; unknown name → \"No closed accounts found with items to discard.\" (See D50 for search after ×.)"
+        }
+      ],
+      "session": "counts-171614-ceae",
+      "startedAt": "2026-11-04T15:29:42.000Z",
+      "endedAt": "2026-11-04T15:36:13.000Z",
+      "durationMs": 391000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:36:13.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/counts-171614-ceae/screenshots/tc28-step1-search-mina-kim-pass.png",
+          "caption": "tc28-step1-search-mina-kim-pass"
+        }
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T38232",
+      "name": "PSM-T38232 [Operator][Functional] check that pagination should work unchanged with the new column",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that pagination should work unchanged with the new column",
+          "status": "passed",
+          "note": "Pages 1, 2, 4 load (\"21 - 40 of 77\", \"61 - 77 of 77\"); both counts on every row."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:40:38.000Z",
+      "endedAt": "2026-11-04T15:41:17.000Z",
+      "durationMs": 39000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:41:17.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc29-page2.png",
+          "caption": "tc29-page2"
+        }
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T38233",
+      "name": "PSM-T38233 [Operator][Functional] check that row selection, select all and the \"Discard Selected (n)\" counter should work unchanged",
+      "spec": "03-sorting",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that row selection, select all and the \"Discard Selected (n)\" counter should work unchanged",
+          "status": "passed",
+          "note": "Discard Selected (2) → (1) → (20) select all → (0) disabled."
+        }
+      ],
+      "session": "sorting-171614-ceae",
+      "startedAt": "2026-11-04T15:41:25.000Z",
+      "endedAt": "2026-11-04T15:41:55.000Z",
+      "durationMs": 30000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:41:55.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/sorting-171614-ceae/screenshots/tc30-header-all.png",
+          "caption": "tc30-header-all"
+        }
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T38234",
+      "name": "PSM-T38234 [Operator][Functional] check that the report layout should be unchanged apart from the new column",
+      "spec": "01-ui-layout",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the report layout should be unchanged apart from the new column",
+          "status": "passed",
+          "note": "Title + help \"?\" (tooltip text as expected), search, Discard Selected (0), grid, pagination; existing columns unchanged."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:39:16.000Z",
+      "endedAt": "2026-11-04T15:39:27.000Z",
+      "durationMs": 11000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:39:27.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc31-layout-full.png",
+          "caption": "tc31-layout-full"
+        }
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38235",
+      "name": "PSM-T38235 [Operator][Functional] check that for a multi-store account the count should include only the logged-in store's items",
+      "spec": "07-auth-authz",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that for a multi-store account the count should include only the logged-in store's items",
+          "status": "passed",
+          "note": "Multi-store account 178: store-101 report shows only mailbox 13973 with 1 / 1. Re-check 2026-11-05: with 1 more item at store 1022 (mailbox 91) the store-101 count stays 1 and the store-1022 report shows its own 1 / 1 — items of other stores are not counted."
+        }
+      ],
+      "session": "authz-171614-ceae",
+      "startedAt": "2026-11-04T15:47:26.000Z",
+      "endedAt": "2026-11-04T15:48:41.000Z",
+      "durationMs": 75000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:48:41.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/authz-171614-ceae/screenshots/tc32-1-search-13973.png",
+          "caption": "tc32-1-search-13973"
+        }
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38236",
+      "name": "PSM-T38236 [Operator][Functional] check that Discard on a multi-store account should recycle only the logged-in store's items",
+      "spec": "re-check 2026-11-05",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that Discard on a multi-store account should recycle only the logged-in store's items",
+          "status": "passed",
+          "note": "Re-check 2026-11-05: account 178 got 1 item at store 1022 (operator albuquerque-admin@, mailbox 91) and has 1 at store 101 (13973). Discard from the store-101 UI → recycle-account-items [178] 200; store 101: not listed (item status 12); store 1022: still 1 / 1 (item status 60). Only the logged-in store was discarded."
+        }
+      ],
+      "session": "recheck-123342-ef11",
+      "startedAt": "2026-11-05T10:50:16.000Z",
+      "endedAt": "2026-11-05T11:02:00.000Z",
+      "durationMs": 704000,
+      "lastRun": {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T11:02:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_12-33-42/browser-sessions/recheck-123342-ef11/screenshots/tc33-1-store101-13973-before.png",
+          "caption": "tc33-1-store101-13973-before"
+        }
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T38237",
+      "name": "PSM-T38237 [Operator][Authentication] check that opening the Closed Accounts report without login should redirect to the login page",
+      "spec": "07-auth-authz",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authentication] check that opening the Closed Accounts report without login should redirect to the login page",
+          "status": "passed",
+          "note": "Report URL without login → Operator login page, no data, no API call."
+        }
+      ],
+      "session": "authz-171614-ceae",
+      "startedAt": "2026-11-04T15:37:31.000Z",
+      "endedAt": "2026-11-04T15:38:33.000Z",
+      "durationMs": 62000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:38:33.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/authz-171614-ceae/screenshots/tc34-1-login-page-no-data.png",
+          "caption": "tc34-1-login-page-no-data"
+        }
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T38238",
+      "name": "PSM-T38238 [Operator][Authentication] check that an expired session on the report should redirect to login on the next action",
+      "spec": "orchestrator re-test",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authentication] check that an expired session on the report should redirect to login on the next action",
+          "status": "passed",
+          "note": "Re-test (user decision): expired token in localStorage + reload → /operators/actions/me 401 → login page, 0 rows. (Deleting the token without reload keeps the in-memory session — by design.)"
+        }
+      ],
+      "session": "orchestrator-retest",
+      "startedAt": "2026-11-04T16:05:00.000Z",
+      "endedAt": "2026-11-04T16:08:00.000Z",
+      "durationMs": 180000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T16:08:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/orchestrator-retest/screenshots/tc35-retest-2-after-reload-expired-token.png",
+          "caption": "tc35-retest-2-after-reload-expired-token"
+        }
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T38239",
+      "name": "PSM-T38239 [Operator][Authentication] check that after logout the browser Back button should not show report data",
+      "spec": "07-auth-authz",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authentication] check that after logout the browser Back button should not show report data",
+          "status": "passed",
+          "note": "Logout → login page; Back shows no report data, no API calls."
+        }
+      ],
+      "session": "authz-171614-ceae",
+      "startedAt": "2026-11-04T15:41:57.000Z",
+      "endedAt": "2026-11-04T15:42:51.000Z",
+      "durationMs": 54000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:42:51.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/authz-171614-ceae/screenshots/tc36-3-after-back.png",
+          "caption": "tc36-3-after-back"
+        }
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T38240",
+      "name": "PSM-T38240 [Operator][Authorization] check that operator should see only their own store's closed accounts",
+      "spec": "07-auth-authz",
+      "type": "Authorization",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authorization] check that operator should see only their own store's closed accounts",
+          "status": "passed",
+          "note": "Other-store accounts (mailbox 63 / 91 of site 1022) not listed; API site 1022/1248 → 403."
+        }
+      ],
+      "session": "authz-171614-ceae",
+      "startedAt": "2026-11-04T15:42:55.000Z",
+      "endedAt": "2026-11-04T15:44:56.000Z",
+      "durationMs": 121000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:44:56.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/authz-171614-ceae/screenshots/tc37-2-search-91.png",
+          "caption": "tc37-2-search-91"
+        }
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T38241",
+      "name": "PSM-T38241 [Operator][Authorization] check that a Mailbox user session should not open the Operator Closed Accounts report",
+      "spec": "07-auth-authz",
+      "type": "Authorization",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Authorization] check that a Mailbox user session should not open the Operator Closed Accounts report",
+          "status": "passed",
+          "note": "Mailbox session (abdelrhman@) gives no access: Operator report → login page."
+        }
+      ],
+      "session": "authz-171614-ceae",
+      "startedAt": "2026-11-04T15:44:56.000Z",
+      "endedAt": "2026-11-04T15:47:22.000Z",
+      "durationMs": 146000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:47:22.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/authz-171614-ceae/screenshots/tc38-3-operator-report-with-mailbox-session-login-page.png",
+          "caption": "tc38-3-operator-report-with-mailbox-session-login-page"
+        }
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T38242",
+      "name": "PSM-T38242 [Operator][Responsiveness] check that the report should show the new column without overlap at 1366 px and 1024 px",
+      "spec": "08-responsive-mobile",
+      "type": "Responsiveness",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Responsiveness] check that the report should show the new column without overlap at 1366 px and 1024 px",
+          "status": "passed",
+          "note": "1366: all columns, no overlap; 1024: card layout, no overlap."
+        }
+      ],
+      "session": "responsive-171614-ceae",
+      "startedAt": "2026-11-04T15:41:55.000Z",
+      "endedAt": "2026-11-04T15:43:23.000Z",
+      "durationMs": 88000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:43:23.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-171614-ceae/screenshots/tc39-1366x768.png",
+          "caption": "tc39-1366x768"
+        }
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T38243",
+      "name": "PSM-T38243 [Operator][Responsiveness] check that the report should stay usable at 768 px (tablet)",
+      "spec": "08-responsive-mobile",
+      "type": "Responsiveness",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Responsiveness] check that the report should stay usable at 768 px (tablet)",
+          "status": "passed",
+          "note": "768: cards show the count; Discard dialog opens and cancels."
+        }
+      ],
+      "session": "responsive-171614-ceae",
+      "startedAt": "2026-11-04T15:43:23.000Z",
+      "endedAt": "2026-11-04T15:44:27.000Z",
+      "durationMs": 64000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:44:27.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-171614-ceae/screenshots/tc40-768-discard-dialog.png",
+          "caption": "tc40-768-discard-dialog"
+        }
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T38244",
+      "name": "PSM-T38244 [Operator][Mobile view] check that the mobile layout should show the \"New Items After Closing\" label and counts at 375 px",
+      "spec": "08-responsive-mobile",
+      "type": "Mobile view",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Mobile view] check that the mobile layout should show the \"New Items After Closing\" label and counts at 375 px",
+          "status": "passed",
+          "note": "375: \"New Items After Closing\" 11 (blue) / 0 (grey) and \"Total mail items\" on the cards."
+        }
+      ],
+      "session": "responsive-171614-ceae",
+      "startedAt": "2026-11-04T15:44:28.000Z",
+      "endedAt": "2026-11-04T15:46:56.000Z",
+      "durationMs": 148000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:46:56.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-171614-ceae/screenshots/tc41-375-search-20666.png",
+          "caption": "tc41-375-search-20666"
+        }
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T38245",
+      "name": "PSM-T38245 [Operator][Mobile view] check that sorting and Discard should be usable in the mobile layout",
+      "spec": "08-responsive-mobile",
+      "type": "Mobile view",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Mobile view] check that sorting and Discard should be usable in the mobile layout",
+          "status": "passed",
+          "note": "375: Discard dialog fits and cancels. No sort control on mobile for any column — same as the existing columns (user: OK)."
+        }
+      ],
+      "session": "responsive-171614-ceae",
+      "startedAt": "2026-11-04T15:47:05.000Z",
+      "endedAt": "2026-11-04T15:52:37.000Z",
+      "durationMs": 332000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:52:37.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/responsive-171614-ceae/screenshots/tc42-375-discard-dialog.png",
+          "caption": "tc42-375-discard-dialog"
+        }
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T38246",
+      "name": "PSM-T38246 [Operator][Figma] check that the Closed Accounts grid should match Figma 1965-1010 apart from the renamed header",
+      "spec": "01-ui-layout",
+      "type": "Figma",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Figma] check that the Closed Accounts grid should match Figma 1965-1010 apart from the renamed header",
+          "status": "passed",
+          "note": "ui-check (reference) PASS (header wrap = system-wide header behaviour, accepted); clicking a count opens nothing."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:39:47.000Z",
+      "endedAt": "2026-11-04T15:40:21.000Z",
+      "durationMs": 34000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:40:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc43-ui-check-actual.png",
+          "caption": "tc43-ui-check-actual"
+        }
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T38247",
+      "name": "PSM-T38247 [Operator][Figma] check that the count style should match Figma (blue when above 0, grey 0)",
+      "spec": "re-check 2026-11-05",
+      "type": "Figma",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Figma] check that the count style should match Figma (blue when above 0, grey 0)",
+          "status": "passed",
+          "note": "PSM-12630 verified fixed 2026-11-05: the 0 is #C5C5C5 at opacity 1 (system neutral grey, close to Figma) on desktop 1440 and mobile 375; blue 11 not clickable. (First run: FAIL, #9B9D9F.)"
+        }
+      ],
+      "session": "recheck-123342-ef11",
+      "startedAt": "2026-11-05T10:40:00.000Z",
+      "endedAt": "2026-11-05T10:47:00.000Z",
+      "durationMs": 420000,
+      "lastRun": {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T10:47:00.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_12-33-42/browser-sessions/recheck-123342-ef11/screenshots/psm12630-desktop-22446-zero.png",
+          "caption": "psm12630-desktop-22446-zero"
+        }
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T38248",
+      "name": "PSM-T38248 [Operator][API] check that the system should return new_items_after_closing_count for each account when with_items_count=1",
+      "spec": "09-api-roles + 09b-api-followup",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return new_items_after_closing_count for each account when with_items_count=1",
+          "status": "passed",
+          "note": "new_items_after_closing_count + items_count on every row; closed_at = deactivated_at on all 76 rows; 20666 = 16 / 11. (First pass blocked by an empty-search catalog entry, fixed.)"
+        }
+      ],
+      "session": "api-171614-ceae",
+      "startedAt": "2026-11-04T15:33:45.000Z",
+      "endedAt": "2026-11-04T15:34:11.000Z",
+      "durationMs": 26000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:34:11.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T38249",
+      "name": "PSM-T38249 [Operator][API] check that sort_by=183 with sort_order=asc should order accounts by the count, lowest first",
+      "spec": "09-api-roles + 09b-api-followup",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that sort_by=183 with sort_order=asc should order accounts by the count, lowest first",
+          "status": "passed",
+          "note": "sort_by=183 asc: non-decreasing, first 0."
+        }
+      ],
+      "session": "api-171614-ceae",
+      "startedAt": "2026-11-04T15:34:11.000Z",
+      "endedAt": "2026-11-04T15:34:14.000Z",
+      "durationMs": 3000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:34:14.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T38250",
+      "name": "PSM-T38250 [Operator][API] check that sort_by=183 with sort_order=desc should order accounts by the count, highest first",
+      "spec": "09-api-roles + 09b-api-followup",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that sort_by=183 with sort_order=desc should order accounts by the count, highest first",
+          "status": "passed",
+          "note": "sort_by=183 desc: 11, 11, 4, 1 …; page 2 ≤ page 1 last value."
+        }
+      ],
+      "session": "api-171614-ceae",
+      "startedAt": "2026-11-04T15:34:14.000Z",
+      "endedAt": "2026-11-04T15:34:19.000Z",
+      "durationMs": 5000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:34:19.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-48",
+      "key": "PSM-T38251",
+      "name": "PSM-T38251 [Operator][API] check that new_items_after_closing_count should never be greater than items_count",
+      "spec": "09-api-roles + 09b-api-followup",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that new_items_after_closing_count should never be greater than items_count",
+          "status": "passed",
+          "note": "All 4 pages: New ≤ Total on 76 of 76 rows; 76 unique ids = total."
+        }
+      ],
+      "session": "api-171614-ceae",
+      "startedAt": "2026-11-04T15:34:29.000Z",
+      "endedAt": "2026-11-04T15:34:45.000Z",
+      "durationMs": 16000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:34:45.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-49",
+      "key": "PSM-T38252",
+      "name": "PSM-T38252 [Operator][API] check that the system should reject an invalid sort_by with a validation error",
+      "spec": "09-api-roles + 09b-api-followup",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should reject an invalid sort_by with a validation error",
+          "status": "passed",
+          "note": "sort_by=999/abc → 422 \"The selected sort by is invalid.\"; sort_order=sideways → 422; page 0/-1 → page 1; no 500."
+        }
+      ],
+      "session": "api-171614-ceae",
+      "startedAt": "2026-11-04T15:20:52.000Z",
+      "endedAt": "2026-11-04T15:21:30.000Z",
+      "durationMs": 38000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:21:30.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-50",
+      "key": "PSM-T38253",
+      "name": "PSM-T38253 [Operator][API] check that the system should return 401 without a token",
+      "spec": "09-api-roles + 09b-api-followup",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return 401 without a token",
+          "status": "passed",
+          "note": "No token 401; invalid token 404 \"Invalid token\" (known, accepted on PSM-12088); expired owner/admin/sub-user tokens 401 \"Token expired\"; no data."
+        }
+      ],
+      "session": "api-171614-ceae",
+      "startedAt": "2026-11-04T15:21:39.000Z",
+      "endedAt": "2026-11-04T15:21:42.000Z",
+      "durationMs": 3000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:21:42.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-51",
+      "key": "PSM-T38254",
+      "name": "PSM-T38254 [Operator][API] check that the system should return 403 for a Mailbox user token",
+      "spec": "re-check 2026-11-05",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return 403 for a Mailbox user token",
+          "status": "passed",
+          "note": "Valid Mailbox owner, suspended owner, Operator-remote and (re-check 2026-11-05) Manager-remote tokens → 403 \"Unauthorized access\"; recycle with a Mailbox / Manager-remote token → 403; no data returned."
+        }
+      ],
+      "session": "recheck-123342-ef11",
+      "startedAt": "2026-11-05T10:55:00.000Z",
+      "endedAt": "2026-11-05T10:56:00.000Z",
+      "durationMs": 60000,
+      "lastRun": {
+        "dir": "execu_2026-11-05_12-33-42",
+        "at": "2026-11-05T10:56:00.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-52",
+      "key": "PSM-T38255",
+      "name": "PSM-T38255 [Operator][API] check that the system should return 403 for another store's service site",
+      "spec": "09-api-roles + 09b-api-followup",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the system should return 403 for another store's service site",
+          "status": "passed",
+          "note": "Other store site 1022 and site 999999 → 403 \"Unauthorized access\" (authorization before validation)."
+        }
+      ],
+      "session": "api-171614-ceae",
+      "startedAt": "2026-11-04T15:21:45.000Z",
+      "endedAt": "2026-11-04T15:21:46.000Z",
+      "durationMs": 1000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:21:46.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-53",
+      "key": "PSM-T38256",
+      "name": "PSM-T38256 [Operator][API] check that search together with sort_by=183 should return correctly filtered and ordered results",
+      "spec": "09-api-roles + 09b-api-followup",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that search together with sort_by=183 should return correctly filtered and ordered results",
+          "status": "passed",
+          "note": "search=mona + sort: 5 rows, non-increasing; 20666 only 4044; special chars → 200 empty; 300 chars → 422 \"may not be greater than 100\". Search also matches the business name (user: intended)."
+        }
+      ],
+      "session": "api-171614-ceae",
+      "startedAt": "2026-11-04T15:21:59.000Z",
+      "endedAt": "2026-11-04T15:22:15.000Z",
+      "durationMs": 16000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:22:15.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-54",
+      "key": "PSM-T38257",
+      "name": "PSM-T38257 [Operator][API] check that the Discard request should recycle the account's items at this store and the counts should become 0",
+      "spec": "05-discard",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that the Discard request should recycle the account's items at this store and the counts should become 0",
+          "status": "passed",
+          "note": "API: 2 new items → no-token recycle 401 (nothing discarded) → operator recycle 200 → account no longer returned (0 / 0)."
+        }
+      ],
+      "session": "discard-171614-ceae",
+      "startedAt": "2026-11-04T15:30:58.000Z",
+      "endedAt": "2026-11-04T15:31:32.000Z",
+      "durationMs": 34000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:31:32.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-55",
+      "key": "PSM-T38258",
+      "name": "PSM-T38258 [Operator][DB] check that the shown count should equal the items assigned after account.closed_at that are not deleted or trashed",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the shown count should equal the items assigned after account.closed_at that are not deleted or trashed",
+          "status": "passed",
+          "note": "DB: account 4044 items assigned after closed_at (not deleted/trashed) = 11 = UI."
+        }
+      ],
+      "session": "db-checks",
+      "startedAt": "2026-11-04T15:46:00.000Z",
+      "endedAt": "2026-11-04T15:46:30.000Z",
+      "durationMs": 30000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:46:30.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-57",
+      "key": "PSM-T38259",
+      "name": "PSM-T38259 [Operator][DB] check that items_count should equal items before closing plus items assigned after it",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that items_count should equal items before closing plus items assigned after it",
+          "status": "passed",
+          "note": "DB with the report filters (store 101, last status 60/4/8/70): total 16 = 5 before + 11 after = UI."
+        }
+      ],
+      "session": "db-checks",
+      "startedAt": "2026-11-04T15:46:30.000Z",
+      "endedAt": "2026-11-04T15:47:30.000Z",
+      "durationMs": 60000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:47:30.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-58",
+      "key": "PSM-T38260",
+      "name": "PSM-T38260 [Operator][DB] check that after Discard the items should be recycled and excluded from the count",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that after Discard the items should be recycled and excluded from the count",
+          "status": "passed",
+          "note": "DB: account 25894 items assigned today now have last status 12 (Discard Completed) at site 101; no countable item left."
+        }
+      ],
+      "session": "db-checks",
+      "startedAt": "2026-11-04T15:58:00.000Z",
+      "endedAt": "2026-11-04T15:58:30.000Z",
+      "durationMs": 30000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:58:30.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-59",
+      "key": "PSM-T38261",
+      "name": "PSM-T38261 [Operator][DB] check that the newly assigned item's assigned_at should be after closed_at and the account should stay Closed",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that the newly assigned item's assigned_at should be after closed_at and the account should stay Closed",
+          "status": "passed",
+          "note": "DB: new items 6181315 / 6181408 assigned_at 2026-11-04 15:29 / 15:31 > closed_at 2016-12-27; account_status 0; DB count 4 = UI."
+        }
+      ],
+      "session": "db-checks",
+      "startedAt": "2026-11-04T15:44:00.000Z",
+      "endedAt": "2026-11-04T15:44:30.000Z",
+      "durationMs": 30000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:44:30.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-60",
+      "key": "PSM-T38262",
+      "name": "PSM-T38262 [Operator][Performance] check that the first page of the report should load within 5 s",
+      "spec": "10-performance-ui",
+      "type": "Performance",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that the first page of the report should load within 5 s",
+          "status": "failed",
+          "note": "First load 14.3 s (accounts API 13.97 s, TTFB 13.8 s); F5: 5.5 / 3.8 / 3.0 s. Under parallel load: 96–131 s (D52)."
+        }
+      ],
+      "session": "perf-171614-ceae",
+      "startedAt": "2026-11-04T15:50:05.000Z",
+      "endedAt": "2026-11-04T15:53:18.000Z",
+      "durationMs": 193000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:53:18.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/perf-171614-ceae/screenshots/tc60-closed-accounts-loaded.png",
+          "caption": "tc60-closed-accounts-loaded"
+        }
+      ]
+    },
+    {
+      "id": "TC-61",
+      "key": "PSM-T38263",
+      "name": "PSM-T38263 [Operator][Performance] check that sorting by New Items After Closing should respond within 5 s",
+      "spec": "10-performance-ui",
+      "type": "Performance",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that sorting by New Items After Closing should respond within 5 s",
+          "status": "passed",
+          "note": "Sort by New Items After Closing: 4.2 s and 4.1 s; API 2.1–2.5 s."
+        }
+      ],
+      "session": "perf-171614-ceae",
+      "startedAt": "2026-11-04T15:53:52.000Z",
+      "endedAt": "2026-11-04T15:54:21.000Z",
+      "durationMs": 29000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:54:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/perf-171614-ceae/screenshots/tc61-sorted-new-items-desc.png",
+          "caption": "tc61-sorted-new-items-desc"
+        }
+      ]
+    },
+    {
+      "id": "TC-62",
+      "key": "PSM-T38264",
+      "name": "PSM-T38264 [Operator][Performance] check that a search combined with the new sort should respond within 5 s",
+      "spec": "10-performance-ui",
+      "type": "Performance",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that a search combined with the new sort should respond within 5 s",
+          "status": "failed",
+          "note": "Search \"mona\" + sort: 5.37 s (request 4.8 s); API alone 0.9–1.1 s (D52)."
+        }
+      ],
+      "session": "perf-171614-ceae",
+      "startedAt": "2026-11-04T15:54:21.000Z",
+      "endedAt": "2026-11-04T15:54:29.000Z",
+      "durationMs": 8000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:54:29.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/perf-171614-ceae/screenshots/tc62-search-mona-sorted.png",
+          "caption": "tc62-search-mona-sorted"
+        }
+      ]
+    },
+    {
+      "id": "TC-63",
+      "key": "PSM-T38265",
+      "name": "PSM-T38265 [Operator][Performance] check that the Operator Customers list (shared accounts API) should still respond within 5 s",
+      "spec": "10-performance-ui",
+      "type": "Performance",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "[Operator][Performance] check that the Operator Customers list (shared accounts API) should still respond within 5 s",
+          "status": "failed",
+          "note": "Customers list 2.8 s; sort by Name 5.02 s (request 4.87 s); search 1.55 s (D52)."
+        }
+      ],
+      "session": "perf-171614-ceae",
+      "startedAt": "2026-11-04T15:54:42.000Z",
+      "endedAt": "2026-11-04T15:57:59.000Z",
+      "durationMs": 197000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:57:59.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/perf-171614-ceae/screenshots/tc63-customers-loaded.png",
+          "caption": "tc63-customers-loaded"
+        }
+      ]
+    },
+    {
+      "id": "TC-64",
+      "key": "PSM-T38266",
+      "name": "PSM-T38266 [Operator][UI] check that a count above 0 should not be clickable",
+      "spec": "01-ui-layout",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][UI] check that a count above 0 should not be clickable",
+          "status": "passed",
+          "note": "Count 11 not clickable: cursor auto, click opens nothing, no request."
+        }
+      ],
+      "session": "ui-171614-ceae",
+      "startedAt": "2026-11-04T15:39:27.000Z",
+      "endedAt": "2026-11-04T15:39:40.000Z",
+      "durationMs": 13000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:39:40.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/ui-171614-ceae/screenshots/tc64-count-11-not-clickable.png",
+          "caption": "tc64-count-11-not-clickable"
+        }
+      ]
+    },
+    {
+      "id": "TC-65",
+      "key": "PSM-T38267",
+      "name": "PSM-T38267 [Operator][Functional] check that the count should restart from 0 after a closed account is reopened and closed again",
+      "spec": "06-reopen-reclose",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that the count should restart from 0 after a closed account is reopened and closed again",
+          "status": "passed",
+          "note": "24529: new item → New 1 → Reopen (status Suspended, as expected for a suspended account) → Close Account → new Closing Date 2026-11-04 15:34:39, count 0 (closure recycled the items; not listed)."
+        }
+      ],
+      "session": "reclose-171614-ceae",
+      "startedAt": "2026-11-04T15:20:00.000Z",
+      "endedAt": "2026-11-04T15:35:56.000Z",
+      "durationMs": 956000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:35:56.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/reclose-171614-ceae/screenshots/tc65-6-report-after-reclose.png",
+          "caption": "tc65-6-report-after-reclose"
+        }
+      ]
+    },
+    {
+      "id": "TC-66",
+      "key": "PSM-T38268",
+      "name": "PSM-T38268 [Operator][Functional] check that after a re-close only items assigned after the latest closing should be counted",
+      "spec": "06-reopen-reclose",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][Functional] check that after a re-close only items assigned after the latest closing should be counted",
+          "status": "passed",
+          "note": "Item after the re-close → New 1 (Closing Date 15:34:39); TC-65 item not counted."
+        }
+      ],
+      "session": "reclose-171614-ceae",
+      "startedAt": "2026-11-04T15:36:39.000Z",
+      "endedAt": "2026-11-04T15:40:23.000Z",
+      "durationMs": 224000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:40:23.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "browser-sessions/reclose-171614-ceae/screenshots/tc66-2-report-new1.png",
+          "caption": "tc66-2-report-new1"
+        }
+      ]
+    },
+    {
+      "id": "TC-67",
+      "key": "PSM-T38269",
+      "name": "PSM-T38269 [Operator][API] check that new_items_after_closing_count should be 0 right after a reopened account is closed again",
+      "spec": "06-reopen-reclose",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][API] check that new_items_after_closing_count should be 0 right after a reopened account is closed again",
+          "status": "passed",
+          "note": "API right after the re-close: account not returned (no items left, count 0); closed_at = 15:34:39."
+        }
+      ],
+      "session": "reclose-171614-ceae",
+      "startedAt": "2026-11-04T15:35:56.000Z",
+      "endedAt": "2026-11-04T15:35:59.000Z",
+      "durationMs": 3000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:35:59.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-68",
+      "key": "PSM-T38270",
+      "name": "PSM-T38270 [Operator][DB] check that account.closed_at should equal the latest store subscription deactivated_at for the report's accounts",
+      "spec": "DB checks (orchestrator, read-only)",
+      "type": "DB",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "[Operator][DB] check that account.closed_at should equal the latest store subscription deactivated_at for the report's accounts",
+          "status": "passed",
+          "note": "DB: closed subscriptions (status 0) at store 101: 0 of 10,476 with closed_at ≠ deactivated_at; 575510 after re-close: both 15:34:39."
+        }
+      ],
+      "session": "db-checks",
+      "startedAt": "2026-11-04T15:42:00.000Z",
+      "endedAt": "2026-11-04T15:42:30.000Z",
+      "durationMs": 30000,
+      "lastRun": {
+        "dir": "execu_2026-11-04_17-16-14",
+        "at": "2026-11-04T15:42:30.000Z"
+      },
+      "screenshots": []
+    }
+  ],
+  "defects": [
+    {
+      "id": 49,
+      "title": "[Operator][Reports] \"New Items After Closing\" header wraps onto two lines at 1440 px and the gap between the lines is not clickable",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12437",
+      "scenario": "PSM-T38209 TC-06",
+      "status": "Withdrawn — all header columns in the system wrap the same way (user)",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/ in a 1440 × 900 browser window",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu (https://operatorbeta.postscanmail.com/reports/closed-accounts)",
+        "Look at the \"New Items After Closing\" header",
+        "Click in the middle of the header cell, between the two text lines"
+      ],
+      "expected": "The header is on one line (as in Figma 1965-1010; tech doc: widen the column if it wraps) and clicking anywhere on it sorts the column.",
+      "actual": "The header shows on 2 lines (cell 140 px wide, 41 px high). A click at the cell middle (5 px gap between the lines) does nothing; only a click on the text sorts.",
+      "evidence": [
+        "browser-sessions/ui-171614-ceae/screenshots/tc06-header-wraps-1440.png",
+        "browser-sessions/ui-171614-ceae/screenshots/tc43-ui-check-actual.png",
+        "browser-sessions/ui-171614-ceae/screenshots/tc43-ui-check-baseline.png",
+        "browser-sessions/ui-171614-ceae/logs/tc06-header.log"
+      ],
+      "shot": "browser-sessions/ui-171614-ceae/screenshots/tc06-header-wraps-1440.png"
+    },
+    {
+      "id": 52,
+      "title": "[Operator][Reports] Closed Accounts report loads slowly: accounts API up to 14 s (and 96–131 s under load), over the 5 s target",
+      "severity": "Medium",
+      "priority": "Medium",
+      "story": "PSM-12437",
+      "scenario": "PSM-T38262 TC-60",
+      "status": "Deferred — ignore for now (user)",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Customers\" in the top menu, then \"Reports\" and \"Closed Accounts\" in the left menu (https://operatorbeta.postscanmail.com/reports/closed-accounts)",
+        "Open DevTools > Network and look at GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?…&with_items_count=1&sort_by=125…",
+        "Press F5 three times and note the request times",
+        "Click the \"New Items After Closing\" header text twice, then type \"mona\" in \"Mailbox or Name\""
+      ],
+      "expected": "The report and each sort/search show results within 5 s (assumed target).",
+      "actual": "First load 14.3 s (request 13.97 s, waiting for the first byte 13.8 s); F5 5.5 / 3.8 / 3.0 s; search \"mona\" with the sort 5.37 s. During the parallel run: 96 s, 101 s and 131 s for the first page. Customers list sort 5.02 s.",
+      "evidence": [
+        "browser-sessions/perf-171614-ceae/screenshots/tc60-closed-accounts-loaded.png",
+        "browser-sessions/perf-171614-ceae/logs/tc60-nav.log",
+        "browser-sessions/perf-171614-ceae/logs/tc60-reload.log",
+        "browser-sessions/perf-171614-ceae/logs/tc62-search.log",
+        "browser-sessions/api-171614-ceae/logs/fu-tc61-ca-1.log"
+      ],
+      "shot": "browser-sessions/perf-171614-ceae/screenshots/tc60-closed-accounts-loaded.png"
+    },
+    {
+      "id": 53,
+      "title": "[Operator][Reports] The 0 in \"New Items After Closing\" is darker than the Figma and system grey",
+      "severity": "Low",
+      "priority": "Low",
+      "story": "PSM-12437",
+      "scenario": "PSM-T38247 TC-44",
+      "status": "Filed — verified FIXED on beta 2026-11-05",
+      "jira": "PSM-12630",
+      "inStory": true,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu (https://operatorbeta.postscanmail.com/reports/closed-accounts)",
+        "Type 22446 in \"Mailbox or Name\" (row \"Mina Kim\", New Items After Closing = 0)",
+        "Compare the 0 with Figma 1965-1010 (https://www.figma.com/design/oyfuaFqDlZ72OASHFyjsXu/PSM-Operator-web?node-id=1965-1010) and with \"N/A\" in Customers (https://operatorbeta.postscanmail.com/customers)"
+      ],
+      "expected": "The 0 uses the light grey from Figma / the system neutral grey (~#BDC1C6 / #C5C5C5).",
+      "actual": "The 0 shows as #9B9D9F (color rgb(33,37,41), opacity 0.45).",
+      "evidence": [
+        "browser-sessions/ui-171614-ceae/screenshots/tc44-22446-zero-grey.png",
+        "browser-sessions/ui-171614-ceae/screenshots/tc43-ui-check-baseline.png",
+        "browser-sessions/orchestrator-retest/screenshots/tc44-retest-customers.png",
+        "browser-sessions/orchestrator-retest/logs/tc44-grey-survey.log"
+      ],
+      "shot": "browser-sessions/ui-171614-ceae/screenshots/tc44-22446-zero-grey.png"
+    },
+    {
+      "id": 50,
+      "title": "[Operator][Reports] Closed Accounts search is not applied after clearing with the \"×\" button (the grid stays unfiltered)",
+      "severity": "Medium",
+      "priority": "Medium",
+      "story": "PSM-12437",
+      "scenario": "PSM-T38245 TC-42",
+      "status": "Filed (live bug, Low) — Ctrl+V paste after × not applied",
+      "jira": "PSM-12636",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "Click \"Reports\" in the top menu, then \"Closed Accounts\" in the left menu (https://operatorbeta.postscanmail.com/reports/closed-accounts)",
+        "Type 20666 in \"Mailbox or Name\" → the grid shows only 20666",
+        "Click the \"×\" in the search box → the full list loads",
+        "Type 20666 again (or paste \"Mina Kim\")"
+      ],
+      "expected": "A new request with filter_full_name_or_mailbox_number=20666 is sent and only 20666 is shown.",
+      "actual": "No request is sent; the grid stays unfiltered (20 rows, \"1 - 20 of 76\") while the box shows \"20666\". Typing a different term key by key works.",
+      "evidence": [
+        "browser-sessions/responsive-171614-ceae/screenshots/tc42-375-search-after-X-clear-not-applied.png",
+        "browser-sessions/responsive-171614-ceae/screenshots/tc42-375-search-20666-not-applied.png",
+        "browser-sessions/responsive-171614-ceae/logs/tc42-search-requests-timeline.log",
+        "browser-sessions/counts-171614-ceae/screenshots/defect-search-after-clear-not-applied-repro2.png",
+        "browser-sessions/counts-171614-ceae/logs/defect-search-after-clear-requests.log"
+      ],
+      "shot": "browser-sessions/responsive-171614-ceae/screenshots/tc42-375-search-after-X-clear-not-applied.png"
+    },
+    {
+      "id": 51,
+      "title": "[Operator][API] Requests API exposes customers' 2FA secrets (created_by.two_fa_secret) to the Operator portal",
+      "severity": "High",
+      "priority": "High",
+      "story": "PSM-12437",
+      "scenario": "PSM-T38222 TC-19",
+      "status": "Filed (live bug)",
+      "jira": "PSM-12631",
+      "inStory": false,
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/",
+        "Enter Email \"anaheim-admin@softxpertdev.com\" and the operator password, then click \"Log in\"",
+        "The Requests page opens (https://operatorbeta.postscanmail.com/mail/requests/all)",
+        "Open DevTools > Network and select GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?…status_ids[]=9&status_ids[]=11 (Discard queue)",
+        "In the response look at data.data[].created_by"
+      ],
+      "expected": "User objects sent to the Operator portal never include authentication secrets (two_fa_secret, password or token data).",
+      "actual": "Every created_by object contains two_fa_secret; 5 of 20 (re-check) and 10 of 20 / 24 on the queue pages had a real non-null secret next to enabled_2fa_types.",
+      "evidence": [
+        "browser-sessions/discard-171614-ceae/logs/tc19-queue-60.json",
+        "browser-sessions/discard-171614-ceae/logs/tc19-queue-61.json",
+        "db-checks/sec-2fa-secret-recheck.log",
+        "browser-sessions/discard-171614-ceae/screenshots/tc19-discard-queue.png"
+      ],
+      "shot": "browser-sessions/discard-171614-ceae/screenshots/tc19-discard-queue.png"
+    }
+  ],
+  "flakyHistory": [
+    {
+      "id": "TC-14",
+      "key": "PSM-T38217",
+      "attempts": [
+        {
+          "result": "infra",
+          "symptom": "REQUEST FAILED: This operation was aborted"
+        },
+        {
+          "result": "passed"
+        }
+      ]
+    }
+  ]
+}

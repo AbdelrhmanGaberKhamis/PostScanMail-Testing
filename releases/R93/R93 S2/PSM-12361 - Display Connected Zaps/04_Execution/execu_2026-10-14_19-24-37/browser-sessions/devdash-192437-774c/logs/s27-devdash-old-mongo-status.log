@@ -1,0 +1,13 @@
+### Result
+"{\n \"https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?source=old\": {\n  \"status\": 500,\n  \"title\": \"Server Error\",\n  \"head\": \"500 Server Error\"\n },\n \"https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?source=old&automation_trigger_subscription_id=171\": {\n  \"status\": 500,\n  \"title\": \"Server Error\",\n  \"head\": \"500 Server Error\"\n },\n \"https://ml-api-beta.maillabs.com/developer-dashboard/logs/webhooks?source=old\": {\n  \"status\": 500,\n  \"title\": \"Server Error\",\n  \"head\": \"500 Server Error\"\n },\n \"https://ml-api-beta.maillabs.com/developer-dashboard/logs/exception?source=old\": {\n  \"status\": 500,\n  \"title\": \"Server Error\",\n  \"head\": \"500 Server Error\"\n }\n}"
+### Ran Playwright code
+```js
+await (async (page) => { const res={}; for (const u of ['https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?source=old','https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?source=old&automation_trigger_subscription_id=171','https://ml-api-beta.maillabs.com/developer-dashboard/logs/webhooks?source=old','https://ml-api-beta.maillabs.com/developer-dashboard/logs/exception?source=old']){ const r=await page.goto(u); res[u]={status:r.status(), title:await page.title(), head:(await page.evaluate(()=>document.body.innerText.slice(0,60))).replace(/\n/g,' ')}; } return JSON.stringify(res,null,1); })(page);
+```
+### Page
+- Page URL: https://ml-api-beta.maillabs.com/developer-dashboard/logs/exception?source=old
+- Page Title: Server Error
+- HTTP status: 500
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T16-28-23-408Z.log#L93-L96

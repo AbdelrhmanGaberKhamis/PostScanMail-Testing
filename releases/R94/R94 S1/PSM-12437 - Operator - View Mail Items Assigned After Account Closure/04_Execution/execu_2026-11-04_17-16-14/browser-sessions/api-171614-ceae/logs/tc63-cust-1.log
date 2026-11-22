@@ -1,0 +1,22 @@
+GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?page=1&filter_full_name_or_mailbox_number=
+
+HTTP_STATUS:422
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-type: application/json
+date: Wed, 04 Nov 2026 15:22:56 GMT
+etag: "da67e40d2b4d01152b070158a58ef4fc"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 184
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"9c481440-d863-11f1-ab0f-e7a033da2e35"}],"validation":{"filter_full_name_or_mailbox_number":["The filter full name or mailbox number format is invalid."]}}

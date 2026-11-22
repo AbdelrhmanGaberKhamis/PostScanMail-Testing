@@ -1,0 +1,3 @@
+[connected 1920x1080] "{\"viewport\":\"1920x1080\",\"docScrollWidth\":1920,\"bodyScrollWidth\":1920,\"pageHScroll\":false,\"rootRect\":[305,75,1580,483],\"leafCount\":29,\"overlaps\":[],\"overlapCount\":0,\"clipped\":[],\"outOfView\":[],\"scrollers\":[]}"
+[connected 1366x768] "{\"viewport\":\"1366x768\",\"docScrollWidth\":1366,\"bodyScrollWidth\":1366,\"pageHScroll\":false,\"rootRect\":[305,75,1026,483],\"leafCount\":29,\"overlaps\":[],\"overlapCount\":0,\"clipped\":[],\"outOfView\":[],\"scrollers\":[]}"
+[connected 1280x720] "{\"viewport\":\"1280x720\",\"docScrollWidth\":1280,\"bodyScrollWidth\":1280,\"pageHScroll\":false,\"rootRect\":[305,75,940,504],\"leafCount\":29,\"overlaps\":[],\"overlapCount\":0,\"clipped\":[],\"outOfView\":[],\"scrollers\":[]}"

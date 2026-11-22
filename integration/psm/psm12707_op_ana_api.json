@@ -1,0 +1,125 @@
+{
+  "name": "psm12707-op_ana",
+  "description": "PSM-12707 — Operator anaheim-admin@softxpertdev.com (Admin, site 101). Token: node integration/psm12707_tokens.js",
+  "baseUrl": "https://ml-api-beta.maillabs.com/api/v2",
+  "auth": {
+    "type": "bearer",
+    "tokenEnv": "PSM_TOKEN_OP_ANA_12707"
+  },
+  "requests": [
+    {
+      "name": "closed-report",
+      "description": "PSM-12707 Reports → Closed Accounts grid (one row per closed/deactivated/unsubscribed store subscription). sort_by 183 = New Items After Closing; search = mailbox or name",
+      "method": "GET",
+      "path": "/service-sites/{site}/account-store-subscriptions?page={page}&sort_by={sort_by}&sort_order={sort_order}&filter_full_name_or_mailbox_number={search}",
+      "params": [
+        "site",
+        "page",
+        "sort_by",
+        "sort_order",
+        "search"
+      ]
+    },
+    {
+      "name": "closed-report-search",
+      "description": "PSM-12707 Closed Accounts grid filtered by mailbox number or name",
+      "method": "GET",
+      "path": "/service-sites/{site}/account-store-subscriptions?page=1&filter_full_name_or_mailbox_number={search}",
+      "params": [
+        "site",
+        "search"
+      ]
+    },
+    {
+      "name": "closed-report-sort",
+      "description": "PSM-12707 Closed Accounts grid sorted (no search)",
+      "method": "GET",
+      "path": "/service-sites/{site}/account-store-subscriptions?page={page}&sort_by={sort_by}&sort_order={sort_order}",
+      "params": [
+        "site",
+        "page",
+        "sort_by",
+        "sort_order"
+      ]
+    },
+    {
+      "name": "recycle-account-items",
+      "description": "PSM-12707 Discard from Closed Accounts (sets items directly to Discard/Recycle Complete); DESTRUCTIVE",
+      "method": "POST",
+      "path": "/operations/actions/recycle-account-items",
+      "params": [
+        "account_ids"
+      ],
+      "body": {
+        "account_ids": {
+          "$param": "account_ids",
+          "type": "json"
+        }
+      }
+    },
+    {
+      "name": "recycle-no-body",
+      "description": "PSM-12707 Discard without account_ids (validation)",
+      "method": "POST",
+      "path": "/operations/actions/recycle-account-items",
+      "params": [],
+      "body": {}
+    },
+    {
+      "name": "item-by-barcode",
+      "description": "Item by barcode (status, last operation, owner)",
+      "method": "GET",
+      "path": "/items/actions/barcode?barcode={barcode}",
+      "params": [
+        "barcode"
+      ]
+    },
+    {
+      "name": "item-history",
+      "description": "Item status history with mail operations",
+      "method": "GET",
+      "path": "/items/{item_id}/actions/history?page=1",
+      "params": [
+        "item_id"
+      ]
+    },
+    {
+      "name": "lock-operation",
+      "description": "Lock a mail operation (Discard request) before processing",
+      "method": "POST",
+      "path": "/operations/actions/lock",
+      "params": [
+        "op_id"
+      ],
+      "body": {
+        "ids": [
+          {
+            "$param": "op_id",
+            "type": "integer"
+          }
+        ],
+        "paginate": false
+      }
+    },
+    {
+      "name": "close-subscriptions",
+      "description": "Operator closes account store subscriptions",
+      "method": "POST",
+      "path": "/accounts/{account_id}/account-store-subscriptions/actions/close",
+      "params": [
+        "account_id",
+        "subscription_ids",
+        "reason"
+      ],
+      "body": {
+        "account_store_subscription_ids": {
+          "$param": "subscription_ids",
+          "type": "json"
+        },
+        "close_account_store_subscription_reason": {
+          "$param": "reason"
+        }
+      }
+    }
+  ]
+}

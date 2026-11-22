@@ -1,0 +1,228 @@
+{
+  "name": "psm-pre-owner",
+  "description": "PRESTAGE — PostScanMail beta API as tj@ — owner of account 377 (eligible). Token: PSM_PRE_TOKEN_OWNER in .env (PSM_ENV=prestage node integration/psm_tokens.js).",
+  "baseUrl": "https://ml-api-prestage.maillabs.com/api/v2",
+  "auth": {
+    "type": "bearer",
+    "tokenEnv": "PSM_PRE_TOKEN_OWNER"
+  },
+  "requests": [
+    {
+      "name": "me",
+      "description": "Current user (identity check)",
+      "method": "GET",
+      "path": "/users/actions/me",
+      "params": []
+    },
+    {
+      "name": "get-account",
+      "description": "Account details",
+      "method": "GET",
+      "path": "/accounts/{account_id}",
+      "params": [
+        "account_id"
+      ]
+    },
+    {
+      "name": "list-users",
+      "description": "Mailboxes (users) of an account — default list",
+      "method": "GET",
+      "path": "/accounts/{account_id}/users",
+      "params": [
+        "account_id"
+      ]
+    },
+    {
+      "name": "create-user",
+      "description": "PSM-12088 — Add Mailbox (regular sub-user), same body the Mailbox web app sends",
+      "method": "POST",
+      "path": "/accounts/{account_id}/users",
+      "params": [
+        "account_id",
+        "first_name",
+        "last_name",
+        "email"
+      ],
+      "body": {
+        "first_name": "{first_name}",
+        "last_name": "{last_name}",
+        "email": "{email}",
+        "timezone_id": 496,
+        "is_admin": 0,
+        "user_type_id": 0
+      }
+    },
+    {
+      "name": "create-admin-user",
+      "description": "Add Mailbox with Administrator = Yes",
+      "method": "POST",
+      "path": "/accounts/{account_id}/users",
+      "params": [
+        "account_id",
+        "first_name",
+        "last_name",
+        "email"
+      ],
+      "body": {
+        "first_name": "{first_name}",
+        "last_name": "{last_name}",
+        "email": "{email}",
+        "timezone_id": 496,
+        "is_admin": 1,
+        "user_type_id": 0
+      }
+    },
+    {
+      "name": "create-user-mass-assign",
+      "description": "Add Mailbox with extra fields the UI never sends (active, is_main_user) — server must ignore them",
+      "method": "POST",
+      "path": "/accounts/{account_id}/users",
+      "params": [
+        "account_id",
+        "first_name",
+        "last_name",
+        "email"
+      ],
+      "body": {
+        "first_name": "{first_name}",
+        "last_name": "{last_name}",
+        "email": "{email}",
+        "timezone_id": 496,
+        "is_admin": 0,
+        "user_type_id": 0,
+        "active": 1,
+        "is_main_user": 1
+      }
+    },
+    {
+      "name": "create-user-empty",
+      "description": "Add Mailbox with an empty body (validation vs eligibility order)",
+      "method": "POST",
+      "path": "/accounts/{account_id}/users",
+      "params": [
+        "account_id"
+      ],
+      "body": {}
+    },
+    {
+      "name": "list-nonus-stores",
+      "description": "PSM-12097 — Add Address \"Non US Locations\" store list with cheapest plan (same query as the web app)",
+      "method": "GET",
+      "path": "/stores?is_brand=0&allowed_for_multi_address=1&store_status=1&with_main_address=1&with_cheapest_plan=1&paginate=1&per_page=20&page=1&with_available_store_subscription=1&state=non_us_states",
+      "params": []
+    },
+    {
+      "name": "list-us-stores",
+      "description": "PSM-12097 — Add Address store list (all US states) with cheapest plan",
+      "method": "GET",
+      "path": "/stores?is_brand=0&allowed_for_multi_address=1&store_status=1&with_main_address=1&with_cheapest_plan=1&paginate=1&per_page=20&page=1&with_available_store_subscription=1",
+      "params": []
+    },
+    {
+      "name": "get-store",
+      "description": "Store details",
+      "method": "GET",
+      "path": "/stores/{store_id}",
+      "params": [
+        "store_id"
+      ]
+    },
+    {
+      "name": "billing-statements",
+      "description": "PSM-12097 — Billing statements list of an account (page)",
+      "method": "GET",
+      "path": "/billing-statements?account_id={account_id}&with_account_transaction=1&with_refunds=1&page={page}",
+      "params": [
+        "account_id",
+        "page"
+      ]
+    },
+    {
+      "name": "download-statement",
+      "description": "PSM-12097 — download a billing statement / receipt PDF (download_type: 1 statement, 2 receipt)",
+      "method": "GET",
+      "path": "/billing-statements/{statement_id}/actions/download?download_type={download_type}",
+      "params": [
+        "statement_id",
+        "download_type"
+      ]
+    },
+    {
+      "name": "account-subscriptions",
+      "description": "Account store subscriptions with store + address",
+      "method": "GET",
+      "path": "/accounts/{account_id}/account-store-subscriptions?with_address=1&with_account_address_subscriptions=1&with_store=1&with_active_subscriptions=1&per_page=20&page=1",
+      "params": [
+        "account_id"
+      ]
+    },
+    {
+      "name": "zapier-summary",
+      "description": "PSM-12361/12484 — Zapier connections summary of an account (total/active/inactive Zaps, users_count)",
+      "method": "GET",
+      "path": "/accounts/{account_id}/automation-trigger-subscriptions/summary?integration_id=1",
+      "params": [
+        "account_id"
+      ]
+    },
+    {
+      "name": "zapier-user-summary",
+      "description": "Zapier summary for one mailbox (user)",
+      "method": "GET",
+      "path": "/accounts/{account_id}/automation-trigger-subscriptions/summary?integration_id=1&user_id={user_id}",
+      "params": [
+        "account_id",
+        "user_id"
+      ]
+    },
+    {
+      "name": "zapier-connections",
+      "description": "Zapier connected mailboxes list of an account",
+      "method": "GET",
+      "path": "/accounts/{account_id}/automation-trigger-subscriptions?integration_id=1&page={page}&per_page=50",
+      "params": [
+        "account_id",
+        "page"
+      ]
+    },
+    {
+      "name": "zapier-user-zaps",
+      "description": "Zaps of one mailbox; status = active | disabled (omit-equivalent: all via zapier-user-zaps-all)",
+      "method": "GET",
+      "path": "/accounts/{account_id}/automation-trigger-subscriptions/users/{user_id}?integration_id=1&page={page}&per_page=50&status={status}",
+      "params": [
+        "account_id",
+        "user_id",
+        "page",
+        "status"
+      ]
+    },
+    {
+      "name": "zapier-user-zaps-all",
+      "description": "All Zaps of one mailbox (no status filter)",
+      "method": "GET",
+      "path": "/accounts/{account_id}/automation-trigger-subscriptions/users/{user_id}?integration_id=1&page={page}&per_page=50",
+      "params": [
+        "account_id",
+        "user_id",
+        "page"
+      ]
+    },
+    {
+      "name": "get-item-by-barcode",
+      "description": "PSM-12485 — mail item by Mail ID (barcode); check item_mail.weighted_envelope_type (2 = Government Mail)",
+      "method": "GET",
+      "path": "/items/actions/barcode?barcode={barcode}",
+      "params": [
+        "barcode"
+      ]
+    },
+    {
+      "name": "list-inbox-items",
+      "description": "Inbox items of the logged-in user (first page)",
+      "method": "GET",
+      "path": "/items?page=1&is_trashed=0",
+      "params": []
+    }
+  ]
+}

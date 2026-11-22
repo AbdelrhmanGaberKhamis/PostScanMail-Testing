@@ -1,0 +1,36 @@
+{
+  "name": "psm12707-cust",
+  "description": "PSM-12707 — Customer abdelrhman@softxpertdev.com (Mailbox token)",
+  "baseUrl": "https://ml-api-beta.maillabs.com/api/v2",
+  "auth": {
+    "type": "bearer",
+    "tokenEnv": "PSM_TOKEN_CUST_12707"
+  },
+  "requests": [
+    {
+      "name": "closed-report-search",
+      "description": "PSM-12707 Closed Accounts grid filtered by mailbox number or name",
+      "method": "GET",
+      "path": "/service-sites/{site}/account-store-subscriptions?page=1&filter_full_name_or_mailbox_number={search}",
+      "params": [
+        "site",
+        "search"
+      ]
+    },
+    {
+      "name": "recycle-account-items",
+      "description": "PSM-12707 Discard from Closed Accounts (sets items directly to Discard/Recycle Complete); DESTRUCTIVE",
+      "method": "POST",
+      "path": "/operations/actions/recycle-account-items",
+      "params": [
+        "account_ids"
+      ],
+      "body": {
+        "account_ids": {
+          "$param": "account_ids",
+          "type": "json"
+        }
+      }
+    }
+  ]
+}

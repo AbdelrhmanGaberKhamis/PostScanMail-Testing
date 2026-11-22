@@ -1,0 +1,28 @@
+### Result
+Total messages: 4 (Errors: 3, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon?_=1792342082480:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1792342082479:0
+[ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://ml-api-beta.maillabs.com/api/v2/items/actions/mark-for-consolidation:0
+[LOG] Error: Uncaught (in promise): TypeError: Cannot read properties of undefined (reading 'body')
+TypeError: Cannot read properties of undefined (reading 'body')
+    at u.<anonymous> (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:357177)
+    at Generator.next (<anonymous>)
+    at r (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1995828)
+    at A (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1996030)
+    at https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1996089
+    at l (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:18768)
+    at u._next (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1995971)
+    at u.__tryOrUnsub (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1495959)
+    at u.next (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1495188)
+    at c._next (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1494371)
+    at X (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:17728)
+    at https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:16817
+    at https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:16921
+    at r (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1995863)
+    at A (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1996030)
+    at https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1996089
+    at l (https://appbeta.postscanmail.com/polyfills.ccca8127ca080e1a.js:1:18768)
+    at u._next (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1995971)
+    at u.__tryOrUnsub (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1495959)
+    at u.next (https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:1:1495188) @ https://appbeta.postscanmail.com/main.1d4dd694013bfa6f.js:0

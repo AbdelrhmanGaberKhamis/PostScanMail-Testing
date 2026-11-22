@@ -1,0 +1,2 @@
+PSM_TOKEN_MGRREMOTE: iss=https://ml-api-beta.maillabs.com/api/v2/users/465/actions/generate-token sub=465 provider=users original_provider=admins original_sub=15 iat=2026-10-19T15:16:04.000Z exp=2026-10-19T16:16:04.000Z
+PSM_TOKEN_OPREMOTE: iss=https://ml-api-beta.maillabs.com/api/v2/users/465/actions/generate-token sub=465 provider=users original_provider=operators original_sub=188 iat=2026-10-19T15:14:03.000Z exp=2026-10-19T16:14:03.000Z

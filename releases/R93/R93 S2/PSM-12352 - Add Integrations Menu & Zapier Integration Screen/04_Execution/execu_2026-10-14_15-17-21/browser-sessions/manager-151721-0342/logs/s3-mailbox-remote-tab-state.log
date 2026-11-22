@@ -1,0 +1,8 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=manager-151721-0342 eval location.href + ' | title=' + document.title + ' | loginBtnVisible=' + (()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Log in'); return b? getComputedStyle(b).display+'/'+getComputedStyle(b).visibility : 'none'})()
+### Result
+"https://appbeta.postscanmail.com/login | title=Login - PostScan Mail | loginBtnVisible=inline-block/visible"
+### Ran Playwright code
+```js
+await page.evaluate('() => (location.href + \' | title=\' + document.title + \' | loginBtnVisible=\' + (()=>{const b=[...document.querySelectorAll(\'button\')].find(x=>x.textContent.trim()===\'Log in\'); return b? getComputedStyle(b).display+\'/\'+getComputedStyle(b).visibility : \'none\'})())');
+```

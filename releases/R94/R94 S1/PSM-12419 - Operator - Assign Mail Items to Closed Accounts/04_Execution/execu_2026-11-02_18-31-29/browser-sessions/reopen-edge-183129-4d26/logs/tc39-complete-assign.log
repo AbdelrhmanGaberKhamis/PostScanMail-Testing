@@ -1,0 +1,8 @@
+== complete-assign request
+{"user_id":2976,"ids":[20810360],"user_alias_id":4970,"carrier_ids":[1]}
+
+== response
+{"status":1,"data":true}
+
+== auto-advance lock
+{"ids":[20810362],"paginate":true}

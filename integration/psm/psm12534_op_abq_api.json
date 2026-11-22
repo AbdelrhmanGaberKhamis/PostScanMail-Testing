@@ -1,0 +1,134 @@
+{
+  "name": "psm12534-op_abq",
+  "description": "PSM-12534 — Operator albuquerque-admin@softxpertdev.com",
+  "baseUrl": "https://ml-api-beta.maillabs.com/api/v2",
+  "auth": {
+    "type": "bearer",
+    "tokenEnv": "PSM_TOKEN_OP_ABQ_12534"
+  },
+  "requests": [
+    {
+      "name": "close",
+      "description": "Close (direct mode) or request closure (request mode) of account store subscriptions",
+      "method": "POST",
+      "path": "/accounts/{account_id}/account-store-subscriptions/actions/close",
+      "params": [
+        "account_id",
+        "subscription_ids",
+        "reason"
+      ],
+      "body": {
+        "account_store_subscription_ids": {
+          "$param": "subscription_ids",
+          "type": "json"
+        },
+        "close_account_store_subscription_reason": {
+          "$param": "reason"
+        }
+      }
+    },
+    {
+      "name": "close-no-ids",
+      "description": "Close endpoint without account_store_subscription_ids (validation)",
+      "method": "POST",
+      "path": "/accounts/{account_id}/account-store-subscriptions/actions/close",
+      "params": [
+        "account_id",
+        "reason"
+      ],
+      "body": {
+        "close_account_store_subscription_reason": {
+          "$param": "reason"
+        }
+      }
+    },
+    {
+      "name": "item-by-barcode",
+      "description": "Item with last_mail_operation (operation_id 8 Scan,9 Shred,10 Recycle/Discard,5 Ship; last_status_id; mail_operation_cancellation_id), item_mail.last_status_id, user.account.account_status, latest subscription status",
+      "method": "GET",
+      "path": "/items/actions/barcode?barcode={barcode}",
+      "params": [
+        "barcode"
+      ]
+    },
+    {
+      "name": "closed-accounts",
+      "description": "Reports → Closed Accounts list (search = mailbox or name)",
+      "method": "GET",
+      "path": "/service-sites/{site}/accounts?filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page=1&sort_by=125&sort_order=desc&filter_full_name_or_mailbox_number={search}",
+      "params": [
+        "site",
+        "search"
+      ]
+    },
+    {
+      "name": "customers-search",
+      "description": "Customers list search at a site",
+      "method": "GET",
+      "path": "/service-sites/{site}/accounts?page=1&filter_full_name_or_mailbox_number={search}",
+      "params": [
+        "site",
+        "search"
+      ]
+    },
+    {
+      "name": "recycle-account-items",
+      "description": "Discard (recycle) all remaining items of closed accounts at the operator store; DESTRUCTIVE",
+      "method": "POST",
+      "path": "/operations/actions/recycle-account-items",
+      "params": [
+        "account_ids"
+      ],
+      "body": {
+        "account_ids": {
+          "$param": "account_ids",
+          "type": "json"
+        }
+      }
+    },
+    {
+      "name": "lock-operation",
+      "description": "Lock a pending operation (needed before complete-assign / to make an op in-progress)",
+      "method": "POST",
+      "path": "/operations/actions/lock",
+      "params": [
+        "op_id"
+      ],
+      "body": {
+        "ids": {
+          "$param": "op_id",
+          "type": "json"
+        },
+        "paginate": false
+      }
+    },
+    {
+      "name": "complete-assign",
+      "description": "Assign a locked pending item to a customer",
+      "method": "POST",
+      "path": "/operations/actions/complete-assign",
+      "params": [
+        "op_id",
+        "user_id",
+        "alias_id"
+      ],
+      "body": {
+        "ids": {
+          "$param": "op_id",
+          "type": "json"
+        },
+        "user_id": {
+          "$param": "user_id",
+          "type": "json"
+        },
+        "user_alias_id": {
+          "$param": "alias_id",
+          "type": "json"
+        },
+        "carrier_ids": [
+          1
+        ]
+      }
+    }
+  ]
+}

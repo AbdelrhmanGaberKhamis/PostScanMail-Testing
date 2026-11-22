@@ -1,0 +1,11 @@
+TC-40 — assign to a Closed & Deleted account (beta, 2026-11-03 UTC)
+Account 550048 (account_number 211748), mailbox 15318 @ store 101, account_status 0, is_delete_account_info 1; user 527134 deleted=1; aliases 690159 (personal), 690160 (business).
+Operator: anaheim-admin@softxpertdev.com ; item: mail_operation 20810366 (mail 6181309, Pending 57)
+GET /service-sites/101/users-aliases search=15318 filter_account_status[]=1,0,2,3 -> 200, 0 results
+search=Shelbi -> 200, 0 results ; search=McFarland -> 200, 1 result (another customer, not 550048) ; search="Hustle With Heart" -> 200, 0 results
+POST /operations/actions/lock {ids:[20810366]} -> 200
+POST /operations/actions/complete-assign {ids:[20810366],user_id:527134,user_alias_id:690159,carrier_ids:[1]} -> 404 {"code":5,"msg":"User not found"}
+POST /operations/actions/complete-assign {... user_alias_id:690160 ...} -> 404 {"code":5,"msg":"User not found"}
+POST /operations/actions/unlock -> 200
+DB after: mail_operation 20810366 last_status_id 57, account_id NULL, lock NULL (nothing assigned)
+Verdict: PASS — Closed & Deleted account is not searchable and the server rejects the assignment. No new irreversible deletion needed (77518 left untouched).

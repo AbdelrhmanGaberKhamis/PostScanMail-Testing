@@ -1,0 +1,14 @@
+Q: SELECT account_id, COUNT(*) n, MIN(created_at) first_at FROM mail_operation WHERE account_id IN (600811,518181) AND oper
+  NO TABLE {"message":" 
+    MySQL returned an empty result set (i.e. zero rows). (Query took 1.0077 seconds.)
+ 
+","sql_query":" 
+ 
+    MySQL returned an empty result set (i.e. zero rows). (Query took 1.0077 seconds.)
+ 
+   
+SELECT account_id, COUNT(*) n, MIN(created_at) first_at FROM mail_operation WHERE accou
+Q: SELECT a.id, a.account_status, s.subscription_status, s.deactivated_at, (SELECT COUNT(*) FROM item i JOIN user u ON u.us
+   id | account_status | subscription_status | deactivated_at | live101
+   209838 | 0 | 0 | 2026-11-22 15:18:21 | 2
+   709556 | 0 | 6 | 2026-09-23 08:46:30 | 0

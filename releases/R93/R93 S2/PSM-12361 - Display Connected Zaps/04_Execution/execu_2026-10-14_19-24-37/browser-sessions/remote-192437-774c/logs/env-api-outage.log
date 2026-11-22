@@ -1,0 +1,6 @@
+Environment note (infra, not an app verdict): from ~2026-10-14T16:39:30Z the beta data API host ml-api-beta.maillabs.com (98.93.164.254) stopped answering from this machine.
+- Browser console: [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-beta.maillabs.com/api/v2/stores?subdomain=appbeta.postscanmail.com
+- Mailbox SPA stuck on "PLEASE WAIT" loader for /settings/integrations/zapier and /settings/integrations/zapier/228
+- curl https://ml-api-beta.maillabs.com/ -> 000 after 12 s; https://appbeta.postscanmail.com/, https://managerbeta.postscanmail.com/, https://www.google.com/ -> 200 in < 1 s
+- Node https probe every 10-35 s from 16:42:22Z to 16:55:19Z: timeout on every attempt (~16 min continuous)
+All scenario assertions (S38-S44) were evaluated before the outage started; only the dedicated S44 screenshots (s44-01, s44-02) were affected.

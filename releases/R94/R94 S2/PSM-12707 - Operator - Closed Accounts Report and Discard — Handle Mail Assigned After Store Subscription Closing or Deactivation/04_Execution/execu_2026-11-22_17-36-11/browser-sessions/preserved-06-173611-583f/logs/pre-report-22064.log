@@ -1,0 +1,23 @@
+GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/account-store-subscriptions?page=1&filter_full_name_or_mailbox_number=22064
+
+HTTP_STATUS:200
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-encoding: gzip
+content-type: application/json
+date: Sun, 22 Nov 2026 15:37:32 GMT
+etag: W/"43366b8d2fed769e0db0a3198806d51b"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 246
+x-xss-protection: 1; mode=block
+
+{"status":1,"data":{"current_page":1,"data":[],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/account-store-subscriptions?page=1","from":null,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/account-store-subscriptions?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/account-store-subscriptions?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/account-store-subscriptions","per_page":20,"prev_page_url":null,"to":null,"total":0}}

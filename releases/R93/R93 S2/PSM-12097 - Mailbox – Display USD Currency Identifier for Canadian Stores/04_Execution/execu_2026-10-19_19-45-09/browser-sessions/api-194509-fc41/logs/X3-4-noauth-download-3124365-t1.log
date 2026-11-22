@@ -1,0 +1,22 @@
+GET https://ml-api-beta.maillabs.com/api/v2/billing-statements/3124365/actions/download?download_type=1
+
+HTTP_STATUS:401
+access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+access-control-max-age: 86400
+cache-control: no-cache, private
+connection: keep-alive
+content-type: application/json
+date: Mon, 19 Oct 2026 16:47:43 GMT
+etag: "1b3b3cc0361168c87b1d1fb5f7c975cf"
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+transfer-encoding: chunked
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 250
+x-ratelimit-remaining: 244
+x-xss-protection: 1; mode=block
+
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"ce1fb860-cbdc-11f1-957b-f58ec7e45eb4"}]}

@@ -1,0 +1,11 @@
+GET /service-sites/101/accounts (closed report) with Mailbox user token (tj@):
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"e80e3ea0-db71-11f1-b598-bb82570c8c11"}]}
+HTTP 404
+
+POST recycle-account-items with Mailbox token:
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"e853d250-db71-11f1-9105-1b6bbb13923c"}]}
+HTTP 404
+
+GET report with no token:
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"e89a7250-db71-11f1-879e-b93b34fb3b30"}]}
+HTTP 401

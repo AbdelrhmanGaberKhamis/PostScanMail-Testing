@@ -1,0 +1,44 @@
+TC-30 part1 Closed Accounts search 29590 request:
+### Result
+#44 [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_statuses%5B%5D=0&filter_subscription_statuses%5B%5D=5&filter_item_last_statuses%5B%5D=60&filter_item_last_statuses%5B%5D=4&filter_item_last_statuses%5B%5D=8&filter_item_last_statuses%5B%5D=70&sort_order=asc&sort_by=125&page=1&with_items_count=1&with_latest_account_store_subscription=1&filter_full_name_or_mailbox_number=29590&_=1793637353312
+
+  General
+    status:    [200] 
+    duration:  2337ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua: "Not)A;Brand";v="99", "HeadlessChrome";v="127", "Chromium";v="127"
+    x-client-version: v2.0
+    sec-ch-ua-mobile: ?0
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/127.0.6533.120 Safari/537.36
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    referer: https://operatorbeta.postscanmail.com/
+    x-client-type: web
+    x-client-name: operator
+    sec-ch-ua-platform: "Windows"
+
+  Response headers
+    date: Mon, 02 Nov 2026 16:35:52 GMT
+    strict-transport-security: max-age=31536000; includeSubDomains
+    content-encoding: gzip
+    x-xss-protection: 1; mode=block
+    server: nginx
+    etag: W/"7b8a41f7833940ca3a5aed3e972b8d99"
+    x-ratelimit-remaining: 62
+    access-control-max-age: 86400
+    content-type: application/json
+    access-control-allow-origin: *
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    cache-control: no-cache, private
+    x-ratelimit-limit: 250
+    x-frame-options: SAMEORIGIN
+
+Run `response-body 44` to read the response body.
+RESPONSE:
+{"status":1,"data":{"current_page":1,"data":[],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","from":null,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts","per_page":20,"prev_page_url":null,"to":null,"total":0}}
+
+Search Tewhare request 49 response:
+{"status":1,"data":{"current_page":1,"data":[],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","from":null,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/101\/accounts","per_page":20,"prev_page_url":null,"to":null,"total":0}}

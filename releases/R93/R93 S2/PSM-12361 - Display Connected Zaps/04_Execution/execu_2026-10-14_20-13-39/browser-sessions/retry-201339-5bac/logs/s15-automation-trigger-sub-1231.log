@@ -1,0 +1,4 @@
+URL: https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?automation_trigger_subscription_id=1231
+Rows (after header): 0
+URL: https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?search_in_request=776685 -> Rows: 0
+URL: ...automation-triggers?automation_trigger_subscription_id=969 (filter sanity check) -> 3 rows (2026-10-14 01:43:06 PM, 2026-10-11 03:38:31 PM, 2026-10-11 10:17:24 AM), confirming the Subscription Id filter works

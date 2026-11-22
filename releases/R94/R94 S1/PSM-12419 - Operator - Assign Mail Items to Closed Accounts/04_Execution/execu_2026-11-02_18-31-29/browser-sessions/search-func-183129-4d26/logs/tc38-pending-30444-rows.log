@@ -1,0 +1,9 @@
+REQ: 1. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?page=1&search=30444&..._=1793638561855 => [200] 
+SEARCH: 30444
+input= 30444 wrapper= block loadMore= []
+heba ghanem Closed30444 |  | visible True | LABEL inline visible color rgb(210, 55, 65) bg rgba(0, 0, 0, 0)
+John Doe Closed30444 |  | visible True | LABEL inline visible color rgb(210, 55, 65) bg rgba(0, 0, 0, 0)
+John Doe Closed30444 |  | visible True | LABEL inline visible color rgb(210, 55, 65) bg rgba(0, 0, 0, 0)
+Johnny Doe Closed30444 |  | visible True | LABEL inline visible color rgb(210, 55, 65) bg rgba(0, 0, 0, 0)
+pp pp Closed30444 |  | visible True | LABEL inline visible color rgb(210, 55, 65) bg rgba(0, 0, 0, 0)
+ROWS 5

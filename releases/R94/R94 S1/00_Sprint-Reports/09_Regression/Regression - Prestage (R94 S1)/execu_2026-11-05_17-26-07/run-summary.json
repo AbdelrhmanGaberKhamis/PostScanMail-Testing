@@ -1,0 +1,2394 @@
+{
+  "schemaVersion": 2,
+  "title": "R94 S1 Regression — Prestage (PSM-12419, PSM-12437, PSM-12619)",
+  "date": "2026-11-05",
+  "run": {
+    "startedAt": "2026-11-05T13:44:11.000Z",
+    "endedAt": "2026-11-05T16:08:21.000Z",
+    "durationMs": 8650000,
+    "mode": "parallel",
+    "environment": "prestage",
+    "targetUrl": "https://operator-prestage.postscanmail.com/",
+    "loginMode": "fresh",
+    "sessions": {
+      "r1-assign-160043-add8": {
+        "label": "r1-assign"
+      },
+      "r2-notif-160043-add8": {
+        "label": "r2-notif"
+      },
+      "r3-report-160043-add8": {
+        "label": "r3-report"
+      },
+      "r4-search-172607-74bd": {
+        "label": "r4-search"
+      },
+      "r5-auth-172607-74bd": {
+        "label": "r5-auth"
+      },
+      "r6-report-172607-74bd": {
+        "label": "r6-report"
+      },
+      "r7-operator-role-181457-ae99": {
+        "label": "r7-operator-role"
+      }
+    },
+    "story": {
+      "key": "R94 S1 regression",
+      "title": "Smoke + defect regression + High priority (prestage)",
+      "pageTitle": "R94 S1 · Regression · Prestage",
+      "verdictNotes": [
+        "73 of 84 pass, 1 known fail (TC-75 invalid token → 404, accepted), 10 blocked by prestage data (no Returned items, no multi-store Closed account, reopen rejected for emails without a domain, no restricted operator role, irreversible delete not approved).",
+        "No new defects. All 3 fixed bugs hold: PSM-12603, PSM-12630, D37.",
+        "Decisions: Closed label only in the dropdown (TC-26 expected); TC-37 checked with Transferred accounts. TC-72 unblocked with the prestage DB (550048 Closed & Deleted → 404)."
+      ],
+      "history": [
+        {
+          "dir": "execu_2026-11-05_15-43-41",
+          "at": "2026-11-05T14:20:04.000Z",
+          "note": "Smoke (24) + defect regression (3) + API"
+        },
+        {
+          "dir": "execu_2026-11-05_17-26-07",
+          "at": "2026-11-05T16:08:21.000Z",
+          "note": "High priority (57): 3 parallel executors + API"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total": 84,
+    "passed": 73,
+    "failed": 1,
+    "blocked": 10,
+    "warnings": 0,
+    "viewMismatch": 0,
+    "flaky": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "id": "TC-02",
+      "key": "PSM-T37977",
+      "name": "PSM-T37977 TC-02 Closed label on Upload By Customer",
+      "spec": "PSM-12419 smoke",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Closed label on Upload By Customer",
+          "status": "passed",
+          "note": "24888: Chaand Brands + Farooq Syed show red \"Closed\""
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC02-TC18-upload-by-customer-24888-closed.png",
+          "caption": "R-TC02-TC18-upload-by-customer-24888-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T37993",
+      "name": "PSM-T37993 TC-18 Find Closed recipient by mailbox (Upload By Customer)",
+      "spec": "PSM-12419 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Find Closed recipient by mailbox (Upload By Customer)",
+          "status": "passed",
+          "note": "Search 24888 finds both Closed recipients"
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC02-TC18-upload-by-customer-24888-closed.png",
+          "caption": "R-TC02-TC18-upload-by-customer-24888-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T37979",
+      "name": "PSM-T37979 TC-04 Closed label in Assign Mail Pending dropdown",
+      "spec": "PSM-12419 smoke",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Closed label in Assign Mail Pending dropdown",
+          "status": "passed",
+          "note": "Farooq Syed / Closed (red) / 24888"
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC04-assign-dropdown-farooq-by-name.png",
+          "caption": "R-TC04-assign-dropdown-farooq-by-name"
+        }
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T37995",
+      "name": "PSM-T37995 TC-20 Find Closed recipient by mailbox (Pending)",
+      "spec": "PSM-12419 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Find Closed recipient by mailbox (Pending)",
+          "status": "passed",
+          "note": "24888 gives 2 rows with Closed + number"
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC20-assign-dropdown-24888-by-number.png",
+          "caption": "R-TC20-assign-dropdown-24888-by-number"
+        }
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T38000",
+      "name": "PSM-T38000 TC-25 Assign pending mail to a Closed recipient",
+      "spec": "PSM-12419 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Assign pending mail to a Closed recipient",
+          "status": "passed",
+          "note": "Toast \"Mail assigned to Farooq Syed - 24888.\", complete-assign 200"
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC25-assign-closed-toast.png",
+          "caption": "R-TC25-assign-closed-toast"
+        }
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T37999",
+      "name": "PSM-T37999 TC-24 Upload new mail to a Closed recipient",
+      "spec": "PSM-12419 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Upload new mail to a Closed recipient",
+          "status": "passed",
+          "note": "Upload By Customer to 24888 uploaded + assigned (Mail ID 941105003)"
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC24-upload-by-customer-closed-assigned.png",
+          "caption": "R-TC24-upload-by-customer-closed-assigned"
+        }
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T38003",
+      "name": "PSM-T38003 TC-28 Account stays Closed after assignment",
+      "spec": "PSM-12419 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Account stays Closed after assignment",
+          "status": "passed",
+          "note": "24888 still Closed in the report, Operator and Manager (Total 10, New 2)"
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC28-closed-accounts-24888.png",
+          "caption": "R-TC28-closed-accounts-24888"
+        }
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38008",
+      "name": "PSM-T38008 TC-33 Closed & Deleted not searchable",
+      "spec": "PSM-12419 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Closed & Deleted not searchable",
+          "status": "passed",
+          "note": "User decision 2026-11-05: self_deleted 37567 / 27305 have is_delete_account_info = 0 (Closed only) so being listed is expected (on beta the same accounts 542810 / 598085 are still Active). 8 mailboxes that are Closed & Deleted on beta (15318, 44828, 41251, 22424, 12846, 13526, 19858, 33657) and 15541 return 0 results on prestage search with filter [1,0,2,3]."
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC33-assign-dropdown-37567-self_deleted-listed.png",
+          "caption": "R-TC33-assign-dropdown-37567-self_deleted-listed"
+        }
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T38011",
+      "name": "PSM-T38011 TC-36 Active recipients assign as before",
+      "spec": "PSM-12419 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Active recipients assign as before",
+          "status": "passed",
+          "note": "22850: no Closed label; toast \"Mail assigned to Thomas Ferguson - 22850.\""
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-TC36-assign-active-toast.png",
+          "caption": "R-TC36-assign-active-toast"
+        }
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T38006",
+      "name": "PSM-T38006 TC-31 No New Mail email for a Closed account",
+      "spec": "PSM-12619 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "No New Mail email for a Closed account",
+          "status": "passed",
+          "note": "Closed 17733 item 6332736 (14:03:57): no New Mail email"
+        }
+      ],
+      "session": "r2-notif-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r2-notif-160043-add8/screenshots/R-TC31-TC93-email-log-new-mail-1402-1412.png",
+          "caption": "R-TC31-TC93-email-log-new-mail-1402-1412"
+        }
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38007",
+      "name": "PSM-T38007 TC-32 No push / in-app for a Closed account",
+      "spec": "PSM-12619 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "No push / in-app for a Closed account",
+          "status": "passed",
+          "note": "No PushNotificationEvent for item 6332736"
+        }
+      ],
+      "session": "r2-notif-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r2-notif-160043-add8/screenshots/R-TC32-DR12603-queued-events-closed-6332736-no-push.png",
+          "caption": "R-TC32-DR12603-queued-events-closed-6332736-no-push"
+        }
+      ]
+    },
+    {
+      "id": "TC-93",
+      "key": "PSM-T38271",
+      "name": "PSM-T38271 TC-93 Active-account notifications unchanged",
+      "spec": "PSM-12619 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Active-account notifications unchanged",
+          "status": "passed",
+          "note": "22850 item 6332739: email 14:06:03 Success + push userIdArr [465]"
+        }
+      ],
+      "session": "r2-notif-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r2-notif-160043-add8/screenshots/R-TC93-queued-push-active-6332739.png",
+          "caption": "R-TC93-queued-push-active-6332739"
+        }
+      ]
+    },
+    {
+      "id": "TC-64",
+      "key": "PSM-T38039",
+      "name": "PSM-T38039 TC-64 API search returns Closed with status",
+      "spec": "PSM-12419 smoke",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "API search returns Closed with status",
+          "status": "passed",
+          "note": "search 24888 with filter [1,0,2,3] returns 200, account_status 0"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-70",
+      "key": "PSM-T38045",
+      "name": "PSM-T38045 TC-70 API assign to Closed",
+      "spec": "PSM-12419 smoke",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "API assign to Closed",
+          "status": "passed",
+          "note": "complete-assign returned 200 status 1 for Closed 24888 / 17733 / 15448 (r1, r2, r3)"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-72",
+      "key": "PSM-T38047",
+      "name": "PSM-T38047 TC-72 API rejects Closed & Deleted",
+      "spec": "PSM-12419 smoke",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "API rejects Closed & Deleted",
+          "status": "passed",
+          "note": "Prestage DB: 550048 (mailbox 15318) is Closed & Deleted (is_delete_account_info = 1). Search with [1,0,2,3] → 0 rows; lock op 21682910 + complete-assign (aliases 690159 / 690160) → 404 \"User not found\"; item stays Pending (DB last_status_id 57, no account)."
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-01",
+      "key": "PSM-T38204",
+      "name": "PSM-T38204 37-TC-01 New Items After Closing column",
+      "spec": "PSM-12437 smoke",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "New Items After Closing column",
+          "status": "passed",
+          "note": "Column after Total mail items, before Discard"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-37TC01-new-column.png",
+          "caption": "R-37TC01-new-column"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-24",
+      "key": "PSM-T38227",
+      "name": "PSM-T38227 37-TC-24 Default sort by Closing Date",
+      "spec": "PSM-12437 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Default sort by Closing Date",
+          "status": "passed",
+          "note": "sort_by=125 asc on open"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-37TC24-default-sort-closing-date.png",
+          "caption": "R-37TC24-default-sort-closing-date"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-13",
+      "key": "PSM-T38216",
+      "name": "PSM-T38216 37-TC-13 0 when nothing assigned after closing",
+      "spec": "PSM-12437 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "0 when nothing assigned after closing",
+          "status": "passed",
+          "note": "Page 1 rows show 0"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-37TC13-zero-value.png",
+          "caption": "R-37TC13-zero-value"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-20",
+      "key": "PSM-T38223",
+      "name": "PSM-T38223 37-TC-20 Ascending sort",
+      "spec": "PSM-12437 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Ascending sort",
+          "status": "passed",
+          "note": "sort_by=183 asc"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-37TC2x-sort-asc-recheck.png",
+          "caption": "R-37TC2x-sort-asc-recheck"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-21",
+      "key": "PSM-T38224",
+      "name": "PSM-T38224 37-TC-21 Descending sort",
+      "spec": "PSM-12437 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Descending sort",
+          "status": "passed",
+          "note": "sort_by=183 desc: 2, 1, 1, 0, 0"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-37TC2x-sort-desc-recheck.png",
+          "caption": "R-37TC2x-sort-desc-recheck"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-08",
+      "key": "PSM-T38211",
+      "name": "PSM-T38211 37-TC-08 Count = items assigned after closing",
+      "spec": "PSM-12437 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Count = items assigned after closing",
+          "status": "passed",
+          "note": "15448: Total 4 to 5, New 0 to 1"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-37TC08-15448-new1-total5.png",
+          "caption": "R-37TC08-15448-new1-total5"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-11",
+      "key": "PSM-T38214",
+      "name": "PSM-T38214 37-TC-11 Count +1 after a new assignment",
+      "spec": "PSM-12437 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Count +1 after a new assignment",
+          "status": "passed",
+          "note": "15448: New 1 to 2 after refresh"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-37TC11-15448-new2-after-refresh.png",
+          "caption": "R-37TC11-15448-new2-after-refresh"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-15",
+      "key": "PSM-T38218",
+      "name": "PSM-T38218 37-TC-15 Discard sets counts to 0",
+      "spec": "PSM-12437 smoke",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Discard sets counts to 0",
+          "status": "passed",
+          "note": "22446 Discard all returned 200, account left the report (success toast not captured)"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-37TC15-22446-after-discard.png",
+          "caption": "R-37TC15-22446-after-discard"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-45",
+      "key": "PSM-T38248",
+      "name": "PSM-T38248 37-TC-45 API returns new_items_after_closing_count",
+      "spec": "PSM-12437 smoke",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "API returns new_items_after_closing_count",
+          "status": "passed",
+          "note": "20 rows, field present, never greater than items_count"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "DR-PSM-12603",
+      "key": "",
+      "name": "DR-PSM-12603 No push / email for Closed (PSM-12603)",
+      "spec": "Defect regression",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "No push / email for Closed (PSM-12603)",
+          "status": "passed",
+          "note": "Fix holds on prestage"
+        }
+      ],
+      "session": "r2-notif-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r2-notif-160043-add8/screenshots/R-TC32-DR12603-queued-events-closed-6332736-no-push.png",
+          "caption": "R-TC32-DR12603-queued-events-closed-6332736-no-push"
+        }
+      ]
+    },
+    {
+      "id": "DR-PSM-12630",
+      "key": "",
+      "name": "DR-PSM-12630 0 in system grey (PSM-12630)",
+      "spec": "Defect regression",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "0 in system grey (PSM-12630)",
+          "status": "passed",
+          "note": "rgb(197,197,197) #C5C5C5, not a link"
+        }
+      ],
+      "session": "r3-report-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r3-report-160043-add8/screenshots/R-DR-PSM-12630-zero-grey-cell.png",
+          "caption": "R-DR-PSM-12630-zero-grey-cell"
+        }
+      ]
+    },
+    {
+      "id": "DR-D37",
+      "key": "",
+      "name": "DR-D37 Full mailbox number at 390 px (D37)",
+      "spec": "Defect regression",
+      "type": "Mobile view",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Full mailbox number at 390 px (D37)",
+          "status": "passed",
+          "note": "mailbox column 56/56, Closed 52/52, row edge 320 < 390"
+        }
+      ],
+      "session": "r1-assign-160043-add8",
+      "startedAt": "2026-11-05T14:01:00.000Z",
+      "endedAt": "2026-11-05T14:20:04.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_15-43-41",
+        "at": "2026-11-05T14:20:04.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_15-43-41/browser-sessions/r1-assign-160043-add8/screenshots/R-D37-assign-popup-390x844-24888.png",
+          "caption": "R-D37-assign-popup-390x844-24888"
+        }
+      ]
+    },
+    {
+      "id": "TC-01",
+      "key": "",
+      "name": "TC-01 Status column on Upload By Customer",
+      "spec": "PSM-12419 High",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Status column on Upload By Customer",
+          "status": "passed",
+          "note": "Header Mailbox | Customer | Status; Closed pill visible"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc01-status-column.png",
+          "caption": "tc01-status-column"
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "",
+      "name": "TC-03 Active / Suspended show no label",
+      "spec": "PSM-12419 High",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Active / Suspended show no label",
+          "status": "passed",
+          "note": "Suspended 21122 and Active 22850 have no label (no Payment Issue account at this store)"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc03-suspended-21122-no-label.png",
+          "caption": "tc03-suspended-21122-no-label"
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "",
+      "name": "TC-05 Closed label in the Flagged dropdown",
+      "spec": "PSM-12419 High",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Closed label in the Flagged dropdown",
+          "status": "passed",
+          "note": "29590 rows show red Closed"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc05-flagged-dropdown-29590-closed.png",
+          "caption": "tc05-flagged-dropdown-29590-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "",
+      "name": "TC-06 Closed label on Returned assignment",
+      "spec": "PSM-12419 High",
+      "type": "UI",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Closed label on Returned assignment",
+          "status": "blocked",
+          "note": "Returned tab empty on prestage; no operator way to create a Returned item"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc06-tc22-tc27-returned-empty.png",
+          "caption": "tc06-tc22-tc27-returned-empty"
+        }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "",
+      "name": "TC-07 Same Closed status on every recipient of a mailbox",
+      "spec": "PSM-12419 High",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Same Closed status on every recipient of a mailbox",
+          "status": "passed",
+          "note": "33103: all 9 recipients Closed (grid + dropdown)"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc07-upload-33103-all-closed.png",
+          "caption": "tc07-upload-33103-all-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "",
+      "name": "TC-12 Results A→Z whatever the status",
+      "spec": "PSM-12419 High",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Results A→Z whatever the status",
+          "status": "passed",
+          "note": "\"pay\": grid and dropdown in the same A→Z order, Closed mixed with Active"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc12-upload-search-pay-az.png",
+          "caption": "tc12-upload-search-pay-az"
+        }
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "",
+      "name": "TC-13 Two Closed accounts sharing a number, A→Z",
+      "spec": "PSM-12419 High",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Two Closed accounts sharing a number, A→Z",
+          "status": "passed",
+          "note": "10043: 3 Closed rows, same number, A→Z"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc13-shared-10043-two-closed.png",
+          "caption": "tc13-shared-10043-two-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "",
+      "name": "TC-14 Active + Closed sharing a number",
+      "spec": "PSM-12419 High",
+      "type": "UI",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Active + Closed sharing a number",
+          "status": "passed",
+          "note": "37809: Carl Smith (Active, no label) + Stuart McLeod (Closed)"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc14-shared-37809-active-closed.png",
+          "caption": "tc14-shared-37809-active-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "",
+      "name": "TC-17 Find Closed recipient by name (Upload By Customer)",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Find Closed recipient by name (Upload By Customer)",
+          "status": "passed",
+          "note": "\"Tewhare\" → 3 Closed rows; X clears"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc17-search-tewhare-closed.png",
+          "caption": "tc17-search-tewhare-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "",
+      "name": "TC-19 Find Closed recipient by name (Pending)",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Find Closed recipient by name (Pending)",
+          "status": "passed",
+          "note": "Same 3 Closed rows in the Pending popup"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc19-pending-dropdown-tewhare-closed.png",
+          "caption": "tc19-pending-dropdown-tewhare-closed"
+        }
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "",
+      "name": "TC-21 Find Closed by name and number (Flagged)",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Find Closed by name and number (Flagged)",
+          "status": "passed",
+          "note": "Name and 29590 both list the Closed recipient"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc21-flagged-name-then-number-29590.png",
+          "caption": "tc21-flagged-name-then-number-29590"
+        }
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "",
+      "name": "TC-22 Find Closed on Returned assignment",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Find Closed on Returned assignment",
+          "status": "blocked",
+          "note": "Returned tab empty on prestage"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc06-tc22-tc27-returned-empty.png",
+          "caption": "tc06-tc22-tc27-returned-empty"
+        }
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "",
+      "name": "TC-26 Assign a Flagged item to a Closed recipient",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Assign a Flagged item to a Closed recipient",
+          "status": "passed",
+          "note": "Toast \"Mail assigned to Rajaan Bey - 83819.\"; complete-assign 200. Closed label only in the dropdown list (user decision: expected)"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc26-flagged-assign-success.png",
+          "caption": "tc26-flagged-assign-success"
+        }
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "",
+      "name": "TC-27 Assign a Returned item to a Closed recipient",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Assign a Returned item to a Closed recipient",
+          "status": "blocked",
+          "note": "Returned tab empty on prestage"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc06-tc22-tc27-returned-empty.png",
+          "caption": "tc06-tc22-tc27-returned-empty"
+        }
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "",
+      "name": "TC-37 Active account with this store mailbox closed: no Closed label",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Active account with this store mailbox closed: no Closed label",
+          "status": "passed",
+          "note": "Transferred accounts (14956, 27293…) not listed, so no label (interpretation: question)"
+        }
+      ],
+      "session": "r4-search-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r4-search-172607-74bd/screenshots/tc37-upload-transferred-14956.png",
+          "caption": "tc37-upload-transferred-14956"
+        }
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "",
+      "name": "TC-29 Assigned item is a normal item, no recycle request",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Assigned item is a normal item, no recycle request",
+          "status": "passed",
+          "note": "Item 6332745 on 24888 is a normal pickable item; no Discard/Recycle request"
+        }
+      ],
+      "session": "r5-auth-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r5-auth-172607-74bd/screenshots/tc29-mail-management-24888-normal-item.png",
+          "caption": "tc29-mail-management-24888-normal-item"
+        }
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "",
+      "name": "TC-40 Account deleted between search and assign",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Account deleted between search and assign",
+          "status": "blocked",
+          "note": "Search part passes (15318 / 15541 not listed); race needs an irreversible delete (not approved)"
+        }
+      ],
+      "session": "r5-auth-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r5-auth-172607-74bd/screenshots/tc40-popup-15541-no-results.png",
+          "caption": "tc40-popup-15541-no-results"
+        }
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "",
+      "name": "TC-41 Account stays Closed when assignment fails",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Account stays Closed when assignment fails",
+          "status": "passed",
+          "note": "Mocked 500 → error message, item Pending, 26098 still Closed"
+        }
+      ],
+      "session": "r5-auth-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r5-auth-172607-74bd/screenshots/tc41-assign-500-error.png",
+          "caption": "tc41-assign-500-error"
+        }
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "",
+      "name": "TC-42 Items assigned while Closed show in the Inbox after reopen",
+      "spec": "PSM-12419 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Items assigned while Closed show in the Inbox after reopen",
+          "status": "passed",
+          "note": "26098 reopened: Mail ID 5290003 in Inbox; closed again"
+        }
+      ],
+      "session": "r5-auth-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r5-auth-172607-74bd/screenshots/tc42-mailbox-inbox-item-5290003-after-reopen.png",
+          "caption": "tc42-mailbox-inbox-item-5290003-after-reopen"
+        }
+      ]
+    },
+    {
+      "id": "TC-48",
+      "key": "",
+      "name": "TC-48 Upload By Customer without session → login",
+      "spec": "PSM-12419 High",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Upload By Customer without session → login",
+          "status": "passed",
+          "note": "Login page, no data; back to login after logout"
+        }
+      ],
+      "session": "r5-auth-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r5-auth-172607-74bd/screenshots/tc48-upload-customer-after-logout.png",
+          "caption": "tc48-upload-customer-after-logout"
+        }
+      ]
+    },
+    {
+      "id": "TC-49",
+      "key": "",
+      "name": "TC-49 Assign Mail without session → login",
+      "spec": "PSM-12419 High",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Assign Mail without session → login",
+          "status": "passed",
+          "note": "Login page, no data; back to login after logout"
+        }
+      ],
+      "session": "r5-auth-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r5-auth-172607-74bd/screenshots/tc49-assign-mail-after-logout.png",
+          "caption": "tc49-assign-mail-after-logout"
+        }
+      ]
+    },
+    {
+      "id": "TC-50",
+      "key": "",
+      "name": "TC-50 Session expires with the assign popup open",
+      "spec": "PSM-12419 High",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Session expires with the assign popup open",
+          "status": "passed",
+          "note": "Logout in another tab → popup tab goes to login, nothing assigned (server 401 not observable)"
+        }
+      ],
+      "session": "r5-auth-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r5-auth-172607-74bd/screenshots/tc50-relogin-item-still-pending.png",
+          "caption": "tc50-relogin-item-still-pending"
+        }
+      ]
+    },
+    {
+      "id": "TC-52",
+      "key": "",
+      "name": "TC-52 Operator without permission",
+      "spec": "PSM-12419 High",
+      "type": "Authorization",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Operator without permission",
+          "status": "blocked",
+          "note": "Only roles Admin / Operator exist, no permission settings; the Operator role keeps upload/assign, so no restricted operator can exist on prestage"
+        }
+      ],
+      "session": "r7-operator-role-181457-ae99",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r7-operator-role-181457-ae99/screenshots/tc52-operator-role-options-admin-operator-only.png",
+          "caption": "tc52-operator-role-options-admin-operator-only"
+        }
+      ]
+    },
+    {
+      "id": "TC-53",
+      "key": "",
+      "name": "TC-53 Operator role assigns to Closed without extra permission",
+      "spec": "PSM-12419 High",
+      "type": "Authorization",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Operator role assigns to Closed without extra permission",
+          "status": "passed",
+          "note": "Operator-role denize@ (password set in Manager): 83819 shows Closed; assign → \"Mail assigned to Rajaan Bey - 83819.\", complete-assign 200"
+        }
+      ],
+      "session": "r7-operator-role-181457-ae99",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r7-operator-role-181457-ae99/screenshots/tc53-assign-closed-success-toast.png",
+          "caption": "tc53-assign-closed-success-toast"
+        }
+      ]
+    },
+    {
+      "id": "TC-54",
+      "key": "",
+      "name": "TC-54 Closed recipients of another store not listed",
+      "spec": "PSM-12419 High",
+      "type": "Authorization",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Closed recipients of another store not listed",
+          "status": "passed",
+          "note": "Toronto Closed 342 \"Steve Tzagadouris\" not listed for Anaheim"
+        }
+      ],
+      "session": "r5-auth-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r5-auth-172607-74bd/screenshots/tc54-popup-342-no-toronto.png",
+          "caption": "tc54-popup-342-no-toronto"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-09",
+      "key": "",
+      "name": "37-TC-09 New Items shown separately from Total",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "New Items shown separately from Total",
+          "status": "passed",
+          "note": "21615: Total 14, New 1 in separate columns"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc09-21615-total14-new1.png",
+          "caption": "tc09-21615-total14-new1"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-10",
+      "key": "",
+      "name": "37-TC-10 Total = before closing + after closing",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Total = before closing + after closing",
+          "status": "passed",
+          "note": "21615: 14 = 13 + 1"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc09-21615-total14-new1.png",
+          "caption": "tc09-21615-total14-new1"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-14",
+      "key": "",
+      "name": "37-TC-14 Items before the closing date not counted",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Items before the closing date not counted",
+          "status": "passed",
+          "note": "Only the 1 item after closing counted (older items list search times out: partial)"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc14-assigned-mail-21615-after-closing.png",
+          "caption": "tc14-assigned-mail-21615-after-closing"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-16",
+      "key": "",
+      "name": "37-TC-16 Cancel Discard leaves counts unchanged",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Cancel Discard leaves counts unchanged",
+          "status": "passed",
+          "note": "Cancel → no API call, 13/0 after reload"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc16-cancel-discard-21615-unchanged.png",
+          "caption": "tc16-cancel-discard-21615-unchanged"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-17",
+      "key": "",
+      "name": "37-TC-17 Discard Selected for 2 accounts",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Discard Selected for 2 accounts",
+          "status": "passed",
+          "note": "recycle-account-items for 2 accounts → 200, toast \"Discarded Successfully\", both leave the list"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc17-discard-selected-2-success.png",
+          "caption": "tc17-discard-selected-2-success"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-18",
+      "key": "",
+      "name": "37-TC-18 Discarded items no longer counted",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Discarded items no longer counted",
+          "status": "passed",
+          "note": "29780 after discard + 1 new assignment: Total 1, New 1"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc18-29780-after-discard-new1-total1.png",
+          "caption": "tc18-29780-after-discard-new1-total1"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-19",
+      "key": "",
+      "name": "37-TC-19 Discard recycles only the logged-in store",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Discard recycles only the logged-in store",
+          "status": "passed",
+          "note": "Manager Activity Log: recycle requested + completed in store 6 only"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc19-manager-activity-29780-recycle-store6.png",
+          "caption": "tc19-manager-activity-29780-recycle-store6"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-27",
+      "key": "",
+      "name": "37-TC-27 Search by mailbox shows correct counts",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Search by mailbox shows correct counts",
+          "status": "passed",
+          "note": "21615 → 1 row 14/1; clear → full list"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc27-search-21615-one-row.png",
+          "caption": "tc27-search-21615-one-row"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-32",
+      "key": "",
+      "name": "37-TC-32 Multi-store account counts this store only",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Multi-store account counts this store only",
+          "status": "blocked",
+          "note": "No multi-store Closed account available on prestage"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-33",
+      "key": "",
+      "name": "37-TC-33 Discard on multi-store recycles this store only",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Discard on multi-store recycles this store only",
+          "status": "blocked",
+          "note": "No multi-store Closed account available on prestage"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-34",
+      "key": "",
+      "name": "37-TC-34 Report without login → login",
+      "spec": "PSM-12437 High",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Report without login → login",
+          "status": "passed",
+          "note": "Redirect to Operator Login, no data"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc34-unauth-redirect-login.png",
+          "caption": "tc34-unauth-redirect-login"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-35",
+      "key": "",
+      "name": "37-TC-35 Expired session → login on next action",
+      "spec": "PSM-12437 High",
+      "type": "Authentication",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Expired session → login on next action",
+          "status": "passed",
+          "note": "Logout in another tab → login page; invalid token → 404 (accepted) → login"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc35-revoked-session-tab1-login.png",
+          "caption": "tc35-revoked-session-tab1-login"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-37",
+      "key": "",
+      "name": "37-TC-37 Only own store closed accounts",
+      "spec": "PSM-12437 High",
+      "type": "Authorization",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Only own store closed accounts",
+          "status": "passed",
+          "note": "Long Beach Closed account not listed; API scoped to site 101"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc37-other-store-julian-go-not-listed.png",
+          "caption": "tc37-other-store-julian-go-not-listed"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-38",
+      "key": "",
+      "name": "37-TC-38 Mailbox session cannot open the report",
+      "spec": "PSM-12437 High",
+      "type": "Authorization",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Mailbox session cannot open the report",
+          "status": "passed",
+          "note": "tj@ Mailbox session → Operator Login"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc38-mailbox-session-operator-report-login.png",
+          "caption": "tc38-mailbox-session-operator-report-login"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-65",
+      "key": "",
+      "name": "37-TC-65 Count restarts after reopen + re-close",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Count restarts after reopen + re-close",
+          "status": "blocked",
+          "note": "Reopen Account → 422 \"The email must be a valid email address\" (prestage data has emails without a domain)"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-66",
+      "key": "",
+      "name": "37-TC-66 After re-close only items after the latest closing count",
+      "spec": "PSM-12437 High",
+      "type": "Functional",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "After re-close only items after the latest closing count",
+          "status": "blocked",
+          "note": "Depends on TC-65 (reopen rejected)"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-65",
+      "key": "",
+      "name": "TC-65 Closed & Deleted mailboxes 15541, 15318, 44828, 41251 with filter [1,0",
+      "spec": "PSM-12419 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Closed & Deleted mailboxes 15541, 15318, 44828, 41251 with filter [1,0",
+          "status": "passed",
+          "note": "Closed & Deleted mailboxes 15541, 15318, 44828, 41251 with filter [1,0,2,3] → 0 rows"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-67",
+      "key": "",
+      "name": "TC-67 default filter",
+      "spec": "PSM-12419 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "default filter",
+          "status": "passed",
+          "note": "default filter → 200, 0 rows"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-68",
+      "key": "",
+      "name": "TC-68 mobile header, default filter",
+      "spec": "PSM-12419 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "mobile header, default filter",
+          "status": "passed",
+          "note": "mobile header, default filter → 410, Closed rows 0"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-71",
+      "key": "",
+      "name": "TC-71 24888 after 3 assignments: account_status 0, closed_at 2022-10-24 12:0",
+      "spec": "PSM-12419 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "24888 after 3 assignments: account_status 0, closed_at 2022-10-24 12:0",
+          "status": "passed",
+          "note": "24888 after 3 assignments: account_status 0, closed_at 2022-10-24 12:09:03 (unchanged 2022-10-24)"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-73",
+      "key": "",
+      "name": "TC-73 Anaheim operator lists site 1634",
+      "spec": "PSM-12419 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Anaheim operator lists site 1634",
+          "status": "passed",
+          "note": "Anaheim operator lists site 1634 → 403, rows 0"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-74",
+      "key": "",
+      "name": "TC-74 no token",
+      "spec": "PSM-12419 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "no token",
+          "status": "passed",
+          "note": "no token → 401"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-75",
+      "key": "",
+      "name": "TC-75 invalid token",
+      "spec": "PSM-12419 High",
+      "type": "API",
+      "status": "failed",
+      "steps": [
+        {
+          "desc": "invalid token",
+          "status": "failed",
+          "note": "invalid token → 404 {\"status\":0,\"errors\":[{\"code\":12,\"msg\":\"Invalid token\",\"uuid — known, accepted on PSM-12088"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "TC-76",
+      "key": "",
+      "name": "TC-76 Mailbox tj@ token: search",
+      "spec": "PSM-12419 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Mailbox tj@ token: search",
+          "status": "passed",
+          "note": "Mailbox tj@ token: search → 404 \"Operator not found\", complete-assign → 403; no data exposed (same as beta, accepted)"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-46",
+      "key": "",
+      "name": "37-TC-46 sort_by=183 asc",
+      "spec": "PSM-12437 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "sort_by=183 asc",
+          "status": "passed",
+          "note": "sort_by=183 asc → 200, first values 0,0,0,0,0,0"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-47",
+      "key": "",
+      "name": "37-TC-47 sort_by=183 desc",
+      "spec": "PSM-12437 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "sort_by=183 desc",
+          "status": "passed",
+          "note": "sort_by=183 desc → 200, first values 22,3,3,2,2,2"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-48",
+      "key": "",
+      "name": "37-TC-48 20 rows, new > items: 0",
+      "spec": "PSM-12437 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "20 rows, new > items: 0",
+          "status": "passed",
+          "note": "20 rows, new > items: 0"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-50",
+      "key": "",
+      "name": "37-TC-50 no token",
+      "spec": "PSM-12437 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "no token",
+          "status": "passed",
+          "note": "no token → 401"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-51",
+      "key": "",
+      "name": "37-TC-51 Mailbox token",
+      "spec": "PSM-12437 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Mailbox token",
+          "status": "passed",
+          "note": "Mailbox token → 403"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-52",
+      "key": "",
+      "name": "37-TC-52 other store site 1634",
+      "spec": "PSM-12437 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "other store site 1634",
+          "status": "passed",
+          "note": "other store site 1634 → 403, rows 0"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    },
+    {
+      "id": "37-TC-54",
+      "key": "",
+      "name": "37-TC-54 Discard request recycles this store and counts become 0",
+      "spec": "PSM-12437 High",
+      "type": "API",
+      "status": "passed",
+      "steps": [
+        {
+          "desc": "Discard request recycles this store and counts become 0",
+          "status": "passed",
+          "note": "POST recycle-account-items {\"account_ids\":[105029,201624]} → 200, accounts leave the list (TC-17)"
+        }
+      ],
+      "session": "r6-report-172607-74bd",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": [
+        {
+          "path": "../execu_2026-11-05_17-26-07/browser-sessions/r6-report-172607-74bd/screenshots/tc17-discard-selected-2-success.png",
+          "caption": "tc17-discard-selected-2-success"
+        }
+      ]
+    },
+    {
+      "id": "37-TC-67",
+      "key": "",
+      "name": "37-TC-67 Count 0 right after re-close",
+      "spec": "PSM-12437 High",
+      "type": "API",
+      "status": "blocked",
+      "steps": [
+        {
+          "desc": "Count 0 right after re-close",
+          "status": "blocked",
+          "note": "Depends on TC-65 (reopen rejected with 422)"
+        }
+      ],
+      "session": "api",
+      "startedAt": "2026-11-05T15:26:37.000Z",
+      "endedAt": "2026-11-05T16:08:21.000Z",
+      "durationMs": 0,
+      "lastRun": {
+        "dir": "execu_2026-11-05_17-26-07",
+        "at": "2026-11-05T16:08:21.000Z"
+      },
+      "screenshots": []
+    }
+  ],
+  "defects": []
+}

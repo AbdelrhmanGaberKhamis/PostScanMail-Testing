@@ -1,0 +1,2 @@
+### Result
+"{\"emailTyped\":\"anaheim-admin@softxpertdev.com\",\"url\":\"https://operator-prestage.postscanmail.com/\",\"post\":[\"404 https://ml-api-prestage.maillabs.com/api/v2/operators/actions/auth?_=1792598391976 => {\\\"status\\\":0,\\\"errors\\\":[{\\\"code\\\":34,\\\"msg\\\":\\\"Operator not found\\\",\\\"uuid\\\":\\\"72582880-cd68-11f1-beb6-150b6b95666d\\\"}]}\"],\"body\":\"Invalid email or password.\\nOPERATOR LOGIN\\nRemember me\\nForgot my password\\nLog in \"}"

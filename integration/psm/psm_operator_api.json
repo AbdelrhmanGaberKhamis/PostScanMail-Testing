@@ -1,0 +1,129 @@
+{
+  "name": "psm-operator",
+  "description": "PostScanMail beta API as the Operator anaheim-admin@ (store service site 101). Token: PSM_TOKEN_OPERATOR in .env (POST /operators/actions/auth; short-lived — refresh before a run).",
+  "baseUrl": "https://ml-api-beta.maillabs.com/api/v2",
+  "auth": {
+    "type": "bearer",
+    "tokenEnv": "PSM_TOKEN_OPERATOR"
+  },
+  "requests": [
+    {
+      "name": "closed-accounts",
+      "description": "PSM-12437 — Reports → Closed Accounts list (same query as the Operator grid); sort_by 125 = Closing Date, 183 = New Items After Closing, 73 = Total mail items; search = mailbox or name (empty = all)",
+      "method": "GET",
+      "path": "/service-sites/{site}/accounts?filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page={page}&sort_by={sort_by}&sort_order={sort_order}&filter_full_name_or_mailbox_number={search}",
+      "params": [
+        "site",
+        "page",
+        "sort_by",
+        "sort_order",
+        "search"
+      ]
+    },
+    {
+      "name": "recycle-account-items",
+      "description": "PSM-12437 — Discard (recycle) all remaining items of closed accounts at the operator store; DESTRUCTIVE",
+      "method": "POST",
+      "path": "/operations/actions/recycle-account-items",
+      "params": [
+        "account_ids"
+      ],
+      "body": {
+        "account_ids": {
+          "$param": "account_ids",
+          "type": "json"
+        }
+      }
+    },
+    {
+      "name": "customers-list",
+      "description": "Operator Customers list (same accounts API, no closed filters)",
+      "method": "GET",
+      "path": "/service-sites/{site}/accounts?page={page}&filter_full_name_or_mailbox_number={search}",
+      "params": [
+        "site",
+        "page",
+        "search"
+      ]
+    },
+    {
+      "name": "pending-operations",
+      "description": "Assign Mail → Pending operations (status 57)",
+      "method": "GET",
+      "path": "/service-sites/{site}/operations?status_ids[]=57&per_page=50&page=1",
+      "params": [
+        "site"
+      ]
+    },
+    {
+      "name": "lock-operation",
+      "description": "Lock an operation before completing it",
+      "method": "POST",
+      "path": "/operations/actions/lock",
+      "params": [
+        "op_id"
+      ],
+      "body": {
+        "ids": [
+          {
+            "$param": "op_id",
+            "type": "integer"
+          }
+        ],
+        "paginate": false
+      }
+    },
+    {
+      "name": "complete-assign",
+      "description": "Assign a pending item (operation) to a recipient; lock first",
+      "method": "POST",
+      "path": "/operations/actions/complete-assign",
+      "params": [
+        "op_id",
+        "user_id",
+        "alias_id"
+      ],
+      "body": {
+        "ids": [
+          {
+            "$param": "op_id",
+            "type": "integer"
+          }
+        ],
+        "user_id": {
+          "$param": "user_id",
+          "type": "integer"
+        },
+        "user_alias_id": {
+          "$param": "alias_id",
+          "type": "integer"
+        },
+        "carrier_ids": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "closed-accounts-all",
+      "description": "PSM-12437 — Closed Accounts list without a search (as the grid sends it when the search box is empty)",
+      "method": "GET",
+      "path": "/service-sites/{site}/accounts?filter_account_statuses[]=0&filter_subscription_statuses[]=5&filter_item_last_statuses[]=60&filter_item_last_statuses[]=4&filter_item_last_statuses[]=8&filter_item_last_statuses[]=70&with_items_count=1&with_latest_account_store_subscription=1&page={page}&sort_by={sort_by}&sort_order={sort_order}",
+      "params": [
+        "site",
+        "page",
+        "sort_by",
+        "sort_order"
+      ]
+    },
+    {
+      "name": "customers-list-all",
+      "description": "Operator Customers list without a search",
+      "method": "GET",
+      "path": "/service-sites/{site}/accounts?page={page}",
+      "params": [
+        "site",
+        "page"
+      ]
+    }
+  ]
+}

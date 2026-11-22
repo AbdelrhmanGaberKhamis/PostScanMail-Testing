@@ -1,0 +1,15 @@
+REQ: 1. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?per_page=20&page=1&search=1000&..._=1793638152241 => [200] 
+SEARCH: 1000
+90858 1000x Club Closed | /mail/upload-mail/customer/6135?user_alias_id=56663 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+31000 Brian Scarce Closed | /mail/upload-mail/customer/12301?user_alias_id=16989 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+31000 Bronco International Closed | /mail/upload-mail/customer/12301?user_alias_id=59026 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+10007 Charles Johnson Closed | /mail/upload-mail/customer/7563?user_alias_id=11048 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+10006 Devan Chilton Closed | /mail/upload-mail/customer/26874?user_alias_id=33531 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+11000 FRANCESCA THOMAS Closed | /mail/upload-mail/customer/4403?user_alias_id=6904 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+10005 Gregory Cornet Closed | /mail/upload-mail/customer/131484?user_alias_id=210554 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+1000 Isatu Y. Sesay Closed | /mail/upload-mail/customer/17157?user_alias_id=22542 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+10004 Julie Bradford Closed | /mail/upload-mail/customer/13415?user_alias_id=18268 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+10009 Justin Miller | /mail/upload-mail/customer/7664?user_alias_id=11166 | visible  | no-label
+10006 Mother Filter Closed | /mail/upload-mail/customer/26874?user_alias_id=64261 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+10004 THE BRADFORDTEAM LLC Closed | /mail/upload-mail/customer/13415?user_alias_id=59409 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+ROWS 12

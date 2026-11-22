@@ -1,0 +1,11 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s07-ta6-193951-9374 requests
+### Result
+1. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/account-store-subscriptions/actions/close?_=1794506076710 => [401] 
+2. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/account-store-subscriptions/actions/close?_=1794506076713 => [200] 
+3. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+4. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/account-store-subscriptions/status-counts?store_id=6&_=1794506077914 => [200] 
+5. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_number=160892&page=1&with_latest_account_store_subscription=1&with_plan=1&with_all_system_defined_user_aliases=1&with_latest_user_alias_store_subscription=1&with_account_store_subscriptions_count=1&with_account_store_subscription_close_request=1&with_user_store_subscriptions=1&with_brand_store=1&with_account_hipaa_subscriptions=1&include_retail_accounts=1&_=1794506078234 => [200] 
+6. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/814103/account-store-subscriptions/467238/actions/plan-subscriptions?service_site_id=101&with_extra_data=1&with_main_address=1&_=1794506078667 => [200] 
+7. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 
+8. [GET] https://operatorbeta.postscanmail.com/favicon.ico?v=1 => [200] 

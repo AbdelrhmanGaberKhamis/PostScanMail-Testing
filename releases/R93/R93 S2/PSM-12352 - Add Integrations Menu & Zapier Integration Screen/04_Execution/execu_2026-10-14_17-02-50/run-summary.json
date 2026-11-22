@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 2,
+  "title": "PSM-12352 — Operator rule update — Zapier direct access — 2026-10-14",
+  "date": "2026-10-14",
+  "run": {
+    "startedAt": "2026-10-14T14:03:10.000Z",
+    "endedAt": "2026-10-14T14:04:14.000Z",
+    "durationMs": 64000,
+    "mode": "Sequential",
+    "environment": "beta",
+    "targetUrl": "https://appbeta.postscanmail.com/mail/inbox",
+    "loginMode": "fresh",
+    "sessions": [
+      {
+        "session": "opzapier-170250-5fab",
+        "spec": "test/psm-12352",
+        "label": "opzapier"
+      }
+    ],
+    "tools": {
+      "node": {
+        "ok": true,
+        "version": "v24.19.0"
+      },
+      "playwright-cli": {
+        "ok": true,
+        "version": "0.1.22"
+      },
+      "playwright": {
+        "ok": true,
+        "version": "playwright@1.64.0-alpha-1790635538000"
+      },
+      "curl": {
+        "ok": true,
+        "version": "curl 8.7.1 (x86_64-w64-mingw32) libcurl/8.7.1 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 li"
+      },
+      "sqlcmd": {
+        "ok": false,
+        "error": "'sqlcmd' is not recognized as an internal or external command,\r"
+      },
+      "az": {
+        "ok": false,
+        "error": "'az' is not recognized as an internal or external command,\r"
+      }
+    },
+    "history": [
+      {
+        "dir": "execu_2026-10-14_15-02-19",
+        "what": "Case 1, sequential (Account Owner sees Integrations)",
+        "at": "12:02–12:03",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_15-17-21",
+        "what": "Full parallel run, 9 executors (all runnable cases)",
+        "at": "12:17–12:28",
+        "cases": 37
+      },
+      {
+        "dir": "execu_2026-10-14_16-22-04",
+        "what": "Re-run: Operator remote login (correct host) + Figma (token fixed)",
+        "at": "13:22–13:31",
+        "cases": 4
+      },
+      {
+        "dir": "execu_2026-10-14_17-02-50",
+        "what": "Operator rule update: Zapier menu + direct-URL check",
+        "at": "14:02–14:04",
+        "cases": 2
+      },
+      {
+        "dir": "execu_2026-10-14_17-31-18",
+        "what": "D4 re-check before Jira update (PSM-12488)",
+        "at": "14:31",
+        "cases": 1
+      },
+      {
+        "dir": "execu_2026-10-14_18-14-28",
+        "what": "Connected state with abdelrhman@ (already connected to Zapier) + cross-account isolation",
+        "at": "15:14–15:20",
+        "cases": 5
+      },
+      {
+        "dir": "execu_2026-10-14_18-35-03",
+        "what": "D15 re-check before Jira filing (PSM-12490)",
+        "at": "15:35",
+        "cases": 1
+      }
+    ],
+    "scope": "run",
+    "label": "Operator rule update — Zapier direct access",
+    "description": "After the requirement update “Operators must not access the Zapier page”: checking the Operator remote session menu and direct URL access.",
+    "note": "<strong>Menu correct, direct URL open (D13, High).</strong> Zapier is hidden from the Operator’s Integrations menu, but /settings/integrations/zapier opens the full page with an enabled Connect button, and the Zapier APIs return 200."
+  },
+  "summary": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "blocked": 0,
+    "warnings": 0,
+    "naDescoped": 0,
+    "notRun": 0
+  },
+  "testCases": [
+    {
+      "name": "check that operator should not see Zapier under the Integrations section when remotely logged into a customer account",
+      "spec": "test/psm-12352/03-operator-remote.md",
+      "status": "passed",
+      "session": "opzapier-170250-5fab",
+      "startedAt": "2026-10-14T14:03:10.000Z",
+      "endedAt": "2026-10-14T14:03:30.000Z",
+      "durationMs": 20000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/opzapier-170250-5fab/screenshots/op1-remote-settings-integrations-menu.png",
+          "caption": "op1-remote-settings-integrations-menu"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "operator should not see Zapier under Integrations (remote session)",
+          "status": "passed",
+          "note": "Integrations lists only Developer API (is_switched=1)"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_17-02-50",
+        "at": "2026-10-14T14:03:30.000Z"
+      }
+    },
+    {
+      "name": "check that the system should block operator from opening the Zapier page via direct URL when remotely logged into a customer account",
+      "spec": "test/psm-12352/03-operator-remote.md",
+      "status": "failed",
+      "session": "opzapier-170250-5fab",
+      "startedAt": "2026-10-14T14:03:30.000Z",
+      "endedAt": "2026-10-14T14:04:14.000Z",
+      "durationMs": 44000,
+      "screenshots": [
+        {
+          "path": "browser-sessions/opzapier-170250-5fab/screenshots/op2-remote-direct-zapier-url.png",
+          "caption": "op2-remote-direct-zapier-url"
+        }
+      ],
+      "steps": [
+        {
+          "desc": "system should block operator from the Zapier page via direct URL",
+          "status": "failed",
+          "note": "Zapier page opens with an enabled Connect with Zapier button; automation-trigger-subscriptions APIs return 200"
+        }
+      ],
+      "lastRun": {
+        "dir": "execu_2026-10-14_17-02-50",
+        "at": "2026-10-14T14:04:14.000Z"
+      }
+    }
+  ],
+  "defects": [
+    {
+      "id": 13,
+      "title": "Operator can open the Zapier page via direct URL in a remote session (Operators must not access Zapier)",
+      "severity": "High",
+      "scenario": "check that the system should block operator from opening the Zapier page via direct URL when remotely logged into a customer account",
+      "steps": [
+        "Open https://operatorbeta.postscanmail.com/ and log in with anaheim-admin@softxpertdev.com and the Operator password",
+        "Click \"Customers\" in the top navigation",
+        "In the \"Search\" box type tj@softxpertdev.com and press Enter",
+        "On the result row (Mailbox 22850, Thomas Ferguson) click the \"Remote Login\" icon in the last column",
+        "In the new tab wait until the customer Inbox loads (it may pass through the login page for ~2 s)",
+        "Click \"SETTINGS\" and scroll to \"Integrations\": note that only \"Developer API\" is listed",
+        "In the same tab paste https://appbeta.postscanmail.com/settings/integrations/zapier in the address bar and press Enter",
+        "Optional: open DevTools (F12) → Network and filter by automation-trigger-subscriptions"
+      ],
+      "expected": "Operators must not access the Zapier page: the direct URL is blocked (401 / redirect to the default page), no Zapier content or \"Connect with Zapier\" button is shown, and the Zapier data endpoints reject the operator session.",
+      "actual": "The full Zapier page opens (title \"Zapier Integration - PostScan Mail\") with an enabled \"Connect with Zapier\" button. GET /accounts/377/automation-trigger-subscriptions and /summary return 200 for the operator session. Only the menu item is hidden.",
+      "evidence": [
+        "bugs/screenshots/opzapier-170250-5fab-op1-remote-settings-integrations-menu.png",
+        "bugs/screenshots/opzapier-170250-5fab-op2-remote-direct-zapier-url.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+### Result
+"Manage Mailboxes\nFilter Mailboxes\n Add Mailbox\nName\nEmail\nUSPS Form 1583\nAdministrator\nActive\nQA PSM12088 A11\nqa.psm12088.a11@softxpertdev.com\nNo\nNo\nconnect no zaps\nconnectwithno@softxpertdev.com\nYes\nYes\nFreedom Insurance Services, Inc.\nsupport@softxpertdev.com\nNo\nYes\nMolly Greene\nmollylgreene@softxpertdev.com\nNo\nYes\nQA PSM12088 1\nqa.psm12088.1@softxpertdev.com\nNo\nNo\nQA PSM12088 4\nqa.psm12088.4@softxpertdev.com\nNo\nNo\nQA PSM12088 A12\nqa.psm12088.a12@softxpertdev.com\nNo\nNo\nQA PSM12088 A4\nqa.psm12088.a4@softxpertdev.com\nNo\nNo\nQA PSM12088 A5\nqa.psm12088.a5@softxpertdev.com\nNo\nNo\nQA PSM12088 A6\nqa.psm12088.a6@softxpertdev.com\nNo\nNo\nQA PSM12088 R2\nqa.psm12088.r2@softxpertdev.com\nNo\nNo\nQA PSM12088 R7b\nqa.psm12088.r7b@softxpertdev.com\nNo\nNo\nQA PSM12088 R8\nqa.psm12088.r8@softxpertdev.com\nNo\nNo\nrevoked test\nrevoked@softxpertdev.com\nYes\nNo\ntesting zapier\ntestingmore@softxpertdev.com\nYes\nYes\ntesting zapier1\ntestingmore1@softxpertdev.com\nYes\nNo\nThomas middle name Ferguson\ntj@softxpertdev.com\nYes\nYes"
+### Ran Playwright code
+```js
+await page.evaluate('() => ((()=>{const h=[...document.querySelectorAll(\'h1\')].find(x=>/Manage Mailboxes/.test(x.innerText));return h?h.parentElement.parentElement.innerText:\'no MM heading: \'+location.href})())');
+```
+### Open tabs
+- 0: [PostScan Mail Manager](https://managerbeta.postscanmail.com/dashboard/customers/377)
+- 1: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+- 2: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+- 3: [Inbox - PostScan Mail](https://appbeta.postscanmail.com/mail/inbox)
+- 4: (current) [Manage Mailboxes - PostScan Mail](https://appbeta.postscanmail.com/settings/manage-mailboxes)
+### Page
+- Page URL: https://appbeta.postscanmail.com/settings/manage-mailboxes
+- Page Title: Manage Mailboxes - PostScan Mail
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-19T15-17-05-521Z.log#L1-L2

@@ -1,0 +1,18 @@
+[
+ {
+  "t": "2026-10-19T16:49:26.755Z",
+  "m": "POST",
+  "s": 200,
+  "u": "https://ml-api-beta.maillabs.com/api/v2/items/actions/ship",
+  "pd": "{\"destination_id\":104291,\"is_insured\":0,\"method_id\":68,\"ddc\":0,\"recipient_identification_type\":1,\"recipient_identification_value\":\"21321421421a\",\"customs\":[{\"item_description\":\"Documents only no commercial value\",\"quantity\":1,\"price\":1,\"weight\":0.07,\"hs_code\":\"8544.42.9090\"}],\"shipment_purpose\":\"3\",\"trade_terms\":\"DDU\",\"ids\":[6178212]}",
+  "b": "{\"status\":1,\"data\":[6178212]}"
+ },
+ {
+  "t": "2026-10-19T16:49:29.479Z",
+  "m": "GET",
+  "s": 200,
+  "u": "https://ml-api-beta.maillabs.com/api/v2/items/6178212/actions/history?page=1&_=1792428569133",
+  "pd": null,
+  "b": "{\"status\":1,\"data\":{\"current_page\":1,\"data\":[{\"id\":54586332,\"mail_operation_id\":20807715,\"status_id\":52,\"created_at\":\"2026-10-19 16:49:16\",\"created_by\":null,\"updated_at\":\"2026-10-19 16:49:16\",\"updated_by\":null,\"status\":{\"id\":52,\"code\":\"fwd_unfrz\",\"status_name\":\"Forward In Progress Canceled\",\"status_group_id\":6},\"mail_operation\":{\"id\":20807715,\"mail_id\":6178212,\"operation_id\":5,\"created_at\":\"2026-10-19 16:49:09\",\"created_by\":577211,\"last_status_id\":17,\"account_id\":600811,\"completed_by\":null,\"completed_at\":null,\"is_flagged\":0,\"mail_operation_lock_id\":null,\"is_main_operation\":1,\"service_site_id\":12936,\"mail_operation_cancellation_id\":null,\"delay_notified_at\":null,\"item\":{\"id\":6178212,\"recieved_date\":\"2026-10-19 16:33:47\",\"recieved_by\":577211,\"assigned_user_alias_id\":762296,\"item_type_id\":1,\"is_trashed\":null,\"is_deleted\":null,\"is_transferred\":null,\"scans_trash_date\":null,\"barcode\":\"100012\",\"send_notification_bk\":null,\"numeric_barcode\":100012,\"assigned_at\":\"2026-10-19 16:33:47\",\"mail_operation_return_id\":null,\"is_barcode_generated\":1,\"last_mail_operation_id\":20807715,\"quality_review_status\":0,\"item_lock_id\":null,\"is_assigned_by_ocr\":0,\"is_consolidated\":0,\"item_mail\":{\"item_id\":6178212,\"sender_name\":null,\"carrier_id\":1,\"weight\":0.08,\"length\":null,\"width\":null,\"height\":null,\"size\":null,\"last_status_id\":17,\"pickup_address_id\":12936,\"ai_sender_name\":null,\"ai_sender_confidence\":null,\"normalized_sender_name\":null,\"ai_carrier_id\":null,\"ai_carrier_confidence\":null,\"ai_user_alias_id\":null,"
+ }
+]

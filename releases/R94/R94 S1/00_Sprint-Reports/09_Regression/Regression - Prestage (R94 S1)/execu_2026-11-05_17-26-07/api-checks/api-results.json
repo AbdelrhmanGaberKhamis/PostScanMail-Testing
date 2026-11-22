@@ -1,0 +1,92 @@
+[
+  {
+    "id": "TC-65",
+    "key": "PSM-T38040",
+    "result": "PASS",
+    "ev": "Closed & Deleted mailboxes 15541, 15318, 44828, 41251 with filter [1,0,2,3] → 0 rows"
+  },
+  {
+    "id": "TC-67",
+    "key": "PSM-T38042",
+    "result": "PASS",
+    "ev": "default filter → 200, 0 rows"
+  },
+  {
+    "id": "TC-68",
+    "key": "PSM-T38043",
+    "result": "PASS",
+    "ev": "mobile header, default filter → 410, Closed rows 0"
+  },
+  {
+    "id": "TC-71",
+    "key": "PSM-T38046",
+    "result": "PASS",
+    "ev": "24888 after 3 assignments: account_status 0, closed_at 2022-10-24 12:09:03 (unchanged 2022-10-24)"
+  },
+  {
+    "id": "TC-73",
+    "key": "PSM-T38048",
+    "result": "PASS",
+    "ev": "Anaheim operator lists site 1634 → 403, rows 0"
+  },
+  {
+    "id": "TC-74",
+    "key": "PSM-T38049",
+    "result": "PASS",
+    "ev": "no token → 401"
+  },
+  {
+    "id": "TC-74b",
+    "key": "PSM-T38049",
+    "result": "PASS",
+    "ev": "complete-assign no token → 401"
+  },
+  {
+    "id": "TC-75",
+    "key": "PSM-T38050",
+    "result": "FAIL (known)",
+    "ev": "invalid token → 404 {\"status\":0,\"errors\":[{\"code\":12,\"msg\":\"Invalid token\",\"uuid"
+  },
+  {
+    "id": "TC-76",
+    "key": "PSM-T38051",
+    "result": "PASS",
+    "ev": "Mailbox tj@ token: search → 404 \"Operator not found\", complete-assign → 403; no data exposed (same as beta, accepted)"
+  },
+  {
+    "id": "37-TC-46",
+    "key": "PSM-T38249",
+    "result": "PASS",
+    "ev": "sort_by=183 asc → 200, first values 0,0,0,0,0,0"
+  },
+  {
+    "id": "37-TC-47",
+    "key": "PSM-T38250",
+    "result": "PASS",
+    "ev": "sort_by=183 desc → 200, first values 22,3,3,2,2,2"
+  },
+  {
+    "id": "37-TC-48",
+    "key": "PSM-T38251",
+    "result": "PASS",
+    "ev": "20 rows, new > items: 0"
+  },
+  {
+    "id": "37-TC-50",
+    "key": "PSM-T38253",
+    "result": "PASS",
+    "ev": "no token → 401"
+  },
+  {
+    "id": "37-TC-51",
+    "key": "PSM-T38254",
+    "result": "PASS",
+    "ev": "Mailbox token → 403"
+  },
+  {
+    "id": "37-TC-52",
+    "key": "PSM-T38255",
+    "result": "PASS",
+    "ev": "other store site 1634 → 403, rows 0"
+  }
+]

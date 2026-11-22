@@ -1,0 +1,54 @@
+{
+ "request": "GET https://ml-api-beta.maillabs.com/api/v2/items?user_folder_id=599302&...&page=6",
+ "status": 200,
+ "items": [
+  {
+   "id": 6127829,
+   "numeric_barcode": 857582,
+   "item_type_id": 1,
+   "user_item": {
+    "user_folder_id": 599302,
+    "is_marked": 0,
+    "is_read": 1
+   },
+   "item_mail": {
+    "weighted_envelope_type": 3,
+    "is_weighted_envelope": 1,
+    "sender_name": null,
+    "last_status_id": 17
+   }
+  },
+  {
+   "id": 6127818,
+   "numeric_barcode": 857571,
+   "item_type_id": 1,
+   "user_item": {
+    "user_folder_id": 599302,
+    "is_marked": 0,
+    "is_read": 1
+   },
+   "item_mail": {
+    "weighted_envelope_type": 2,
+    "is_weighted_envelope": 1,
+    "sender_name": "Abdelrhman Is Testing",
+    "last_status_id": 4
+   }
+  },
+  {
+   "id": 6127817,
+   "numeric_barcode": 857570,
+   "item_type_id": 1,
+   "user_item": {
+    "user_folder_id": 599302,
+    "is_marked": 0,
+    "is_read": 1
+   },
+   "item_mail": {
+    "weighted_envelope_type": 2,
+    "is_weighted_envelope": 1,
+    "sender_name": "Abdelrhman gaberrr",
+    "last_status_id": 4
+   }
+  }
+ ]
+}

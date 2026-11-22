@@ -1,0 +1,6237 @@
+[
+  {
+    "at": "2026-11-02T16:18:06.238Z",
+    "action": "push",
+    "csv": "releases/R94 S1/PSM-12419 - Operator - Assign Mail Items to Closed Accounts/02_Test-Cases/PSM-12419_Assign-Mail-Closed-Accounts_Zephyr.csv",
+    "story": "PSM-12419",
+    "folder": "R94 S1 Team C/PSM-12419 Operator - Assign Mail Items to Closed Accounts",
+    "created": [
+      {
+        "key": "PSM-T37976",
+        "name": "[Operator][UI] check that operator should see a \"Status\" column on Upload New Mail → Upload By Customer"
+      },
+      {
+        "key": "PSM-T37977",
+        "name": "[Operator][UI] check that operator should see a red \"Closed\" label in the Status column for a Closed-account recipient on Upload By Customer"
+      },
+      {
+        "key": "PSM-T37978",
+        "name": "[Operator][UI] check that operator should see Active, Suspended and Payment Issue recipients without any status label on Upload By Customer"
+      },
+      {
+        "key": "PSM-T37979",
+        "name": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Pending"
+      },
+      {
+        "key": "PSM-T37980",
+        "name": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Assign Mail → Flagged"
+      },
+      {
+        "key": "PSM-T37981",
+        "name": "[Operator][UI] check that operator should see the \"Closed\" label beside a Closed-account recipient in the recipient list on Returned mail assignment"
+      },
+      {
+        "key": "PSM-T37982",
+        "name": "[Operator][UI] check that operator should see the same Closed status on every recipient of the same Closed mailbox"
+      },
+      {
+        "key": "PSM-T37983",
+        "name": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name on Upload By Customer"
+      },
+      {
+        "key": "PSM-T37984",
+        "name": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Pending list"
+      },
+      {
+        "key": "PSM-T37985",
+        "name": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Assign Mail → Flagged list"
+      },
+      {
+        "key": "PSM-T37986",
+        "name": "[Operator][UI] check that operator should see the full recipient name on hover over a shortened name in the Returned mail assignment list"
+      },
+      {
+        "key": "PSM-T37987",
+        "name": "[Operator][UI] check that operator should see search results sorted A→Z by name whatever the account status"
+      },
+      {
+        "key": "PSM-T37988",
+        "name": "[Operator][UI] check that operator should see two Closed accounts that share a released mailbox number listed in A→Z order, each with the Closed label"
+      },
+      {
+        "key": "PSM-T37989",
+        "name": "[Operator][UI] check that operator should see an Active and a Closed account that share a mailbox number, shown with the same number, different statuses and in A→Z order"
+      },
+      {
+        "key": "PSM-T37990",
+        "name": "[Operator][UI] check that operator should see more Closed-account recipients with their label after clicking \"Load More\" in the recipient list"
+      },
+      {
+        "key": "PSM-T37991",
+        "name": "[Operator][UI] check that operator should see the existing empty state when the search matches no recipient"
+      },
+      {
+        "key": "PSM-T37992",
+        "name": "[Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Upload By Customer"
+      },
+      {
+        "key": "PSM-T37993",
+        "name": "[Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Upload By Customer"
+      },
+      {
+        "key": "PSM-T37994",
+        "name": "[Operator][Functional] check that operator should find a Closed-account recipient by recipient name on Assign Mail → Pending"
+      },
+      {
+        "key": "PSM-T37995",
+        "name": "[Operator][Functional] check that operator should find a Closed-account recipient by mailbox number on Assign Mail → Pending"
+      },
+      {
+        "key": "PSM-T37996",
+        "name": "[Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Assign Mail → Flagged"
+      },
+      {
+        "key": "PSM-T37997",
+        "name": "[Operator][Functional] check that operator should find a Closed-account recipient by name and by mailbox number on Returned mail assignment"
+      },
+      {
+        "key": "PSM-T37998",
+        "name": "[Operator][Functional] check that operator should find a Closed-account recipient with a partial, case-insensitive name or a partial mailbox number"
+      },
+      {
+        "key": "PSM-T37999",
+        "name": "[Operator][Functional] check that operator should upload a new mail item to a Closed-account recipient through Upload By Customer"
+      },
+      {
+        "key": "PSM-T38000",
+        "name": "[Operator][Functional] check that operator should assign a pending mail item to a Closed-account recipient on Assign Mail → Pending"
+      },
+      {
+        "key": "PSM-T38001",
+        "name": "[Operator][Functional] check that operator should assign a flagged mail item to a Closed-account recipient on Assign Mail → Flagged"
+      },
+      {
+        "key": "PSM-T38002",
+        "name": "[Operator][Functional] check that operator should assign a returned mail item to a Closed-account recipient"
+      },
+      {
+        "key": "PSM-T38003",
+        "name": "[Operator][Functional] check that the system should keep the account Closed (not reopened or reactivated) after mail is assigned to it"
+      },
+      {
+        "key": "PSM-T38004",
+        "name": "[Operator][Functional] check that the system should store the assigned item as a normal mailbox item without creating a recycle or discard request"
+      },
+      {
+        "key": "PSM-T38005",
+        "name": "[Operator][Functional] check that the system should add the item to the \"Assign after closing\" count in Reports → Closed Accounts"
+      },
+      {
+        "key": "PSM-T38006",
+        "name": "[Operator][Functional] check that the system should send the New Mail Delivered email when mail is assigned to a Closed account"
+      },
+      {
+        "key": "PSM-T38007",
+        "name": "[Operator][Functional] check that the system should not send a push or in-app notification when mail is assigned to a Closed account"
+      },
+      {
+        "key": "PSM-T38008",
+        "name": "[Operator][Functional] check that operator should not find recipients of a Closed & Deleted account by name or mailbox number"
+      },
+      {
+        "key": "PSM-T38009",
+        "name": "[Operator][Functional] check that operator should not find recipients of an Inactive account"
+      },
+      {
+        "key": "PSM-T38010",
+        "name": "[Operator][Functional] check that operator should find Payment Issue recipients as today, without a status label"
+      },
+      {
+        "key": "PSM-T38011",
+        "name": "[Operator][Functional] check that operator should find and assign Active and Suspended recipients exactly as before"
+      },
+      {
+        "key": "PSM-T38012",
+        "name": "[Operator][Functional] check that the system should not label a recipient as Closed when the account is Active but its mailbox at this store is closed"
+      },
+      {
+        "key": "PSM-T38013",
+        "name": "[Operator][Functional] check that the system should not list recipients that were removed before the account was closed"
+      },
+      {
+        "key": "PSM-T38014",
+        "name": "[Operator][Functional] check that operator should assign successfully when the account is reopened between search and assign"
+      },
+      {
+        "key": "PSM-T38015",
+        "name": "[Operator][Functional] check that operator should get the existing error and the item should stay unassigned when the account is deleted between search and assign"
+      },
+      {
+        "key": "PSM-T38016",
+        "name": "[Operator][Functional] check that the system should keep the account Closed when assignment fails"
+      },
+      {
+        "key": "PSM-T38017",
+        "name": "[Operator][Functional] check that user should see the items assigned while the account was Closed in the same Inbox folder after the account is reopened"
+      },
+      {
+        "key": "PSM-T38018",
+        "name": "[Operator][Functional] check that operator should not see Closed-account recipients on Upload New Mail → Bulk Upload"
+      },
+      {
+        "key": "PSM-T38019",
+        "name": "[Operator][Functional] check that operator should not see Closed-account recipients on Search Mail and Mail Management"
+      },
+      {
+        "key": "PSM-T38020",
+        "name": "[Operator][Functional] check that the Customers list should keep its current behavior for Closed accounts"
+      },
+      {
+        "key": "PSM-T38021",
+        "name": "[Operator][Functional] check that the system should create only one assignment when operator clicks Assign twice quickly"
+      },
+      {
+        "key": "PSM-T38022",
+        "name": "[Operator][Functional] check that operator should get the existing error when assigning an item that another operator already assigned in another tab"
+      },
+      {
+        "key": "PSM-T38023",
+        "name": "[Operator][Authentication] check that operator should be redirected to login when opening Upload By Customer without a session"
+      },
+      {
+        "key": "PSM-T38024",
+        "name": "[Operator][Authentication] check that operator should be redirected to login when opening Assign Mail without a session"
+      },
+      {
+        "key": "PSM-T38025",
+        "name": "[Operator][Authentication] check that the system should reject assignment to a Closed account and redirect to login when the session expires while the assign popup is open"
+      },
+      {
+        "key": "PSM-T38026",
+        "name": "[Operator][Authentication] check that operator should not see Closed-account recipient data after logout via the browser Back button"
+      },
+      {
+        "key": "PSM-T38027",
+        "name": "[Operator][Authorization] check that operator without the upload/assign permission should not access Upload By Customer or Assign Mail"
+      },
+      {
+        "key": "PSM-T38028",
+        "name": "[Operator][Authorization] check that operator should assign to a Closed-account recipient without any additional permission"
+      },
+      {
+        "key": "PSM-T38029",
+        "name": "[Operator][Authorization] check that operator should not see Closed-account recipients that belong to another store"
+      },
+      {
+        "key": "PSM-T38030",
+        "name": "[Operator][Responsiveness] check that Upload By Customer should display the Status column and Closed label without overlap at 1920×1080 and 1366×768"
+      },
+      {
+        "key": "PSM-T38031",
+        "name": "[Operator][Responsiveness] check that Upload By Customer should stay usable at tablet size 1024×768"
+      },
+      {
+        "key": "PSM-T38032",
+        "name": "[Operator][Responsiveness] check that the assign popup recipient list should show the Closed label, mailbox number and long names without overlap at 1366×768 and 1024×768"
+      },
+      {
+        "key": "PSM-T38033",
+        "name": "[Operator][Mobile view] check that Upload By Customer should show the Closed label and keep the grid scrollable at 390×844"
+      },
+      {
+        "key": "PSM-T38034",
+        "name": "[Operator][Mobile view] check that the Assign Mail recipient list should show the Closed label and mailbox number at 390×844"
+      },
+      {
+        "key": "PSM-T38035",
+        "name": "[Operator][Mobile view] check that operator should see the full recipient name by tapping a shortened name in mobile view"
+      },
+      {
+        "key": "PSM-T38036",
+        "name": "[Operator][Figma] check that Upload By Customer should match Figma frame 1965-1339 (Status header, Closed label color, shape and position)"
+      },
+      {
+        "key": "PSM-T38037",
+        "name": "[Operator][Figma] check that the Assign Mail recipient list should match Figma frame 1965-1449 (red \"Closed\" text, mailbox number, Load More)"
+      },
+      {
+        "key": "PSM-T38039",
+        "name": "[Operator][Figma] check that Reports → Closed Accounts should match Figma frame 1965-1010 (\"Assign after closing\" column)"
+      },
+      {
+        "key": "PSM-T38040",
+        "name": "[Operator][API] check that the system should return Closed-account recipients, with Closed status and mailbox number, when the operator recipient search sends filter_account_status = [1, 0, 2, 3]"
+      },
+      {
+        "key": "PSM-T38041",
+        "name": "[Operator][API] check that the system should not return Closed & Deleted account recipients even when status 0 is requested"
+      },
+      {
+        "key": "PSM-T38042",
+        "name": "[Operator][API] check that the system should not return Inactive account recipients from the recipient search API"
+      },
+      {
+        "key": "PSM-T38043",
+        "name": "[Operator][API] check that the system should not return Closed recipients when the default filter [1, 2, 3] is used (OCR / AI matching)"
+      },
+      {
+        "key": "PSM-T38044",
+        "name": "[Operator][API] check that the system should not return Closed recipients to the mobile app clients"
+      },
+      {
+        "key": "PSM-T38045",
+        "name": "[Operator][API] check that the system should return recipient search results sorted A→Z"
+      },
+      {
+        "key": "PSM-T38046",
+        "name": "[Operator][API] check that the system should assign an item to an eligible Closed-account recipient and return success with the item linked to that mailbox and recipient"
+      },
+      {
+        "key": "PSM-T38047",
+        "name": "[Operator][API] check that the system should leave the account status, closing date, reopen flag and subscription status unchanged after assignment"
+      },
+      {
+        "key": "PSM-T38048",
+        "name": "[Operator][API] check that the system should reject assignment to a Closed & Deleted account with the existing error"
+      },
+      {
+        "key": "PSM-T38049",
+        "name": "[Operator][API] check that the system should reject assignment to a Closed account of another store"
+      },
+      {
+        "key": "PSM-T38050",
+        "name": "[Operator][API] check that the system should return 401 for the recipient search and assign APIs with no token"
+      },
+      {
+        "key": "PSM-T38051",
+        "name": "[Operator][API] check that the system should return 401 for the recipient search and assign APIs with an invalid or expired token"
+      },
+      {
+        "key": "PSM-T38052",
+        "name": "[Operator][API] check that the system should reject a Mailbox customer token on the operator assign API"
+      },
+      {
+        "key": "PSM-T38053",
+        "name": "[Operator][API] check that the system should create only one assignment for two identical assign requests"
+      },
+      {
+        "key": "PSM-T38054",
+        "name": "[Operator][API] check that the system should keep the existing upload and assign error responses for invalid input (missing item or recipient ID)"
+      },
+      {
+        "key": "PSM-T38055",
+        "name": "[Operator][DB] check that the system should store the assignment on the item row after assigning to a Closed-account recipient"
+      },
+      {
+        "key": "PSM-T38056",
+        "name": "[Operator][DB] check that the system should keep the account row unchanged after mail is assigned to a Closed account"
+      },
+      {
+        "key": "PSM-T38057",
+        "name": "[Operator][DB] check that the system should not reactivate or create a store subscription for the Closed account"
+      },
+      {
+        "key": "PSM-T38058",
+        "name": "[Operator][DB] check that the system should not create a recycle or discard operation for the assigned item"
+      },
+      {
+        "key": "PSM-T38059",
+        "name": "[Operator][DB] check that the recipient search should match the DB eligibility rule for Closed accounts"
+      },
+      {
+        "key": "PSM-T38060",
+        "name": "[Operator][DB] check that the system should keep both subscriptions of a released mailbox number and show both in search"
+      },
+      {
+        "key": "PSM-T38061",
+        "name": "[Operator][DB] check that a failed assignment should leave the item unassigned and the account Closed"
+      },
+      {
+        "key": "PSM-T38062",
+        "name": "[Operator][DB] check that the system should not list recipients deactivated before the account closed"
+      },
+      {
+        "key": "PSM-T38063",
+        "name": "[Operator][Performance] check that the recipient search API with Closed included should respond within 2 s (p95) over 20 sequential searches"
+      },
+      {
+        "key": "PSM-T38064",
+        "name": "[Operator][Performance] check that the recipient search API should handle 20 concurrent operators within 3 s (p95) with no errors"
+      },
+      {
+        "key": "PSM-T38065",
+        "name": "[Operator][Performance] check that Upload By Customer should load its first page within 3 s"
+      },
+      {
+        "key": "PSM-T38066",
+        "name": "[Operator][Performance] check that the assign popup recipient search should show results within 2 s of typing"
+      },
+      {
+        "key": "PSM-T38067",
+        "name": "[Operator][Performance] check that the complete-assign API should respond within 2 s for a Closed-account recipient"
+      },
+      {
+        "key": "PSM-T38068",
+        "name": "[Operator][Performance] check that paging through Closed recipients should stay within 2 s per page on deep pages"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-02T16:20:08.993Z",
+    "action": "cycle",
+    "cycle": "PSM-R1",
+    "name": "PSM-12419 - beta run",
+    "story": "PSM-12419",
+    "added": [
+      "PSM-T37976",
+      "PSM-T37977",
+      "PSM-T37978",
+      "PSM-T37979",
+      "PSM-T37980",
+      "PSM-T37981",
+      "PSM-T37982",
+      "PSM-T37983",
+      "PSM-T37984",
+      "PSM-T37985",
+      "PSM-T37986",
+      "PSM-T37987",
+      "PSM-T37988",
+      "PSM-T37989",
+      "PSM-T37990",
+      "PSM-T37991",
+      "PSM-T37992",
+      "PSM-T37993",
+      "PSM-T37994",
+      "PSM-T37995",
+      "PSM-T37996",
+      "PSM-T37997",
+      "PSM-T37998",
+      "PSM-T37999",
+      "PSM-T38000",
+      "PSM-T38001",
+      "PSM-T38002",
+      "PSM-T38003",
+      "PSM-T38004",
+      "PSM-T38005",
+      "PSM-T38006",
+      "PSM-T38007",
+      "PSM-T38008",
+      "PSM-T38009",
+      "PSM-T38010",
+      "PSM-T38011",
+      "PSM-T38012",
+      "PSM-T38013",
+      "PSM-T38014",
+      "PSM-T38015",
+      "PSM-T38016",
+      "PSM-T38017",
+      "PSM-T38018",
+      "PSM-T38019",
+      "PSM-T38020",
+      "PSM-T38021",
+      "PSM-T38022",
+      "PSM-T38023",
+      "PSM-T38024",
+      "PSM-T38025",
+      "PSM-T38026",
+      "PSM-T38027",
+      "PSM-T38028",
+      "PSM-T38029",
+      "PSM-T38030",
+      "PSM-T38031",
+      "PSM-T38032",
+      "PSM-T38033",
+      "PSM-T38034",
+      "PSM-T38035",
+      "PSM-T38036",
+      "PSM-T38037",
+      "PSM-T38039",
+      "PSM-T38040",
+      "PSM-T38041",
+      "PSM-T38042",
+      "PSM-T38043",
+      "PSM-T38044",
+      "PSM-T38045",
+      "PSM-T38046",
+      "PSM-T38047",
+      "PSM-T38048",
+      "PSM-T38049",
+      "PSM-T38050",
+      "PSM-T38051",
+      "PSM-T38052",
+      "PSM-T38053",
+      "PSM-T38054",
+      "PSM-T38055",
+      "PSM-T38056",
+      "PSM-T38057",
+      "PSM-T38058",
+      "PSM-T38059",
+      "PSM-T38060",
+      "PSM-T38061",
+      "PSM-T38062",
+      "PSM-T38063",
+      "PSM-T38064",
+      "PSM-T38065",
+      "PSM-T38066",
+      "PSM-T38067",
+      "PSM-T38068"
+    ]
+  },
+  {
+    "at": "2026-11-02T18:01:03.235Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": []
+  },
+  {
+    "at": "2026-11-02T18:02:01.632Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": [
+      {
+        "key": "PSM-T37976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37977",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37978",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37982",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37983",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37984",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37985",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37987",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37988",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37991",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37993",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37994",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37995",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37996",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37997",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38000",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38003",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38004",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38006",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38007",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38008",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38010",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38011",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38012",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38013",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38014",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38015",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38016",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38017",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38018",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38019",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38020",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38021",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38022",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38023",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38024",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38025",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38026",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38027",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38028",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38029",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38030",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38032",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38033",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38034",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38035",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38036",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38037",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38039",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38040",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38041",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38042",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38043",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38044",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38045",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38046",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38047",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38048",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38049",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38050",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38051",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38052",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38053",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38054",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38055",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38056",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38057",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38058",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38059",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38060",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38061",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38062",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38063",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38064",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38065",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38066",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38067",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38068",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-02T18:02:54.216Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": [
+      {
+        "key": "PSM-T37976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37977",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37978",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37982",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37983",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37984",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37985",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37987",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37988",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37991",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37993",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37994",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37995",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37996",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37997",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38000",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38003",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38004",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38006",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38007",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38008",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38010",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38011",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38012",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38013",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38014",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38015",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38016",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38017",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38018",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38019",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38020",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38021",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38022",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38023",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38024",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38025",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38026",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38027",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38028",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38029",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38030",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38032",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38033",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38034",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38035",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38036",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38037",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38039",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38040",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38041",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38042",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38043",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38044",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38045",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38046",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38047",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38048",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38049",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38050",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38051",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38052",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38053",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38054",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38055",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38056",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38057",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38058",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38059",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38060",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38061",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38062",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38063",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38064",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38065",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38066",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38067",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38068",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-03T11:31:31.469Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": [
+      {
+        "key": "PSM-T37976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37977",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37978",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37982",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37983",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37984",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37985",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37987",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37988",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37991",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37993",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37994",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37995",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37996",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37997",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38000",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38003",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38004",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38006",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38007",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38008",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38010",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38011",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38012",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38013",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38014",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38015",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38016",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38017",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38018",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38019",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38020",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38021",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38022",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38023",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38024",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38025",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38026",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38027",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38028",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38029",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38030",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38032",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38033",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38034",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38035",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38036",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38037",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38039",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38040",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38041",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38042",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38043",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38044",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38045",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38046",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38047",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38048",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38049",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38050",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38051",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38052",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38053",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38054",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38055",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38056",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38057",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38058",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38059",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38060",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38061",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38062",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38063",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38064",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38065",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38066",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38067",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38068",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-03T13:18:33.343Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": [
+      {
+        "key": "PSM-T37976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37977",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37978",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37982",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37983",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37984",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37985",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37987",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37988",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37991",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37993",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37994",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37995",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37996",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37997",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38000",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38003",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38004",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38006",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38007",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38008",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38010",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38011",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38012",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38013",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38014",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38015",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38016",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38017",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38018",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38019",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38020",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38021",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38022",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38023",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38024",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38025",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38026",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38027",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38028",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38029",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38030",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38032",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38033",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38034",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38035",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38036",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38037",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38039",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38040",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38041",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38042",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38043",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38044",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38045",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38046",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38047",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38048",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38049",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38050",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38051",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38052",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38053",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38054",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38055",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38056",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38057",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38058",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38059",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38060",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38061",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38062",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38063",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38064",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38065",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38066",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38067",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38068",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-04T14:43:11.191Z",
+    "action": "push",
+    "csv": "releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/02_Test-Cases/PSM-12437_Closed-Accounts-New-Items_Zephyr.csv",
+    "story": "PSM-12437",
+    "folder": "Stories/PSM-12437 Closed-Accounts-New-Items",
+    "created": [
+      {
+        "key": "PSM-T38204",
+        "name": "[Operator][UI] check that operator should see a \"New Items After Closing\" column in Reports → Closed Accounts"
+      },
+      {
+        "key": "PSM-T38205",
+        "name": "[Operator][UI] check that operator should see \"New Items After Closing\" right after \"Total mail items\" and before the Discard button"
+      },
+      {
+        "key": "PSM-T38206",
+        "name": "[Operator][UI] check that operator should still see the \"Total mail items\" header unchanged"
+      },
+      {
+        "key": "PSM-T38207",
+        "name": "[Operator][UI] check that operator should see a 0 count in grey and not as a link"
+      },
+      {
+        "key": "PSM-T38208",
+        "name": "[Operator][UI] check that operator should see each row's count aligned under the new header"
+      },
+      {
+        "key": "PSM-T38209",
+        "name": "[Operator][UI] check that the \"New Items After Closing\" header should not wrap and 3-digit counts should fit"
+      },
+      {
+        "key": "PSM-T38210",
+        "name": "[Operator][UI] check that operator should see the sort indicator on the new header when it is sorted"
+      },
+      {
+        "key": "PSM-T38211",
+        "name": "[Operator][Functional] check that the system should show the number of items assigned after the account closed date"
+      },
+      {
+        "key": "PSM-T38212",
+        "name": "[Operator][Functional] check that the system should show New Items After Closing separately from Total mail items"
+      },
+      {
+        "key": "PSM-T38213",
+        "name": "[Operator][Functional] check that Total mail items should equal items before closing plus items assigned after closing"
+      },
+      {
+        "key": "PSM-T38214",
+        "name": "[Operator][Functional] check that the count should go up by 1 after an item is assigned to the closed account and the page is refreshed"
+      },
+      {
+        "key": "PSM-T38215",
+        "name": "[Operator][Functional] check that the count should update after leaving the report and returning to it"
+      },
+      {
+        "key": "PSM-T38216",
+        "name": "[Operator][Functional] check that the system should show 0 for a closed account with no items assigned after closing"
+      },
+      {
+        "key": "PSM-T38217",
+        "name": "[Operator][Functional] check that the system should not count items assigned before the account closed date (boundary)"
+      },
+      {
+        "key": "PSM-T38218",
+        "name": "[Operator][Functional] check that operator should discard all remaining items of a row and both counts should become 0"
+      },
+      {
+        "key": "PSM-T38219",
+        "name": "[Operator][Functional] check that cancelling the Discard confirmation should leave both counts unchanged"
+      },
+      {
+        "key": "PSM-T38220",
+        "name": "[Operator][Functional] check that Discard Selected for 2 accounts should set both rows' counts to 0"
+      },
+      {
+        "key": "PSM-T38221",
+        "name": "[Operator][Functional] check that discarded items should no longer be counted in New Items After Closing"
+      },
+      {
+        "key": "PSM-T38222",
+        "name": "[Operator][Functional] check that Discard should create Recycle requests only for the logged-in store"
+      },
+      {
+        "key": "PSM-T38223",
+        "name": "[Operator][Functional] check that ascending sort should list accounts from the lowest to the highest new-items count"
+      },
+      {
+        "key": "PSM-T38224",
+        "name": "[Operator][Functional] check that descending sort should list accounts from the highest to the lowest new-items count"
+      },
+      {
+        "key": "PSM-T38225",
+        "name": "[Operator][Functional] check that the sort should apply across all pages (page 2 continues the order)"
+      },
+      {
+        "key": "PSM-T38226",
+        "name": "[Operator][Functional] check that sorting by the new column should work together with a search"
+      },
+      {
+        "key": "PSM-T38227",
+        "name": "[Operator][Functional] check that the report should open sorted by Closing Date by default"
+      },
+      {
+        "key": "PSM-T38228",
+        "name": "[Operator][Functional] check that the sort should reset to the default after leaving and returning to the report"
+      },
+      {
+        "key": "PSM-T38229",
+        "name": "[Operator][Functional] check that sorting other columns should still work after sorting the new column"
+      },
+      {
+        "key": "PSM-T38230",
+        "name": "[Operator][Functional] check that searching by mailbox number should show the correct counts"
+      },
+      {
+        "key": "PSM-T38231",
+        "name": "[Operator][Functional] check that searching by customer name should show the correct counts"
+      },
+      {
+        "key": "PSM-T38232",
+        "name": "[Operator][Functional] check that pagination should work unchanged with the new column"
+      },
+      {
+        "key": "PSM-T38233",
+        "name": "[Operator][Functional] check that row selection, select all and the \"Discard Selected (n)\" counter should work unchanged"
+      },
+      {
+        "key": "PSM-T38234",
+        "name": "[Operator][Functional] check that the report layout should be unchanged apart from the new column"
+      },
+      {
+        "key": "PSM-T38235",
+        "name": "[Operator][Functional] check that for a multi-store account the count should include only the logged-in store's items"
+      },
+      {
+        "key": "PSM-T38236",
+        "name": "[Operator][Functional] check that Discard on a multi-store account should recycle only the logged-in store's items"
+      },
+      {
+        "key": "PSM-T38237",
+        "name": "[Operator][Authentication] check that opening the Closed Accounts report without login should redirect to the login page"
+      },
+      {
+        "key": "PSM-T38238",
+        "name": "[Operator][Authentication] check that an expired session on the report should redirect to login on the next action"
+      },
+      {
+        "key": "PSM-T38239",
+        "name": "[Operator][Authentication] check that after logout the browser Back button should not show report data"
+      },
+      {
+        "key": "PSM-T38240",
+        "name": "[Operator][Authorization] check that operator should see only their own store's closed accounts"
+      },
+      {
+        "key": "PSM-T38241",
+        "name": "[Operator][Authorization] check that a Mailbox user session should not open the Operator Closed Accounts report"
+      },
+      {
+        "key": "PSM-T38242",
+        "name": "[Operator][Responsiveness] check that the report should show the new column without overlap at 1366 px and 1024 px"
+      },
+      {
+        "key": "PSM-T38243",
+        "name": "[Operator][Responsiveness] check that the report should stay usable at 768 px (tablet)"
+      },
+      {
+        "key": "PSM-T38244",
+        "name": "[Operator][Mobile view] check that the mobile layout should show the \"New Items After Closing\" label and counts at 375 px"
+      },
+      {
+        "key": "PSM-T38245",
+        "name": "[Operator][Mobile view] check that sorting and Discard should be usable in the mobile layout"
+      },
+      {
+        "key": "PSM-T38246",
+        "name": "[Operator][Figma] check that the Closed Accounts grid should match Figma 1965-1010 apart from the renamed header"
+      },
+      {
+        "key": "PSM-T38247",
+        "name": "[Operator][Figma] check that the count style should match Figma (blue when above 0, grey 0)"
+      },
+      {
+        "key": "PSM-T38248",
+        "name": "[Operator][API] check that the system should return new_items_after_closing_count for each account when with_items_count=1"
+      },
+      {
+        "key": "PSM-T38249",
+        "name": "[Operator][API] check that sort_by=183 with sort_order=asc should order accounts by the count, lowest first"
+      },
+      {
+        "key": "PSM-T38250",
+        "name": "[Operator][API] check that sort_by=183 with sort_order=desc should order accounts by the count, highest first"
+      },
+      {
+        "key": "PSM-T38251",
+        "name": "[Operator][API] check that new_items_after_closing_count should never be greater than items_count"
+      },
+      {
+        "key": "PSM-T38252",
+        "name": "[Operator][API] check that the system should reject an invalid sort_by with a validation error"
+      },
+      {
+        "key": "PSM-T38253",
+        "name": "[Operator][API] check that the system should return 401 without a token"
+      },
+      {
+        "key": "PSM-T38254",
+        "name": "[Operator][API] check that the system should return 403 for a Mailbox user token"
+      },
+      {
+        "key": "PSM-T38255",
+        "name": "[Operator][API] check that the system should return 403 for another store's service site"
+      },
+      {
+        "key": "PSM-T38256",
+        "name": "[Operator][API] check that search together with sort_by=183 should return correctly filtered and ordered results"
+      },
+      {
+        "key": "PSM-T38257",
+        "name": "[Operator][API] check that the Discard request should recycle the account's items at this store and the counts should become 0"
+      },
+      {
+        "key": "PSM-T38258",
+        "name": "[Operator][DB] check that the shown count should equal the items assigned after account.closed_at that are not deleted or trashed"
+      },
+      {
+        "key": "PSM-T38259",
+        "name": "[Operator][DB] check that items_count should equal items before closing plus items assigned after it"
+      },
+      {
+        "key": "PSM-T38260",
+        "name": "[Operator][DB] check that after Discard the items should be recycled and excluded from the count"
+      },
+      {
+        "key": "PSM-T38261",
+        "name": "[Operator][DB] check that the newly assigned item's assigned_at should be after closed_at and the account should stay Closed"
+      },
+      {
+        "key": "PSM-T38262",
+        "name": "[Operator][Performance] check that the first page of the report should load within 5 s"
+      },
+      {
+        "key": "PSM-T38263",
+        "name": "[Operator][Performance] check that sorting by New Items After Closing should respond within 5 s"
+      },
+      {
+        "key": "PSM-T38264",
+        "name": "[Operator][Performance] check that a search combined with the new sort should respond within 5 s"
+      },
+      {
+        "key": "PSM-T38265",
+        "name": "[Operator][Performance] check that the Operator Customers list (shared accounts API) should still respond within 5 s"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-04T14:44:30.963Z",
+    "action": "cycle",
+    "cycle": "PSM-R2",
+    "name": "PSM-12437 - Operator - View Mail Items Assigned After Account Closure",
+    "story": "PSM-12437",
+    "added": [
+      "PSM-T38260",
+      "PSM-T38261",
+      "PSM-T38224",
+      "PSM-T38225",
+      "PSM-T38222",
+      "PSM-T38223",
+      "PSM-T38264",
+      "PSM-T38220",
+      "PSM-T38265",
+      "PSM-T38221",
+      "PSM-T38262",
+      "PSM-T38263",
+      "PSM-T38219",
+      "PSM-T38217",
+      "PSM-T38218",
+      "PSM-T38259",
+      "PSM-T38215",
+      "PSM-T38216",
+      "PSM-T38235",
+      "PSM-T38236",
+      "PSM-T38233",
+      "PSM-T38234",
+      "PSM-T38231",
+      "PSM-T38232",
+      "PSM-T38230",
+      "PSM-T38228",
+      "PSM-T38229",
+      "PSM-T38226",
+      "PSM-T38227",
+      "PSM-T38246",
+      "PSM-T38247",
+      "PSM-T38244",
+      "PSM-T38245",
+      "PSM-T38242",
+      "PSM-T38243",
+      "PSM-T38240",
+      "PSM-T38241",
+      "PSM-T38239",
+      "PSM-T38237",
+      "PSM-T38238",
+      "PSM-T38250",
+      "PSM-T38257",
+      "PSM-T38213",
+      "PSM-T38258",
+      "PSM-T38214",
+      "PSM-T38255",
+      "PSM-T38211",
+      "PSM-T38256",
+      "PSM-T38212",
+      "PSM-T38253",
+      "PSM-T38254",
+      "PSM-T38210",
+      "PSM-T38251",
+      "PSM-T38252",
+      "PSM-T38208",
+      "PSM-T38209",
+      "PSM-T38206",
+      "PSM-T38207",
+      "PSM-T38248",
+      "PSM-T38204",
+      "PSM-T38249",
+      "PSM-T38205"
+    ]
+  },
+  {
+    "at": "2026-11-04T15:00:28.830Z",
+    "action": "push",
+    "csv": "releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/02_Test-Cases/PSM-12437_Closed-Accounts-New-Items_Additions-1_Zephyr.csv",
+    "story": "PSM-12437",
+    "folder": "Stories/PSM-12437 Closed-Accounts-New-Items",
+    "created": [
+      {
+        "key": "PSM-T38266",
+        "name": "[Operator][UI] check that a count above 0 should not be clickable"
+      },
+      {
+        "key": "PSM-T38267",
+        "name": "[Operator][Functional] check that the count should restart from 0 after a closed account is reopened and closed again"
+      },
+      {
+        "key": "PSM-T38268",
+        "name": "[Operator][Functional] check that after a re-close only items assigned after the latest closing should be counted"
+      },
+      {
+        "key": "PSM-T38269",
+        "name": "[Operator][API] check that new_items_after_closing_count should be 0 right after a reopened account is closed again"
+      },
+      {
+        "key": "PSM-T38270",
+        "name": "[Operator][DB] check that account.closed_at should equal the latest store subscription deactivated_at for the report's accounts"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-04T15:06:14.101Z",
+    "action": "results",
+    "cycle": "PSM-R2",
+    "results": [
+      {
+        "key": "PSM-T38266",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38267",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38268",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38269",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38270",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-04T15:07:07.864Z",
+    "action": "update",
+    "csv": "releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/02_Test-Cases/PSM-12437_Closed-Accounts-New-Items_Zephyr.csv",
+    "updated": [
+      "PSM-T38246",
+      "PSM-T38247"
+    ]
+  },
+  {
+    "at": "2026-11-04T20:46:14.396Z",
+    "action": "cycle",
+    "cycle": "PSM-R3",
+    "name": "PSM-12437 - beta run",
+    "story": "PSM-12437",
+    "added": [
+      "PSM-T38260",
+      "PSM-T38261",
+      "PSM-T38268",
+      "PSM-T38224",
+      "PSM-T38269",
+      "PSM-T38225",
+      "PSM-T38266",
+      "PSM-T38222",
+      "PSM-T38267",
+      "PSM-T38223",
+      "PSM-T38264",
+      "PSM-T38220",
+      "PSM-T38265",
+      "PSM-T38221",
+      "PSM-T38262",
+      "PSM-T38263",
+      "PSM-T38219",
+      "PSM-T38217",
+      "PSM-T38218",
+      "PSM-T38259",
+      "PSM-T38215",
+      "PSM-T38216",
+      "PSM-T38270",
+      "PSM-T38235",
+      "PSM-T38236",
+      "PSM-T38233",
+      "PSM-T38234",
+      "PSM-T38231",
+      "PSM-T38232",
+      "PSM-T38230",
+      "PSM-T38228",
+      "PSM-T38229",
+      "PSM-T38226",
+      "PSM-T38227",
+      "PSM-T38246",
+      "PSM-T38247",
+      "PSM-T38244",
+      "PSM-T38245",
+      "PSM-T38242",
+      "PSM-T38243",
+      "PSM-T38240",
+      "PSM-T38241",
+      "PSM-T38239",
+      "PSM-T38237",
+      "PSM-T38238",
+      "PSM-T38250",
+      "PSM-T38257",
+      "PSM-T38213",
+      "PSM-T38258",
+      "PSM-T38214",
+      "PSM-T38255",
+      "PSM-T38211",
+      "PSM-T38256",
+      "PSM-T38212",
+      "PSM-T38253",
+      "PSM-T38254",
+      "PSM-T38210",
+      "PSM-T38251",
+      "PSM-T38252",
+      "PSM-T38208",
+      "PSM-T38209",
+      "PSM-T38206",
+      "PSM-T38207",
+      "PSM-T38248",
+      "PSM-T38204",
+      "PSM-T38249",
+      "PSM-T38205"
+    ]
+  },
+  {
+    "at": "2026-11-04T20:47:08.850Z",
+    "action": "results",
+    "cycle": "PSM-R3",
+    "results": [
+      {
+        "key": "PSM-T38204",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38205",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38206",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38207",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38208",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38209",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38210",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38211",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38212",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38213",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38214",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38215",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38216",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38217",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38218",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38219",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38220",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38221",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38222",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38223",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38224",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38225",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38226",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38227",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38228",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38229",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38230",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38231",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38232",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38233",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38234",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38235",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38236",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38237",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38238",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38239",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38240",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38241",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38242",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38243",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38244",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38245",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38246",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38247",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38248",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38249",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38250",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38251",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38252",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38253",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38254",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38255",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38256",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38257",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38258",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38259",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38260",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38261",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38262",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38263",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38264",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38265",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38266",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38267",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38268",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38269",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38270",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-04T20:50:20.295Z",
+    "action": "update",
+    "csv": "releases/R94 S1/PSM-12437 - Operator - View Mail Items Assigned After Account Closure/02_Test-Cases/PSM-12437_Closed-Accounts-New-Items_Zephyr.csv",
+    "updated": [
+      "PSM-T38210",
+      "PSM-T38223",
+      "PSM-T38224",
+      "PSM-T38229",
+      "PSM-T38225",
+      "PSM-T38226",
+      "PSM-T38228",
+      "PSM-T38263"
+    ]
+  },
+  {
+    "at": "2026-11-05T10:33:42.615Z",
+    "action": "results",
+    "cycle": "PSM-R3",
+    "results": [
+      {
+        "key": "PSM-T38209",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38246",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38247",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38262",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38264",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38265",
+        "status": "Fail"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-05T10:42:15.266Z",
+    "action": "results",
+    "cycle": "PSM-R3",
+    "results": [
+      {
+        "key": "PSM-T38217",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38247",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38254",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-05T11:03:30.598Z",
+    "action": "results",
+    "cycle": "PSM-R3",
+    "results": [
+      {
+        "key": "PSM-T38235",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38236",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-05T11:10:51.157Z",
+    "action": "update",
+    "csv": "releases/R94 S1/PSM-12419 - Operator - Assign Mail Items to Closed Accounts/02_Test-Cases/PSM-12419_Assign-Mail-Closed-Accounts_Zephyr.csv",
+    "updated": [
+      "PSM-T38006",
+      "PSM-T38007"
+    ]
+  },
+  {
+    "at": "2026-11-05T11:11:00.074Z",
+    "action": "push",
+    "csv": "releases/R94 S1/PSM-12419 - Operator - Assign Mail Items to Closed Accounts/02_Test-Cases/PSM-12419_Assign-Mail-Closed-Accounts_Zephyr.csv",
+    "story": "PSM-12419",
+    "folder": "R94 S1 Team C/PSM-12419 Operator - Assign Mail Items to Closed Accounts",
+    "created": [
+      {
+        "key": "PSM-T38271",
+        "name": "[Operator][Functional] check that the system should keep sending the existing New Mail notifications when mail is assigned to an Active account"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-05T11:13:17.104Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": [
+      {
+        "key": "PSM-T37976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37977",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37978",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37982",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37983",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37984",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37985",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37987",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37988",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37991",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37993",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37994",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37995",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37996",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37997",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38000",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38003",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38004",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38006",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38007",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38271",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38008",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38010",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38011",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38012",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38013",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38014",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38015",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38016",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38017",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38018",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38019",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38020",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38021",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38022",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38023",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38024",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38025",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38026",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38027",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38028",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38029",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38030",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38032",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38033",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38034",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38035",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38036",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38037",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38039",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38040",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38041",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38042",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38043",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38044",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38045",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38046",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38047",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38048",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38049",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38050",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38051",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38052",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38053",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38054",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38055",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38056",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38057",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38058",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38059",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38060",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38061",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38062",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38063",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38064",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38065",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38066",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38067",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38068",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-05T11:54:09.933Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": [
+      {
+        "key": "PSM-T37976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37977",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37978",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37982",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37983",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37984",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37985",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37987",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37988",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37991",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37993",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37994",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37995",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37996",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37997",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38000",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38003",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38004",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38006",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38007",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38271",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38008",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38010",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38011",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38012",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38013",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38014",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38015",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38016",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38017",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38018",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38019",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38020",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38021",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38022",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38023",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38024",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38025",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38026",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38027",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38028",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38029",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38030",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38032",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38033",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38034",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38035",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38036",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38037",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38039",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38040",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38041",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38042",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38043",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38044",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38045",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38046",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38047",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38048",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38049",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38050",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38051",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38052",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38053",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38054",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38055",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38056",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38057",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38058",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38059",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38060",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38061",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38062",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38063",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38064",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38065",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38066",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38067",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38068",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-05T12:45:22.856Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": [
+      {
+        "key": "PSM-T37976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37977",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37978",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37982",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37983",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37984",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37985",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37987",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37988",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37991",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37993",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37994",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37995",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37996",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37997",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38000",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38003",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38004",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38006",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38007",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38271",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38008",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38010",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38011",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38012",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38013",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38014",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38015",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38016",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38017",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38018",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38019",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38020",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38021",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38022",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38023",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38024",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38025",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38026",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38027",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38028",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38029",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38030",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38032",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38033",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38034",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38035",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38036",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38037",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38039",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38040",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38041",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38042",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38043",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38044",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38045",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38046",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38047",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38048",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38049",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38050",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38051",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38052",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38053",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38054",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38055",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38056",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38057",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38058",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38059",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38060",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38061",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38062",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38063",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38064",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38065",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38066",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38067",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38068",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-05T12:45:57.267Z",
+    "action": "results",
+    "cycle": "PSM-R1",
+    "results": [
+      {
+        "key": "PSM-T37976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37977",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37978",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37982",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37983",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37984",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37985",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37987",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37988",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37991",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37993",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37994",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37995",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37996",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37997",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T37999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38000",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38003",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38004",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38006",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38007",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38271",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38008",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38010",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38011",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38012",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38013",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38014",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38015",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38016",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38017",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38018",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38019",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38020",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38021",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38022",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38023",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38024",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38025",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38026",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38027",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38028",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38029",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38030",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38032",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38033",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38034",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38035",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38036",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38037",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38039",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38040",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38041",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38042",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38043",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38044",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38045",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38046",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38047",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38048",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38049",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38050",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38051",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38052",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38053",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38054",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38055",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38056",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38057",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38058",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38059",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38060",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38061",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38062",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38063",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38064",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38065",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38066",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38067",
+        "status": "Not Executed"
+      },
+      {
+        "key": "PSM-T38068",
+        "status": "Not Executed"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-10T19:02:17.532Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S2/PSM-12534 - Preserve Mail Items When an Operator Closes or Requests to Close an Account/02_Test-Cases/PSM-12534_Preserve-Mail-Items_Zephyr.csv",
+    "story": "PSM-12534",
+    "folder": "Stories/PSM-12534 Preserve-Mail-Items",
+    "created": [
+      {
+        "key": "PSM-T38272",
+        "name": "[Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\""
+      },
+      {
+        "key": "PSM-T38273",
+        "name": "[Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure"
+      },
+      {
+        "key": "PSM-T38274",
+        "name": "[Operator][Functional] check that the system should cancel the customer's pending Scan request when the operator closes the account"
+      },
+      {
+        "key": "PSM-T38275",
+        "name": "[Operator][Functional] check that the system should cancel the customer's pending Shred request when the operator closes the account"
+      },
+      {
+        "key": "PSM-T38276",
+        "name": "[Operator][Functional] check that the system should cancel the customer's pending Discard request when the operator closes the account"
+      },
+      {
+        "key": "PSM-T38277",
+        "name": "[Operator][Functional] check that operator should not be able to close an account with a pending automated shipment and the account and items should stay unchanged"
+      },
+      {
+        "key": "PSM-T38278",
+        "name": "[Operator][Functional] check that operator should not be able to close an account with an in-progress operation and the account and items should stay unchanged"
+      },
+      {
+        "key": "PSM-T38279",
+        "name": "[Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store"
+      },
+      {
+        "key": "PSM-T38280",
+        "name": "[Operator][Functional] check that an account whose closure was rejected should not appear in Reports → Closed Accounts"
+      },
+      {
+        "key": "PSM-T38281",
+        "name": "[Operator][Functional] check that Total mail items should count every item still at the store after closure with no pending request left on any item and exclude recycled, shipped and picked-up items"
+      },
+      {
+        "key": "PSM-T38282",
+        "name": "[Operator][Functional] check that \"New Items After Closing\" should show 0 right after closure and count only items assigned later"
+      },
+      {
+        "key": "PSM-T38283",
+        "name": "[Operator][Functional] check that operator should send a close request and see \"Your request has been sent successfully.\""
+      },
+      {
+        "key": "PSM-T38284",
+        "name": "[Operator][Functional] check that the system should create no Discard request and change no item status while the close request is pending"
+      },
+      {
+        "key": "PSM-T38285",
+        "name": "[Manager][Functional] check that Super Admin should confirm the operator's close request from the customer profile and the account should become Closed"
+      },
+      {
+        "key": "PSM-T38286",
+        "name": "[Manager][Functional] check that items should be preserved after the Manager confirms the close request with no system Recycle and all pending customer requests canceled"
+      },
+      {
+        "key": "PSM-T38287",
+        "name": "[Operator][Functional] check that operator should not be able to send a second close request while one is pending"
+      },
+      {
+        "key": "PSM-T38288",
+        "name": "[Manager][Functional] check that a rejected close request should leave the account, its subscription and its items unchanged"
+      },
+      {
+        "key": "PSM-T38289",
+        "name": "[Operator][Functional] check that the account should appear in Reports → Closed Accounts only after the Manager confirms the close request"
+      },
+      {
+        "key": "PSM-T38290",
+        "name": "[Operator][Functional] check that operator should close only their own store's subscription of a multi-store account while the account stays Active at the other store"
+      },
+      {
+        "key": "PSM-T38291",
+        "name": "[Operator][Functional] check that closing at store A should not change the statuses of the account's items at store B"
+      },
+      {
+        "key": "PSM-T38292",
+        "name": "[Operator][Functional] check that each store's Closed Accounts report should show only its own items and count for a multi-store account"
+      },
+      {
+        "key": "PSM-T38293",
+        "name": "[Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store"
+      },
+      {
+        "key": "PSM-T38294",
+        "name": "[Operator][Functional] check that discarding one closed account should not affect other closed accounts' items"
+      },
+      {
+        "key": "PSM-T38295",
+        "name": "[Operator][Functional] check that discarding a multi-store closed account should not affect its items at the other store"
+      },
+      {
+        "key": "PSM-T38296",
+        "name": "[Operator][Functional] check that \"Discard Selected\" should discard the eligible items of every selected closed account"
+      },
+      {
+        "key": "PSM-T38297",
+        "name": "[Operator][Functional] check that cancelling the Discard confirmation should create no Recycle request"
+      },
+      {
+        "key": "PSM-T38298",
+        "name": "[Operator][Functional] check that the activity/action log should record the operator closure with no Recycle entries"
+      },
+      {
+        "key": "PSM-T38299",
+        "name": "[Operator][Functional] check that an account closed before the release should keep its existing Discard requests"
+      },
+      {
+        "key": "PSM-T38300",
+        "name": "[Operator][Functional] check that operator should see \"already closed\" when closing an account that is already Closed"
+      },
+      {
+        "key": "PSM-T38301",
+        "name": "[Operator][Functional] check that double-clicking Close should create only one closure"
+      },
+      {
+        "key": "PSM-T38302",
+        "name": "[Manager][Functional] check that reopening an operator-closed account should return the items with no pending requests and remove the account from Closed Accounts"
+      },
+      {
+        "key": "PSM-T38303",
+        "name": "[Mailbox][Functional] check that user's self-closure should keep the current automatic Discard behavior"
+      },
+      {
+        "key": "PSM-T38304",
+        "name": "[Manager][Functional] check that the system auto-closure should keep the current automatic Discard behavior"
+      },
+      {
+        "key": "PSM-T38305",
+        "name": "[Operator][UI] check that operator should see the Close Account dialog with the reason field and the Confirm / Cancel buttons in direct mode"
+      },
+      {
+        "key": "PSM-T38306",
+        "name": "[Operator][UI] check that operator should see the close-request dialog and its labels in request mode"
+      },
+      {
+        "key": "PSM-T38307",
+        "name": "[Operator][UI] check that the closure confirmation text should not promise automatic recycling of mail items"
+      },
+      {
+        "key": "PSM-T38308",
+        "name": "[Operator][UI] check that the closed account's row in Closed Accounts should show Mailbox, Customer, Closing Date and Total mail items correctly"
+      },
+      {
+        "key": "PSM-T38309",
+        "name": "[Operator][Responsiveness] check that Reports → Closed Accounts should display the account and its counts correctly at 1024 and 768 px"
+      },
+      {
+        "key": "PSM-T38310",
+        "name": "[Operator][Mobile view] check that operator should close an account from the customer profile at 375 px width"
+      },
+      {
+        "key": "PSM-T38311",
+        "name": "[Operator][Mobile view] check that operator should discard preserved items from Closed Accounts at 375 px with the same counts as on desktop"
+      },
+      {
+        "key": "PSM-T38312",
+        "name": "[Operator][Authentication] check that an operator whose session expired should be sent to login when clicking Close and the account should stay Active"
+      },
+      {
+        "key": "PSM-T38313",
+        "name": "[Operator][Authentication] check that a logged-out user opening Reports → Closed Accounts by URL should be redirected to login"
+      },
+      {
+        "key": "PSM-T38314",
+        "name": "[Operator][Authorization] check that an operator of another store should not find or close the account in the Customers list"
+      },
+      {
+        "key": "PSM-T38315",
+        "name": "[Operator][Authorization] check that an operator of another store should not see the closed account in their Closed Accounts report"
+      },
+      {
+        "key": "PSM-T38317",
+        "name": "[Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses"
+      },
+      {
+        "key": "PSM-T38318",
+        "name": "[Operator][API] check that the system should return success for a close request and create a close-request record without changing items"
+      },
+      {
+        "key": "PSM-T38319",
+        "name": "[Operator][API] check that the system should return 403 code 188 when closing with a pending automated shipment"
+      },
+      {
+        "key": "PSM-T38320",
+        "name": "[Operator][API] check that the system should reject a duplicate close request with error code 9438"
+      },
+      {
+        "key": "PSM-T38321",
+        "name": "[Operator][API] check that the system should reject closing an already-Closed account"
+      },
+      {
+        "key": "PSM-T38322",
+        "name": "[Operator][API] check that the system should return 401 for the close endpoint without a token"
+      },
+      {
+        "key": "PSM-T38323",
+        "name": "[Operator][API] check that the system should reject another store's operator token on the close endpoint and close nothing"
+      },
+      {
+        "key": "PSM-T38324",
+        "name": "[Mailbox][API] check that the system should reject a customer token on the operator close and recycle endpoints"
+      },
+      {
+        "key": "PSM-T38325",
+        "name": "[Operator][API] check that the system should reject a subscription ID that belongs to another account and close nothing"
+      },
+      {
+        "key": "PSM-T38326",
+        "name": "[Operator][API] check that the system should return 422 when account_store_subscription_ids is missing"
+      },
+      {
+        "key": "PSM-T38327",
+        "name": "[Operator][API] check that recycle-account-items should create Recycle requests only for the operator's store items of the selected account"
+      },
+      {
+        "key": "PSM-T38328",
+        "name": "[Operator][API] check that the Closed Accounts list API should return items_count equal to all of the account's items at the store"
+      },
+      {
+        "key": "PSM-T38329",
+        "name": "[Operator][API] check that the system should cancel all pending customer requests and create no Recycle request after the Manager confirms a close request"
+      },
+      {
+        "key": "PSM-T38330",
+        "name": "[Operator][Functional] check that the system should cancel every pending request when the operator closes an account that has all request types pending"
+      },
+      {
+        "key": "PSM-T38331",
+        "name": "[Manager][Functional] check that the system should cancel every pending request when the Manager confirms the close request of an account that has all request types pending"
+      },
+      {
+        "key": "PSM-T38332",
+        "name": "[Operator][API] check that no item of the closed account should have a pending operation after closure and no Recycle request should be created"
+      },
+      {
+        "key": "PSM-T38333",
+        "name": "[Operator][Functional] check that operator should close an account with a pending shipment at a manual-shipment store and the pending shipment should be canceled"
+      },
+      {
+        "key": "PSM-T38334",
+        "name": "[Operator][API] check that the system should return 200 for a close with a pending manual shipment and the shipment request should be canceled"
+      },
+      {
+        "key": "PSM-T38335",
+        "name": "[Operator][Functional] check that an operator with the Operator role should close an account with the same preservation result as an Admin operator"
+      },
+      {
+        "key": "PSM-T38336",
+        "name": "[Operator][Functional] check that an operator with the Operator role should discard preserved items from Closed Accounts only for their own store"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-10T19:03:00.336Z",
+    "action": "cycle",
+    "cycle": "PSM-R4",
+    "name": "PSM-12534 - Preserve Mail Items When an Operator Closes or Requests to Close an Account",
+    "story": "PSM-12534",
+    "added": [
+      "PSM-T38301",
+      "PSM-T38302",
+      "PSM-T38300",
+      "PSM-T38336",
+      "PSM-T38272",
+      "PSM-T38312",
+      "PSM-T38279",
+      "PSM-T38313",
+      "PSM-T38310",
+      "PSM-T38277",
+      "PSM-T38311",
+      "PSM-T38278",
+      "PSM-T38275",
+      "PSM-T38276",
+      "PSM-T38273",
+      "PSM-T38274",
+      "PSM-T38309",
+      "PSM-T38307",
+      "PSM-T38308",
+      "PSM-T38305",
+      "PSM-T38306",
+      "PSM-T38303",
+      "PSM-T38304",
+      "PSM-T38282",
+      "PSM-T38283",
+      "PSM-T38280",
+      "PSM-T38281",
+      "PSM-T38323",
+      "PSM-T38324",
+      "PSM-T38321",
+      "PSM-T38288",
+      "PSM-T38322",
+      "PSM-T38289",
+      "PSM-T38286",
+      "PSM-T38320",
+      "PSM-T38287",
+      "PSM-T38284",
+      "PSM-T38285",
+      "PSM-T38318",
+      "PSM-T38319",
+      "PSM-T38317",
+      "PSM-T38314",
+      "PSM-T38315",
+      "PSM-T38293",
+      "PSM-T38294",
+      "PSM-T38291",
+      "PSM-T38292",
+      "PSM-T38290",
+      "PSM-T38334",
+      "PSM-T38335",
+      "PSM-T38332",
+      "PSM-T38299",
+      "PSM-T38333",
+      "PSM-T38330",
+      "PSM-T38297",
+      "PSM-T38331",
+      "PSM-T38298",
+      "PSM-T38295",
+      "PSM-T38296",
+      "PSM-T38329",
+      "PSM-T38327",
+      "PSM-T38328",
+      "PSM-T38325",
+      "PSM-T38326"
+    ]
+  },
+  {
+    "at": "2026-11-10T19:30:48.711Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S2/PSM-12534 - Preserve Mail Items When an Operator Closes or Requests to Close an Account/02_Test-Cases/PSM-12534_Preserve-Mail-Items_Additions-2_Zephyr.csv",
+    "story": "PSM-12534",
+    "folder": "Stories/PSM-12534 Preserve-Mail-Items",
+    "created": [
+      {
+        "key": "PSM-T38337",
+        "name": "[Operator][UI] check that the closure email sent after an operator closure should not promise automatic recycling of mail items"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-11T12:16:07.570Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S2/PSM-12552 - Stop Sending Push Notifications When an AI Summary Is Ready/02_Test-Cases/PSM-12552_AI-Summary-Notifications_Zephyr.csv",
+    "story": "PSM-12552",
+    "folder": "Stories/PSM-12552 AI-Summary-Notifications",
+    "created": [
+      {
+        "key": "PSM-T38377",
+        "name": "[Mailbox][Functional] check that the system should not send an \"AI Summary Ready\" push notification when user requests an AI summary on a scanned item"
+      },
+      {
+        "key": "PSM-T38378",
+        "name": "[Mailbox][Functional] check that the system should not create an in-app notification when an AI summary is ready"
+      },
+      {
+        "key": "PSM-T38379",
+        "name": "[Mailbox][Functional] check that the system should not send an \"AI summary ready\" email when an AI summary is ready"
+      },
+      {
+        "key": "PSM-T38380",
+        "name": "[Mailbox][Functional] check that user should see the generated AI summary on the item details screen after requesting it"
+      },
+      {
+        "key": "PSM-T38381",
+        "name": "[Mailbox][Functional] check that the system should not send any ready notification when user re-summarizes an item"
+      },
+      {
+        "key": "PSM-T38382",
+        "name": "[Mailbox][Functional] check that the system should not send any ready notification for summaries generated by the \"Generate AI summaries after scanning\" automation rule"
+      },
+      {
+        "key": "PSM-T38383",
+        "name": "[Mailbox][Functional] check that the system should not send any ready notification when several items get automatic AI summaries in one batch"
+      },
+      {
+        "key": "PSM-T38384",
+        "name": "[Mailbox][Functional] check that the system should still send the \"Scan Complete\" push and email for an item that gets an automatic AI summary"
+      },
+      {
+        "key": "PSM-T38385",
+        "name": "[Mailbox][Functional] check that the system should still send the \"New Mail Delivered\" push notification and email"
+      },
+      {
+        "key": "PSM-T38386",
+        "name": "[Mailbox][Functional] check that the system should still send push notifications for other completed requests (ship, discard, shred)"
+      },
+      {
+        "key": "PSM-T38387",
+        "name": "[Mailbox][Functional] check that the system should not send any notification when AI summary generation fails or is refused"
+      },
+      {
+        "key": "PSM-T38388",
+        "name": "[Mailbox][Functional] check that the system should not send an AI summary push to the owner or other users when a sub-user requests the summary"
+      },
+      {
+        "key": "PSM-T38389",
+        "name": "[Mailbox][Functional] check that the system should not send an AI summary push to the owner when the recipient's user is inactive"
+      },
+      {
+        "key": "PSM-T38390",
+        "name": "[Mailbox][Functional] check that the system should still record the AI summary fee in current monthly usage"
+      },
+      {
+        "key": "PSM-T38391",
+        "name": "[Mailbox][UI] check that user should see the Notifications settings unchanged with no AI Summary option"
+      },
+      {
+        "key": "PSM-T38392",
+        "name": "[Mailbox][Functional] check that the system should still fire the Zapier \"AI Summary Completed\" trigger with the same payload"
+      },
+      {
+        "key": "PSM-T38393",
+        "name": "[Mailbox][Functional] check that the system should not send an AI summary push when an operator requests a summary in a remote-login session"
+      },
+      {
+        "key": "PSM-T38394",
+        "name": "[Mobile][Functional] check that user should not receive an \"AI Summary Ready\" push on iOS (new build)"
+      },
+      {
+        "key": "PSM-T38395",
+        "name": "[Mobile][Functional] check that user should not receive an \"AI Summary Ready\" push on Android (new build)"
+      },
+      {
+        "key": "PSM-T38396",
+        "name": "[Mobile][Functional] check that user should not receive an \"AI Summary Ready\" push on an older installed app build"
+      },
+      {
+        "key": "PSM-T38397",
+        "name": "[Mobile][Functional] check that user signed in on iOS and Android at the same time should receive no AI summary push on either device"
+      },
+      {
+        "key": "PSM-T38398",
+        "name": "[Mobile][Functional] check that user should see the AI summary on the item details screen in the iOS and Android apps"
+      },
+      {
+        "key": "PSM-T38399",
+        "name": "[Mobile][Functional] check that user should still receive other push notifications on the new iOS and Android builds"
+      },
+      {
+        "key": "PSM-T38400",
+        "name": "[Mobile][Functional] check that the in-app notification list and badge count should show no \"AI Summary Ready\" entry"
+      },
+      {
+        "key": "PSM-T38401",
+        "name": "[Mailbox][API] check that the system should return the summary on the item and queue no PushNotificationEvent after an AI summary request"
+      },
+      {
+        "key": "PSM-T38402",
+        "name": "[Mailbox][API] check that the system should send no ready notification for summaries produced by the \"Auto AI summary\" rule enabled through the Account API"
+      },
+      {
+        "key": "PSM-T38403",
+        "name": "[Mailbox][API] check that the system should reject an AI summary request for another account's item and send no notification"
+      },
+      {
+        "key": "PSM-T38404",
+        "name": "[Mailbox][API] check that the system should return 401 for an AI summary request with no token or an expired token"
+      },
+      {
+        "key": "PSM-T38405",
+        "name": "[Mailbox][API] check that the system should reject an AI summary request for an item that is not scanned"
+      },
+      {
+        "key": "PSM-T38406",
+        "name": "[Mailbox][Authentication] check that the system should send no ready notification and show the summary after user's session expires during generation and user logs in again"
+      },
+      {
+        "key": "PSM-T38407",
+        "name": "[Mailbox][Responsiveness] check that user should see the AI summary section on item details correctly at tablet and mobile widths"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-11T12:16:46.277Z",
+    "action": "cycle",
+    "cycle": "PSM-R5",
+    "name": "PSM-12552 - Stop Sending Push Notifications When an AI Summary Is Ready",
+    "story": "PSM-12552",
+    "added": [
+      "PSM-T38381",
+      "PSM-T38382",
+      "PSM-T38380",
+      "PSM-T38400",
+      "PSM-T38389",
+      "PSM-T38401",
+      "PSM-T38387",
+      "PSM-T38388",
+      "PSM-T38385",
+      "PSM-T38386",
+      "PSM-T38383",
+      "PSM-T38384",
+      "PSM-T38392",
+      "PSM-T38393",
+      "PSM-T38390",
+      "PSM-T38391",
+      "PSM-T38378",
+      "PSM-T38379",
+      "PSM-T38398",
+      "PSM-T38399",
+      "PSM-T38377",
+      "PSM-T38396",
+      "PSM-T38397",
+      "PSM-T38394",
+      "PSM-T38395",
+      "PSM-T38406",
+      "PSM-T38407",
+      "PSM-T38404",
+      "PSM-T38405",
+      "PSM-T38402",
+      "PSM-T38403"
+    ]
+  },
+  {
+    "at": "2026-11-11T14:42:25.173Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/02_Test-Cases/PSM-12734_Closed-Subscription-Items_Zephyr.csv",
+    "story": "PSM-12734",
+    "folder": "Stories/PSM-12734 Closed-Subscription-Items",
+    "created": [
+      {
+        "key": "PSM-T38408",
+        "name": "[Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox"
+      },
+      {
+        "key": "PSM-T38409",
+        "name": "[Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item"
+      },
+      {
+        "key": "PSM-T38410",
+        "name": "[Mailbox][UI] check that user should see the current status of each covered mail item"
+      },
+      {
+        "key": "PSM-T38411",
+        "name": "[Mailbox][UI] check that user should see the operation buttons enabled and no extra badge on a covered mail item"
+      },
+      {
+        "key": "PSM-T38412",
+        "name": "[Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item"
+      },
+      {
+        "key": "PSM-T38413",
+        "name": "[Mailbox][UI] check that user should see the Please Confirm dialog with the restricted count and the subscription reason for a mixed selection"
+      },
+      {
+        "key": "PSM-T38414",
+        "name": "[Mailbox][UI] check that user should see the Action Not Allowed bulk dialog with the restricted count when all selected items are restricted"
+      },
+      {
+        "key": "PSM-T38415",
+        "name": "[Mailbox][Functional] check that user should open the details of a covered mail item without any error"
+      },
+      {
+        "key": "PSM-T38416",
+        "name": "[Mailbox][Functional] check that user should find items assigned before and after the deactivation both restricted"
+      },
+      {
+        "key": "PSM-T38417",
+        "name": "[Mailbox][Functional] check that user should find the items of an Unsubscribed address restricted"
+      },
+      {
+        "key": "PSM-T38418",
+        "name": "[Mailbox][Functional] check that user should find the items of a store subscription closed by the Operator restricted"
+      },
+      {
+        "key": "PSM-T38419",
+        "name": "[Mailbox][Functional] check that user should find covered items restricted while the account is Active"
+      },
+      {
+        "key": "PSM-T38420",
+        "name": "[Mailbox][Functional] check that user should see the subscription message on covered items while the account is Suspended"
+      },
+      {
+        "key": "PSM-T38421",
+        "name": "[Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions"
+      },
+      {
+        "key": "PSM-T38422",
+        "name": "[Mailbox][Functional] check that user should not request Open & Scan on a covered mail item"
+      },
+      {
+        "key": "PSM-T38423",
+        "name": "[Mailbox][Functional] check that user should not request Rescan on a covered mail item"
+      },
+      {
+        "key": "PSM-T38424",
+        "name": "[Mailbox][Functional] check that user should not request Forward on a covered mail item"
+      },
+      {
+        "key": "PSM-T38425",
+        "name": "[Mailbox][Functional] check that user should not request Pickup on a covered mail item"
+      },
+      {
+        "key": "PSM-T38426",
+        "name": "[Mailbox][Functional] check that user should not request Discard on a covered mail item"
+      },
+      {
+        "key": "PSM-T38427",
+        "name": "[Mailbox][Functional] check that user should not request Shred on a covered mail item"
+      },
+      {
+        "key": "PSM-T38428",
+        "name": "[Mailbox][Functional] check that user should not request Return to Sender on a covered mail item"
+      },
+      {
+        "key": "PSM-T38429",
+        "name": "[Mailbox][Functional] check that user should not transfer to another user a covered mail item"
+      },
+      {
+        "key": "PSM-T38430",
+        "name": "[Mailbox][Functional] check that user should not consolidate or mark for consolidation a covered mail item"
+      },
+      {
+        "key": "PSM-T38431",
+        "name": "[Mailbox][Functional] check that user should not email as PDF a covered mail item"
+      },
+      {
+        "key": "PSM-T38432",
+        "name": "[Mailbox][Functional] check that user should not download a covered mail item"
+      },
+      {
+        "key": "PSM-T38433",
+        "name": "[Mailbox][Functional] check that user should not request an AI summary for a covered mail item"
+      },
+      {
+        "key": "PSM-T38434",
+        "name": "[Mailbox][Functional] check that user should not move to a folder a covered mail item"
+      },
+      {
+        "key": "PSM-T38435",
+        "name": "[Mailbox][Functional] check that user should not add to favorites a covered mail item"
+      },
+      {
+        "key": "PSM-T38436",
+        "name": "[Mailbox][Functional] check that user should not move to trash a covered mail item"
+      },
+      {
+        "key": "PSM-T38437",
+        "name": "[Mailbox][Functional] check that user should not cancel the automatic Discard request of a covered mail item while the address is closed"
+      },
+      {
+        "key": "PSM-T38438",
+        "name": "[Mailbox][Functional] check that user should process only the eligible items after confirming a mixed selection"
+      },
+      {
+        "key": "PSM-T38439",
+        "name": "[Mailbox][Functional] check that user should process no item after cancelling the Please Confirm dialog"
+      },
+      {
+        "key": "PSM-T38440",
+        "name": "[Mailbox][Functional] check that the system should process no item when all selected items are restricted"
+      },
+      {
+        "key": "PSM-T38441",
+        "name": "[Mailbox][Functional] check that user should see existing exclusion reasons next to the subscription reason"
+      },
+      {
+        "key": "PSM-T38442",
+        "name": "[Mailbox][Functional] check that the system should count an item excluded for two reasons only once"
+      },
+      {
+        "key": "PSM-T38443",
+        "name": "[Mailbox][Functional] check that user should see the subscription validation before the Forward wizard starts for a mixed selection"
+      },
+      {
+        "key": "PSM-T38444",
+        "name": "[Mailbox][Functional] check that user should see \"1 of the selected mail items\" when exactly one selected item is restricted"
+      },
+      {
+        "key": "PSM-T38445",
+        "name": "[Mailbox][Functional] check that the system should not auto-scan a covered item while scanning items of the account's active store"
+      },
+      {
+        "key": "PSM-T38446",
+        "name": "[Mailbox][Functional] check that the system should not apply a user automation rule to a covered item"
+      },
+      {
+        "key": "PSM-T38447",
+        "name": "[Mailbox][Functional] check that the system should not apply auto-discard, auto-shred or avoid-storage rules to a covered item"
+      },
+      {
+        "key": "PSM-T38448",
+        "name": "[Mailbox][Functional] check that the system should not create an automatic AI summary for a covered item"
+      },
+      {
+        "key": "PSM-T38449",
+        "name": "[Mailbox][Functional] check that the system should skip covered items in automations whether the account is Active, Suspended or Closed"
+      },
+      {
+        "key": "PSM-T38450",
+        "name": "[Mailbox][Functional] check that the system should process old items with an \"all items\" rule after the address is reactivated"
+      },
+      {
+        "key": "PSM-T38451",
+        "name": "[Mailbox][Functional] check that the system should ignore old items with an \"upcoming items\" rule after the address is reactivated"
+      },
+      {
+        "key": "PSM-T38452",
+        "name": "[Mailbox][Functional] check that user should regain operations on old items after resubscribing to the address"
+      },
+      {
+        "key": "PSM-T38453",
+        "name": "[Mailbox][Functional] check that user should regain operations after the Operator reactivates the store subscription"
+      },
+      {
+        "key": "PSM-T38455",
+        "name": "[Mailbox][Functional] check that user should regain operations after a Manager reactivates the store subscription"
+      },
+      {
+        "key": "PSM-T38456",
+        "name": "[Mailbox][Functional] check that the system should keep pending requests and item-status rules after reactivation"
+      },
+      {
+        "key": "PSM-T38457",
+        "name": "[Mailbox][Functional] check that the system should keep suspension restrictions after reactivating an address on a Suspended account"
+      },
+      {
+        "key": "PSM-T38458",
+        "name": "[Mailbox][Functional] check that user should see the closed address in Filter by address like the other addresses"
+      },
+      {
+        "key": "PSM-T38459",
+        "name": "[Mailbox][Functional] check that user should see only the closed address's items when filtering by it"
+      },
+      {
+        "key": "PSM-T38460",
+        "name": "[Mailbox][Functional] check that the system should not show 1583 banners or change the 1583 tab when an item is assigned to a closed US address"
+      },
+      {
+        "key": "PSM-T38461",
+        "name": "[Mailbox][Functional] check that user should not see the closed address as eligible in the 1583 wizard"
+      },
+      {
+        "key": "PSM-T38462",
+        "name": "[Mailbox][Functional] check that the system should not trigger ID verification when an item is assigned to a closed international address"
+      },
+      {
+        "key": "PSM-T38463",
+        "name": "[Mailbox][Functional] check that the system should not count packages of a closed address toward the ID-verification risk threshold"
+      },
+      {
+        "key": "PSM-T38464",
+        "name": "[Mailbox][Functional] check that the system should apply the live 1583 / ID-verification behavior after the address is reactivated"
+      },
+      {
+        "key": "PSM-T38465",
+        "name": "[Mailbox][Functional] check that the system should not create Discard requests for covered items when the account is closed"
+      },
+      {
+        "key": "PSM-T38466",
+        "name": "[Mailbox][Functional] check that the system should cancel the earlier automatic Discard requests of covered items when the account is closed"
+      },
+      {
+        "key": "PSM-T38467",
+        "name": "[Mailbox][Functional] check that user should close the account while covered items exist, and still be blocked by automatic shipments or in-progress operations"
+      },
+      {
+        "key": "PSM-T38468",
+        "name": "[Mailbox][Authorization] check that a Manager through Remote Login should view covered items but get Action Not Allowed on any operation"
+      },
+      {
+        "key": "PSM-T38469",
+        "name": "[Mailbox][Authorization] check that an Operator through Remote Login should view covered items but get Action Not Allowed on any operation"
+      },
+      {
+        "key": "PSM-T38470",
+        "name": "[Mailbox][Authorization] check that a Manager through Remote Login should keep the HIPAA restrictions on covered items"
+      },
+      {
+        "key": "PSM-T38471",
+        "name": "[Mailbox][Authorization] check that a non-admin sub-user should find their covered items restricted"
+      },
+      {
+        "key": "PSM-T38472",
+        "name": "[Mailbox][Authentication] check that the system should redirect to login when the session expires before an operation on a covered item"
+      },
+      {
+        "key": "PSM-T38473",
+        "name": "[Mailbox][API] check that the system should return covered items with their status and closed address in the mail list"
+      },
+      {
+        "key": "PSM-T38474",
+        "name": "[Mailbox][API] check that the system should reject an Open & Scan request on a covered item with 422"
+      },
+      {
+        "key": "PSM-T38475",
+        "name": "[Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422"
+      },
+      {
+        "key": "PSM-T38476",
+        "name": "[Mailbox][API] check that the system should reject move to folder, favorite and trash on a covered item with 422"
+      },
+      {
+        "key": "PSM-T38477",
+        "name": "[Mailbox][API] check that the system should process only eligible IDs in a bulk request with covered and eligible items"
+      },
+      {
+        "key": "PSM-T38478",
+        "name": "[Mailbox][API] check that the system should reject an Account API-key request on a covered item with 422"
+      },
+      {
+        "key": "PSM-T38479",
+        "name": "[Mailbox][API] check that the system should reject an operation sent from a stale tab after the address was deactivated"
+      },
+      {
+        "key": "PSM-T38480",
+        "name": "[Mailbox][API] check that the system should return 401 for an operation on a covered item without a token"
+      },
+      {
+        "key": "PSM-T38481",
+        "name": "[Mailbox][Responsiveness] check that user should see the closed address and both dialogs correctly at tablet and desktop widths"
+      },
+      {
+        "key": "PSM-T38482",
+        "name": "[Mailbox][Mobile view] check that user should see covered items and the Action Not Allowed dialog correctly in mobile web view"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-11T14:43:16.797Z",
+    "action": "cycle",
+    "cycle": "PSM-R6",
+    "name": "PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations",
+    "story": "PSM-12734",
+    "added": [
+      "PSM-T38466",
+      "PSM-T38422",
+      "PSM-T38467",
+      "PSM-T38423",
+      "PSM-T38464",
+      "PSM-T38420",
+      "PSM-T38465",
+      "PSM-T38421",
+      "PSM-T38462",
+      "PSM-T38463",
+      "PSM-T38460",
+      "PSM-T38461",
+      "PSM-T38419",
+      "PSM-T38417",
+      "PSM-T38418",
+      "PSM-T38459",
+      "PSM-T38415",
+      "PSM-T38416",
+      "PSM-T38457",
+      "PSM-T38413",
+      "PSM-T38458",
+      "PSM-T38414",
+      "PSM-T38470",
+      "PSM-T38477",
+      "PSM-T38433",
+      "PSM-T38478",
+      "PSM-T38434",
+      "PSM-T38475",
+      "PSM-T38431",
+      "PSM-T38476",
+      "PSM-T38432",
+      "PSM-T38473",
+      "PSM-T38474",
+      "PSM-T38430",
+      "PSM-T38471",
+      "PSM-T38472",
+      "PSM-T38428",
+      "PSM-T38429",
+      "PSM-T38426",
+      "PSM-T38427",
+      "PSM-T38468",
+      "PSM-T38424",
+      "PSM-T38469",
+      "PSM-T38425",
+      "PSM-T38480",
+      "PSM-T38481",
+      "PSM-T38444",
+      "PSM-T38445",
+      "PSM-T38442",
+      "PSM-T38443",
+      "PSM-T38440",
+      "PSM-T38441",
+      "PSM-T38482",
+      "PSM-T38439",
+      "PSM-T38437",
+      "PSM-T38438",
+      "PSM-T38479",
+      "PSM-T38435",
+      "PSM-T38436",
+      "PSM-T38455",
+      "PSM-T38411",
+      "PSM-T38456",
+      "PSM-T38412",
+      "PSM-T38453",
+      "PSM-T38410",
+      "PSM-T38451",
+      "PSM-T38452",
+      "PSM-T38450",
+      "PSM-T38408",
+      "PSM-T38409",
+      "PSM-T38448",
+      "PSM-T38449",
+      "PSM-T38446",
+      "PSM-T38447"
+    ]
+  },
+  {
+    "at": "2026-11-11T15:13:55.768Z",
+    "action": "update",
+    "csv": "releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/02_Test-Cases/PSM-12734_Closed-Subscription-Items_Zephyr.csv",
+    "updated": [
+      "PSM-T38464"
+    ]
+  },
+  {
+    "at": "2026-11-11T18:22:44.590Z",
+    "action": "rename",
+    "key": "PSM-T38453",
+    "from": "[Mailbox][Functional] check that user should regain operations after the Operator reactivates the store subscription",
+    "to": "[Mailbox][Functional] check that user should regain operations after re-adding an address the Operator closed"
+  },
+  {
+    "at": "2026-11-11T18:22:45.814Z",
+    "action": "rename",
+    "key": "PSM-T38455",
+    "from": "[Mailbox][Functional] check that user should regain operations after a Manager reactivates the store subscription",
+    "to": "[Mailbox][Functional] check that user should regain operations after a Manager reopens a closed single-address account"
+  },
+  {
+    "at": "2026-11-11T18:24:16.404Z",
+    "action": "update",
+    "csv": "releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/02_Test-Cases/PSM-12734_Closed-Subscription-Items_Zephyr.csv",
+    "updated": [
+      "PSM-T38455",
+      "PSM-T38453"
+    ]
+  },
+  {
+    "at": "2026-11-11T18:26:10.578Z",
+    "action": "rename",
+    "key": "PSM-T38416",
+    "from": "[Mailbox][Functional] check that user should find items assigned before and after the deactivation both restricted",
+    "to": "[Mailbox][Functional] check that user should keep current operations on items assigned before the deactivation while new items are restricted"
+  },
+  {
+    "at": "2026-11-11T18:26:12.027Z",
+    "action": "rename",
+    "key": "PSM-T38423",
+    "from": "[Mailbox][Functional] check that user should not request Rescan on a covered mail item",
+    "to": "[Mailbox][Functional] check that user should get the current Rescan behavior on a scanned item assigned before the deactivation"
+  },
+  {
+    "at": "2026-11-11T18:26:12.790Z",
+    "action": "rename",
+    "key": "PSM-T38437",
+    "from": "[Mailbox][Functional] check that user should not cancel the automatic Discard request of a covered mail item while the address is closed",
+    "to": "[Mailbox][Functional] check that user should get the current behavior when cancelling the automatic Discard request of an item assigned before the deactivation"
+  },
+  {
+    "at": "2026-11-11T18:26:13.838Z",
+    "action": "rename",
+    "key": "PSM-T38466",
+    "from": "[Mailbox][Functional] check that the system should cancel the earlier automatic Discard requests of covered items when the account is closed",
+    "to": "[Mailbox][Functional] check that the system should cancel the earlier automatic Discard requests of items assigned before the deactivation when the account is closed"
+  },
+  {
+    "at": "2026-11-11T18:27:39.667Z",
+    "action": "update",
+    "csv": "releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/02_Test-Cases/PSM-12734_Closed-Subscription-Items_Zephyr.csv",
+    "updated": [
+      "PSM-T38423",
+      "PSM-T38416",
+      "PSM-T38442",
+      "PSM-T38440",
+      "PSM-T38439",
+      "PSM-T38437",
+      "PSM-T38438"
+    ]
+  },
+  {
+    "at": "2026-11-11T18:27:53.818Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/02_Test-Cases/PSM-12734_Closed-Subscription-Items_Zephyr.csv",
+    "story": "PSM-12734",
+    "folder": "Stories/PSM-12734 Closed-Subscription-Items",
+    "created": [
+      {
+        "key": "PSM-T38483",
+        "name": "[Mailbox][Functional] check that user should download and email as PDF an item assigned before the deactivation as today"
+      },
+      {
+        "key": "PSM-T38484",
+        "name": "[Mailbox][Functional] check that user should move an item assigned before the deactivation to a folder and add it to favorites as today"
+      },
+      {
+        "key": "PSM-T38485",
+        "name": "[Mailbox][Functional] check that user should see only items assigned after the deactivation counted as restricted in a mixed old and new selection"
+      },
+      {
+        "key": "PSM-T38486",
+        "name": "[Mailbox][API] check that the system should accept actions on items assigned before the deactivation and reject them on items assigned after it"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-11T18:28:03.327Z",
+    "action": "cycle-add",
+    "cycle": "PSM-R6",
+    "added": [
+      "PSM-T38483",
+      "PSM-T38484",
+      "PSM-T38485",
+      "PSM-T38486"
+    ]
+  },
+  {
+    "at": "2026-11-12T11:28:51.944Z",
+    "action": "rename",
+    "key": "PSM-T38450",
+    "from": "[Mailbox][Functional] check that the system should process old items with an \"all items\" rule after the address is reactivated",
+    "to": "[Mailbox][Functional] check that the system should not apply an \"all items\" rule retroactively to items received while the address was closed after it is reactivated"
+  },
+  {
+    "at": "2026-11-12T11:30:31.201Z",
+    "action": "update",
+    "csv": "releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/02_Test-Cases/PSM-12734_Closed-Subscription-Items_Zephyr.csv",
+    "updated": [
+      "PSM-T38451",
+      "PSM-T38450"
+    ]
+  },
+  {
+    "at": "2026-11-12T13:25:27.596Z",
+    "action": "rename",
+    "key": "PSM-T38276",
+    "from": "[Operator][Functional] check that the system should cancel the customer's pending Discard request when the operator closes the account",
+    "to": "[Operator][Functional] check that the customer's pending Discard request should stay \"Recycle Pending\" when the operator closes the account"
+  },
+  {
+    "at": "2026-11-12T13:25:30.296Z",
+    "action": "rename",
+    "key": "PSM-T38281",
+    "from": "[Operator][Functional] check that Total mail items should count every item still at the store after closure with no pending request left on any item and exclude recycled, shipped and picked-up items",
+    "to": "[Operator][Functional] check that Total mail items should count every item still at the store after closure with only Discard requests left pending and exclude recycled, shipped and picked-up items"
+  },
+  {
+    "at": "2026-11-12T13:25:31.483Z",
+    "action": "rename",
+    "key": "PSM-T38286",
+    "from": "[Manager][Functional] check that items should be preserved after the Manager confirms the close request with no system Recycle and all pending customer requests canceled",
+    "to": "[Manager][Functional] check that items should be preserved after the Manager confirms the close request with no system Recycle, pending Scan and Shred canceled and the customer Discard still pending"
+  },
+  {
+    "at": "2026-11-12T13:25:33.011Z",
+    "action": "rename",
+    "key": "PSM-T38302",
+    "from": "[Manager][Functional] check that reopening an operator-closed account should return the items with no pending requests and remove the account from Closed Accounts",
+    "to": "[Manager][Functional] check that reopening an operator-closed account should return the items with only their Discard requests still pending and remove the account from Closed Accounts"
+  },
+  {
+    "at": "2026-11-12T13:25:34.732Z",
+    "action": "rename",
+    "key": "PSM-T38329",
+    "from": "[Operator][API] check that the system should cancel all pending customer requests and create no Recycle request after the Manager confirms a close request",
+    "to": "[Operator][API] check that the system should cancel pending customer requests except Discard and create no Recycle request after the Manager confirms a close request"
+  },
+  {
+    "at": "2026-11-12T13:25:36.374Z",
+    "action": "rename",
+    "key": "PSM-T38330",
+    "from": "[Operator][Functional] check that the system should cancel every pending request when the operator closes an account that has all request types pending",
+    "to": "[Operator][Functional] check that the system should cancel every pending request except Discard when the operator closes an account that has all request types pending"
+  },
+  {
+    "at": "2026-11-12T13:25:37.644Z",
+    "action": "rename",
+    "key": "PSM-T38331",
+    "from": "[Manager][Functional] check that the system should cancel every pending request when the Manager confirms the close request of an account that has all request types pending",
+    "to": "[Manager][Functional] check that the system should cancel every pending request except Discard when the Manager confirms the close request of an account that has all request types pending"
+  },
+  {
+    "at": "2026-11-12T13:25:38.894Z",
+    "action": "rename",
+    "key": "PSM-T38332",
+    "from": "[Operator][API] check that no item of the closed account should have a pending operation after closure and no Recycle request should be created",
+    "to": "[Operator][API] check that only Discard operations should stay pending for the closed account after closure and no Recycle request should be created"
+  },
+  {
+    "at": "2026-11-12T13:29:41.041Z",
+    "action": "update",
+    "csv": "releases/R94/R94 S2/PSM-12534 - Preserve Mail Items When an Operator Closes or Requests to Close an Account/02_Test-Cases/PSM-12534_Preserve-Mail-Items_Zephyr.csv",
+    "updated": [
+      "PSM-T38302",
+      "PSM-T38276",
+      "PSM-T38281",
+      "PSM-T38286",
+      "PSM-T38332",
+      "PSM-T38330",
+      "PSM-T38331",
+      "PSM-T38329"
+    ]
+  },
+  {
+    "at": "2026-11-12T13:29:43.240Z",
+    "action": "cycle-add",
+    "cycle": "PSM-R4",
+    "added": [
+      "PSM-T38337"
+    ]
+  },
+  {
+    "date": "2026-11-18",
+    "source": "secondary PC (tools/zephyr.js push-cases, approved by the tester)",
+    "story": "PSM-12725",
+    "action": "push-cases",
+    "folder": "R94 S2 Team C/PSM-12725 Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation",
+    "folderId": 62283682,
+    "count": 45,
+    "keys": "PSM-T38727..PSM-T38758, PSM-T38761..PSM-T38773 (TC-01..TC-45)",
+    "labels": "<scenario>, <type>, cmp-Storage-Fees",
+    "link": "COVERAGE → PSM-12725"
+  },
+  {
+    "date": "2026-11-18",
+    "source": "secondary PC",
+    "story": "PSM-12725",
+    "action": "push-cases (RTM gap closers)",
+    "folderId": 62283682,
+    "count": 2,
+    "keys": "PSM-T38774 (TC-46), PSM-T38775 (TC-47)"
+  },
+  {
+    "date": "2026-11-18",
+    "source": "secondary PC",
+    "story": "PSM-12725",
+    "action": "create-cycle",
+    "cycle": "PSM-R7",
+    "name": "PSM-12725 - Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation",
+    "cycleFolder": "R94 S2 Team C (new TEST_CYCLE folder, id 62283734)",
+    "executions": 47,
+    "status": "Not Executed",
+    "link": "RELATED → PSM-12725"
+  },
+  {
+    "at": "2026-11-18T21:51:51.300Z",
+    "action": "results",
+    "cycle": "PSM-R7",
+    "results": [
+      {
+        "key": "PSM-T38727",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38728",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38729",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38730",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38731",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38732",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38733",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38734",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38735",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38736",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38737",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38738",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38739",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38740",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38741",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38742",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38743",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38744",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38745",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38746",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38747",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38748",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38750",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38751",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38752",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38753",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38754",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38755",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38756",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38757",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38758",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38761",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38762",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38766",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38767",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38768",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38769",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38770",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38771",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38774",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38775",
+        "status": "Blocked"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T22:58:27.512Z",
+    "action": "update",
+    "csv": "releases/R94/R94 S2/PSM-12725 - Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation/02_Test-Cases/PSM-12725_StorageFees_Zephyr.csv",
+    "updated": [
+      "PSM-T38765"
+    ]
+  },
+  {
+    "at": "2026-11-18T22:59:55.810Z",
+    "action": "results",
+    "cycle": "PSM-R7",
+    "results": [
+      {
+        "key": "PSM-T38727",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38728",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38729",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38730",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38731",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38732",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38733",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38735",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38736",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38737",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38738",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38739",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38740",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38741",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38742",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38743",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38744",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38745",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38746",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38748",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38750",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38751",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38752",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38753",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38754",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38755",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38756",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38757",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38758",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38761",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38762",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38765",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38766",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38767",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38768",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38769",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38770",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38771",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38774",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-22T15:28:30.426Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S2/PSM-12707 - Operator - Closed Accounts Report and Discard — Handle Mail Assigned After Store Subscription Closing or Deactivation/02_Test-Cases/PSM-12707_Closed-Accounts-Subscriptions_Zephyr.csv",
+    "story": "PSM-12707",
+    "folder": "Stories/PSM-12707 Closed-Accounts-Subscriptions",
+    "created": [
+      {
+        "key": "PSM-T38814",
+        "name": "[Operator][Functional] check that operator should see a Closed Accounts row for a store subscription deactivated by the customer on an Active account"
+      },
+      {
+        "key": "PSM-T38815",
+        "name": "[Operator][Functional] check that operator should see a Closed Accounts row for an Unsubscribed store subscription on an Active account"
+      },
+      {
+        "key": "PSM-T38816",
+        "name": "[Operator][Functional] check that operator should see a Closed Accounts row for a store subscription closed by the operator on a Suspended account"
+      },
+      {
+        "key": "PSM-T38817",
+        "name": "[Operator][Functional] check that operator should see a Closed Accounts row for a deactivated store subscription on a Payment Issue account"
+      },
+      {
+        "key": "PSM-T38818",
+        "name": "[Operator][Functional] check that operator should still see Closed accounts in the Closed Accounts report as before"
+      },
+      {
+        "key": "PSM-T38819",
+        "name": "[Operator][Functional] check that operator should not see a Closed Accounts row for a Transferred store subscription"
+      },
+      {
+        "key": "PSM-T38820",
+        "name": "[Operator][Functional] check that operator should not see a Closed Accounts row for a Suspended (not closed) store subscription"
+      },
+      {
+        "key": "PSM-T38821",
+        "name": "[Operator][Functional] check that operator should not see a Closed Accounts row for a Closed & Deleted account"
+      },
+      {
+        "key": "PSM-T38822",
+        "name": "[Operator][Functional] check that operator should see only the logged-in store's items and counts for a multi-store account"
+      },
+      {
+        "key": "PSM-T38823",
+        "name": "[Operator][Functional] check that the system should include items assigned after deactivation in the Mail Items total"
+      },
+      {
+        "key": "PSM-T38824",
+        "name": "[Operator][Functional] check that the system should count only items assigned after the subscription's closing/deactivation date"
+      },
+      {
+        "key": "PSM-T38825",
+        "name": "[Operator][Functional] check that the system should keep the first deactivation date as Closing Date when the account is closed later"
+      },
+      {
+        "key": "PSM-T38826",
+        "name": "[Operator][Functional] check that the system should not count an item assigned just before the deactivation time and should count one assigned just after"
+      },
+      {
+        "key": "PSM-T38827",
+        "name": "[Operator][Functional] check that the system should increase the count when an item is assigned through Upload By Customer, Assign Pending, Assign Flagged and Returned Mail"
+      },
+      {
+        "key": "PSM-T38828",
+        "name": "[Operator][Functional] check that the system should keep counting an item with a pending customer Discard request and drop it when the Discard is completed"
+      },
+      {
+        "key": "PSM-T38829",
+        "name": "[Operator][Functional] check that the system should decrease the count when an item is returned to the mailroom"
+      },
+      {
+        "key": "PSM-T38830",
+        "name": "[Operator][Functional] check that the system should decrease the count when an item is reassigned to another customer"
+      },
+      {
+        "key": "PSM-T38831",
+        "name": "[Operator][Functional] check that the system should display 0 when no qualifying items remain"
+      },
+      {
+        "key": "PSM-T38832",
+        "name": "[Operator][Functional] check that operator should not be able to click the count when it is 0 or greater than 0"
+      },
+      {
+        "key": "PSM-T38833",
+        "name": "[Operator][Functional] check that operator should identify rows with new items and reach Discard without clicking the count"
+      },
+      {
+        "key": "PSM-T38834",
+        "name": "[Operator][Functional] check that operator should sort New Items After Closing ascending from lowest to highest across all pages"
+      },
+      {
+        "key": "PSM-T38835",
+        "name": "[Operator][Functional] check that operator should sort New Items After Closing descending from highest to lowest across all pages"
+      },
+      {
+        "key": "PSM-T38836",
+        "name": "[Operator][Functional] check that the system should keep the default Closing Date sort on opening and after leaving and returning"
+      },
+      {
+        "key": "PSM-T38837",
+        "name": "[Operator][Functional] check that operator should use search, pagination, selection and other columns' sorting with the new rows"
+      },
+      {
+        "key": "PSM-T38838",
+        "name": "[Operator][Functional] check that operator should find only the closed row when searching a released mailbox number now held by an active customer"
+      },
+      {
+        "key": "PSM-T38839",
+        "name": "[Operator][Functional] check that operator should find both rows when searching a mailbox number held by two closed subscriptions"
+      },
+      {
+        "key": "PSM-T38840",
+        "name": "[Operator][Functional] check that operator should discard all remaining items of a deactivated subscription on an Active account and they should be Recycle Complete at once"
+      },
+      {
+        "key": "PSM-T38841",
+        "name": "[Operator][Functional] check that operator should discard the items of a closed subscription on a Suspended account"
+      },
+      {
+        "key": "PSM-T38842",
+        "name": "[Operator][Functional] check that operator should discard the items of a Closed account as before"
+      },
+      {
+        "key": "PSM-T38843",
+        "name": "[Operator][Functional] check that operator should discard several rows of mixed account statuses with Discard Selected"
+      },
+      {
+        "key": "PSM-T38844",
+        "name": "[Operator][Functional] check that the system should not touch items of the account's active subscriptions when a deactivated subscription is discarded"
+      },
+      {
+        "key": "PSM-T38845",
+        "name": "[Operator][Functional] check that the system should not create a second Discard request for items that already have one"
+      },
+      {
+        "key": "PSM-T38846",
+        "name": "[Operator][Functional] check that operator should see the current Discard confirmation and nothing should be created on Cancel"
+      },
+      {
+        "key": "PSM-T38847",
+        "name": "[Operator][Functional] check that the system should not reactivate the subscription or change the account status after Discard Completed"
+      },
+      {
+        "key": "PSM-T38848",
+        "name": "[Operator][Functional] check that the system should not charge a fee or use plan allowance for a Discard on an Active account"
+      },
+      {
+        "key": "PSM-T38849",
+        "name": "[Operator][Functional] check that the system should send only the store \"New Operation(s) Requested!\" email and no customer email or push for a Discard on an Active account"
+      },
+      {
+        "key": "PSM-T38850",
+        "name": "[Operator][Functional] check that a blocked operator should not be able to discard and should see the blocked message"
+      },
+      {
+        "key": "PSM-T38851",
+        "name": "[Operator][Functional] check that the system should remove the row when the subscription is reactivated"
+      },
+      {
+        "key": "PSM-T38852",
+        "name": "[Operator][Functional] check that the system should keep a pending customer Discard request when the subscription is reactivated"
+      },
+      {
+        "key": "PSM-T38853",
+        "name": "[Operator][Functional] check that the system should complete an in-progress customer Discard request when the subscription is reactivated"
+      },
+      {
+        "key": "PSM-T38854",
+        "name": "[Operator][Functional] check that the system should not restore a Discard Completed item when the subscription is reactivated"
+      },
+      {
+        "key": "PSM-T38855",
+        "name": "[Operator][Functional] check that the system should reset the count and create automatic Discard requests when the customer deactivates again"
+      },
+      {
+        "key": "PSM-T38856",
+        "name": "[Operator][Functional] check that the system should reset the count without automatic Discard requests when the operator closes the subscription again"
+      },
+      {
+        "key": "PSM-T38857",
+        "name": "[Operator][Functional] check that the system should reset the count without automatic Discard requests when a Manager or the automatic job closes the subscription again"
+      },
+      {
+        "key": "PSM-T38858",
+        "name": "[Operator][Functional] check that the system should not cancel pending Discard requests when the subscription is closed again"
+      },
+      {
+        "key": "PSM-T38859",
+        "name": "[Operator][Functional] check that the system should not delete items or change their statuses when the subscription is closed again"
+      },
+      {
+        "key": "PSM-T38860",
+        "name": "[Operator][Functional] check that the system should reject a second operator's Discard on an already discarded row with \"Recycle not allowed for account\""
+      },
+      {
+        "key": "PSM-T38861",
+        "name": "[Operator][Functional] check that operator should not process a customer Discard request locked by another operator"
+      },
+      {
+        "key": "PSM-T38862",
+        "name": "[Operator][Functional] check that the system should record an operator's Discard in the activity log and the action log"
+      },
+      {
+        "key": "PSM-T38863",
+        "name": "[Operator][Functional] check that the system should record a Manager's Discard through Remote Login in the activity log and the action log"
+      },
+      {
+        "key": "PSM-T38864",
+        "name": "[Operator][Authorization] check that an operator with the Operator role should discard from the Closed Accounts report"
+      },
+      {
+        "key": "PSM-T38865",
+        "name": "[Operator][Authorization] check that an authorised Manager should view the report and discard through Remote Login"
+      },
+      {
+        "key": "PSM-T38866",
+        "name": "[Operator][Authentication] check that the system should redirect to login when the session expires before Discard"
+      },
+      {
+        "key": "PSM-T38867",
+        "name": "[Operator][Authentication] check that the system should redirect to login when the report URL is opened without logging in"
+      },
+      {
+        "key": "PSM-T38868",
+        "name": "[Operator][API] check that the system should return rows for closed, deactivated and unsubscribed subscriptions of Active, Suspended and Closed accounts"
+      },
+      {
+        "key": "PSM-T38869",
+        "name": "[Operator][API] check that the system should sort by New Items After Closing (sort_by=183) ascending and descending"
+      },
+      {
+        "key": "PSM-T38870",
+        "name": "[Operator][API] check that the system should create Recycle requests only for the deactivated subscription's items of an Active account"
+      },
+      {
+        "key": "PSM-T38871",
+        "name": "[Operator][API] check that the system should reject Discard for an account with only active subscriptions at the store"
+      },
+      {
+        "key": "PSM-T38872",
+        "name": "[Operator][API] check that the system should reject Discard for another store's account"
+      },
+      {
+        "key": "PSM-T38873",
+        "name": "[Operator][API] check that the system should return 401 without a token and reject a customer token"
+      },
+      {
+        "key": "PSM-T38874",
+        "name": "[Operator][API] check that the system should not create duplicate Recycle requests when Discard is sent twice"
+      },
+      {
+        "key": "PSM-T38875",
+        "name": "[Operator][API] check that the system should return 422 for invalid sort_by and account_ids"
+      },
+      {
+        "key": "PSM-T38876",
+        "name": "[Operator][Figma] check that the system should keep the Closed Accounts layout and labels unchanged"
+      },
+      {
+        "key": "PSM-T38877",
+        "name": "[Operator][Responsiveness] check that the system should display the report correctly at 1440, 1024 and 768 px"
+      },
+      {
+        "key": "PSM-T38878",
+        "name": "[Operator][Mobile view] check that the system should show the count and Discard on the mobile report cards"
+      },
+      {
+        "key": "PSM-T38879",
+        "name": "[Operator][DB] check that the shown count should equal the items assigned after the subscription deactivated_at that are not trashed or deleted"
+      },
+      {
+        "key": "PSM-T38880",
+        "name": "[Operator][DB] check that the subscription deactivated_at should keep the first closing date after the account is closed"
+      },
+      {
+        "key": "PSM-T38881",
+        "name": "[Operator][DB] check that a report Discard should store each item as Recycle Complete with the operator and no duplicate operation"
+      },
+      {
+        "key": "PSM-T38882",
+        "name": "[Operator][DB] check that a Discard should not change the subscription or account status"
+      },
+      {
+        "key": "PSM-T38883",
+        "name": "[Operator][DB] check that every Discard should write action_log rows 40 and 41 with the actor"
+      },
+      {
+        "key": "PSM-T38884",
+        "name": "[Operator][Functional] check that operator should see preserved items in Mail Items with New Items After Closing 0 after the operator closes an account"
+      },
+      {
+        "key": "PSM-T38885",
+        "name": "[Operator][Functional] check that operator should see preserved items in Mail Items with New Items After Closing 0 after the operator closes a store subscription of an Active account"
+      },
+      {
+        "key": "PSM-T38886",
+        "name": "[Operator][Functional] check that operator should see preserved items in Mail Items with New Items After Closing 0 after a Manager closes the account"
+      },
+      {
+        "key": "PSM-T38887",
+        "name": "[Operator][Functional] check that the system should not list an active account with a pending close request until the closure succeeds"
+      },
+      {
+        "key": "PSM-T38888",
+        "name": "[Operator][Functional] check that operator should discard preserved items directly to Discard Completed without submitting Discard requests"
+      },
+      {
+        "key": "PSM-T38889",
+        "name": "[Operator][Mobile view] check that the Operator mobile app should count preserved items and items assigned after closing in the total items count"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-22T15:29:20.969Z",
+    "action": "cycle",
+    "cycle": "PSM-R8",
+    "name": "PSM-12707 - Operator - Closed Accounts Report and Discard for Preserved and Newly Assigned Mail",
+    "story": "PSM-12707",
+    "added": [
+      "PSM-T38862",
+      "PSM-T38863",
+      "PSM-T38860",
+      "PSM-T38861",
+      "PSM-T38859",
+      "PSM-T38815",
+      "PSM-T38816",
+      "PSM-T38857",
+      "PSM-T38858",
+      "PSM-T38814",
+      "PSM-T38855",
+      "PSM-T38856",
+      "PSM-T38853",
+      "PSM-T38854",
+      "PSM-T38819",
+      "PSM-T38817",
+      "PSM-T38818",
+      "PSM-T38873",
+      "PSM-T38874",
+      "PSM-T38830",
+      "PSM-T38871",
+      "PSM-T38872",
+      "PSM-T38870",
+      "PSM-T38826",
+      "PSM-T38827",
+      "PSM-T38868",
+      "PSM-T38824",
+      "PSM-T38869",
+      "PSM-T38825",
+      "PSM-T38866",
+      "PSM-T38822",
+      "PSM-T38867",
+      "PSM-T38823",
+      "PSM-T38864",
+      "PSM-T38820",
+      "PSM-T38865",
+      "PSM-T38821",
+      "PSM-T38828",
+      "PSM-T38829",
+      "PSM-T38884",
+      "PSM-T38840",
+      "PSM-T38885",
+      "PSM-T38841",
+      "PSM-T38882",
+      "PSM-T38883",
+      "PSM-T38880",
+      "PSM-T38881",
+      "PSM-T38837",
+      "PSM-T38838",
+      "PSM-T38879",
+      "PSM-T38835",
+      "PSM-T38836",
+      "PSM-T38877",
+      "PSM-T38833",
+      "PSM-T38878",
+      "PSM-T38834",
+      "PSM-T38875",
+      "PSM-T38831",
+      "PSM-T38876",
+      "PSM-T38832",
+      "PSM-T38839",
+      "PSM-T38851",
+      "PSM-T38852",
+      "PSM-T38850",
+      "PSM-T38848",
+      "PSM-T38849",
+      "PSM-T38846",
+      "PSM-T38847",
+      "PSM-T38888",
+      "PSM-T38844",
+      "PSM-T38889",
+      "PSM-T38845",
+      "PSM-T38886",
+      "PSM-T38842",
+      "PSM-T38887",
+      "PSM-T38843"
+    ]
+  }
+]

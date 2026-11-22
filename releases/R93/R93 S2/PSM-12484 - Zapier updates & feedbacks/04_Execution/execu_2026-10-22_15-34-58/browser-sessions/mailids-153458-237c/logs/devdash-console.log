@@ -1,0 +1,6 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=mailids-153458-237c console error
+### Result
+Total messages: 1 (Errors: 1, Warnings: 0)
+
+[ERROR] Mixed Content: The page at 'https://ml-api-beta.maillabs.com/developer-dashboard/logs/request/api?url=webhooks%2Fautomation&page=3' was loaded over HTTPS, but requested an insecure font 'http://themes.googleusercontent.com/static/fonts/titilliumweb/v2/anMUvcNT0H1YN4FII8wpr24bNCNEoFTpS2BTjF6FB5E.woff'. This request has been blocked; the content must be served over HTTPS. @ https://ml-api-beta.maillabs.com/developer-dashboard/logs/request/api?url=webhooks%2Fautomation&page=3:2623

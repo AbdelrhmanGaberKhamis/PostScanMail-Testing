@@ -1,0 +1,5 @@
+REQ: 1. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/users-aliases?per_page=20&page=1&search=Hurd&..._=1793638205664 => [200] 
+SEARCH: Hurd
+89166 Kenneth Hurd | /mail/upload-mail/customer/180238?user_alias_id=291936 | visible  | no-label
+18213 Ronald Hurdle Closed | /mail/upload-mail/customer/833?user_alias_id=1671 | visible  | LABEL inline-block visible color rgb(114, 28, 36) bg rgb(248, 215, 218)
+ROWS 2

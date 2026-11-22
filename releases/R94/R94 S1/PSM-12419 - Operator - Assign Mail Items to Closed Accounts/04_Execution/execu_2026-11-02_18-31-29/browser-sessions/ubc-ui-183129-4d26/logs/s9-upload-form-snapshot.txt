@@ -1,0 +1,100 @@
+### Page
+- Page URL: https://operatorbeta.postscanmail.com/mail/upload-mail/customer/4194?user_alias_id=6630
+- Page Title: PostScan Mail Operator
+### Snapshot
+```yaml
+- generic [ref=f4e2]:
+  - generic [ref=f4e5]:
+    - banner [ref=f4e6]:
+      - generic [ref=f4e7]:
+        - img "Postscan Mail" [ref=f4e9]
+        - generic [ref=f4e10]:
+          - generic [ref=f4e13] [cursor=pointer]:
+            - img "Notifications" [ref=f4e14]
+            - generic [ref=f4e15]: "47"
+          - generic [ref=f4e17] [cursor=pointer]:
+            - generic [ref=f4e19]: ShipDesk
+            - generic [ref=f4e21]: Operator
+          - generic [ref=f4e24]:
+            - button "anaheim admin" [ref=f4e26] [cursor=pointer]
+            - generic [ref=f4e28]: PostScan Mail
+        - list [ref=f4e33]:
+          - listitem [ref=f4e34]:
+            - link "Mail" [ref=f4e35] [cursor=pointer]:
+              - /url: /mail
+          - listitem [ref=f4e36]:
+            - link "Customers" [ref=f4e37] [cursor=pointer]:
+              - /url: /customers
+          - listitem [ref=f4e38]:
+            - link "Reports" [ref=f4e39] [cursor=pointer]:
+              - /url: /reports
+          - listitem [ref=f4e40]:
+            - link "Settings" [ref=f4e41] [cursor=pointer]:
+              - /url: /settings
+    - generic:    
+    - generic [ref=f4e42]:
+      - list [ref=f4e46]:
+        - listitem [ref=f4e47]:
+          - link "Requests 3858" [ref=f4e48] [cursor=pointer]:
+            - /url: /mail/requests/all
+            - text: Requests
+            - generic [ref=f4e49]: "3858"
+        - listitem [ref=f4e50]:
+          - link "Upload New Mail" [ref=f4e51] [cursor=pointer]:
+            - /url: /mail/upload-mail
+        - listitem [ref=f4e52]:
+          - link "Assign Mail 18" [ref=f4e1918] [cursor=pointer]:
+            - /url: /mail/assign-mail
+            - text: Assign Mail
+            - generic [ref=f4e54]: "18"
+        - listitem [ref=f4e55]:
+          - link "Returned 24" [ref=f4e56] [cursor=pointer]:
+            - /url: /mail/returned-mail
+            - text: Returned
+            - generic [ref=f4e57]: "24"
+        - listitem [ref=f4e58]:
+          - link "Mail Management" [ref=f4e59] [cursor=pointer]:
+            - /url: /mail/manage
+        - listitem [ref=f4e60]:
+          - link "Quality Control 229" [ref=f4e1919] [cursor=pointer]:
+            - /url: /mail/quality-control
+            - text: Quality Control
+            - generic [ref=f4e62]: "229"
+        - listitem [ref=f4e63]:
+          - generic [ref=f4e64] [cursor=pointer]:
+            - generic [ref=f4e65]:
+              - text: Shipping powered by
+              - strong [ref=f4e66]: ShipDesk
+            - generic [ref=f4e67]: 
+      - generic [ref=f4e1921]:
+        - link "Upload By Customer" [ref=f4e1922] [cursor=pointer]:
+          - /url: /mail/upload-mail/customer
+          - generic [aria-hidden] [ref=f4e1923]: 
+          - text: Upload By Customer
+        - heading [level=2] [ref=f4e1924]:
+          - text: Mailbox
+          - link "29590" [ref=f4e1926] [cursor=pointer]:
+            - /url: /customers/29590
+        - list [ref=f4e1927]:
+          - listitem [ref=f4e1928]:
+            - generic [ref=f4e1929]: Customer
+            - strong [ref=f4e1931]:
+              - 'link "`Nicola Tewhare" [ref=f4e1933] [cursor=pointer]':
+                - /url: /customers/29590
+        - generic [ref=f4e1934]:
+          - generic [ref=f4e1935]:
+            - heading "1. Choose Mail Type" [level=2] [ref=f4e1936]
+            - button "Select Item Type " [ref=f4e1942] [cursor=pointer]:
+              - generic [ref=f4e1943]:
+                - generic [ref=f4e1944]: Select Item Type
+                - generic [ref=f4e1945]: 
+          - generic [ref=f4e1946]:
+            - heading "2. Select Carrier" [level=2] [ref=f4e1947]
+            - button "Select carrier " [ref=f4e1952] [cursor=pointer]:
+              - generic [ref=f4e1953]:
+                - generic [ref=f4e1954]: Select carrier
+                - generic [ref=f4e1955]: 
+          - heading "3. Upload Photo" [level=2] [ref=f4e1957]
+          - button "Upload & Assign" [disabled] [ref=f4e1960]
+  - text: 
+```

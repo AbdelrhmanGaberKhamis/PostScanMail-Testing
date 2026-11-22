@@ -1,0 +1,12 @@
+### Result
+"{\n \"res\": {\n  \"1227\": 0,\n  \"1228\": 0,\n  \"1229\": 0,\n  \"1230\": 0,\n  \"1231\": 0,\n  \"1232\": 0\n },\n \"forms\": {\n  \"logs/request/user\": {\n   \"title\": \"User Request Logs\",\n   \"fields\": [\n    \"from_date\",\n    \"to_date\",\n    \"url\",\n    \"ip\",\n    \"request_id\",\n    \"user_id\"\n   ]\n  },\n  \"logs/request/api\": {\n   \"title\": \"Api Request Logs\",\n   \"fields\": [\n    \"from_date\",\n    \"to_date\",\n    \"url\",\n    \"ip\",\n    \"request_id\"\n   ]\n  },\n  \"logs/request\": {\n   \"title\": \"Request Logs\",\n   \"fields\": [\n    \"from_date\",\n    \"to_date\",\n    \"url\",\n    \"ip\",\n    \"request_id\",\n    \"user_id\",\n    \"operator_id\"\n   ]\n  }\n }\n}"
+### Ran Playwright code
+```js
+await (async (page) => { const res={}; for (const id of [1227,1228,1229,1230,1231,1232]){ await page.goto('https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers?from_date=&to_date=&automation_trigger_subscription_id='+id+'&http_status=&search_in_request=&search_in_response=&gateway=0'); res[id]=await page.evaluate(()=>document.querySelectorAll('table tbody tr.header').length); if(id===1229) await page.screenshot({path:'C:/Users/Lenovo/Desktop/PostScanMail-Testing/executions/Display Connected Zaps/execu_2026-10-14_19-24-37/browser-sessions/devdash-192437-774c/screenshots/s15-devdash-sub-1229-empty.png'}); } const forms={}; for (const u of ['logs/request/user','logs/request/api','logs/request']){ await page.goto('https://ml-api-beta.maillabs.com/developer-dashboard/'+u); forms[u]={title:await page.title(), fields: await page.evaluate(()=>[...document.querySelectorAll('form')].filter(f=>f.method==='get').flatMap(f=>[...f.elements].map(e=>e.name).filter(Boolean)))}; } return JSON.stringify({res,forms},null,1); })(page);
+```
+### Page
+- Page URL: https://ml-api-beta.maillabs.com/developer-dashboard/logs/request
+- Page Title: Request Logs
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-14T16-34-56-090Z.log#L76-L84

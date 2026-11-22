@@ -1,0 +1,18 @@
+### Result
+2. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/173/account-store-subscriptions/actions/close?_=1793641976667 => [200] 
+3. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/173?with_current_balance=1&with_brand_store_visible_brand=1&with_latest_plan_subscription=1&with_important_notes_count=1&with_account_store_subscriptions_count=1&with_enabled_tax_store_subscription_count=1&with_next_due_charge=1&should_check_account_status=1&with_assigned_admin=1&_=1793642009831 => [200] 
+4. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/173/account-store-subscriptions?with_deleted=0&with_plan=1&with_store=1&with_address=1&with_users=1&page=1&per_page=10&with_brand_store=1&with_account_store_subscription_close_request=1&with_latest_hipaa_subscription=1&with_active_account_plan_subscription=1&with_latest_account_store_subscription=1&with_active_subscriptions=1&_=1793642009832 => [200] 
+5. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/173/users?userId=223&with_inactive=1&with_aliases=0&is_system_defined=1&with_address=1&with_system_defined_user_aliases=1&with_system_defined_user_alias_store_subscriptions=1&with_system_defined_user_alias_store_subscription_address=1&with_user_alias_store_subscriptions=0&order_by=created_at&page=1&per_page=5&store_id=499&_=1793642010788 => [200] 
+6. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/173/account-store-subscriptions?with_deleted=0&with_plan=1&with_store=1&with_address=1&with_users=1&page=1&per_page=10&with_brand_store=1&with_account_store_subscription_close_request=1&with_latest_hipaa_subscription=1&with_active_account_plan_subscription=1&with_latest_account_store_subscription=1&with_active_subscriptions=1&_=1793642010788 => [200] 
+7. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/173/account-store-subscriptions?with_deleted=0&with_active_subscriptions=1&exclude_international_stores=1&page=1&per_page=5&_=1793642010789 => [200] 
+8. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/173/users?userId=223&with_inactive=0&with_aliases=0&with_identity_verification_document_count=1&page=1&per_page=50&order_by=created_at&_=1793642010789 => [200] 
+
+Note: 1 static request not shown, run with --static option to see it.
+--- request-body 2
+{"account_store_subscription_ids":[118]}
+--- response-body 2
+{"status":1,"data":{"success":true,"mailbox_numbers":["28298"]}}
+--- console
+### Result
+Total messages: 0 (Errors: 0, Warnings: 0)
+
