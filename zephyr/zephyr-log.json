@@ -6233,5 +6233,1205 @@
       "PSM-T38887",
       "PSM-T38843"
     ]
+  },
+  {
+    "at": "2026-11-23T12:12:00.222Z",
+    "action": "results",
+    "cycle": "PSM-R8",
+    "results": []
+  },
+  {
+    "at": "2026-11-23T12:13:17.237Z",
+    "action": "results",
+    "cycle": "PSM-R8",
+    "results": [
+      {
+        "key": "PSM-T38814",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38815",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38816",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38817",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38818",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38819",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38820",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38821",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38822",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38823",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38824",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38825",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38826",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38827",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38828",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38829",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38830",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38831",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38832",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38833",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38834",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38835",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38836",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38837",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38838",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38839",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38840",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38841",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38842",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38843",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38844",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38845",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38846",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38847",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38848",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38849",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38850",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38851",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38852",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38853",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38854",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38855",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38856",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38857",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38858",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38859",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38860",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38861",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38862",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38863",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38864",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38865",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38866",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38867",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38868",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38869",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38870",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38871",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38872",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38873",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38874",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38875",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38876",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38877",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38878",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38879",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38880",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38881",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38882",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38883",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38884",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38885",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38886",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38887",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38888",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38889",
+        "status": "Blocked"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-23T12:31:17.296Z",
+    "action": "rename",
+    "key": "PSM-T38817",
+    "from": "[Operator][Functional] check that operator should see a Closed Accounts row for a deactivated store subscription on a Payment Issue account",
+    "to": "[Operator][Functional] check that operator should see a Closed Accounts row for an unsubscribed store subscription on a Suspended account"
+  },
+  {
+    "at": "2026-11-23T12:31:18.933Z",
+    "action": "rename",
+    "key": "PSM-T38828",
+    "from": "[Operator][Functional] check that the system should keep counting an item with a pending customer Discard request and drop it when the Discard is completed",
+    "to": "[Operator][Functional] check that the system should not list a customer-unsubscribed subscription whose remaining items all have pending Discard requests and should not count those items"
+  },
+  {
+    "at": "2026-11-23T12:31:20.970Z",
+    "action": "rename",
+    "key": "PSM-T38850",
+    "from": "[Operator][Functional] check that a blocked operator should not be able to discard and should see the blocked message",
+    "to": "[Operator][Functional] check that an operator deleted by the Manager should not be able to discard and should see the blocked message"
+  },
+  {
+    "at": "2026-11-23T12:31:48.824Z",
+    "action": "update",
+    "csv": "C:/Users/abdel/PostScanMail-Testing/releases/R94/R94 S2/PSM-12707 - Operator - Closed Accounts Report and Discard — Handle Mail Assigned After Store Subscription Closing or Deactivation/02_Test-Cases/PSM-12707_Closed-Accounts-Subscriptions_Zephyr.csv",
+    "updated": [
+      "PSM-T38817",
+      "PSM-T38821",
+      "PSM-T38824",
+      "PSM-T38828",
+      "PSM-T38845",
+      "PSM-T38850",
+      "PSM-T38855",
+      "PSM-T38857",
+      "PSM-T38889"
+    ]
+  },
+  {
+    "at": "2026-11-23T12:31:52.601Z",
+    "action": "results",
+    "cycle": "PSM-R8",
+    "results": [
+      {
+        "key": "PSM-T38817",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38828",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-23T12:33:20.968Z",
+    "action": "results",
+    "cycle": "PSM-R8",
+    "results": [
+      {
+        "key": "PSM-T38838",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38839",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-23T13:48:20.247Z",
+    "action": "results",
+    "cycle": "PSM-R8",
+    "results": [
+      {
+        "key": "PSM-T38850",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-23T16:44:14.230Z",
+    "action": "results",
+    "cycle": "PSM-R8",
+    "results": [
+      {
+        "key": "PSM-T38821",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-25T14:04:48.151Z",
+    "action": "results",
+    "cycle": "PSM-R6",
+    "results": [
+      {
+        "key": "PSM-T38408",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38409",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38410",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38411",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38412",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38413",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38414",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38415",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38416",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38417",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38418",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38419",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38420",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38421",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38422",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38423",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38424",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38425",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38426",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38427",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38428",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38429",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38430",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38431",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38432",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38433",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38434",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38435",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38436",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38437",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38438",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38439",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38440",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38441",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38444",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38445",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38446",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38447",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38448",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38449",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38452",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38453",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38455",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38456",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38457",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38458",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38459",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38460",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38461",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38462",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38463",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38464",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38465",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38466",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38468",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38469",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38470",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38471",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38472",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38473",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38474",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38475",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38476",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38477",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38478",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38480",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38481",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38482",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38483",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38484",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38485",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38486",
+        "status": "Fail"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-25T14:07:30.209Z",
+    "action": "results",
+    "cycle": "PSM-R6",
+    "results": [
+      {
+        "key": "PSM-T38408",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38409",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38410",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38411",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38412",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38413",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38414",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38415",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38416",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38417",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38418",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38419",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38420",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38421",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38422",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38423",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38424",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38425",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38426",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38427",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38428",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38429",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38430",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38431",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38432",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38433",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38434",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38435",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38436",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38437",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38438",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38439",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38440",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38441",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38444",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38445",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38446",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38447",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38448",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38449",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38450",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38451",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38452",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38453",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38455",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38456",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38457",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38458",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38459",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38460",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38461",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38462",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38463",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38464",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38465",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38466",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38468",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38469",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38470",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38471",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38472",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38473",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38474",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38475",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38476",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38477",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38478",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38480",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38481",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38482",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38483",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38484",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38485",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38486",
+        "status": "Fail"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T15:21:56.864Z",
+    "action": "rename",
+    "key": "PSM-T38416",
+    "from": "[Mailbox][Functional] check that user should keep current operations on items assigned before the deactivation while new items are restricted",
+    "to": "[Mailbox][Functional] check that user should get the same rule on items assigned before and after the deactivation with Move, Star, Download and Email as PDF allowed and other operations restricted"
+  },
+  {
+    "at": "2026-11-26T15:21:58.357Z",
+    "action": "rename",
+    "key": "PSM-T38423",
+    "from": "[Mailbox][Functional] check that user should get the current Rescan behavior on a scanned item assigned before the deactivation",
+    "to": "[Mailbox][Functional] check that user should not request Rescan on a scanned item assigned before the deactivation"
+  },
+  {
+    "at": "2026-11-26T15:22:00.080Z",
+    "action": "rename",
+    "key": "PSM-T38431",
+    "from": "[Mailbox][Functional] check that user should not email as PDF a covered mail item",
+    "to": "[Mailbox][Functional] check that user should email as PDF a covered mail item"
+  },
+  {
+    "at": "2026-11-26T15:22:01.424Z",
+    "action": "rename",
+    "key": "PSM-T38432",
+    "from": "[Mailbox][Functional] check that user should not download a covered mail item",
+    "to": "[Mailbox][Functional] check that user should download a covered mail item"
+  },
+  {
+    "at": "2026-11-26T15:22:02.911Z",
+    "action": "rename",
+    "key": "PSM-T38434",
+    "from": "[Mailbox][Functional] check that user should not move to a folder a covered mail item",
+    "to": "[Mailbox][Functional] check that user should move a covered mail item to a folder"
+  },
+  {
+    "at": "2026-11-26T15:22:04.092Z",
+    "action": "rename",
+    "key": "PSM-T38435",
+    "from": "[Mailbox][Functional] check that user should not add to favorites a covered mail item",
+    "to": "[Mailbox][Functional] check that user should add a covered mail item to favorites"
+  },
+  {
+    "at": "2026-11-26T15:22:05.609Z",
+    "action": "rename",
+    "key": "PSM-T38466",
+    "from": "[Mailbox][Functional] check that the system should cancel the earlier automatic Discard requests of items assigned before the deactivation when the account is closed",
+    "to": "[Mailbox][Functional] check that the system should keep the earlier automatic Discard requests of items assigned before the deactivation when the account is closed"
+  },
+  {
+    "at": "2026-11-26T15:22:06.750Z",
+    "action": "rename",
+    "key": "PSM-T38476",
+    "from": "[Mailbox][API] check that the system should reject move to folder, favorite and trash on a covered item with 422",
+    "to": "[Mailbox][API] check that the system should accept move to folder and favorite and reject trash on a covered mail item"
+  },
+  {
+    "at": "2026-11-26T15:22:07.800Z",
+    "action": "rename",
+    "key": "PSM-T38485",
+    "from": "[Mailbox][Functional] check that user should see only items assigned after the deactivation counted as restricted in a mixed old and new selection",
+    "to": "[Mailbox][Functional] check that user should see items assigned before and after the deactivation all counted as restricted in a mixed selection"
+  },
+  {
+    "at": "2026-11-26T15:22:08.651Z",
+    "action": "rename",
+    "key": "PSM-T38486",
+    "from": "[Mailbox][API] check that the system should accept actions on items assigned before the deactivation and reject them on items assigned after it",
+    "to": "[Mailbox][API] check that the system should accept move, favorite and email as PDF and reject other operations on items assigned before and after the deactivation"
+  },
+  {
+    "at": "2026-11-26T15:22:33.359Z",
+    "action": "update",
+    "csv": "releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/02_Test-Cases/PSM-12734_Closed-Subscription-Items_Zephyr.csv",
+    "updated": [
+      "PSM-T38416",
+      "PSM-T38423",
+      "PSM-T38431",
+      "PSM-T38432",
+      "PSM-T38434",
+      "PSM-T38435",
+      "PSM-T38466",
+      "PSM-T38476",
+      "PSM-T38485",
+      "PSM-T38486"
+    ]
+  },
+  {
+    "at": "2026-11-26T15:22:42.160Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/02_Test-Cases/PSM-12734_additions-2026-11-26_Zephyr.csv",
+    "story": "PSM-12734",
+    "folder": "R94 S2 Team C/PSM-12734 Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations",
+    "created": [
+      {
+        "key": "PSM-T38890",
+        "name": "[Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account"
+      },
+      {
+        "key": "PSM-T38891",
+        "name": "[Mailbox][API] check that the system should accept Email as PDF on a covered mail item"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T15:23:00.172Z",
+    "action": "cycle-add",
+    "cycle": "PSM-R6",
+    "added": [
+      "PSM-T38890",
+      "PSM-T38891"
+    ]
+  },
+  {
+    "at": "2026-11-26T15:23:02.584Z",
+    "action": "results",
+    "cycle": "PSM-R6",
+    "results": []
+  },
+  {
+    "at": "2026-11-26T15:23:17.244Z",
+    "action": "results",
+    "cycle": "PSM-R6",
+    "results": [
+      {
+        "key": "PSM-T38416",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38429",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38431",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38434",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38435",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38476",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38485",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38486",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38890",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38891",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T15:32:58.802Z",
+    "action": "results",
+    "cycle": "PSM-R6",
+    "results": [
+      {
+        "key": "PSM-T38484",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T18:55:27.188Z",
+    "action": "results",
+    "cycle": "PSM-R6",
+    "results": [
+      {
+        "key": "PSM-T38474",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38475",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38424",
+        "status": "Pass"
+      }
+    ]
   }
 ]

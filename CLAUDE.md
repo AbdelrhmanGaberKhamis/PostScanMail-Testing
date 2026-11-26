@@ -65,7 +65,8 @@ releases/
         │   ├── 02_Test-Cases/               Phase 2: cases JSON + <KEY>_<Feature>_Zephyr.csv (+ additions-only CSVs)
         │   ├── 03_RTM/                      Phase 3
         │   ├── 04_Execution/                AgenTeX runs: execu_<ts>/ folders (report.md, bugs/, screenshots)
-        │   └── 05_Bugs/                     master bug-list.md + bug reports for the story
+        │   ├── 05_Bugs/                     master bug-list.md + bug reports for the story
+        │   └── 06_Automation/               Phase 6: automation-plan.md (candidates), coverage table, run reports (code lives in automation/)
         └── 00_Sprint-Reports/
             ├── 09_Regression/  10_Defect-Summary/  11_Risks-Progress/  12_Defect-Regression/
 ```
@@ -93,7 +94,7 @@ SKILL ROUTING (which skill does what — project rules in this file always win o
 | Test execution | AgenTeX `/execute-test` | Not qa-test-cycle Phase 4 (Playwright MCP is not installed here). Run summary page + API checks per saved preferences. |
 | Bug reports / Jira filing | qa-test-cycle Phase 5 workflow | Template, account emails and assignee rule per BUG REPORTS above; Jira fields/links/attachments per the saved PSM Jira filing rules; each bug needs the user's approval. |
 | Regression suite, defect summary, risks & progress, defect regression scenarios | qa-test-cycle Phases 9–12 | Phase 12 test cases follow the Zephyr CSV, naming and writing rules above (title = correct behaviour + bug key). |
-| Automation scripts, flaky tests, locator healing | qa-test-cycle Phases 6–8 | Only when an automation repo exists. |
+| Automation scripts, flaky tests, locator healing | qa-test-cycle Phases 6–8 in `automation/` (Playwright + TypeScript, POM — see automation/README.md) | Spec title = Zephyr key + exact TC name, one test.step per CSV step, no assertions in page objects, API sign-in via the setup project, `test.fail` + bug key for known bugs. Run `--repeat-each=3` before calling a test done. |
 | Estimation / test cases on the tracker | AgenTeX `/estimate-story`, `/design-test` | |
 
 ZEPHYR SCALE INTEGRATION (`tools/zephyr.js`, token `ZEPHYR_API_TOKEN` in .env):

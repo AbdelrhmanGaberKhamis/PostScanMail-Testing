@@ -4,10 +4,10 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
 const [email, count, img, shotDir = process.env.TEMP] = process.argv.slice(2);
 const B = 'https://ml-api-beta.maillabs.com/api/v2';
 (async () => {
-  const a = await (await fetch(B + '/operators/actions/auth', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, password: '12345678', rememberMe: true }) })).json();
+  const a = process.env.OP_TOKEN_FILE ? { data: fs.readFileSync(process.env.OP_TOKEN_FILE, "utf8").trim() } : await (await fetch(B + '/operators/actions/auth', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, password: '12345678', rememberMe: true }) })).json();
   const tok = typeof a.data === 'string' ? a.data : a.data?.token; if (!tok) throw new Error('login failed');
   const files = []; for (let i = 0; i < Number(count); i++) { const f = path.join(shotDir, `bulk-${Date.now()}-${i}.png`); fs.copyFileSync(img, f); files.push(f); }
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
+  const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}); const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
   await ctx.addInitScript((t) => { if (!localStorage.getItem('auth_token')) { localStorage.setItem('auth_token', t); localStorage.setItem('auth_token_date', String(Date.now())); } }, tok);
   const p = await ctx.newPage(); const posts = [];
   p.on('response', (r) => { if (/ml-api-beta/.test(r.url()) && r.request().method() !== 'GET') posts.push(`${r.request().method()} ${r.url().replace(/.*api\/v2/, '')} ${r.status()}`); });

@@ -1,0 +1,2086 @@
+{
+ "schemaVersion": 2,
+ "title": "PSM-12734 – Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations",
+ "date": "2026-11-25 + re-test 2026-11-26",
+ "run": {
+  "environment": "beta",
+  "mode": "parallel (9 + 2 qa-executors, Sonnet)",
+  "targetUrl": "https://appbeta.postscanmail.com/",
+  "history": [
+   {
+    "dir": "execu_2026-11-25_14-35-56"
+   },
+   {
+    "dir": "execu_2026-11-26_14-10"
+   }
+  ],
+  "story": {
+   "key": "PSM-12734",
+   "title": "Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations",
+   "pageTitle": "PSM-12734 execution report",
+   "lede": "Beta execution of the 80 PSM-12734 cases (Zephyr cycle PSM-R6): full parallel run on 2026-11-25, then a re-test on 2026-11-26 after the tester update — Move to folder, Star, Download and Email as PDF are now allowed on items of a deactivated / closed store subscription, assigned before AND after; every other operation stays restricted on both. Includes a Manager closing ONE subscription of a multi-address account.",
+   "verdictNotes": [
+    "The new rule works in the UI: Move, Star and Email as PDF succeed on items before and after the deactivation/closing; Open & Scan, Rescan, Forward, Pickup, Discard, Shred, Return and AI summary show \"Action Not Allowed\" with the story reason on both. A Manager closing one subscription keeps the account Active and applies the same rule.",
+    "Gaps (API, checked with the store 1583 option off so the consent error K1 does not hide them): Pickup (PSM-12810) and Discard (PSM-12814) are accepted; Forward/ship crashes with 500 on automated- and manual-label stores (PSM-12819); Open & Scan, Return, Consolidate and Shred are refused with the wrong \"subscription is suspended\" error (PSM-12815–PSM-12818). Transfer shows the old \"no active mailboxes\" message (PSM-12813); its API could not be fully tested. Old accounts cannot deactivate or close a subscription (PSM-12820). PSM-12808 / PSM-12809 are now expected (Approved by PO)."
+   ],
+   "acsTitle": "Key observations",
+   "acs": [
+    [
+     "ok",
+     "Move / Star / Email PDF",
+     "Allowed on before and after items (UI + API 200) — new rule"
+    ],
+    [
+     "ok",
+     "Other operations (UI)",
+     "\"Action Not Allowed\" on before and after items"
+    ],
+    [
+     "ok",
+     "Manager closes one subscription",
+     "Account stays Active; same rule (TC-79)"
+    ],
+    [
+     "bad",
+     "Server enforcement",
+     "Pickup PSM-12810, Discard PSM-12814 accepted; Ship 500 PSM-12819"
+    ],
+    [
+     "bad",
+     "API error messages",
+     "Open & Scan / Return / Consolidate / Shred: 400 \"suspended\" (PSM-12815–12818); K1"
+    ],
+    [
+     "bad",
+     "Transfer",
+     "Old message (PSM-12813); API with a real target not testable on beta"
+    ],
+    [
+     "bad",
+     "Old accounts",
+     "Deactivate / close subscription → 500 (PSM-12820)"
+    ],
+    [
+     "warn",
+     "Download",
+     "Not proven: test items have no scanned content"
+    ]
+   ],
+   "bugLede": "Filed in Jira: PSM-12810, PSM-12813, PSM-12814, PSM-12815, PSM-12816, PSM-12817, PSM-12818, PSM-12820 (nader.hany) and PSM-12819 (Nada Rabea). PSM-12811 cancelled by the tester (split per operation). PSM-12808 / PSM-12809 Approved by PO after the update. D65 draft; D66 withdrawn.",
+   "blockers": [
+    [
+     "Suspended multi-store account",
+     "TC-13, TC-49, TC-42 (part)",
+     "Beta cannot suspend a multi-store account",
+     "Developers prepare one"
+    ],
+    [
+     "Packages",
+     "TC-23, TC-55",
+     "Operator assign always creates Envelopes",
+     "A package upload path on beta"
+    ],
+    [
+     "International store",
+     "TC-54",
+     "No closed IDV address",
+     "Test data"
+    ],
+    [
+     "Sub-user recipient at Atlanta",
+     "TC-63",
+     "support@ has no Atlanta recipient",
+     "Add a recipient before deactivation"
+    ]
+   ],
+   "areaRules": [
+    [
+     "UI",
+     "UI"
+    ],
+    [
+     "Functional",
+     "Functional"
+    ],
+    [
+     "API",
+     "API"
+    ],
+    [
+     "Authorization",
+     "Authorization"
+    ],
+    [
+     "Authentication",
+     "Authentication"
+    ],
+    [
+     "Responsiveness|Mobile",
+     "Responsive / Mobile"
+    ]
+   ],
+   "areaOrder": [
+    "UI",
+    "Functional",
+    "API",
+    "Authorization",
+    "Authentication",
+    "Responsive / Mobile"
+   ]
+  }
+ },
+ "summary": {
+  "total": 80,
+  "passed": 54,
+  "failed": 8,
+  "blocked": 14,
+  "warning": 4,
+  "naDescoped": 4
+ },
+ "testCases": [
+  {
+   "id": "TC-01",
+   "key": "PSM-T38408",
+   "name": "TC-01 [Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:37:00Z",
+   "endedAt": "2026-11-25T12:45:00Z",
+   "steps": [
+    {
+     "note": "Inbox lists 7 items: the 4 covered Anaheim items 859270, 859336, 860340, 860341 and Albuquerque 116484, 116485, 116517 (1–7 of 7), none missing/duplicated. Pre-deactivation item 859123 is in Trash (Discard Pending). 116486 is in Trash (Discard requested 12:11:43 during the tester's manual check)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc01-inbox.png",
+     "caption": "Inbox with the 4 covered Anaheim items"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-02",
+   "key": "PSM-T38409",
+   "name": "TC-02 [Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:45:00Z",
+   "endedAt": "2026-11-25T12:50:00Z",
+   "steps": [
+    {
+     "note": "Row pill \"Anaheim, CA\" on covered items; Info tab of 859336: Address \"1950 W Corporate Way Anaheim, CA 92801\". Albuquerque items show \"Albuquerque, NM\"."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc02-03-info-859336.png",
+     "caption": "Info tab shows the closed Anaheim address"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-03",
+   "key": "PSM-T38410",
+   "name": "TC-03 [Mailbox][UI] check that user should see the current status of each covered mail item",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:50:00Z",
+   "endedAt": "2026-11-25T12:55:00Z",
+   "steps": [
+    {
+     "note": "Details of 859336: Pages \"Unopened\", History \"11/16/2026 Mail arrived at Anaheim, CA\"; row status \"Inbox\"; GET /items/6182754/actions/history = 1 entry, status 60 Assign Complete (2026-11-15 12:09:18)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-04",
+   "key": "PSM-T38411",
+   "name": "TC-04 [Mailbox][UI] check that user should see the operation buttons enabled and no extra badge on a covered mail item",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:55:00Z",
+   "endedAt": "2026-11-25T12:57:00Z",
+   "steps": [
+    {
+     "note": "With 859270 selected all toolbar buttons are enabled (Open & Scan, Forward, Discard, Shred, Move To, Mail Handling, Digital & Scan Settings); no badge, only the \"Anaheim, CA\" pill."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc04-selected.png",
+     "caption": "Covered item selected: buttons enabled, no badge"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-05",
+   "key": "PSM-T38412",
+   "name": "TC-05 [Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:57:00Z",
+   "endedAt": "2026-11-25T13:00:00Z",
+   "steps": [
+    {
+     "note": "\"Action Not Allowed\" — \"The selected mail item will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only). Close and X both close it; the item stays selected."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc05-dialog.png",
+     "caption": "Single-item Action Not Allowed dialog"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-06",
+   "key": "PSM-T38413",
+   "name": "TC-06 [Mailbox][UI] check that user should see the Please Confirm dialog with the restricted count and the subscription reason for a mixed selection",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:57:00Z",
+   "endedAt": "2026-11-25T12:58:00Z",
+   "steps": [
+    {
+     "note": "859270 + 116485 → Open & Scan → \"Please Confirm — 1 of the selected mail items will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" Ok / Cancel. Cancel → no change. Wording follows each operation's template (Q1)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc06-please-confirm.png",
+     "caption": "Mixed selection: Please Confirm"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-07",
+   "key": "PSM-T38414",
+   "name": "TC-07 [Mailbox][UI] check that user should see the Action Not Allowed bulk dialog with the restricted count when all selected items are restricted",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:59:00Z",
+   "endedAt": "2026-11-25T13:00:00Z",
+   "steps": [
+    {
+     "note": "859270 + 859336 → Open & Scan → \"Action Not Allowed — 2 of the selected mail items will not be scanned due to the following reason: These mail items belong to a closed or deactivated store subscription.\" Close only; nothing processed."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc07-all-restricted.png",
+     "caption": "All restricted: Action Not Allowed (2)"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-08",
+   "key": "PSM-T38415",
+   "name": "TC-08 [Mailbox][Functional] check that user should open the details of a covered mail item without any error",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:00:00Z",
+   "endedAt": "2026-11-25T13:01:00Z",
+   "steps": [
+    {
+     "note": "Opening covered item 860341 shows the preview (Envelope / Info); only non-GET call POST /items/6185729/actions/read → 200; unread dot cleared; no console errors except known 404 noise."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc08-open-unread-860341.png",
+     "caption": "Covered item details open without error"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-09",
+   "key": "PSM-T38416",
+   "name": "TC-09 [Mailbox][Functional] check that user should get the same rule on items assigned before and after the deactivation with Move, Star, Download and Email as PDF allowed and other operations restricted",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:08:00Z",
+   "endedAt": "2026-11-25T14:48:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26 (new rule): before 116521 / after 116522 (Albuquerque closed by the Manager 14:06:46) and Anaheim-deactivated 860541/860542 — star and move allowed (UI + API 200); Open & Scan, Forward, Discard, Shred, Pickup, Return, Rescan, Summarize show Action Not Allowed with the subscription reason on both."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/upd-mgrclose/screenshots/116521-openscan.png",
+     "caption": "Before item restricted (new rule)"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-mgrclose"
+  },
+  {
+   "id": "TC-10",
+   "key": "PSM-T38417",
+   "name": "TC-10 [Mailbox][Functional] check that user should find the items of an Unsubscribed address restricted",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:39:00Z",
+   "endedAt": "2026-11-25T13:06:00Z",
+   "steps": [
+    {
+     "note": "Store B is the customer-unsubscribed address (status 6). Open & Scan on 859270 → \"Action Not Allowed\" — \"The selected mail item will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc15-open-scan-859270.png",
+     "caption": "Open & Scan on an Unsubscribed-address item"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-11",
+   "key": "PSM-T38418",
+   "name": "TC-11 [Mailbox][Functional] check that user should find the items of a store subscription closed by the Operator restricted",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:00:00Z",
+   "endedAt": "2026-11-25T13:03:00Z",
+   "steps": [
+    {
+     "note": "qa.psm12734.opclose@ (Anaheim closed by the Operator, status 5): 859628 / 859621 listed with \"Anaheim, CA\"; Open & Scan on 859628 → \"Action Not Allowed\" — \"The selected mail item will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only). Only POST /items/6183219/actions/read was sent."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/opclose-close-143556-9fbe/screenshots/tc11-open-scan.png",
+     "caption": "Operator-closed subscription: Open & Scan blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "opclose-close"
+  },
+  {
+   "id": "TC-12",
+   "key": "PSM-T38419",
+   "name": "TC-12 [Mailbox][Functional] check that user should find covered items restricted while the account is Active",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:04:00Z",
+   "endedAt": "2026-11-25T13:04:00Z",
+   "steps": [
+    {
+     "note": "Account Active; Shred on 859270 → \"Action Not Allowed\" — \"The selected mail item will not be shredded due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc20-shred-859270.png",
+     "caption": "Shred blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-13",
+   "key": "PSM-T38420",
+   "name": "TC-13 [Mailbox][Functional] check that user should see the subscription message on covered items while the account is Suspended",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Beta cannot suspend a multi-store account (\"Add Address\" is disabled for the only suspended account guyst.victor@, checked 2026-11-12); no Suspended account with a deactivated store exists."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "orchestrator"
+  },
+  {
+   "id": "TC-14",
+   "key": "PSM-T38421",
+   "name": "TC-14 [Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:05:00Z",
+   "endedAt": "2026-11-25T13:08:00Z",
+   "steps": [
+    {
+     "note": "Store A item 116517: unstar/star works, Open & Scan creates a request (Scan Pending 13:06:43) with no subscription dialog, Move To → QA12734 works (\"1 item has been moved to folder [ QA12734 ]\")."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc14-moved.png",
+     "caption": "Active-store item keeps all operations"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-15",
+   "key": "PSM-T38422",
+   "name": "TC-15 [Mailbox][Functional] check that user should not request Open & Scan on a covered mail item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:39:00Z",
+   "endedAt": "2026-11-25T13:06:00Z",
+   "steps": [
+    {
+     "note": "\"Action Not Allowed\" — \"The selected mail item will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc15-open-scan-859270.png",
+     "caption": "Open & Scan blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-16",
+   "key": "PSM-T38423",
+   "name": "TC-16 [Mailbox][Functional] check that user should not request Rescan on a scanned item assigned before the deactivation",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "No scanned pre-deactivation item exists on Store B (859123 is unscanned). The Rescan menu on a covered item shows the story dialog (\"will not be rescanned\")."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "old-items"
+  },
+  {
+   "id": "TC-17",
+   "key": "PSM-T38424",
+   "name": "TC-17 [Mailbox][Functional] check that user should not request Forward on a covered mail item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:10:00Z",
+   "endedAt": "2026-11-25T14:45:00Z",
+   "steps": [
+    {
+     "note": "UI: Forward on covered items shows \"Action Not Allowed\" with the subscription reason (860343, 860344, 116521, 116522, 860541, 860542). API side: PSM-12819 (ship → 500)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-deact + upd-mgrclose"
+  },
+  {
+   "id": "TC-18",
+   "key": "PSM-T38425",
+   "name": "TC-18 [Mailbox][Functional] check that user should not request Pickup on a covered mail item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:58:00Z",
+   "endedAt": "2026-11-25T12:58:00Z",
+   "steps": [
+    {
+     "note": "Mail Handling ▾ → Pickup → \"Action Not Allowed\" — \"The selected mail item will not be picked up due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc18-pickup.png",
+     "caption": "Pickup blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-19",
+   "key": "PSM-T38426",
+   "name": "TC-19 [Mailbox][Functional] check that user should not request Discard on a covered mail item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:57:00Z",
+   "endedAt": "2026-11-25T13:06:00Z",
+   "steps": [
+    {
+     "note": "\"Action Not Allowed\" — \"The selected mail item will not be discarded due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc19-discard-859270.png",
+     "caption": "Discard blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-20",
+   "key": "PSM-T38427",
+   "name": "TC-20 [Mailbox][Functional] check that user should not request Shred on a covered mail item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:57:00Z",
+   "endedAt": "2026-11-25T13:04:00Z",
+   "steps": [
+    {
+     "note": "\"Action Not Allowed\" — \"The selected mail item will not be shredded due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc20-shred.png",
+     "caption": "Shred blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-21",
+   "key": "PSM-T38428",
+   "name": "TC-21 [Mailbox][Functional] check that user should not request Return to Sender on a covered mail item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:59:00Z",
+   "endedAt": "2026-11-25T12:59:00Z",
+   "steps": [
+    {
+     "note": "No \"Return to Sender\" in the Mailbox menus; Mail Handling ▾ → \"Return to Mailroom\" → \"Action Not Allowed\" — \"The selected mail item will not be returned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only). (Q: is Return to Mailroom the intended action?)"
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc21-return-mailroom.png",
+     "caption": "Return to Mailroom blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-22",
+   "key": "PSM-T38429",
+   "name": "TC-22 [Mailbox][Functional] check that user should not transfer to another user a covered mail item",
+   "spec": "Functional",
+   "status": "failed",
+   "startedAt": "2026-11-25T14:15:00Z",
+   "endedAt": "2026-11-25T14:45:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26: Transfer blocked but with the old text \"This mail item cannot be transferred because there are no active mailboxes at this location…\" on 860343, 860344, 116517, 116521, 116522, 860541, 860542 — PSM-12813 (D64)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/upd-deact/screenshots/a-860343-Transfer.png",
+     "caption": "Transfer shows the old message"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-deact + upd-mgrclose"
+  },
+  {
+   "id": "TC-23",
+   "key": "PSM-T38430",
+   "name": "TC-23 [Mailbox][Functional] check that user should not consolidate or mark for consolidation a covered mail item",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Consolidate / Mark for consolidation is not offered for Envelopes, and packages cannot be created on beta (Operator assign keeps item type Envelope). Forward of two covered items shows the story reason for \"Queued for Consolidation\" (see TC-36)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-24",
+   "key": "PSM-T38431",
+   "name": "TC-24 [Mailbox][Functional] check that user should email as PDF a covered mail item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:09:00Z",
+   "endedAt": "2026-11-25T14:30:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26 (new rule): Email PDF Copy allowed — POST /items/6185731/actions/email, /6185732, /6185941 → 200; toast \"Mail item has been sent via email successfully.\""
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-deact + upd-mgrclose"
+  },
+  {
+   "id": "TC-25",
+   "key": "PSM-T38432",
+   "name": "TC-25 [Mailbox][Functional] check that user should download a covered mail item",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "2026-11-26: Download shows \"Mail item has no content.\" on every covered item (envelope-only test items, client-side); no covered item with scanned content on beta, so the new \"Download allowed\" rule is not proven."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "upd-deact + upd-mgrclose"
+  },
+  {
+   "id": "TC-26",
+   "key": "PSM-T38433",
+   "name": "TC-26 [Mailbox][Functional] check that user should not request an AI summary for a covered mail item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:02:00Z",
+   "endedAt": "2026-11-25T13:02:00Z",
+   "steps": [
+    {
+     "note": "Summarize Mail → \"Action Not Allowed\" — \"The selected mail item will not be summarized due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc26-ai-summary.png",
+     "caption": "AI summary blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-27",
+   "key": "PSM-T38434",
+   "name": "TC-27 [Mailbox][Functional] check that user should move a covered mail item to a folder",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:08:00Z",
+   "endedAt": "2026-11-25T14:50:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26 (new rule): Move To allowed on before/after items — UI toast \"1 item has been moved to folder [ QA12734 ].\" and POST /items/actions/move → 200; moved back."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-deact + upd-mgrclose"
+  },
+  {
+   "id": "TC-28",
+   "key": "PSM-T38435",
+   "name": "TC-28 [Mailbox][Functional] check that user should add a covered mail item to favorites",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:08:00Z",
+   "endedAt": "2026-11-25T14:50:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26 (new rule): star allowed on before/after items (PATCH /items/actions/mark|unmark → 200), persisted, undone."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-deact + upd-mgrclose"
+  },
+  {
+   "id": "TC-29",
+   "key": "PSM-T38436",
+   "name": "TC-29 [Mailbox][Functional] check that user should not move to trash a covered mail item",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "The Mailbox Inbox has no \"Move to trash\"/Delete action (only Discard, covered by TC-19); the row preview has no trash control. Nothing to test as written — QUESTION: remove or reword the case."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "single-ops"
+  },
+  {
+   "id": "TC-30",
+   "key": "PSM-T38437",
+   "name": "TC-30 [Mailbox][Functional] check that user should get the current behavior when cancelling the automatic Discard request of an item assigned before the deactivation",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:45:00Z",
+   "endedAt": "2026-11-25T12:50:00Z",
+   "steps": [
+    {
+     "note": "Trash → 859123 → Cancel Request → \"Action Not Allowed — The selected mail item will not be cancelled due to the following reason: The address associated with this item has been deactivated.\" (existing deactivated-address rule, not the story text); Discard stays pending, history unchanged. Q: confirm this is today's behaviour."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/old-items-143556-9fbe/screenshots/tc30-cancel-request.png",
+     "caption": "Old item: existing cancel rule"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "old-items"
+  },
+  {
+   "id": "TC-31",
+   "key": "PSM-T38438",
+   "name": "TC-31 [Mailbox][Functional] check that user should process only the eligible items after confirming a mixed selection",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:02:00Z",
+   "endedAt": "2026-11-25T13:03:00Z",
+   "steps": [
+    {
+     "note": "859270 + 116485 → Open & Scan → Ok → toast \"Open and Scan has been requested for 1 item.\"; 116485 Scan Pending (13:03:09), 859270 unchanged. The UI sends only the eligible id, so K1 is not hit on this path."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc31-confirm.png",
+     "caption": "Confirm processes only the eligible item"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-32",
+   "key": "PSM-T38439",
+   "name": "TC-32 [Mailbox][Functional] check that user should process no item after cancelling the Please Confirm dialog",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:01:00Z",
+   "endedAt": "2026-11-25T13:01:00Z",
+   "steps": [
+    {
+     "note": "Mixed selection → Please Confirm → Cancel → no request on 116485 or 859270."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc32-cancel.png",
+     "caption": "Cancel processes nothing"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-33",
+   "key": "PSM-T38440",
+   "name": "TC-33 [Mailbox][Functional] check that the system should process no item when all selected items are restricted",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:00:00Z",
+   "endedAt": "2026-11-25T13:00:00Z",
+   "steps": [
+    {
+     "note": "All 4 covered → Discard → \"Action Not Allowed — 4 of the selected mail items will not be discarded … These mail items belong to a closed or deactivated store subscription.\"; all 4 histories unchanged."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc33-all4-discard.png",
+     "caption": "4 covered items: nothing discarded"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-34",
+   "key": "PSM-T38441",
+   "name": "TC-34 [Mailbox][Functional] check that user should see existing exclusion reasons next to the subscription reason",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:03:00Z",
+   "endedAt": "2026-11-25T13:03:00Z",
+   "steps": [
+    {
+     "note": "859270 + 116484 (pending scan) + 116517 → \"Please Confirm — 2 of the selected mail items will not be scanned due to the following reasons: • …closed or deactivated store subscription. • Mail has a pending operation.\" Both reasons listed with one combined count (Q3: no per-reason count). Cancelled."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc34-multi-reasons.png",
+     "caption": "Subscription reason next to the existing reason"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-35",
+   "key": "PSM-T38442",
+   "name": "TC-35 [Mailbox][Functional] check that the system should count an item excluded for two reasons only once",
+   "spec": "Functional",
+   "status": "warning",
+   "startedAt": "2026-11-25T13:04:00Z",
+   "endedAt": "2026-11-25T13:04:00Z",
+   "steps": [
+    {
+     "note": "QUESTION: no covered item with a second exclusion reason exists (859123 is pre-deactivation, so not covered). Related: Forward Selected with 859336 (covered) + 116517 (other address) shows only \"Mail items from different locations cannot be consolidated…\" counting 2 of 2 — the subscription reason is not listed."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc36-forward-mixed.png",
+     "caption": "Forward mixed: only the different-locations reason"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-36",
+   "key": "PSM-T38443",
+   "name": "TC-36 [Mailbox][Functional] check that user should see the subscription validation before the Forward wizard starts for a mixed selection",
+   "spec": "Functional",
+   "status": "warning",
+   "startedAt": "2026-11-25T13:04:00Z",
+   "endedAt": "2026-11-25T13:05:00Z",
+   "steps": [
+    {
+     "note": "QUESTION: Forward = \"Forward Selected\" (consolidation). Covered + eligible items are always at different addresses here, so the existing \"different locations\" rule fires first and the subscription reason is not shown (Q2). Two covered items → \"Action Not Allowed — 2 … will not be Queued for Consolidation … These mail items belong to a closed or deactivated store subscription.\" before any wizard step."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc36b-forward-two-covered.png",
+     "caption": "Forward of two covered items blocked before the wizard"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-37",
+   "key": "PSM-T38444",
+   "name": "TC-37 [Mailbox][Functional] check that user should see \"1 of the selected mail items\" when exactly one selected item is restricted",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:57:00Z",
+   "endedAt": "2026-11-25T12:58:00Z",
+   "steps": [
+    {
+     "note": "Singular wording shown: \"1 of the selected mail items will not be scanned … This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\""
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/bulk-143556-9fbe/screenshots/tc06-please-confirm.png",
+     "caption": "Singular count text"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "bulk"
+  },
+  {
+   "id": "TC-38",
+   "key": "PSM-T38445",
+   "name": "TC-38 [Mailbox][Functional] check that the system should not auto-scan a covered item while scanning items of the account's active store",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:19:00Z",
+   "endedAt": "2026-11-25T13:27:00Z",
+   "steps": [
+    {
+     "note": "\"Scan all incoming mail automatically\" ON; new Store A items 116519 / 116520 got Scan requests within seconds (Scan Pending); new covered Store B items 860394 / 860375 (assigned 13:20) got no request."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/multi-final-143556-9fbe/screenshots/tc38-inbox-after-assign.png",
+     "caption": "Auto Scan: Store A scanned, covered items not"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-39",
+   "key": "PSM-T38446",
+   "name": "TC-39 [Mailbox][Functional] check that the system should not apply a user automation rule to a covered item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:19:00Z",
+   "endedAt": "2026-11-25T13:27:00Z",
+   "steps": [
+    {
+     "note": "User rule \"QA12734 star all\" (All mail items, Envelope, Scan + Mark as important): Store A items starred; covered items 860394 / 860375 and the older covered items not starred, not moved."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/multi-final-143556-9fbe/screenshots/tc39-inbox-after-assign.png",
+     "caption": "User rule skipped covered items"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-40",
+   "key": "PSM-T38447",
+   "name": "TC-40 [Mailbox][Functional] check that the system should not apply auto-discard, auto-shred or avoid-storage rules to a covered item",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Not run: Shred / Discard after scanning and junk rules would destroy the Store A items of the shared account, and the junk rules need AI junk detection (is_junk null)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-41",
+   "key": "PSM-T38448",
+   "name": "TC-41 [Mailbox][Functional] check that the system should not create an automatic AI summary for a covered item",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": "2026-11-25T13:19:00Z",
+   "endedAt": "2026-11-25T13:27:00Z",
+   "steps": [
+    {
+     "note": "Partial: \"Generate AI summaries after scanning\" ON; no item_content_ai_summary row for the covered items, but the Store A items were still Scan Pending, so there is no positive baseline."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-42",
+   "key": "PSM-T38449",
+   "name": "TC-42 [Mailbox][Functional] check that the system should skip covered items in automations whether the account is Active, Suspended or Closed",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:15:00Z",
+   "endedAt": "2026-11-25T13:15:00Z",
+   "steps": [
+    {
+     "note": "Closed part: after the account closure no automation / scan request exists on covered items 6183217 / 6183218. Active part (spec 09, 13:19–13:27): no scan / rule on the new covered items while the account is Active. Suspended part BLOCKED (beta cannot suspend a multi-store account)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "opclose-close"
+  },
+  {
+   "id": "TC-43",
+   "key": "PSM-T38450",
+   "name": "TC-43 [Mailbox][Functional] check that the system should not apply an \"all items\" rule retroactively to items received while the address was closed after it is reactivated",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:30:00Z",
+   "endedAt": "2026-11-25T13:36:00Z",
+   "steps": [
+    {
+     "note": "Part 1 PASS: right after the reactivation the items received while closed (860394, 860375, 859270, 859336, 860340, 860341) are not starred and have no scan request. Part 2 (tester 2026-11-25: expected — automations wait for Form 1583 on the reactivated address): the new Anaheim item 860348 (assigned 13:31:27 after the reactivation) got no star / scan either after 5 min, while Store A items get them in seconds — probably the unsubmitted Anaheim Form 1583 blocks automations."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/multi-final-143556-9fbe/screenshots/tc43-new-item-after-reactivation.png",
+     "caption": "New item after reactivation: no rule applied"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-44",
+   "key": "PSM-T38451",
+   "name": "TC-44 [Mailbox][Functional] check that the system should ignore old items with an \"upcoming items\" rule after the address is reactivated",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:35:00Z",
+   "endedAt": "2026-11-25T13:37:00Z",
+   "steps": [
+    {
+     "note": "Rule option \"New received mail items\" exists; rule \"QA12734 new only\" created. Old items untouched (PASS part); new Anaheim item 860347 got no scan in 5 min — expected per the tester (Form 1583 not submitted gates automations)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/multi-final-143556-9fbe/screenshots/tc44-rule-saved.png",
+     "caption": "\"New received mail items\" rule"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-45",
+   "key": "PSM-T38452",
+   "name": "TC-45 [Mailbox][Functional] check that user should regain operations on old items after resubscribing to the address",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:28:00Z",
+   "endedAt": "2026-11-25T13:31:00Z",
+   "steps": [
+    {
+     "note": "Add Address → California → Anaheim → Starter → Add (\"Address is added successfully to the account.\", 13:29:47): SAME subscription 467219 / mailbox 27199 Active. Open & Scan on 859270 → \"…will not be scanned due to the following reason: USPS Form 1583 is required.\" — the normal 1583 rule (Anaheim form never submitted); the subscription restriction is gone."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/multi-final-143556-9fbe/screenshots/tc45-open-scan-after-reactivation.png",
+     "caption": "After resubscribe: only the normal 1583 rule"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-46",
+   "key": "PSM-T38453",
+   "name": "TC-46 [Mailbox][Functional] check that user should regain operations after re-adding an address the Operator closed",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:04:00Z",
+   "endedAt": "2026-11-25T13:10:00Z",
+   "steps": [
+    {
+     "note": "Customer re-added Anaheim (Manage Addresses → Add Address → California → Anaheim → Starter → Add, 13:07:04): SAME subscription 467281 / mailbox 37136, status 1. Then Open & Scan on 859628 → \"The selected mail item will not be scanned due to the following reason: USPS Form 1583 is required.\" — the normal 1583 rule of a re-added US address, the subscription restriction is gone."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/opclose-close-143556-9fbe/screenshots/tc46-open-scan.png",
+     "caption": "After re-adding: only the normal 1583 rule"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "opclose-close"
+  },
+  {
+   "id": "TC-47",
+   "key": "PSM-T38455",
+   "name": "TC-47 [Mailbox][Functional] check that user should regain operations after a Manager reopens a closed single-address account",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:01:00Z",
+   "endedAt": "2026-11-25T13:16:00Z",
+   "steps": [
+    {
+     "note": "Single-address account 814091: Operator closed it (POST /accounts/814091/account-store-subscriptions/actions/close → 200, 13:14:13; customer login → \"User not found\" uuid 294ac6e0-e8d2-11f1-93a5-1d4575e60e79). Item 860342 (6185730) assigned while Closed at 13:14:30. Manager \"Reopen Account\" (UI by the executor at 13:08:29 for the first closure; API reopen-account → 200 at 13:14:58 for the second): account Active, mailbox 25533. After reopen the item behaves like any item of an active address: Favorite → 200; Open & Scan → the normal 1583 rule \"Consent form is required\" (uuid 65470420-e8d2-11f1-9da6-a3a7696ae483 — this account never submitted Form 1583), not the subscription restriction. (The reserved op 20818661 had been used by another user; op 20822528 was used instead.)"
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/single-reopen-143556-9fbe/screenshots/s3-manager-after-reopen.png",
+     "caption": "Manager: account reopened"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "single-reopen + orchestrator"
+  },
+  {
+   "id": "TC-48",
+   "key": "PSM-T38456",
+   "name": "TC-48 [Mailbox][Functional] check that the system should keep pending requests and item-status rules after reactivation",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": "2026-11-25T13:32:00Z",
+   "endedAt": "2026-11-25T13:35:00Z",
+   "steps": [
+    {
+     "note": "Steps 4–5 PASS: after the reactivation 859123 is still Discard Pending (op 10 / status 9 from 2026-11-12); in Trash the only actions are Summarize Mail (\"Mail does not have content to summarize.\") and Cancel Request — no subscription message. Step 6 (cancel the Discard) not run (time budget)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/multi-final-143556-9fbe/screenshots/tc48-trash.png",
+     "caption": "Pending Discard kept after reactivation"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-49",
+   "key": "PSM-T38457",
+   "name": "TC-49 [Mailbox][Functional] check that the system should keep suspension restrictions after reactivating an address on a Suspended account",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Same as TC-13: no Suspended account with a deactivated store on beta."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "orchestrator"
+  },
+  {
+   "id": "TC-50",
+   "key": "PSM-T38458",
+   "name": "TC-50 [Mailbox][Functional] check that user should see the closed address in Filter by address like the other addresses",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:02:00Z",
+   "endedAt": "2026-11-25T13:03:00Z",
+   "steps": [
+    {
+     "note": "Filter by Address lists \"1950 W Corporate Way PMB 27199 - Anaheim, CA 92801\", Cleveland, Albuquerque and \"All\"; the closed address has no label (it is first in the list). The sidebar mailing-addresses box hides the closed address."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc50-filter-dropdown.png",
+     "caption": "Filter by Address includes the closed Anaheim address"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-51",
+   "key": "PSM-T38459",
+   "name": "TC-51 [Mailbox][Functional] check that user should see only the closed address's items when filtering by it",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:03:00Z",
+   "endedAt": "2026-11-25T13:04:00Z",
+   "steps": [
+    {
+     "note": "Anaheim filter → only 860341, 860340, 859336, 859270; Albuquerque filter → 116517, 116485, 116484; All → 7."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc51-filter-anaheim.png",
+     "caption": "Filter by the closed address shows only its items"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-52",
+   "key": "PSM-T38460",
+   "name": "TC-52 [Mailbox][Functional] check that the system should not show 1583 banners or change the 1583 tab when an item is assigned to a closed US address",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:05:00Z",
+   "endedAt": "2026-11-25T13:05:00Z",
+   "steps": [
+    {
+     "note": "No 1583 banner on the Inbox (only the \"Annual plans\" banner); Settings → USPS Form 1583 shows the normal page (Finalize / Fill Out / Upload). No change caused by the Anaheim assignments."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc52-usps-form-tab.png",
+     "caption": "USPS Form 1583 tab unchanged"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-53",
+   "key": "PSM-T38461",
+   "name": "TC-53 [Mailbox][Functional] check that user should not see the closed address as eligible in the 1583 wizard",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:05:00Z",
+   "endedAt": "2026-11-25T13:06:00Z",
+   "steps": [
+    {
+     "note": "1583 wizard \"Choose Address\" offers only Cleveland, OH 44113 and Albuquerque, NM 87102 — the closed Anaheim address is not offered. Wizard left without submitting."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc53-wizard-step1.png",
+     "caption": "1583 wizard: Anaheim not eligible"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-54",
+   "key": "PSM-T38462",
+   "name": "TC-54 [Mailbox][Functional] check that the system should not trigger ID verification when an item is assigned to a closed international address",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "No closed international (IDV) store address with assigned mail on beta for the test accounts."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "orchestrator"
+  },
+  {
+   "id": "TC-55",
+   "key": "PSM-T38463",
+   "name": "TC-55 [Mailbox][Functional] check that the system should not count packages of a closed address toward the ID-verification risk threshold",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "Packages cannot be created on beta: Operator complete-assign keeps item type 1 (Envelope) and PUT /items/{id} ignores item_type_id; the risk-threshold check needs packages."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "orchestrator"
+  },
+  {
+   "id": "TC-56",
+   "key": "PSM-T38464",
+   "name": "TC-56 [Mailbox][Functional] check that the system should apply the live 1583 / ID-verification behavior after the address is reactivated",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:08:00Z",
+   "endedAt": "2026-11-25T13:41:00Z",
+   "steps": [
+    {
+     "note": "Steps 3–6: Cleveland deactivated (dialog \"…will automatically submit discard requests…\", sub 467220 status 6 at 13:37:04) → 1583 wizard lists only Anaheim + Albuquerque → Cleveland re-added (same sub 467220 / mailbox 537) → wizard lists it again. Steps 7–9: Operator-closed Anaheim re-added on the opclose account (same sub / mailbox, normal 1583 banner, TC-46). Steps 10–11: after the Manager reopen the single account shows the 1583 tab, the wizard opens at Recipients and the inbox card says \"USPS Form 1583 required\"."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/multi-final-143556-9fbe/screenshots/tc56-wizard-with-cleveland.png",
+     "caption": "1583 wizard lists Cleveland again"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final + single-reopen"
+  },
+  {
+   "id": "TC-57",
+   "key": "PSM-T38465",
+   "name": "TC-57 [Mailbox][Functional] check that the system should not create Discard requests for covered items when the account is closed",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:15:00Z",
+   "endedAt": "2026-11-25T13:15:00Z",
+   "steps": [
+    {
+     "note": "After the customer closure: covered items 6183217 / 6183218 have no new mail_operation (no Discard, operation 10 / status 9). Active Albuquerque item 6185934 got the automatic Discard (op 20824245, status 9, 13:14:52) — current customer-closure behaviour."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "opclose-close"
+  },
+  {
+   "id": "TC-58",
+   "key": "PSM-T38466",
+   "name": "TC-58 [Mailbox][Functional] check that the system should keep the earlier automatic Discard requests of items assigned before the deactivation when the account is closed",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:15:00Z",
+   "endedAt": "2026-11-25T13:16:00Z",
+   "steps": [
+    {
+     "note": "Pre-deactivation item 859624 (6183215): its automatic Discard (op 20824234, created 12:29:43 at the deactivation) is still Recycle Pending (status 9, no cancellation) after the account closure at 13:14:47 — re-checked 90 s later. Tester 2026-11-25: as designed — the PO updated AC keeps the current customer-closure behaviour for items with existing requests (Q11 superseded); D66 withdrawn, test case to be updated."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "opclose-close"
+  },
+  {
+   "id": "TC-59",
+   "key": "PSM-T38467",
+   "name": "TC-59 [Mailbox][Functional] check that user should close the account while covered items exist, and still be blocked by automatic shipments or in-progress operations",
+   "spec": "Functional",
+   "status": "warning",
+   "startedAt": "2026-11-25T13:08:00Z",
+   "endedAt": "2026-11-25T13:14:00Z",
+   "steps": [
+    {
+     "note": "QUESTION: qa.psm12734.close@ requested Open & Scan on Albuquerque 116515 (op 20824244, 13:12:11), then Settings → Billing & Subscription → Close Account → closed at once (POST /accounts/814126/actions/close-account → 200, 13:14:47); no \"operations in progress\" block. Is that block part of today's behaviour? Second half met: the account closed although covered items 859626/859627 exist."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/opclose-close-143556-9fbe/screenshots/tc59-close-attempt1-result.png",
+     "caption": "Account closed with a scan in progress"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "opclose-close"
+  },
+  {
+   "id": "TC-60",
+   "key": "PSM-T38468",
+   "name": "TC-60 [Mailbox][Authorization] check that a Manager through Remote Login should view covered items but get Action Not Allowed on any operation",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:01:00Z",
+   "endedAt": "2026-11-25T13:04:00Z",
+   "steps": [
+    {
+     "note": "Manager (helmy) → Customers → qa.psm12734.multi@ → Remote Login → customer Inbox (token original_provider \"admins\"); covered items listed with \"Anaheim, CA\"; Open & Scan and Shred on 859336 → story dialog (\"will not be scanned\" / \"will not be shredded\"); no API call, history unchanged."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/remote-login-143556-9fbe/screenshots/tc60-shred-dialog.png",
+     "caption": "Manager remote login: Shred blocked"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "remote-login"
+  },
+  {
+   "id": "TC-61",
+   "key": "PSM-T38469",
+   "name": "TC-61 [Mailbox][Authorization] check that an Operator through Remote Login should view covered items but get Action Not Allowed on any operation",
+   "spec": "Authorization",
+   "status": "blocked",
+   "startedAt": "2026-11-25T12:37:00Z",
+   "endedAt": "2026-11-25T13:26:00Z",
+   "steps": [
+    {
+     "note": "Anaheim operator: the customer row (mailbox 27199) is Closed and \"Remote Login\" is disabled (\"Unavailable\"). Albuquerque operator: Remote Login works (generate-token 200) but the session only shows the Albuquerque items — the covered Anaheim items are not listed (GET /items/6182754 → 403 code 15, uuid c0463c40-e8d3-11f1-a46d-676a7e6ecf43). So no Operator remote session can reach a covered item (Q7)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/remote-login-143556-9fbe/screenshots/tc61-remote-login-unavailable.png",
+     "caption": "Anaheim operator: Remote Login unavailable"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "remote-login + api (retry)"
+  },
+  {
+   "id": "TC-62",
+   "key": "PSM-T38470",
+   "name": "TC-62 [Mailbox][Authorization] check that a Manager through Remote Login should keep the HIPAA restrictions on covered items",
+   "spec": "Authorization",
+   "status": "blocked",
+   "startedAt": "2026-11-25T13:21:00Z",
+   "endedAt": "2026-11-25T13:25:00Z",
+   "steps": [
+    {
+     "note": "Manager customer 814092 pages (Profile, Store Info, Subscription, Billing, Deactivated Subscriptions) have no HIPAA control; enabling HIPAA on Store B (store-level, shared by all customers) was not done. Q: where is the HIPAA switch for one customer?"
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/multi-final-143556-9fbe/screenshots/tc62-manager-no-hipaa-setting.png",
+     "caption": "No HIPAA control on the Manager customer page"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "multi-final"
+  },
+  {
+   "id": "TC-63",
+   "key": "PSM-T38471",
+   "name": "TC-63 [Mailbox][Authorization] check that a non-admin sub-user should find their covered items restricted",
+   "spec": "Authorization",
+   "status": "blocked",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "The regular sub-user support@ (user 18026) has no recipient on tj@'s deactivated Atlanta subscription 467223 (only tj@'s aliases 1011/54538), and the Atlanta alias search does not return them; an Atlanta item was uploaded (6186368 / 124533, op 20824236) but could not be assigned to support@ (complete-assign 404)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "orchestrator"
+  },
+  {
+   "id": "TC-64",
+   "key": "PSM-T38472",
+   "name": "TC-64 [Mailbox][Authentication] check that the system should redirect to login when the session expires before an operation on a covered item",
+   "spec": "Authentication",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:10:00Z",
+   "endedAt": "2026-11-25T13:15:00Z",
+   "steps": [
+    {
+     "note": "Invalid auth_token in localStorage + reload → redirect to /login; no operation request created (GET /users/actions/me → 404 with the invalid token, not 401 — noted). Without reload the in-memory token still works (Favorite 200, undone)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/api-143556-9fbe/screenshots/r2-tc64-after-reload.png",
+     "caption": "Redirect to login after the token is invalidated"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "api (retry)"
+  },
+  {
+   "id": "TC-65",
+   "key": "PSM-T38473",
+   "name": "TC-65 [Mailbox][API] check that the system should return covered items with their status and closed address in the mail list",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:36:00Z",
+   "endedAt": "2026-11-25T12:37:00Z",
+   "steps": [
+    {
+     "note": "GET /items?page=1&is_trashed=0 → 200 includes the covered items; GET /items/6182926 → 200: barcode 859336, assigned_at 2026-11-16 12:12:04, item_mail.last_status_id 60, pickup_address_id 101 (Anaheim, CA 92801). No subscription flag in the detail payload (Q)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "api"
+  },
+  {
+   "id": "TC-66",
+   "key": "PSM-T38474",
+   "name": "TC-66 [Mailbox][API] check that the system should reject an Open & Scan request on a covered item with 422",
+   "spec": "API",
+   "status": "failed",
+   "startedAt": "2026-11-25T15:42:00Z",
+   "endedAt": "2026-11-25T15:44:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26: with the Anaheim \"Require USPS Form 1583 for Mail Operations\" option OFF (15:42:51–15:43:54 UTC), POST /items/actions/open {\"ids\":[6186376]} → 400 code 9426 \"This account store subscription is suspended.\" (uuid 1e9c0020-e9b0-11f1-a54c-4fa3210720cf) instead of 422 — PSM-12815. With the option ON: 403 code 123 (K1)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "orchestrator API"
+  },
+  {
+   "id": "TC-67",
+   "key": "PSM-T38475",
+   "name": "TC-67 [Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422",
+   "spec": "API",
+   "status": "failed",
+   "startedAt": "2026-11-25T15:43:00Z",
+   "endedAt": "2026-11-25T16:17:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26 (1583 option off, item 6186376 / 6186377 / 6186404): Pickup → 200 Pickup Pending (PSM-12810); Discard → 200 (PSM-12814); Return → 400 9426 (PSM-12816); Consolidate → 400 9426 (PSM-12817); Shred → 400 9426 (PSM-12818); Forward/ship → 500 \"Unknown error\" on automated-label (Anaheim) and manual-label (Port & Parcel) stores, no shipment created (PSM-12819); Transfer → 403 code 48 also on eligible items (target must be a 2nd mailbox at the same location) — not conclusive."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "orchestrator API"
+  },
+  {
+   "id": "TC-68",
+   "key": "PSM-T38476",
+   "name": "TC-68 [Mailbox][API] check that the system should accept move to folder and favorite and reject trash on a covered mail item",
+   "spec": "API",
+   "status": "failed",
+   "startedAt": "2026-11-25T14:08:00Z",
+   "endedAt": "2026-11-25T15:21:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26: mark/unmark/move → 200 (expected under the new rule). Trash/Discard: POST /items/actions/recycle {\"ids\":[6185941],\"ddc\":0} on 116522 (assigned after the Manager closed Albuquerque) → 200, Discard request created (op 20827511); cancel-recycle → 401 code 9431 — PSM-12814 (D69)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "orchestrator API"
+  },
+  {
+   "id": "TC-69",
+   "key": "PSM-T38477",
+   "name": "TC-69 [Mailbox][API] check that the system should process only eligible IDs in a bulk request with covered and eligible items",
+   "spec": "API",
+   "status": "failed",
+   "startedAt": "2026-11-25T12:37:00Z",
+   "endedAt": "2026-11-25T12:37:00Z",
+   "steps": [
+    {
+     "note": "POST /items/actions/open {\"ids\":[6185729,6182451]} → 403 code 123 (uuid f1bf6160-e8cc-11f1-8fdb-151005ed5c92, 12:37:14Z): the whole request is rejected, the eligible item is not processed (K1). Via the UI the bulk path sends only eligible ids (TC-31 PASS)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "api"
+  },
+  {
+   "id": "TC-70",
+   "key": "PSM-T38478",
+   "name": "TC-70 [Mailbox][API] check that the system should reject an Account API-key request on a covered item with 422",
+   "spec": "API",
+   "status": "failed",
+   "startedAt": "2026-11-25T13:20:00Z",
+   "endedAt": "2026-11-25T13:20:00Z",
+   "steps": [
+    {
+     "note": "Developer API key generated (then revoked) — POST https://ml-api-beta.maillabs.com/api/account-docs/v2/addresses/1004/items/actions/open {\"mail_ids\":[\"859336\"]} with x-api-key → 401 code 9400 \"Address is not registered to account\" (uuid fc474870-e8d2-11f1-81c5-357e84248f50, 13:20:31Z) instead of 422 Action Not Allowed; no request created (same root cause as K1)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "api (retry)"
+  },
+  {
+   "id": "TC-71",
+   "key": "PSM-T38479",
+   "name": "TC-71 [Mailbox][API] check that the system should reject an operation sent from a stale tab after the address was deactivated",
+   "spec": "API",
+   "status": "warning",
+   "startedAt": null,
+   "endedAt": null,
+   "steps": [
+    {
+     "note": "QUESTION: outdated by the PO answer PQ-1 — an item that exists before the address is deactivated keeps today's behaviour, so the stale-tab scenario (item opened while Active, address deactivated, then Open & Scan) no longer expects the subscription message. Needs rewriting (e.g. stale tab where a NEW item is assigned after the deactivation)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "—",
+   "session": "orchestrator"
+  },
+  {
+   "id": "TC-72",
+   "key": "PSM-T38480",
+   "name": "TC-72 [Mailbox][API] check that the system should return 401 for an operation on a covered item without a token",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:37:00Z",
+   "endedAt": "2026-11-25T12:37:00Z",
+   "steps": [
+    {
+     "note": "POST /items/actions/open {\"ids\":[6182926]} without Authorization → 401 {\"code\":32,\"msg\":\"User not authenticated\"} (uuid f2af0360-e8cc-11f1-93b8-fddb3799e002)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "api"
+  },
+  {
+   "id": "TC-73",
+   "key": "PSM-T38481",
+   "name": "TC-73 [Mailbox][Responsiveness] check that user should see the closed address and both dialogs correctly at tablet and desktop widths",
+   "spec": "Responsiveness",
+   "status": "failed",
+   "startedAt": "2026-11-25T13:06:00Z",
+   "endedAt": "2026-11-25T13:07:00Z",
+   "steps": [
+    {
+     "note": "1440×900: pill and dialog fine. 768×1024: the single dialog fits, but every row's address pill is truncated (\"A... C\", \"Al... N\") together with barcode (\"8...\") and date (\"1...\") — the closed address is not readable (D65, all rows, likely existing layout)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc73-768-list.png",
+     "caption": "768px: address pill truncated to \"A... C\""
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-74",
+   "key": "PSM-T38482",
+   "name": "TC-74 [Mailbox][Mobile view] check that user should see covered items and the Action Not Allowed dialog correctly in mobile web view",
+   "spec": "Mobile view",
+   "status": "passed",
+   "startedAt": "2026-11-25T13:07:00Z",
+   "endedAt": "2026-11-25T13:08:00Z",
+   "steps": [
+    {
+     "note": "390×844: covered items listed with \"Anaheim, CA\" pill; Open & Scan on 859270 → Action Not Allowed dialog with the full reason, wrapped, Close works."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc74-390-dialog.png",
+     "caption": "Mobile view dialog"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "view-ui"
+  },
+  {
+   "id": "TC-75",
+   "key": "PSM-T38483",
+   "name": "TC-75 [Mailbox][Functional] check that user should download and email as PDF an item assigned before the deactivation as today",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T12:50:00Z",
+   "endedAt": "2026-11-25T12:52:00Z",
+   "steps": [
+    {
+     "note": "Download / Email PDF are not offered for 859123 in Trash (only Summarize Mail, Cancel Request) — same as for an active unscanned item (116485 toolbar has no Download/Email PDF). No subscription dialog."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "../execu_2026-11-25_14-35-56/browser-sessions/old-items-143556-9fbe/screenshots/tc75-active-unscanned-toolbar.png",
+     "caption": "Same options as an active-store item"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "old-items"
+  },
+  {
+   "id": "TC-76",
+   "key": "PSM-T38484",
+   "name": "TC-76 [Mailbox][Functional] check that user should move an item assigned before the deactivation to a folder and add it to favorites as today",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:08:00Z",
+   "endedAt": "2026-11-25T14:47:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26 (new rule): item 116521 assigned before the Manager closed Albuquerque — star (PATCH /items/actions/mark 200) and Move To QA12734 (POST /items/actions/move 200) work; undone."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-mgrclose"
+  },
+  {
+   "id": "TC-77",
+   "key": "PSM-T38485",
+   "name": "TC-77 [Mailbox][Functional] check that user should see items assigned before and after the deactivation all counted as restricted in a mixed selection",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:48:00Z",
+   "endedAt": "2026-11-25T14:50:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26 (new rule): 116521 (before) + 116522 (after) + 860541 → Open & Scan → \"Action Not Allowed: 3 of the selected mail items will not be scanned … closed or deactivated store subscription\"; bulk Move of 116522 + 860542 → 200."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/upd-mgrclose/screenshots/B-mixed-openscan.png",
+     "caption": "All 3 counted as restricted"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-mgrclose"
+  },
+  {
+   "id": "TC-78",
+   "key": "PSM-T38486",
+   "name": "TC-78 [Mailbox][API] check that the system should accept move, favorite and email as PDF and reject other operations on items assigned before and after the deactivation",
+   "spec": "API",
+   "status": "failed",
+   "startedAt": "2026-11-25T14:08:00Z",
+   "endedAt": "2026-11-25T14:08:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26: mark/move → 200 on before and after items (expected). Pickup on after items 6186374, 6185731 → 200 Pickup Pending (PSM-12810); return / mark-for-consolidation → 400 code 9426 (PSM-12811); open → 403 code 123 (K1)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "orchestrator API"
+  },
+  {
+   "id": "TC-79",
+   "key": "PSM-T38890",
+   "name": "TC-79 [Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:06:00Z",
+   "endedAt": "2026-11-25T14:52:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26: Manager Close Account → only Albuquerque ticked → \"Deactivate subscription\" (POST /accounts/814092/account-store-subscriptions/actions/close 200, 14:06:46); account Active. Before 116521 / after 116522: star, move, email PDF allowed; all other operations Action Not Allowed. Transfer → PSM-12813."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/upd-mgrclose/screenshots/116522-transfer.png",
+     "caption": "Manager-closed subscription"
+    }
+   ],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-mgrclose"
+  },
+  {
+   "id": "TC-80",
+   "key": "PSM-T38891",
+   "name": "TC-80 [Mailbox][API] check that the system should accept Email as PDF on a covered mail item",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-11-25T14:20:00Z",
+   "endedAt": "2026-11-25T14:45:00Z",
+   "steps": [
+    {
+     "note": "2026-11-26: POST /items/{id}/actions/email → 200 for 6185731, 6185732 (deactivated Anaheim) and 6185941 (Manager-closed Albuquerque)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-11-26_14-10",
+   "session": "upd-deact + upd-mgrclose"
+  }
+ ],
+ "defects": [
+  {
+   "id": 62,
+   "severity": "High",
+   "priority": "High",
+   "status": "Approved by PO 2026-11-26 — expected after the tester update (Star allowed)",
+   "jira": "PSM-12808",
+   "title": "[Mailbox] Favorite (star) is allowed on a mail item assigned after its store subscription was deactivated",
+   "description": "Items assigned while their store subscription is closed/deactivated must be view only (PO: move to folder / favorites not allowed). Every other operation shows \"Action Not Allowed\", but the star on the row still marks the item as a favorite, in the UI and in the API.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.multi@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Open https://appbeta.postscanmail.com/mail/inbox",
+    "Find item 859270 (address pill \"Anaheim, CA\" — the Anaheim address was deactivated by the customer on 2026-11-12 12:07:58 UTC; the item was assigned on 2026-11-15)",
+    "Click the star icon on the 859270 row",
+    "Reload the page"
+   ],
+   "expected": "The \"Action Not Allowed\" dialog: \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\"; the item is not starred. The API rejects the call with 422.",
+   "actual": "No dialog. The star is set (tooltip \"Remove from Favorites\") and stays after reload. PATCH /items/actions/mark {\"ids\":[6185728]} → 200 {\"successfullItemsCount\":1} (also from the old-items run at 12:38:42 UTC on 860340).",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-25",
+   "reproducibility": "Always (3/3: 859270 UI, 860340 UI, 6185728 API)",
+   "tcs": "TC-28 (PSM-T38435), TC-09 (PSM-T38416), TC-76, TC-78 · AC-03 role table, AC-05, PO comment 59980",
+   "tech": "Request PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/mark {\"ids\":[6185728]} → 200 (success, no errors[].uuid). The UI calls the API without the client-side subscription check used for the other operations.",
+   "assignee": "The PSM-12734 developer (Development sub-tasks PSM-12736 / PSM-12801) — confirm the name in Jira before filing",
+   "shots": [
+    "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc28-favorite-persisted-after-reload.png",
+    "../execu_2026-11-25_14-35-56/browser-sessions/old-items-143556-9fbe/screenshots/tc09-new-favorite.png"
+   ]
+  },
+  {
+   "id": 63,
+   "severity": "High",
+   "priority": "High",
+   "status": "Approved by PO 2026-11-26 — expected after the tester update (Move allowed)",
+   "jira": "PSM-12809",
+   "title": "[Mailbox][API] Move to folder is accepted by the API for a mail item of a deactivated store subscription",
+   "description": "The Mailbox UI blocks \"Move To\" on a covered item with the Action Not Allowed dialog, but the server does not enforce it: a direct API call moves the item.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.multi@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Open https://appbeta.postscanmail.com/mail/inbox, select 860340 (Anaheim, CA, assigned 2026-11-25 after the deactivation) → Move To ▾ → QA12734 → \"Action Not Allowed\" is shown (UI OK)",
+    "In DevTools → Application → Local Storage copy auth_token",
+    "Send POST https://ml-api-beta.maillabs.com/api/v2/items/actions/move with header Authorization: Bearer <token> and body {\"ids\":[6185728],\"user_folder_id\":625663}"
+   ],
+   "expected": "HTTP 422 with \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\"; the item stays in its folder (PO Q6: the API rejects blocked operations).",
+   "actual": "HTTP 200 {\"data\":[6185728]} at 12:59:55 UTC; the item moved from folder 625627 (Inbox) to 625663 (QA12734).",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-25",
+   "reproducibility": "Always (2/2)",
+   "tcs": "TC-27 (PSM-T38434), TC-09, TC-76, TC-78 (PSM-T38486) · AC-03, AC-05, Q6",
+   "tech": "POST /items/actions/move {\"ids\":[6185728],\"user_folder_id\":625663} → 200 (success, no errors[].uuid). Item moved back afterwards.",
+   "assignee": "The PSM-12734 developer (Development sub-tasks PSM-12736 / PSM-12801) — confirm the name in Jira before filing",
+   "shots": [
+    "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc27-move-to-folder.png"
+   ]
+  },
+  {
+   "id": 64,
+   "severity": "Low",
+   "priority": "Low",
+   "status": "Filed 2026-11-26 (assignee nader.hany)",
+   "jira": "PSM-12813",
+   "title": "[Mailbox] Transfer on a mail item of a deactivated or closed store subscription shows the \"no active mailboxes\" message instead of the subscription message",
+   "description": "All other blocked operations on a covered item show the story reason. Transfer is blocked too, but with an older message that tells the customer to add or activate a mailbox.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.multi@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Open https://appbeta.postscanmail.com/mail/inbox and tick 859336 (Anaheim, CA)",
+    "Click Mail Handling ▾ → Transfer"
+   ],
+   "expected": "\"Action Not Allowed\" — \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\"",
+   "actual": "\"Action Not Allowed\" — \"This mail item cannot be transferred because there are no active mailboxes at this location. Please add or activate a mailbox to continue.\" No request is created.",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-25",
+   "reproducibility": "Always (7/7 items, 2 accounts, 2026-11-26)",
+   "tcs": "TC-22 (PSM-T38429) · AC-05, AC-11",
+   "tech": "Client-side dialog, no API call; 12:58:48 UTC.",
+   "assignee": "The PSM-12734 developer (Development sub-tasks PSM-12736 / PSM-12801) — confirm the name in Jira before filing",
+   "shots": [
+    "../execu_2026-11-25_14-35-56/browser-sessions/single-ops-143556-9fbe/screenshots/tc22-transfer.png"
+   ]
+  },
+  {
+   "id": 65,
+   "severity": "Low",
+   "priority": "Low",
+   "status": "Draft – not filed (re-confirmed 2026-11-26 at 768×1024)",
+   "jira": "",
+   "title": "[Mailbox][Responsiveness] At 768px the inbox address pill, barcode and date are truncated to a few letters",
+   "description": "On tablet width the inbox row columns are squeezed so much that the address pill shows \"A... C\", the barcode \"8...\" and the date \"1...\". The closed address of a covered item can no longer be identified.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.multi@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Open https://appbeta.postscanmail.com/mail/inbox",
+    "Set the browser viewport to 768 × 1024 (DevTools device toolbar)"
+   ],
+   "expected": "The address pill (e.g. \"Anaheim, CA\"), barcode and date stay readable.",
+   "actual": "Pill \"A... C\" / \"Al... N\", barcode \"8...\", date \"1...\" on every row (covered and active).",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-25; viewport 768×1024",
+   "reproducibility": "Always",
+   "tcs": "TC-73 (PSM-T38481)",
+   "tech": "No console errors (only known 404 noise).",
+   "assignee": "Front-end owner of the Mailbox inbox list (confirm in Jira)",
+   "shots": [
+    "../execu_2026-11-25_14-35-56/browser-sessions/view-ui-143556-9fbe/screenshots/tc73-768-list.png"
+   ]
+  },
+  {
+   "id": 66,
+   "severity": "Medium",
+   "priority": "Normal",
+   "status": "Withdrawn 2026-11-25 — as designed (tester)",
+   "jira": "",
+   "title": "[Mailbox] Closing the account does not cancel the earlier automatic Discard request of an item on a deactivated address",
+   "description": "When the customer deactivated an address, its existing items got automatic Discard requests. When the customer later closes the account, those pending Discards should be cancelled so the items stay in the mailbox with no pending request (Q11). They stay pending.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.close@softxpertdev.com (any account with a customer-deactivated address whose earlier items have automatic Discard requests) and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Click SETTINGS → Billing & Subscription → Close Account",
+    "Tick the 3 instruction checkboxes, click \"Close Account\", enter the reason \"QA PSM-12734\" and confirm",
+    "Open https://operatorbeta.postscanmail.com/ as anaheim-admin@softxpertdev.com → Search Mail → barcode 859624 → History"
+   ],
+   "expected": "The automatic Discard request of 859624 is cancelled after the closure; the item has no pending request.",
+   "actual": "The Discard (operation 20824234, created 2026-11-25 12:29:43 at the deactivation) is still \"Recycle Pending\" (status 9, no cancellation, not completed) after the closure at 13:14:47 UTC and 90 s later.",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-25; Operator https://operatorbeta.postscanmail.com/",
+   "reproducibility": "Seen once (one disposable account; closing is irreversible)",
+   "tcs": "TC-58 (PSM-T38466) · AC-16 (close account), Q11",
+   "tech": "POST /accounts/814126/actions/close-account → 200 at 13:14:47Z (success, no errors[].uuid). DB mail_operation 20824234: last_status_id 9, mail_operation_cancellation_id NULL, completed_at NULL. Item 6183215 is_trashed = 1.",
+   "assignee": "The PSM-12734 developer (Development sub-tasks PSM-12736 / PSM-12801) — confirm the name in Jira before filing",
+   "shots": []
+  },
+  {
+   "id": 67,
+   "severity": "High",
+   "priority": "High",
+   "status": "Filed 2026-11-25 (assignee nader.hany)",
+   "jira": "PSM-12810",
+   "title": "[Mailbox][API] A Pickup request is accepted for a mail item of a deactivated store subscription",
+   "description": "The Mailbox UI blocks Pickup on a covered item with \"Action Not Allowed\", but the API accepts it and creates a real Pickup Pending request for the Operator.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.multi@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Open https://appbeta.postscanmail.com/mail/inbox, tick 859336 (Anaheim, CA — address deactivated 2026-11-12, item assigned 2026-11-16) → Mail Handling ▾ → Pickup → \"Action Not Allowed\" (UI OK)",
+    "In DevTools → Application → Local Storage copy auth_token",
+    "Send POST https://ml-api-beta.maillabs.com/api/v2/items/actions/pickup with header Authorization: Bearer <token> and body {\"ids\":[6182926]}",
+    "Open https://operatorbeta.postscanmail.com/ as anaheim-admin@softxpertdev.com → Search Mail → 859336 → History"
+   ],
+   "expected": "HTTP 422 \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\"; no request is created.",
+   "actual": "HTTP 200 {\"data\":[6182926]} at 13:17:13 UTC; the item gets status 22 \"Pickup Pending\" (mail_operation 20824246, site 101) and appears for the Operator. (Cancelled afterwards with cancel-pickup.)",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-25",
+   "reproducibility": "Seen once (request cancelled right after)",
+   "tcs": "TC-67 (PSM-T38475) · AC-05, Q6",
+   "tech": "POST /items/actions/pickup {\"ids\":[6182926]} → 200 (success, no errors[].uuid). Logs: browser-sessions/api-143556-9fbe/logs/r2-t67-pickup.log, r2-t67-history-after.log.",
+   "assignee": "The PSM-12734 developer (Development sub-tasks PSM-12736 / PSM-12801) — confirm the name in Jira before filing",
+   "shots": []
+  },
+  {
+   "id": 68,
+   "severity": "Low",
+   "priority": "Low",
+   "status": "Cancelled by the tester 2026-11-26 (split into PSM-12816 / PSM-12817; Transfer API not conclusive)",
+   "jira": "PSM-12811",
+   "title": "[Mailbox][API] Return, Consolidate and Transfer on a mail item of a deactivated store subscription return unrelated errors instead of 422 \"Action Not Allowed\"",
+   "description": "The API refuses these operations on a covered item, but with misleading errors (\"subscription is suspended\", \"Action not permitted\") instead of the story message.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.multi@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Copy auth_token from Local Storage",
+    "Send POST https://ml-api-beta.maillabs.com/api/v2/items/actions/return {\"ids\":[6182926],\"comment\":\"qa\"}",
+    "Send PATCH …/items/actions/mark-for-consolidation {\"ids\":[6182926]}",
+    "Send POST …/items/actions/transfer {\"ids\":[6182926],\"to_user_id\":806713}"
+   ],
+   "expected": "HTTP 422 with \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\"",
+   "actual": "return → 400 code 9426 \"This account store subscription is suspended.\" (uuid 85707660-e8d2-11f1-a5fa-bbd189284d1d); mark-for-consolidation → 400 code 9426 (uuid 867cef60-e8d2-11f1-85cd-ffcc5103cbcf); transfer → 403 code 48 \"Action not permitted\" (uuid 85f367a0-e8d2-11f1-86d7-293864c139a1). 2026-11-25 ~13:17 UTC.",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-25",
+   "reproducibility": "Always (1 call each)",
+   "tcs": "TC-67 (PSM-T38475) · Q6",
+   "tech": "Logs: browser-sessions/api-143556-9fbe/logs/r2-t67-return.log, r2-t67-consol.log, r2-t67-transfer.log. The subscription is Unsubscribed (6), not suspended.",
+   "assignee": "The PSM-12734 developer (Development sub-tasks PSM-12736 / PSM-12801) — confirm the name in Jira before filing",
+   "shots": []
+  },
+  {
+   "id": 69,
+   "severity": "High",
+   "priority": "High",
+   "status": "Filed 2026-11-26 (assignee nader.hany)",
+   "jira": "PSM-12814",
+   "title": "[Mailbox][API] A mail item of a closed store subscription can be discarded through the API although the screen blocks it",
+   "description": "The Mailbox screen blocks Discard on items of a closed subscription, but the server accepts the same request sent directly to the API and creates a real Discard request that the customer can no longer cancel.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.multi@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Find 116522 (Albuquerque, NM — the Manager closed only the Albuquerque subscription on 2026-11-26 14:06:46 UTC; item assigned 14:07:02)",
+    "Tick it → Discard → \"Action Not Allowed\" (correct)",
+    "Send POST https://ml-api-beta.maillabs.com/api/v2/items/actions/recycle {\"ids\":[6185941],\"ddc\":0} with the auth_token",
+    "Try POST …/items/actions/cancel-recycle {\"ids\":[6185941]}"
+   ],
+   "expected": "422 with the subscription message; no Discard request.",
+   "actual": "200; Discard request created (op 20827511); cancel-recycle → 401 code 9431 \"Account store subscription is not active\" (uuid 0dbf6ab0-e9ad-11f1-b2f1-9be2cc36f7bd).",
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-26",
+   "reproducibility": "Seen 1/1 (not repeated: each attempt creates a Discard the customer cannot cancel)",
+   "tcs": "TC-68 (PSM-T38476), TC-19 · AC-05",
+   "tech": "POST /items/actions/recycle 2026-11-26T15:21:17Z → 200; DB mail_operation 20827511 operation 10 status 9.",
+   "assignee": "nader.hany",
+   "shots": [
+    "browser-sessions/upd-mgrclose/screenshots/116522-discard.png"
+   ]
+  },
+  {
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-26",
+   "assignee": "nader.hany",
+   "shots": [],
+   "id": 70,
+   "severity": "Low",
+   "priority": "Low",
+   "status": "Filed 2026-11-26 (assignee nader.hany)",
+   "jira": "PSM-12815",
+   "title": "[Mailbox][API] Open & Scan on a mail item of a deactivated store subscription is refused with \"subscription is suspended\" instead of the subscription message",
+   "description": "The server refuses Open & Scan but with 400 code 9426 \"This account store subscription is suspended.\" instead of 422 and the story message (visible when the store 1583 option is off; with it on: 403 code 123, K1).",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.pickup@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "Operator → Settings → Advanced Settings: untick \"Require USPS Form 1583 for Mail Operations\" (Anaheim)",
+    "POST /items/actions/open {\"ids\":[6186376]}"
+   ],
+   "expected": "422 with the subscription message",
+   "actual": "400 code 9426 (uuid 1e9c0020-e9b0-11f1-a54c-4fa3210720cf)",
+   "reproducibility": "Always",
+   "tcs": "TC-66 (PSM-T38474)",
+   "tech": "2026-11-26T15:43:27Z"
+  },
+  {
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-26",
+   "assignee": "nader.hany",
+   "shots": [],
+   "id": 71,
+   "severity": "Low",
+   "priority": "Low",
+   "status": "Filed 2026-11-26 (assignee nader.hany)",
+   "jira": "PSM-12816",
+   "title": "[Mailbox][API] Return to Sender on a mail item of a deactivated store subscription is refused with \"subscription is suspended\" instead of the subscription message",
+   "description": "Return refused with 400 code 9426 instead of 422 + story message.",
+   "steps": [
+    "POST /items/actions/return {\"ids\":[6186376],\"comment\":\"qa\"}"
+   ],
+   "expected": "422",
+   "actual": "400 code 9426 (uuid 1f84f1c0-e9b0-11f1-a023-715e26d32b06)",
+   "reproducibility": "Always",
+   "tcs": "TC-21, TC-67",
+   "tech": "2026-11-26T15:43:28Z"
+  },
+  {
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-26",
+   "assignee": "nader.hany",
+   "shots": [],
+   "id": 72,
+   "severity": "Low",
+   "priority": "Low",
+   "status": "Filed 2026-11-26 (assignee nader.hany)",
+   "jira": "PSM-12817",
+   "title": "[Mailbox][API] Consolidate on a mail item of a deactivated store subscription is refused with \"subscription is suspended\" instead of the subscription message",
+   "description": "Consolidate refused with 400 code 9426 instead of 422 + story message.",
+   "steps": [
+    "PATCH /items/actions/mark-for-consolidation {\"ids\":[6186376]}"
+   ],
+   "expected": "422",
+   "actual": "400 code 9426 (uuid 1faca160-e9b0-11f1-b64b-fb3834def84d)",
+   "reproducibility": "Always",
+   "tcs": "TC-23, TC-67",
+   "tech": "2026-11-26T15:43:28Z"
+  },
+  {
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-26",
+   "assignee": "nader.hany",
+   "shots": [],
+   "id": 73,
+   "severity": "Low",
+   "priority": "Low",
+   "status": "Filed 2026-11-26 (assignee nader.hany)",
+   "jira": "PSM-12818",
+   "title": "[Mailbox][API] Shred on a mail item of a deactivated store subscription is refused with \"subscription is suspended\" instead of the subscription message",
+   "description": "Shred refused with 400 code 9426 instead of 422 + story message.",
+   "steps": [
+    "POST /items/actions/shred {\"ids\":[6186376],\"ddc\":0}"
+   ],
+   "expected": "422",
+   "actual": "400 code 9426 (uuid 2026e260-e9b0-11f1-9c5e-63d59cd2064f)",
+   "reproducibility": "Always",
+   "tcs": "TC-20, TC-67",
+   "tech": "2026-11-26T15:43:29Z"
+  },
+  {
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-26",
+   "assignee": "Nada Rabea",
+   "shots": [],
+   "id": 74,
+   "severity": "Medium",
+   "priority": "Medium",
+   "status": "Filed 2026-11-26 (assignee Nada Rabea)",
+   "jira": "PSM-12819",
+   "title": "[Mailbox][API] Forward (ship) on a mail item of a deactivated store subscription crashes with 500 \"Unknown error\" instead of 422",
+   "description": "POST /items/actions/ship on a covered item crashes with 500 on automated-label (Anaheim) and manual-label (Port & Parcel) stores; no shipment is created.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login",
+    "Log in with qa.psm12734.pickup@softxpertdev.com and the shared beta test password; close the 2FA and \"Share Your Feedback\" popups",
+    "POST /items/actions/ship {\"destination_id\":106802,\"is_insured\":0,\"method_id\":106,\"ddc\":0,\"insurance\":0,\"is_documents_only\":0,\"ids\":[6186377]} (and [6186404] on Port & Parcel)"
+   ],
+   "expected": "422 with the subscription message",
+   "actual": "500 code 10 \"Unknown error\" (uuids 3f4e6c30-e9b3-11f1-b83f-850034f7b184, cb3b61a0-e9b4-11f1-aa32-e7760d26785c)",
+   "reproducibility": "Always (2/2)",
+   "tcs": "TC-17, TC-67",
+   "tech": "2026-11-26T16:05:49Z / 16:16:54Z"
+  },
+  {
+   "environment": "Beta – Mailbox https://appbeta.postscanmail.com/, API https://ml-api-beta.maillabs.com/api/v2; Chrome (Playwright); 2026-11-26",
+   "assignee": "nader.hany",
+   "shots": [],
+   "id": 75,
+   "severity": "High",
+   "priority": "High",
+   "status": "Filed 2026-11-26 (assignee nader.hany)",
+   "jira": "PSM-12820",
+   "title": "[Mailbox][Manager][Operator] Deactivating or closing a store subscription on an old account fails with 500 \"Unknown error\" after about 100 seconds",
+   "description": "On old accounts (123888, 377) customer deactivation, Manager close and Operator close of one subscription hang ~100 s and fail with 500 / time out; works on new accounts; updating the card does not help.",
+   "steps": [
+    "samai.gomez → Settings → Manage Addresses → Enterprise, AL → Deactivate",
+    "or Manager Close Account → Enterprise only",
+    "or Operator close"
+   ],
+   "expected": "Address deactivated in seconds",
+   "actual": "500 code 10 after ~100 s (uuids dc6f8fb0-e9c0-11f1-b067-07c0c3fca49f, 41422860-e9bb-11f1-a68b-059e3c9abf1f)",
+   "reproducibility": "Always on old accounts",
+   "tcs": "TC-10, TC-11, TC-79",
+   "tech": "2026-11-26 16:35–17:43 UTC"
+  }
+ ]
+}

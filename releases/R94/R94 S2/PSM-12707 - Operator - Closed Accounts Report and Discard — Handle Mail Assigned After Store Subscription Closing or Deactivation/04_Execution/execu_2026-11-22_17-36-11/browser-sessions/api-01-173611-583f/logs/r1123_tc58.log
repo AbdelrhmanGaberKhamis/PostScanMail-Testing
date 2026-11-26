@@ -1,0 +1,2 @@
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items?account_ids=%5B600811%5D
+REQUEST FAILED: This operation was aborted

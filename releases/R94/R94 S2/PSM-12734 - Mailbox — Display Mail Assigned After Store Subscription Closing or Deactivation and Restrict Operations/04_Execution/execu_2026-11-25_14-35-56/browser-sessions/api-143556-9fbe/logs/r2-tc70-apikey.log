@@ -1,0 +1,7 @@
+UTC 2026-11-25T13:19:38.827Z POST /addresses/1004/items/actions/open {mail_ids:[6182926]} auth=Bearer => 404 {"status":0,"errors":[{"code":88,"msg":"Route not found","uuid":"dcf42670-e8d2-11f1-86d7-83fbf6b35c5a"}]}
+UTC 2026-11-25T13:19:39.143Z POST /addresses/1004/items/actions/open {mail_ids:[6182926]} auth=x-api-key => 404 {"status":0,"errors":[{"code":88,"msg":"Route not found","uuid":"dd24a920-e8d2-11f1-af93-2b84af40cc1d"}]}
+UTC 2026-11-25T13:19:39.515Z POST /addresses/1004/items/actions/open {mail_ids:[6182926]} auth=Authorization raw => 404 {"status":0,"errors":[{"code":88,"msg":"Route not found","uuid":"dd5b6370-e8d2-11f1-8ed7-95b3c91fb34b"}]}
+--- correct header x-api-key ---
+UTC 2026-11-25T13:20:30.287Z POST /api/account-docs/v2/addresses/1004/items/actions/open (x-api-key) {"mail_ids":[6182926]} => 422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"fb9c2490-e8d2-11f1-af0f-e9501674c8e9"}],"extra_data":{"mail_ids.0":["Each mail ID must be a string."]}}
+UTC 2026-11-25T13:20:31.377Z POST /api/account-docs/v2/addresses/1004/items/actions/open (x-api-key) {"mail_ids":["859336"]} => 401 {"status":0,"errors":[{"code":9400,"msg":"Address is not registered to account","uuid":"fc474870-e8d2-11f1-81c5-357e84248f50"}]}
+UTC 2026-11-25T13:20:31.744Z POST /api/account-docs/v2/addresses/1004/items/actions/open (x-api-key) {"mail_ids":[859336]} => 422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"fc7b74a0-e8d2-11f1-af69-7fbe2290061a"}],"extra_data":{"mail_ids.0":["Each mail ID must be a string."]}}

@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/complete-assign?_=1795437184152
+Auth: OP_ANA
+Sent: 2026-11-23T12:33:04.153Z
+Body: {"ids":[20814368],"user_id":1327,"user_alias_id":2605,"carrier_ids":[1]}
+
+HTTP_STATUS:200
+Elapsed: 1004 ms
+
+{"status":1,"data":true}

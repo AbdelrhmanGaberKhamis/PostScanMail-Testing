@@ -1,0 +1,7 @@
+[
+ {
+  "key": "PSM-T38821",
+  "status": "Pass",
+  "comment": "TC-08 beta 2026-11-23: account 814123 (mailbox 10251) Closed & Deleted by tester (is_delete_account_info=1). First check 13:48 UTC still listed 1/1 (bug, fixed by dev the same day); re-check 16:06 UTC: no row. Other closed rows (28323, 10043) still listed"
+ }
+]

@@ -1,0 +1,372 @@
+[
+ {
+  "key": "PSM-T38408",
+  "status": "Pass",
+  "comment": "Inbox lists 7 items: the 4 covered Anaheim items 859270, 859336, 860340, 860341 and Albuquerque 116484, 116485, 116517 (1–7 of 7), none missing/duplicated. Pre-deactivation item 859123 is in Trash (Discard Pending). 116486 is in Trash (Discard requested 12:11:43 during the tester's manual check)."
+ },
+ {
+  "key": "PSM-T38409",
+  "status": "Pass",
+  "comment": "Row pill \"Anaheim, CA\" on covered items; Info tab of 859336: Address \"1950 W Corporate Way Anaheim, CA 92801\". Albuquerque items show \"Albuquerque, NM\"."
+ },
+ {
+  "key": "PSM-T38410",
+  "status": "Pass",
+  "comment": "Details of 859336: Pages \"Unopened\", History \"11/16/2026 Mail arrived at Anaheim, CA\"; row status \"Inbox\"; GET /items/6182754/actions/history = 1 entry, status 60 Assign Complete (2026-11-15 12:09:18)."
+ },
+ {
+  "key": "PSM-T38411",
+  "status": "Pass",
+  "comment": "With 859270 selected all toolbar buttons are enabled (Open & Scan, Forward, Discard, Shred, Move To, Mail Handling, Digital & Scan Settings); no badge, only the \"Anaheim, CA\" pill."
+ },
+ {
+  "key": "PSM-T38412",
+  "status": "Pass",
+  "comment": "\"Action Not Allowed\" — \"The selected mail item will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only). Close and X both close it; the item stays selected."
+ },
+ {
+  "key": "PSM-T38413",
+  "status": "Pass",
+  "comment": "859270 + 116485 → Open & Scan → \"Please Confirm — 1 of the selected mail items will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" Ok / Cancel. Cancel → no change. Wording follows each operation's template (Q1)."
+ },
+ {
+  "key": "PSM-T38414",
+  "status": "Pass",
+  "comment": "859270 + 859336 → Open & Scan → \"Action Not Allowed — 2 of the selected mail items will not be scanned due to the following reason: These mail items belong to a closed or deactivated store subscription.\" Close only; nothing processed."
+ },
+ {
+  "key": "PSM-T38415",
+  "status": "Pass",
+  "comment": "Opening covered item 860341 shows the preview (Envelope / Info); only non-GET call POST /items/6185729/actions/read → 200; unread dot cleared; no console errors except known 404 noise."
+ },
+ {
+  "key": "PSM-T38416",
+  "status": "Fail",
+  "comment": "Covered 860340: Open & Scan blocked with the story dialog (OK) but Favorite works (PATCH /items/actions/mark → 200, star set) and Move works via API (POST /items/actions/move → 200) — D62/D63. Old item 859123 (Trash): star works, no restriction (OK)."
+ },
+ {
+  "key": "PSM-T38417",
+  "status": "Pass",
+  "comment": "Store B is the customer-unsubscribed address (status 6). Open & Scan on 859270 → \"Action Not Allowed\" — \"The selected mail item will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38418",
+  "status": "Pass",
+  "comment": "qa.psm12734.opclose@ (Anaheim closed by the Operator, status 5): 859628 / 859621 listed with \"Anaheim, CA\"; Open & Scan on 859628 → \"Action Not Allowed\" — \"The selected mail item will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only). Only POST /items/6183219/actions/read was sent."
+ },
+ {
+  "key": "PSM-T38419",
+  "status": "Pass",
+  "comment": "Account Active; Shred on 859270 → \"Action Not Allowed\" — \"The selected mail item will not be shredded due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38420",
+  "status": "Blocked",
+  "comment": "Beta cannot suspend a multi-store account (\"Add Address\" is disabled for the only suspended account guyst.victor@, checked 2026-11-12); no Suspended account with a deactivated store exists."
+ },
+ {
+  "key": "PSM-T38421",
+  "status": "Pass",
+  "comment": "Store A item 116517: unstar/star works, Open & Scan creates a request (Scan Pending 13:06:43) with no subscription dialog, Move To → QA12734 works (\"1 item has been moved to folder [ QA12734 ]\")."
+ },
+ {
+  "key": "PSM-T38422",
+  "status": "Pass",
+  "comment": "\"Action Not Allowed\" — \"The selected mail item will not be scanned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38423",
+  "status": "Blocked",
+  "comment": "No scanned pre-deactivation item exists on Store B (859123 is unscanned). The Rescan menu on a covered item shows the story dialog (\"will not be rescanned\")."
+ },
+ {
+  "key": "PSM-T38424",
+  "status": "Pass",
+  "comment": "\"Action Not Allowed\" — \"The selected mail item will not be forwarded due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only). The dialog appears before the forward wizard."
+ },
+ {
+  "key": "PSM-T38425",
+  "status": "Pass",
+  "comment": "Mail Handling ▾ → Pickup → \"Action Not Allowed\" — \"The selected mail item will not be picked up due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38426",
+  "status": "Pass",
+  "comment": "\"Action Not Allowed\" — \"The selected mail item will not be discarded due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38427",
+  "status": "Pass",
+  "comment": "\"Action Not Allowed\" — \"The selected mail item will not be shredded due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38428",
+  "status": "Pass",
+  "comment": "No \"Return to Sender\" in the Mailbox menus; Mail Handling ▾ → \"Return to Mailroom\" → \"Action Not Allowed\" — \"The selected mail item will not be returned due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only). (Q: is Return to Mailroom the intended action?)"
+ },
+ {
+  "key": "PSM-T38429",
+  "status": "Fail",
+  "comment": "Mail Handling ▾ → Transfer → \"Action Not Allowed\" with the OLD text \"This mail item cannot be transferred because there are no active mailboxes at this location. Please add or activate a mailbox to continue.\" instead of the story reason (D64). Blocked, no request."
+ },
+ {
+  "key": "PSM-T38430",
+  "status": "Blocked",
+  "comment": "Consolidate / Mark for consolidation is not offered for Envelopes, and packages cannot be created on beta (Operator assign keeps item type Envelope). Forward of two covered items shows the story reason for \"Queued for Consolidation\" (see TC-36)."
+ },
+ {
+  "key": "PSM-T38431",
+  "status": "Pass",
+  "comment": "Digital & Scan Settings ▾ → Email PDF Copy → \"Action Not Allowed\" — \"The selected mail item will not be emailed as pdf copy due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38432",
+  "status": "Pass",
+  "comment": "Download → \"Action Not Allowed\" — \"The selected mail item will not be downloaded due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38433",
+  "status": "Pass",
+  "comment": "Summarize Mail → \"Action Not Allowed\" — \"The selected mail item will not be summarized due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only)."
+ },
+ {
+  "key": "PSM-T38434",
+  "status": "Fail",
+  "comment": "UI: Move To ▾ → QA12734 → \"Action Not Allowed\" — \"The selected mail item will not be moved due to the following reason: This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" (Close only); shown client-side, no API call; item history unchanged (Assign Complete only). BUT the API accepts it: POST /items/actions/move {\"ids\":[6185728],\"user_folder_id\":625663} → 200, the item moved (D63)."
+ },
+ {
+  "key": "PSM-T38435",
+  "status": "Fail",
+  "comment": "Clicking the star on covered 859270 shows no dialog; the item becomes a favorite (\"Remove from Favorites\") and stays starred after reload (PATCH /items/actions/mark → 200). Undone afterwards (D62)."
+ },
+ {
+  "key": "PSM-T38436",
+  "status": "Blocked",
+  "comment": "The Mailbox Inbox has no \"Move to trash\"/Delete action (only Discard, covered by TC-19); the row preview has no trash control. Nothing to test as written — QUESTION: remove or reword the case."
+ },
+ {
+  "key": "PSM-T38437",
+  "status": "Pass",
+  "comment": "Trash → 859123 → Cancel Request → \"Action Not Allowed — The selected mail item will not be cancelled due to the following reason: The address associated with this item has been deactivated.\" (existing deactivated-address rule, not the story text); Discard stays pending, history unchanged. Q: confirm this is today's behaviour."
+ },
+ {
+  "key": "PSM-T38438",
+  "status": "Pass",
+  "comment": "859270 + 116485 → Open & Scan → Ok → toast \"Open and Scan has been requested for 1 item.\"; 116485 Scan Pending (13:03:09), 859270 unchanged. The UI sends only the eligible id, so K1 is not hit on this path."
+ },
+ {
+  "key": "PSM-T38439",
+  "status": "Pass",
+  "comment": "Mixed selection → Please Confirm → Cancel → no request on 116485 or 859270."
+ },
+ {
+  "key": "PSM-T38440",
+  "status": "Pass",
+  "comment": "All 4 covered → Discard → \"Action Not Allowed — 4 of the selected mail items will not be discarded … These mail items belong to a closed or deactivated store subscription.\"; all 4 histories unchanged."
+ },
+ {
+  "key": "PSM-T38441",
+  "status": "Pass",
+  "comment": "859270 + 116484 (pending scan) + 116517 → \"Please Confirm — 2 of the selected mail items will not be scanned due to the following reasons: • …closed or deactivated store subscription. • Mail has a pending operation.\" Both reasons listed with one combined count (Q3: no per-reason count). Cancelled."
+ },
+ {
+  "key": "PSM-T38444",
+  "status": "Pass",
+  "comment": "Singular wording shown: \"1 of the selected mail items will not be scanned … This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\""
+ },
+ {
+  "key": "PSM-T38445",
+  "status": "Pass",
+  "comment": "\"Scan all incoming mail automatically\" ON; new Store A items 116519 / 116520 got Scan requests within seconds (Scan Pending); new covered Store B items 860394 / 860375 (assigned 13:20) got no request."
+ },
+ {
+  "key": "PSM-T38446",
+  "status": "Pass",
+  "comment": "User rule \"QA12734 star all\" (All mail items, Envelope, Scan + Mark as important): Store A items starred; covered items 860394 / 860375 and the older covered items not starred, not moved."
+ },
+ {
+  "key": "PSM-T38447",
+  "status": "Blocked",
+  "comment": "Not run: Shred / Discard after scanning and junk rules would destroy the Store A items of the shared account, and the junk rules need AI junk detection (is_junk null)."
+ },
+ {
+  "key": "PSM-T38448",
+  "status": "Blocked",
+  "comment": "Partial: \"Generate AI summaries after scanning\" ON; no item_content_ai_summary row for the covered items, but the Store A items were still Scan Pending, so there is no positive baseline."
+ },
+ {
+  "key": "PSM-T38449",
+  "status": "Pass",
+  "comment": "Closed part: after the account closure no automation / scan request exists on covered items 6183217 / 6183218. Active part (spec 09, 13:19–13:27): no scan / rule on the new covered items while the account is Active. Suspended part BLOCKED (beta cannot suspend a multi-store account)."
+ },
+ {
+  "key": "PSM-T38450",
+  "status": "Pass",
+  "comment": "Part 1 PASS: right after the reactivation the items received while closed (860394, 860375, 859270, 859336, 860340, 860341) are not starred and have no scan request. Part 2 (tester 2026-11-25: expected — automations wait for Form 1583 on the reactivated address): the new Anaheim item 860348 (assigned 13:31:27 after the reactivation) got no star / scan either after 5 min, while Store A items get them in seconds — probably the unsubmitted Anaheim Form 1583 blocks automations."
+ },
+ {
+  "key": "PSM-T38451",
+  "status": "Pass",
+  "comment": "Rule option \"New received mail items\" exists; rule \"QA12734 new only\" created. Old items untouched (PASS part); new Anaheim item 860347 got no scan in 5 min — expected per the tester (Form 1583 not submitted gates automations)."
+ },
+ {
+  "key": "PSM-T38452",
+  "status": "Pass",
+  "comment": "Add Address → California → Anaheim → Starter → Add (\"Address is added successfully to the account.\", 13:29:47): SAME subscription 467219 / mailbox 27199 Active. Open & Scan on 859270 → \"…will not be scanned due to the following reason: USPS Form 1583 is required.\" — the normal 1583 rule (Anaheim form never submitted); the subscription restriction is gone."
+ },
+ {
+  "key": "PSM-T38453",
+  "status": "Pass",
+  "comment": "Customer re-added Anaheim (Manage Addresses → Add Address → California → Anaheim → Starter → Add, 13:07:04): SAME subscription 467281 / mailbox 37136, status 1. Then Open & Scan on 859628 → \"The selected mail item will not be scanned due to the following reason: USPS Form 1583 is required.\" — the normal 1583 rule of a re-added US address, the subscription restriction is gone."
+ },
+ {
+  "key": "PSM-T38455",
+  "status": "Pass",
+  "comment": "Single-address account 814091: Operator closed it (POST /accounts/814091/account-store-subscriptions/actions/close → 200, 13:14:13; customer login → \"User not found\" uuid 294ac6e0-e8d2-11f1-93a5-1d4575e60e79). Item 860342 (6185730) assigned while Closed at 13:14:30. Manager \"Reopen Account\" (UI by the executor at 13:08:29 for the first closure; API reopen-account → 200 at 13:14:58 for the second): account Active, mailbox 25533. After reopen the item behaves like any item of an active address: Favorite → 200; Open & Scan → the normal 1583 rule \"Consent form is required\" (uuid 65470420-e8d2-11f1-9da6-a3a7696ae483 — this account never submitted Form 1583), not the subscription restriction. (The reserved op 20818661 had been used by another user; op 20822528 was used instead.)"
+ },
+ {
+  "key": "PSM-T38456",
+  "status": "Blocked",
+  "comment": "Steps 4–5 PASS: after the reactivation 859123 is still Discard Pending (op 10 / status 9 from 2026-11-12); in Trash the only actions are Summarize Mail (\"Mail does not have content to summarize.\") and Cancel Request — no subscription message. Step 6 (cancel the Discard) not run (time budget)."
+ },
+ {
+  "key": "PSM-T38457",
+  "status": "Blocked",
+  "comment": "Same as TC-13: no Suspended account with a deactivated store on beta."
+ },
+ {
+  "key": "PSM-T38458",
+  "status": "Pass",
+  "comment": "Filter by Address lists \"1950 W Corporate Way PMB 27199 - Anaheim, CA 92801\", Cleveland, Albuquerque and \"All\"; the closed address has no label (it is first in the list). The sidebar mailing-addresses box hides the closed address."
+ },
+ {
+  "key": "PSM-T38459",
+  "status": "Pass",
+  "comment": "Anaheim filter → only 860341, 860340, 859336, 859270; Albuquerque filter → 116517, 116485, 116484; All → 7."
+ },
+ {
+  "key": "PSM-T38460",
+  "status": "Pass",
+  "comment": "No 1583 banner on the Inbox (only the \"Annual plans\" banner); Settings → USPS Form 1583 shows the normal page (Finalize / Fill Out / Upload). No change caused by the Anaheim assignments."
+ },
+ {
+  "key": "PSM-T38461",
+  "status": "Pass",
+  "comment": "1583 wizard \"Choose Address\" offers only Cleveland, OH 44113 and Albuquerque, NM 87102 — the closed Anaheim address is not offered. Wizard left without submitting."
+ },
+ {
+  "key": "PSM-T38462",
+  "status": "Blocked",
+  "comment": "No closed international (IDV) store address with assigned mail on beta for the test accounts."
+ },
+ {
+  "key": "PSM-T38463",
+  "status": "Blocked",
+  "comment": "Packages cannot be created on beta: Operator complete-assign keeps item type 1 (Envelope) and PUT /items/{id} ignores item_type_id; the risk-threshold check needs packages."
+ },
+ {
+  "key": "PSM-T38464",
+  "status": "Pass",
+  "comment": "Steps 3–6: Cleveland deactivated (dialog \"…will automatically submit discard requests…\", sub 467220 status 6 at 13:37:04) → 1583 wizard lists only Anaheim + Albuquerque → Cleveland re-added (same sub 467220 / mailbox 537) → wizard lists it again. Steps 7–9: Operator-closed Anaheim re-added on the opclose account (same sub / mailbox, normal 1583 banner, TC-46). Steps 10–11: after the Manager reopen the single account shows the 1583 tab, the wizard opens at Recipients and the inbox card says \"USPS Form 1583 required\"."
+ },
+ {
+  "key": "PSM-T38465",
+  "status": "Pass",
+  "comment": "After the customer closure: covered items 6183217 / 6183218 have no new mail_operation (no Discard, operation 10 / status 9). Active Albuquerque item 6185934 got the automatic Discard (op 20824245, status 9, 13:14:52) — current customer-closure behaviour."
+ },
+ {
+  "key": "PSM-T38466",
+  "status": "Pass",
+  "comment": "Pre-deactivation item 859624 (6183215): its automatic Discard (op 20824234, created 12:29:43 at the deactivation) is still Recycle Pending (status 9, no cancellation) after the account closure at 13:14:47 — re-checked 90 s later. Tester 2026-11-25: as designed — the PO updated AC keeps the current customer-closure behaviour for items with existing requests (Q11 superseded); D66 withdrawn, test case to be updated."
+ },
+ {
+  "key": "PSM-T38468",
+  "status": "Pass",
+  "comment": "Manager (helmy) → Customers → qa.psm12734.multi@ → Remote Login → customer Inbox (token original_provider \"admins\"); covered items listed with \"Anaheim, CA\"; Open & Scan and Shred on 859336 → story dialog (\"will not be scanned\" / \"will not be shredded\"); no API call, history unchanged."
+ },
+ {
+  "key": "PSM-T38469",
+  "status": "Blocked",
+  "comment": "Anaheim operator: the customer row (mailbox 27199) is Closed and \"Remote Login\" is disabled (\"Unavailable\"). Albuquerque operator: Remote Login works (generate-token 200) but the session only shows the Albuquerque items — the covered Anaheim items are not listed (GET /items/6182754 → 403 code 15, uuid c0463c40-e8d3-11f1-a46d-676a7e6ecf43). So no Operator remote session can reach a covered item (Q7)."
+ },
+ {
+  "key": "PSM-T38470",
+  "status": "Blocked",
+  "comment": "Manager customer 814092 pages (Profile, Store Info, Subscription, Billing, Deactivated Subscriptions) have no HIPAA control; enabling HIPAA on Store B (store-level, shared by all customers) was not done. Q: where is the HIPAA switch for one customer?"
+ },
+ {
+  "key": "PSM-T38471",
+  "status": "Blocked",
+  "comment": "The regular sub-user support@ (user 18026) has no recipient on tj@'s deactivated Atlanta subscription 467223 (only tj@'s aliases 1011/54538), and the Atlanta alias search does not return them; an Atlanta item was uploaded (6186368 / 124533, op 20824236) but could not be assigned to support@ (complete-assign 404)."
+ },
+ {
+  "key": "PSM-T38472",
+  "status": "Pass",
+  "comment": "Invalid auth_token in localStorage + reload → redirect to /login; no operation request created (GET /users/actions/me → 404 with the invalid token, not 401 — noted). Without reload the in-memory token still works (Favorite 200, undone)."
+ },
+ {
+  "key": "PSM-T38473",
+  "status": "Pass",
+  "comment": "GET /items?page=1&is_trashed=0 → 200 includes the covered items; GET /items/6182926 → 200: barcode 859336, assigned_at 2026-11-16 12:12:04, item_mail.last_status_id 60, pickup_address_id 101 (Anaheim, CA 92801). No subscription flag in the detail payload (Q)."
+ },
+ {
+  "key": "PSM-T38474",
+  "status": "Fail",
+  "comment": "POST /items/actions/open {\"ids\":[6182926]} → 403 {\"code\":123,\"msg\":\"Consent form is required\",\"uuid\":\"eea28570-e8cc-11f1-97d6-7fda34b46b97\"} at 12:37:09Z — expected 422 \"Action Not Allowed\" (K1)."
+ },
+ {
+  "key": "PSM-T38475",
+  "status": "Fail",
+  "comment": "Covered 6182926: recycle / shred → 403 code 123 (K1); POST /items/actions/pickup {\"ids\":[6182926]} → 200, Pickup Pending request created (op 20824246, 13:17:13) — D67 (cancelled afterwards); return → 400 code 9426 \"This account store subscription is suspended.\" (uuid 85707660-e8d2-11f1-a5fa-bbd189284d1d), mark-for-consolidation → 400 code 9426 (uuid 867cef60-e8d2-11f1-85cd-ffcc5103cbcf), transfer → 403 code 48 \"Action not permitted\" (uuid 85f367a0-e8d2-11f1-86d7-293864c139a1) — D68; ship with a full payload not run (time budget)."
+ },
+ {
+  "key": "PSM-T38476",
+  "status": "Fail",
+  "comment": "Covered 6182926: PATCH /items/actions/mark → 200 (is_marked=1) and POST /items/actions/move?user_folder_id=625663&ids[]=6182926 → 200 {\"data\":[6182926]} (moved) — D62/D63. No separate trash endpoint exists (trash = Discard, K1). Undone (unmark, move back to 625627)."
+ },
+ {
+  "key": "PSM-T38477",
+  "status": "Fail",
+  "comment": "POST /items/actions/open {\"ids\":[6185729,6182451]} → 403 code 123 (uuid f1bf6160-e8cc-11f1-8fdb-151005ed5c92, 12:37:14Z): the whole request is rejected, the eligible item is not processed (K1). Via the UI the bulk path sends only eligible ids (TC-31 PASS)."
+ },
+ {
+  "key": "PSM-T38478",
+  "status": "Fail",
+  "comment": "Developer API key generated (then revoked) — POST https://ml-api-beta.maillabs.com/api/account-docs/v2/addresses/1004/items/actions/open {\"mail_ids\":[\"859336\"]} with x-api-key → 401 code 9400 \"Address is not registered to account\" (uuid fc474870-e8d2-11f1-81c5-357e84248f50, 13:20:31Z) instead of 422 Action Not Allowed; no request created (same root cause as K1)."
+ },
+ {
+  "key": "PSM-T38480",
+  "status": "Pass",
+  "comment": "POST /items/actions/open {\"ids\":[6182926]} without Authorization → 401 {\"code\":32,\"msg\":\"User not authenticated\"} (uuid f2af0360-e8cc-11f1-93b8-fddb3799e002)."
+ },
+ {
+  "key": "PSM-T38481",
+  "status": "Fail",
+  "comment": "1440×900: pill and dialog fine. 768×1024: the single dialog fits, but every row's address pill is truncated (\"A... C\", \"Al... N\") together with barcode (\"8...\") and date (\"1...\") — the closed address is not readable (D65, all rows, likely existing layout)."
+ },
+ {
+  "key": "PSM-T38482",
+  "status": "Pass",
+  "comment": "390×844: covered items listed with \"Anaheim, CA\" pill; Open & Scan on 859270 → Action Not Allowed dialog with the full reason, wrapped, Close works."
+ },
+ {
+  "key": "PSM-T38483",
+  "status": "Pass",
+  "comment": "Download / Email PDF are not offered for 859123 in Trash (only Summarize Mail, Cancel Request) — same as for an active unscanned item (116485 toolbar has no Download/Email PDF). No subscription dialog."
+ },
+ {
+  "key": "PSM-T38484",
+  "status": "Fail",
+  "comment": "Old item 859123: star works (OK); Move is not offered in Trash and POST /items/actions/move returns 200 with data [] (nothing moved — Q). New item 860340: star and move both succeed (D62/D63)."
+ },
+ {
+  "key": "PSM-T38485",
+  "status": "Blocked",
+  "comment": "Trash and Inbox/All Mail Items are separate views; the pre-deactivation item 859123 is only in Trash, so it cannot be selected together with a covered item."
+ },
+ {
+  "key": "PSM-T38486",
+  "status": "Fail",
+  "comment": "Old 6182319: mark 200, move 200 [] , open → 403 code 123 (uuid 1d96ab90-e8d0-11f1-8adc-4b6294feb99c — also 1583-blocked). Covered 6185728: open → 403 code 123 \"Consent form is required\" (K1, uuid 1e2d7440-e8d0-11f1-8206-ef1cdb5f0d61, 12:59:58Z); move → 200 and mark → 200 (D62/D63) — expected 422."
+ }
+]

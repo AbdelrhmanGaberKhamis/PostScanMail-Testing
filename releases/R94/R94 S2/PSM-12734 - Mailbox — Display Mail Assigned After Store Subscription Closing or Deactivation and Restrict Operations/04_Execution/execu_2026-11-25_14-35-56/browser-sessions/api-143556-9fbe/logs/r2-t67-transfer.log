@@ -1,0 +1,3 @@
+UTC 2026-11-25T13:17:12Z
+REQ POST /items/actions/transfer {"ids":[6182926],"to_user_id":806713}
+403 {"status":0,"errors":[{"code":48,"msg":"Action not permitted","uuid":"85f367a0-e8d2-11f1-86d7-293864c139a1"}]}

@@ -1,0 +1,8 @@
+GET https://ml-api-beta.maillabs.com/api/v2/accounts/814119/account-store-subscriptions?with_address=1&with_store=1&per_page=20&page=1&_=1795426168719
+Auth: CUST
+Sent: 2026-11-23T09:29:28.719Z
+
+HTTP_STATUS:403
+Elapsed: 1702 ms
+
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"61fd00b0-e720-11f1-ac29-0d15d9eb2aed"}]}

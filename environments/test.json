@@ -1,0 +1,21 @@
+{
+  "name": "test",
+  "description": "PostScanMail TEST server (mobile apps). Manager: https://manager-test.postscanmail.com (helmy / 1234).",
+  "urls": { "manager": "https://manager-test.postscanmail.com" },
+  "mobile": {
+    "provider": "browserstack",
+    "hub": "https://hub-cloud.browserstack.com/wd/hub",
+    "auth": { "username": { "envSecret": "BROWSERSTACK_USERNAME" }, "accessKey": { "envSecret": "BROWSERSTACK_ACCESS_KEY" } },
+    "platformName": "iOS",
+    "automationName": "XCUITest",
+    "app": "mailbox-ios-test-5.11-992",
+    "deviceName": "iPhone 15",
+    "platformVersion": "17",
+    "projectName": "PMM - Mailbox iOS",
+    "notes": "Do NOT set autoAcceptAlerts: it taps 'Update Now' on the 5.12 update popup and opens the App Store. Tap 'Later' and 'Allow' by hand. Driver: node tools/bs_ios.js."
+  },
+  "defaults": { "password": "12345678" },
+  "users": {
+    "customer": { "email": "Amr.Ibrahim.mohamed1997+demo1118@softxpertdev.com", "accountId": 593241, "note": "Daniel Carter / Carter & Lane Consulting LLC, Business, stores 6 (Anaheim) + 568 (London). Password reset 2026-11-25." }
+  }
+}

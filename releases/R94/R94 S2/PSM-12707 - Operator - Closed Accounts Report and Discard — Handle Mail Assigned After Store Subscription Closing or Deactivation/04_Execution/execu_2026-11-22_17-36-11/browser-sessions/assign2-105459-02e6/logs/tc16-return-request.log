@@ -1,0 +1,42 @@
+### Result
+#83 [POST] https://ml-api-beta.maillabs.com/api/v2/items/actions/return?ids%5B%5D=6182936&comment=QA%20PSM-12707%20TC-16&_=1795429305313
+
+  General
+    status:    [200] 
+    duration:  23386ms
+    type:      xhr
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua-platform: "Windows"
+    authorization: Bearer <redacted>
+    referer: https://operatorbeta.postscanmail.com/
+    sec-ch-ua: "Not-A.Brand";v="99", "Google Chrome";v="157", "Chromium";v="157"
+    sec-ch-ua-mobile: ?0
+    x-client-type: web
+    x-client-version: v2.0
+    x-client-name: operator
+    content-type: application/json
+    accept: application/json, text/plain, */*
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36
+
+  Response headers
+    x-frame-options: SAMEORIGIN
+    strict-transport-security: max-age=31536000; includeSubDomains
+    access-control-max-age: 86400
+    cache-control: no-cache, private
+    access-control-expose-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, Content-Disposition
+    content-encoding: gzip
+    access-control-allow-methods: POST, GET, OPTIONS, PUT, DELETE, PATCH, QUERY
+    x-ratelimit-remaining: 249
+    access-control-allow-origin: *
+    date: Mon, 23 Nov 2026 10:22:08 GMT
+    x-ratelimit-limit: 250
+    content-type: application/json
+    x-xss-protection: 1; mode=block
+    server: nginx
+    access-control-allow-headers: Content-Type, Accept, Authorization, X-Requested-With, Application, X-Signature, X-Client-Name, X-Client-Type, X-Client-Version
+
+Run `request-body 83` to read the request body.
+Run `response-body 83` to read the response body.
+{"status":1,"data":[6182936]}

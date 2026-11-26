@@ -1,0 +1,2 @@
+GET https://ml-api-beta.maillabs.com/api/v2/items/actions/barcode?barcode=859625
+REQUEST FAILED: fetch failed

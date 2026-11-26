@@ -1,0 +1,3 @@
+UTC 2026-11-25T13:17:14Z
+REQ POST /items/actions/ship {"ids":[6182926]}
+422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"87b263d0-e8d2-11f1-aebf-255777ce2efe"}],"validation":{"destination_id":["The destination id field is required."],"method_id":["The method id field is required."]}}

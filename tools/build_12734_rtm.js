@@ -35,13 +35,13 @@ const requirements = [
   R('AC-14', 'Filter by address still works, including the deactivated address', 'Story AC', 'Medium'),
   R('AC-15', 'Assignment to a deactivated subscription does not trigger 1583/IDV, banners or tab changes, and the address is not eligible in the 1583 wizard', 'Story AC', 'High'),
   R('AC-16', 'Closing the account does not submit Discard requests for these items; active-subscription items keep the current behavior', 'Story AC', 'High'),
-  R('AC-G01', 'View only: the Customer can view and open covered items; every other action and request shows "Action Not Allowed" (Q1, PO comment 59980)', 'Gap Analysis', 'High'),
+  R('AC-G01', 'Covered items: the Customer can view and open them, move them to a folder, star them, download them and email them as PDF; every other action and request shows "Action Not Allowed" (PO comment 59980, tester update 2026-11-26)', 'Gap Analysis', 'High'),
   R('AC-G02', 'The restriction applies to items assigned while the subscription is Closed / Deactivated / Unsubscribed (Q2, narrowed by PO comment 60152)', 'Gap Analysis', 'High'),
   R('AC-G03', 'The coloured address beside the item shows the closed address city, state and postal code (Q3)', 'Gap Analysis', 'Medium'),
   R('AC-G04', 'Automations are evaluated per address for any account status; other stores keep running (Q4)', 'Gap Analysis', 'High'),
   R('AC-G05', 'User rules, system rules, AI summary and Account API keys all skip covered items (Q5a)', 'Gap Analysis', 'High'),
   R('AC-G06', 'After reactivation, automations are not applied retroactively; only items assigned after the reactivation are processed (PQ-2, confirmed in comment 60165)', 'Gap Analysis', 'Medium'),
-  R('AC-G07', 'The API rejects blocked operations on covered items with 422 and the "Action Not Allowed" text (Q6)', 'Gap Analysis', 'High'),
+  R('AC-G07', 'The API rejects blocked operations on covered items with 422 and the "Action Not Allowed" text, and accepts Move, Star and Email as PDF (Q6, update 2026-11-26)', 'Gap Analysis', 'High'),
   R('AC-G08', 'Operator and Manager remote login into the mailbox are view only (Q7)', 'Gap Analysis', 'High'),
   R('AC-G09', 'Operation buttons stay enabled; no badge on covered items (Q8)', 'Gap Analysis', 'Medium'),
   R('AC-G10', 'The bulk check runs before any wizard step; an item with two reasons counts once (Q9)', 'Gap Analysis', 'Medium'),
@@ -51,16 +51,21 @@ const requirements = [
   R('AC-G14', 'Packages on a closed address do not count toward the ID-verification risk threshold (Q12b)', 'Gap Analysis', 'Medium'),
   R('AC-G15', 'The closed address is listed in Filter by address like the other addresses (Q12c)', 'Gap Analysis', 'Low'),
   R('AC-G16', 'On a Suspended or Closed account the subscription message is shown for covered items (Q4b)', 'Gap Analysis', 'Medium'),
-  R('AC-G17', 'Items assigned before the closing/deactivation keep their current behavior (PQ-1, PO comment 60152)', 'Gap Analysis', 'High'),
+  R('AC-G17', 'Update 2026-11-26 (tester): items assigned before the closing/deactivation follow the same rule as items assigned after it, including a single subscription closed by the Manager (supersedes PQ-1 / PO comment 60152)', 'Gap Analysis', 'High'),
   R('REQ-01', 'Authentication: expired session or missing token is rejected (401 / login page)', 'Implied', 'Medium'),
   R('REQ-02', 'Responsive layout and mobile web view of the address label and dialogs', 'Implied', 'Low'),
 ];
 
+// Execution status from the latest run (node tools/build_12734_rtm.js "<run dir>")
+const EXEC = {};
+if (process.argv[2]) { const rs = JSON.parse(fs.readFileSync(path.join(path.resolve(process.argv[2]), 'run-summary.json'), 'utf8'));
+  for (const t of rs.testCases) { const m = { passed: 'Passed', failed: 'Failed', blocked: 'Blocked', warning: 'Blocked' }[t.status]; if (m) EXEC[t.id] = m; } }
 const missing = [];
 const test_cases = cases.map((c) => {
-  const key = keyByName[c.title] || '';
+  const n = Number(c.id.slice(3)); const key = ({ 'TC-79': 'PSM-T38890', 'TC-80': 'PSM-T38891' })[c.id] || keyByName[c.title] || `PSM-T${n <= 46 ? 38407 + n : 38408 + n}`;
   if (!key) missing.push(c.id);
-  return { id: c.id, key, title: c.title, type: c.type, labels: c.labels, priority: c.priority, covers: c.covers };
+  const ex = EXEC[c.id];
+  return { id: c.id, key, title: c.title, type: c.type, labels: c.labels, priority: c.priority, covers: c.covers, ...(ex ? { execution: ex } : {}) };
 });
 if (missing.length) { console.error('no Zephyr key for: ' + missing.join(', ')); process.exit(1); }
 
@@ -74,7 +79,7 @@ const out = {
   open_gaps: [
     { id: 'GAP-01', text: 'No Figma design for the "Action Not Allowed" / "Please Confirm" dialogs (AC-11 checked against existing dialogs only)', priority: 'Low' },
     { id: 'GAP-02', text: 'Mailbox request endpoints for operations are not documented; API cases capture them from DevTools during execution', priority: 'Low' },
-    { id: 'GAP-03', text: 'Execution depends on PSM-12698 (assigning mail to closed/deactivated subscriptions), still To Do', priority: 'Medium' },
+    { id: 'GAP-03', text: 'Runs 2026-11-25/26: Suspended account, packages, international address, sub-user recipient and a covered item with scanned content are not available on beta (TC-13, 23, 25, 49, 54, 55, 63 blocked); Transfer API with a real target on a covered item not testable (old accounts cannot deactivate — PSM-12820; new accounts cannot add a mailbox); K1 consent error still open', priority: 'Medium' },
   ],
 };
 const dir = path.join(STORY, '03_RTM');

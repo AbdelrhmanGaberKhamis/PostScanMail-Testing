@@ -1,0 +1,12 @@
+[
+ {
+  "key": "PSM-T38838",
+  "status": "Pass",
+  "comment": "TC-25 beta 2026-11-22/23: Item 6182384 assigned to closed account 1131 at 12:33 UTC; search 10100 = 1 row (1131, 1/1); active holder 202541 not listed"
+ },
+ {
+  "key": "PSM-T38839",
+  "status": "Pass",
+  "comment": "TC-26 beta 2026-11-22/23: Item 6182385 assigned to closed account 1771 at 12:33 UTC; search 10043 = 2 rows (1771 1/1, 73846 1/1)"
+ }
+]

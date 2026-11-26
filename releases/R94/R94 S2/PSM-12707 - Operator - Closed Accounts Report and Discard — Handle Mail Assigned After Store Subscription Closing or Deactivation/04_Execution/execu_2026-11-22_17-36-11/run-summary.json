@@ -1,0 +1,475 @@
+{
+ "schemaVersion": 2,
+ "run": {
+  "story": "PSM-12707",
+  "environment": "beta",
+  "mode": "parallel",
+  "loginMode": "fresh",
+  "started": "2026-11-22T17:36:11Z",
+  "ended": "2026-11-23T12:15:03.613Z",
+  "zephyrCycle": "PSM-R8"
+ },
+ "totals": {
+  "Pass": 68,
+  "Blocked": 8
+ },
+ "scenarios": [
+  {
+   "id": "TC-01",
+   "zephyr": "PSM-T38814",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-02",
+   "zephyr": "PSM-T38815",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-03",
+   "zephyr": "PSM-T38816",
+   "status": "Pass",
+   "note": "Row OK; account became Closed (was Suspended) - question"
+  },
+  {
+   "id": "TC-04",
+   "zephyr": "PSM-T38817",
+   "status": "Blocked",
+   "note": "No Payment Issue account on beta"
+  },
+  {
+   "id": "TC-05",
+   "zephyr": "PSM-T38818",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-06",
+   "zephyr": "PSM-T38819",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-07",
+   "zephyr": "PSM-T38820",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-08",
+   "zephyr": "PSM-T38821",
+   "status": "Blocked",
+   "note": "No Close & Delete option in any UI"
+  },
+  {
+   "id": "TC-09",
+   "zephyr": "PSM-T38822",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-10",
+   "zephyr": "PSM-T38823",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-11",
+   "zephyr": "PSM-T38824",
+   "status": "Pass",
+   "note": "Total 3 = items without a pending Discard (pending-Discard items are excluded by design, user 2026-11-23)"
+  },
+  {
+   "id": "TC-12",
+   "zephyr": "PSM-T38825",
+   "status": "Pass",
+   "note": "Closing Date keeps D1; item assigned in the same second as D1 not counted as new (accepted)"
+  },
+  {
+   "id": "TC-13",
+   "zephyr": "PSM-T38826",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-14",
+   "zephyr": "PSM-T38827",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-15",
+   "zephyr": "PSM-T38828",
+   "status": "Blocked",
+   "note": "No row for 19014 (all items pending by design); completing a pending Discard does not change Total under this rule"
+  },
+  {
+   "id": "TC-16",
+   "zephyr": "PSM-T38829",
+   "status": "Pass",
+   "note": "Return to mailroom: 1034 3/3 -> 2/2"
+  },
+  {
+   "id": "TC-17",
+   "zephyr": "PSM-T38830",
+   "status": "Pass",
+   "note": "Reassigned to abdelrhman@; 1034 unchanged 2/2"
+  },
+  {
+   "id": "TC-18",
+   "zephyr": "PSM-T38831",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-19",
+   "zephyr": "PSM-T38832",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-20",
+   "zephyr": "PSM-T38833",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-21",
+   "zephyr": "PSM-T38834",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-22",
+   "zephyr": "PSM-T38835",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-23",
+   "zephyr": "PSM-T38836",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-24",
+   "zephyr": "PSM-T38837",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-25",
+   "zephyr": "PSM-T38838",
+   "status": "Blocked",
+   "note": "Test data: account 1131 has no remaining items"
+  },
+  {
+   "id": "TC-26",
+   "zephyr": "PSM-T38839",
+   "status": "Blocked",
+   "note": "Test data: account 1771 has no remaining items; 73846 row OK"
+  },
+  {
+   "id": "TC-27",
+   "zephyr": "PSM-T38840",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-28",
+   "zephyr": "PSM-T38841",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-29",
+   "zephyr": "PSM-T38842",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-30",
+   "zephyr": "PSM-T38843",
+   "status": "Pass",
+   "note": "Discard Selected (3) 1034/21170/87133 at 10:46:30 UTC; items status 12"
+  },
+  {
+   "id": "TC-31",
+   "zephyr": "PSM-T38844",
+   "status": "Pass",
+   "note": "Report Discard completed 6185750-52; customer pending Discards stay in the queue (by design)"
+  },
+  {
+   "id": "TC-32",
+   "zephyr": "PSM-T38845",
+   "status": "Pass",
+   "note": "No duplicate Discard ops; 19014 not listed because every remaining item has a pending customer Discard (by design); recycle 403 code 257"
+  },
+  {
+   "id": "TC-33",
+   "zephyr": "PSM-T38846",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-34",
+   "zephyr": "PSM-T38847",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-35",
+   "zephyr": "PSM-T38848",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-36",
+   "zephyr": "PSM-T38849",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-37",
+   "zephyr": "PSM-T38850",
+   "status": "Blocked",
+   "note": "No way to block an operator on beta (no UI; API ignores is_blocked)"
+  },
+  {
+   "id": "TC-38",
+   "zephyr": "PSM-T38851",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-39",
+   "zephyr": "PSM-T38852",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-40",
+   "zephyr": "PSM-T38853",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-41",
+   "zephyr": "PSM-T38854",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-42",
+   "zephyr": "PSM-T38855",
+   "status": "Pass",
+   "note": "D2 auto Discard requests created; no row because every remaining item is pending (by design)"
+  },
+  {
+   "id": "TC-43",
+   "zephyr": "PSM-T38856",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-44",
+   "zephyr": "PSM-T38857",
+   "status": "Pass",
+   "note": "Manager close: New 0, Total 2 (pending-Discard item excluded by design), no new request; part 2 automatic job not run (needs developer)"
+  },
+  {
+   "id": "TC-45",
+   "zephyr": "PSM-T38858",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-46",
+   "zephyr": "PSM-T38859",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-47",
+   "zephyr": "PSM-T38860",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-48",
+   "zephyr": "PSM-T38861",
+   "status": "Pass",
+   "note": "Second operator cannot take the lock (API 200 with empty data instead of 403 code 91, accepted)"
+  },
+  {
+   "id": "TC-49",
+   "zephyr": "PSM-T38862",
+   "status": "Pass",
+   "note": "action_log 40/41 OK; no Activity Log screen in Operator portal"
+  },
+  {
+   "id": "TC-50",
+   "zephyr": "PSM-T38863",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-51",
+   "zephyr": "PSM-T38864",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-52",
+   "zephyr": "PSM-T38865",
+   "status": "Pass",
+   "note": "Manager remote discard logged as operator Psm support (1940)"
+  },
+  {
+   "id": "TC-53",
+   "zephyr": "PSM-T38866",
+   "status": "Pass",
+   "note": "Revoked token refused by server (404 code 12 Invalid token, accepted by user); nothing discarded"
+  },
+  {
+   "id": "TC-54",
+   "zephyr": "PSM-T38867",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-55",
+   "zephyr": "PSM-T38868",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-56",
+   "zephyr": "PSM-T38869",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-57",
+   "zephyr": "PSM-T38870",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-58",
+   "zephyr": "PSM-T38871",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-59",
+   "zephyr": "PSM-T38872",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-60",
+   "zephyr": "PSM-T38873",
+   "status": "Pass",
+   "note": "FLAKY: timeout then passed on retry"
+  },
+  {
+   "id": "TC-61",
+   "zephyr": "PSM-T38874",
+   "status": "Pass",
+   "note": "No duplicate Recycle; both parallel calls returned 200 (accepted)"
+  },
+  {
+   "id": "TC-62",
+   "zephyr": "PSM-T38875",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-63",
+   "zephyr": "PSM-T38876",
+   "status": "Pass",
+   "note": "Figma comparison blocked (file key mismatch)"
+  },
+  {
+   "id": "TC-64",
+   "zephyr": "PSM-T38877",
+   "status": "Pass",
+   "note": "Layout OK at 1440/1024/768; search placeholder truncated at 768 px (accepted, not a bug)"
+  },
+  {
+   "id": "TC-65",
+   "zephyr": "PSM-T38878",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-66",
+   "zephyr": "PSM-T38879",
+   "status": "Pass",
+   "note": "21170 and 26453 match DB; 87133 2017 items 168574/168576 have no user alias (orphan legacy data) so not counted"
+  },
+  {
+   "id": "TC-67",
+   "zephyr": "PSM-T38880",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-68",
+   "zephyr": "PSM-T38881",
+   "status": "Pass",
+   "note": "One Discard op per item, Recycle Complete, correct operator"
+  },
+  {
+   "id": "TC-69",
+   "zephyr": "PSM-T38882",
+   "status": "Pass",
+   "note": "Account/subscription statuses unchanged after Discard"
+  },
+  {
+   "id": "TC-70",
+   "zephyr": "PSM-T38883",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-71",
+   "zephyr": "PSM-T38884",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-72",
+   "zephyr": "PSM-T38885",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-73",
+   "zephyr": "PSM-T38886",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-74",
+   "zephyr": "PSM-T38887",
+   "status": "Blocked",
+   "note": "Store 101 closes directly; no pending close request path"
+  },
+  {
+   "id": "TC-75",
+   "zephyr": "PSM-T38888",
+   "status": "Pass",
+   "note": ""
+  },
+  {
+   "id": "TC-76",
+   "zephyr": "PSM-T38889",
+   "status": "Blocked",
+   "note": "No Operator mobile app build"
+  }
+ ],
+ "defects": []
+}

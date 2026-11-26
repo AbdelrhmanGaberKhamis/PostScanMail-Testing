@@ -1,0 +1,5 @@
+{"step":"login","s":200}
+{"step":"me before logout","at":"2026-11-23T11:36:13.202Z","m":"GET","p":"/operators/actions/me","s":200,"body":"{\"status\":1,\"data\":{\"id\":188,\"email\":\"anaheim-admin@softxpertdev.com\",\"first_name\":\"anaheim\",\"last_name\":\"admin\",\"date_of_birth\":null,\"gender\":1,\"service_site_id\":101,\"office_phone\":\"\",\"cell_phone\":\"00000000\",\"is_blocked\":0,\"is_admin\":1,\"notification_frequency_id\":1,\"operations_notifications_setting"}
+{"step":"logout","at":"2026-11-23T11:36:13.444Z","m":"POST","p":"/operators/actions/logout","s":200,"body":"{\"status\":1,\"data\":true}"}
+{"step":"me with revoked token","at":"2026-11-23T11:36:13.629Z","m":"GET","p":"/operators/actions/me","s":404,"body":"{\"status\":0,\"errors\":[{\"code\":12,\"msg\":\"Invalid token\",\"uuid\":\"163074e0-e732-11f1-9782-d398caed82bf\"}]}"}
+{"step":"recycle with revoked token (harmless id 0)","at":"2026-11-23T11:36:13.800Z","m":"POST","p":"/operations/actions/recycle-account-items","s":404,"body":"{\"status\":0,\"errors\":[{\"code\":12,\"msg\":\"Invalid token\",\"uuid\":\"16497480-e732-11f1-a99b-01e4835360a6\"}]}"}

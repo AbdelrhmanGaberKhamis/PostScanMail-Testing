@@ -1,6 +1,6 @@
 {
   "enabledPlugins": {
-    "agentex@elgazzar-plugins": true,
+    "agentex@elgazzar-plugins": false,
     "postman@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
@@ -13,7 +13,7 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
   "autoUpdatesChannel": "latest",

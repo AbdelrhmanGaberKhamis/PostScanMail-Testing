@@ -1,9 +1,9 @@
 // Manager (beta) browser helper. node tools/psm_mgr.js recon <path>   |   node tools/psm_mgr.js accept1583 <accountId,...>
 const { chromium } = require('playwright');
 const [cmd, arg] = process.argv.slice(2); const shotDir = process.env.SHOTS || process.env.TEMP;
-const M = 'https://managerbeta.postscanmail.com';
+const M = process.env.MGR_URL || 'https://managerbeta.postscanmail.com';
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}); const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
   const calls = []; p.on('response', (r) => { if (/api/.test(r.url()) && r.request().method() !== 'GET') calls.push(`${r.request().method()} ${r.url().replace(/^https:\/\/[^/]+/, '')} ${r.status()} ${(r.request().postData() || '').slice(0, 200)}`); });
   const shot = (n) => p.screenshot({ path: `${shotDir}/mgr-${n}.png` }).catch(() => {});
   try {

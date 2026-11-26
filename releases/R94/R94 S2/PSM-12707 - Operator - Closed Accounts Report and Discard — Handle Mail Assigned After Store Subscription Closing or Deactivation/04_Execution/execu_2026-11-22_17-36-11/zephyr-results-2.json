@@ -1,0 +1,12 @@
+[
+ {
+  "key": "PSM-T38817",
+  "status": "Pass",
+  "comment": "TC-04 beta 2026-11-22/23: Suspended account 583943 / 21170 row listed 2/2 (Payment Issue out of scope)"
+ },
+ {
+  "key": "PSM-T38828",
+  "status": "Pass",
+  "comment": "TC-15 beta 2026-11-22/23: 19014 not listed while every item has a pending Discard; completing 6185754 changed nothing (by design)"
+ }
+]

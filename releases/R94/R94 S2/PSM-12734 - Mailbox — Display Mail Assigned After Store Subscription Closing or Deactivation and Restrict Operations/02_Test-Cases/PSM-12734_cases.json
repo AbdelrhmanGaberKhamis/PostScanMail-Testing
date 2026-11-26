@@ -329,8 +329,8 @@
    "AC-G17"
   ],
   "type": "Functional",
-  "title": "[Mailbox][Functional] check that user should keep current operations on items assigned before the deactivation while new items are restricted",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation was scanned before the deactivation (it is in Scan Archive) and has the automatic Discard request created by the deactivation.",
+  "title": "[Mailbox][Functional] check that user should get the same rule on items assigned before and after the deactivation with Move, Star, Download and Email as PDF allowed and other operations restricted",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation was scanned before the deactivation (it is in Scan Archive) and has the automatic Discard request created by the deactivation. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
   "priority": "High",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
   "labels": "Functional, Positive",
@@ -346,14 +346,24 @@
     "expected": "Login succeeds and the Inbox (/mail/inbox) lists the account mail items"
    },
    {
-    "action": "Locate the Store B item assigned BEFORE the deactivation in the Inbox (Filter by address → Store B address)",
+    "action": "Locate a Store B item assigned BEFORE the deactivation in the Inbox (Filter by address → Store B address)",
     "data": "Store B closed address shown as \"<City>, <ST> <ZIP>\" (recorded during data preparation)",
     "expected": "The item is listed with the Store B address beside it"
    },
    {
-    "action": "Click \"Download\" on it",
+    "action": "Click the star icon on it, then click it again",
     "data": "N/A",
-    "expected": "The download starts as today (current behavior); no subscription dialog"
+    "expected": "The item is starred (tooltip \"Remove from Favorites\"), then unstarred; no dialog"
+   },
+   {
+    "action": "Click \"Open & Scan\"",
+    "data": "N/A",
+    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown and the action does not start"
+   },
+   {
+    "action": "Close the dialog",
+    "data": "N/A",
+    "expected": "The dialog closes; the item status is unchanged"
    },
    {
     "action": "Locate a Store B item assigned AFTER the deactivation in the Inbox (Filter by address → Store B address)",
@@ -361,14 +371,19 @@
     "expected": "The item is listed with the Store B address beside it"
    },
    {
-    "action": "Click \"Download\" on it",
+    "action": "Click the star icon on it, then click it again",
     "data": "N/A",
-    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown"
+    "expected": "The item is starred, then unstarred; no dialog"
    },
    {
-    "action": "Refresh the page and open the item details again",
+    "action": "Click \"Open & Scan\"",
     "data": "N/A",
-    "expected": "The item status is unchanged and no new request (pending operation) is shown for the item"
+    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown and the action does not start"
+   },
+   {
+    "action": "Refresh the page and open both items again",
+    "data": "N/A",
+    "expected": "Both items keep their status and no new request (pending operation) is shown"
    }
   ]
  },
@@ -629,11 +644,11 @@
    "AC-G17"
   ],
   "type": "Functional",
-  "title": "[Mailbox][Functional] check that user should get the current Rescan behavior on a scanned item assigned before the deactivation",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation was scanned before the deactivation (it is in Scan Archive) and has the automatic Discard request created by the deactivation.",
+  "title": "[Mailbox][Functional] check that user should not request Rescan on a scanned item assigned before the deactivation",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation was scanned before the deactivation (it is in Scan Archive) and has the automatic Discard request created by the deactivation. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
   "priority": "Normal",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
-  "labels": "Functional, Positive",
+  "labels": "Functional, Negative",
   "steps": [
    {
     "action": "Open the Mailbox web app",
@@ -653,12 +668,12 @@
    {
     "action": "Click \"Rescan\"",
     "data": "N/A",
-    "expected": "The same result as before this story (current validation for an item with a pending Discard request); the subscription message is NOT shown"
+    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown and the action does not start (or the existing pending-request validation when the item has the automatic Discard request)"
    },
    {
     "action": "Click \"Rescan\" on a Store B item assigned AFTER the deactivation (if the action is offered)",
     "data": "N/A",
-    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown"
+    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown and the action does not start"
    }
   ]
  },
@@ -984,11 +999,11 @@
    "AC-G01"
   ],
   "type": "Functional",
-  "title": "[Mailbox][Functional] check that user should not email as PDF a covered mail item",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items.",
+  "title": "[Mailbox][Functional] check that user should email as PDF a covered mail item",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
   "priority": "Normal",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
-  "labels": "Functional, Negative",
+  "labels": "Functional, Positive",
   "steps": [
    {
     "action": "Open the Mailbox web app",
@@ -1001,19 +1016,19 @@
     "expected": "Login succeeds and the Inbox (/mail/inbox) lists the account mail items"
    },
    {
-    "action": "Locate a mail item of Store B assigned after the deactivation in the Inbox (Filter by address → Store B address)",
+    "action": "Locate a Store B item assigned AFTER the deactivation in the Inbox (Filter by address → Store B address)",
     "data": "Store B closed address shown as \"<City>, <ST> <ZIP>\" (recorded during data preparation)",
     "expected": "The item is listed with the Store B address beside it"
    },
    {
-    "action": "Open the item and click \"Email as PDF\"",
+    "action": "Tick the item → Digital & Scan Settings ▾ → \"Email PDF Copy\"",
     "data": "N/A",
-    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown and the action does not start"
+    "expected": "The Email PDF dialog opens with the item attached; no \"Action Not Allowed\" dialog"
    },
    {
-    "action": "Close the dialog",
-    "data": "N/A",
-    "expected": "The dialog closes; the item stays in the same folder with the same status"
+    "action": "Enter the account email in \"To\" and click Send",
+    "data": "To: qa.psm12734.multi@softxpertdev.com",
+    "expected": "Toast \"Mail item has been sent via email successfully.\"; POST /api/v2/items/{id}/actions/email returns 200"
    },
    {
     "action": "Refresh the page and open the item details again",
@@ -1029,11 +1044,11 @@
    "AC-G01"
   ],
   "type": "Functional",
-  "title": "[Mailbox][Functional] check that user should not download a covered mail item",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items.",
+  "title": "[Mailbox][Functional] check that user should download a covered mail item",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both. Store B also holds an item with scanned content (scanned before the deactivation).",
   "priority": "Normal",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
-  "labels": "Functional, Negative",
+  "labels": "Functional, Positive",
   "steps": [
    {
     "action": "Open the Mailbox web app",
@@ -1046,24 +1061,24 @@
     "expected": "Login succeeds and the Inbox (/mail/inbox) lists the account mail items"
    },
    {
-    "action": "Locate a mail item of Store B assigned after the deactivation in the Inbox (Filter by address → Store B address)",
+    "action": "Locate the Store B item with scanned content (Filter by address → Store B address)",
+    "data": "Store B closed address shown as \"<City>, <ST> <ZIP>\"",
+    "expected": "The item is listed with the Store B address beside it"
+   },
+   {
+    "action": "Tick the item → Digital & Scan Settings ▾ → \"Download\"",
+    "data": "N/A",
+    "expected": "The PDF downloads; no \"Action Not Allowed\" subscription dialog"
+   },
+   {
+    "action": "Locate a Store B item assigned AFTER the deactivation in the Inbox (Filter by address → Store B address)",
     "data": "Store B closed address shown as \"<City>, <ST> <ZIP>\" (recorded during data preparation)",
     "expected": "The item is listed with the Store B address beside it"
    },
    {
-    "action": "Open the item and click \"Download\"",
+    "action": "Tick the item (envelope only, never scanned) → Digital & Scan Settings ▾ → \"Download\"",
     "data": "N/A",
-    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown and the action does not start"
-   },
-   {
-    "action": "Close the dialog",
-    "data": "N/A",
-    "expected": "The dialog closes; the item stays in the same folder with the same status"
-   },
-   {
-    "action": "Refresh the page and open the item details again",
-    "data": "N/A",
-    "expected": "The item status is unchanged and no new request (pending operation) is shown for the item"
+    "expected": "The current no-content rule applies: \"The selected mail item will not be downloaded due to the following reason: Mail item has no content.\" (not the subscription message)"
    }
   ]
  },
@@ -1119,11 +1134,11 @@
    "AC-G01"
   ],
   "type": "Functional",
-  "title": "[Mailbox][Functional] check that user should not move to a folder a covered mail item",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items.",
+  "title": "[Mailbox][Functional] check that user should move a covered mail item to a folder",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
   "priority": "Normal",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
-  "labels": "Functional, Negative",
+  "labels": "Functional, Positive",
   "steps": [
    {
     "action": "Open the Mailbox web app",
@@ -1136,24 +1151,24 @@
     "expected": "Login succeeds and the Inbox (/mail/inbox) lists the account mail items"
    },
    {
-    "action": "Locate a mail item of Store B assigned after the deactivation in the Inbox (Filter by address → Store B address)",
+    "action": "Locate a Store B item assigned AFTER the deactivation in the Inbox (Filter by address → Store B address)",
     "data": "Store B closed address shown as \"<City>, <ST> <ZIP>\" (recorded during data preparation)",
     "expected": "The item is listed with the Store B address beside it"
    },
    {
-    "action": "Click \"Move to folder\" on the item and pick a folder",
-    "data": "N/A",
-    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown and the action does not start"
+    "action": "Tick the item → \"Move To\" ▾ → pick the folder",
+    "data": "Folder: QA-12734",
+    "expected": "Toast \"1 item has been moved to folder [ QA-12734 ].\"; no \"Action Not Allowed\" dialog"
    },
    {
-    "action": "Close the dialog",
+    "action": "Open My Folders → QA-12734",
     "data": "N/A",
-    "expected": "The dialog closes; the item stays in the same folder with the same status"
+    "expected": "The item is listed in QA-12734 with the Store B address"
    },
    {
-    "action": "Refresh the page and open the item details again",
-    "data": "N/A",
-    "expected": "The item status is unchanged and no new request (pending operation) is shown for the item"
+    "action": "Move the item back to Inbox",
+    "data": "Folder: Inbox",
+    "expected": "The item is back in the Inbox; its status is unchanged"
    }
   ]
  },
@@ -1164,11 +1179,11 @@
    "AC-G01"
   ],
   "type": "Functional",
-  "title": "[Mailbox][Functional] check that user should not add to favorites a covered mail item",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items.",
+  "title": "[Mailbox][Functional] check that user should add a covered mail item to favorites",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
   "priority": "Low",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
-  "labels": "Functional, Negative",
+  "labels": "Functional, Positive",
   "steps": [
    {
     "action": "Open the Mailbox web app",
@@ -1181,24 +1196,24 @@
     "expected": "Login succeeds and the Inbox (/mail/inbox) lists the account mail items"
    },
    {
-    "action": "Locate a mail item of Store B assigned after the deactivation in the Inbox (Filter by address → Store B address)",
+    "action": "Locate a Store B item assigned AFTER the deactivation in the Inbox (Filter by address → Store B address)",
     "data": "Store B closed address shown as \"<City>, <ST> <ZIP>\" (recorded during data preparation)",
     "expected": "The item is listed with the Store B address beside it"
    },
    {
     "action": "Click the favorites (star) icon on the item",
     "data": "N/A",
-    "expected": "The dialog \"Action Not Allowed\" / \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\" is shown and the action does not start"
+    "expected": "The star is filled (tooltip \"Remove from Favorites\"); no \"Action Not Allowed\" dialog"
    },
    {
-    "action": "Close the dialog",
+    "action": "Refresh the page",
     "data": "N/A",
-    "expected": "The dialog closes; the item stays in the same folder with the same status"
+    "expected": "The item is still starred"
    },
    {
-    "action": "Refresh the page and open the item details again",
+    "action": "Click the star again",
     "data": "N/A",
-    "expected": "The item status is unchanged and no new request (pending operation) is shown for the item"
+    "expected": "The item is unstarred"
    }
   ]
  },
@@ -2380,7 +2395,7 @@
    "AC-G12"
   ],
   "type": "Functional",
-  "title": "[Mailbox][Functional] check that the system should cancel the earlier automatic Discard requests of items assigned before the deactivation when the account is closed",
+  "title": "[Mailbox][Functional] check that the system should keep the earlier automatic Discard requests of items assigned before the deactivation when the account is closed",
   "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation has a pending automatic Discard request. Disposable setup.",
   "priority": "High",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
@@ -2404,7 +2419,7 @@
    {
     "action": "Check the Store B item in Operator → Search Mail",
     "data": "URL: https://operatorbeta.postscanmail.com/",
-    "expected": "Its pending automatic Discard request is cancelled; the item stays with no pending request"
+    "expected": "Its pending automatic Discard request is kept as today (customer closure keeps the current behaviour for items that already have a request); no new or duplicate Discard request is created"
    }
   ]
  },
@@ -2728,11 +2743,11 @@
    "AC-G07"
   ],
   "type": "API",
-  "title": "[Mailbox][API] check that the system should reject move to folder, favorite and trash on a covered item with 422",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items.",
+  "title": "[Mailbox][API] check that the system should accept move to folder and favorite and reject trash on a covered mail item",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
   "priority": "Normal",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
-  "labels": "API, Negative",
+  "labels": "API, Positive",
   "steps": [
    {
     "action": "Send the Mailbox login request and copy data.token",
@@ -2740,14 +2755,29 @@
     "expected": "200 OK with data.token (Bearer token)"
    },
    {
-    "action": "Send move-to-folder, favorite and trash for a Store B item (endpoint = the request the Mailbox sends for this action; copy it from DevTools → Network on an active Store A item)",
-    "data": "folder: QA-12734",
-    "expected": "Each returns 422 with the subscription message"
+    "action": "Send the favorite request for a Store B item assigned after the deactivation",
+    "data": "PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/mark  body: {\"ids\":[<item id>]}",
+    "expected": "200 {\"successfullItemsCount\":1}"
    },
    {
-    "action": "GET the item",
-    "data": "N/A",
-    "expected": "Folder, favorite flag and trash flag are unchanged"
+    "action": "Send the unfavorite request",
+    "data": "PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/unmark  body: {\"ids\":[<item id>]}",
+    "expected": "200"
+   },
+   {
+    "action": "Send the move-to-folder request",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/items/actions/move?user_folder_id=<QA-12734 folder id>&ids[]=<item id>",
+    "expected": "200 {\"data\":[<item id>]}; the item is in QA-12734"
+   },
+   {
+    "action": "Send the move-to-trash (discard) request",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/items/actions/recycle  body: {\"ids\":[<item id>],\"ddc\":0}",
+    "expected": "422 with the subscription message; the item is not in Trash"
+   },
+   {
+    "action": "Move the item back to Inbox",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/items/actions/move?user_folder_id=<Inbox folder id>&ids[]=<item id>",
+    "expected": "200"
    }
   ]
  },
@@ -3037,8 +3067,8 @@
    "AC-G17"
   ],
   "type": "Functional",
-  "title": "[Mailbox][Functional] check that user should see only items assigned after the deactivation counted as restricted in a mixed old and new selection",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation was scanned before the deactivation (it is in Scan Archive) and has the automatic Discard request created by the deactivation.",
+  "title": "[Mailbox][Functional] check that user should see items assigned before and after the deactivation all counted as restricted in a mixed selection",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation was scanned before the deactivation (it is in Scan Archive) and has the automatic Discard request created by the deactivation. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
   "priority": "High",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
   "labels": "Functional, Negative",
@@ -3059,14 +3089,19 @@
     "expected": "3 selected"
    },
    {
-    "action": "Click \"Move to folder\" and pick a folder",
-    "data": "Folder: QA-12734",
-    "expected": "\"Please Confirm\" shows \"2 of the selected mail items cannot be processed…\" and \"These mail items belong to a closed or deactivated store subscription.\""
+    "action": "Click \"Open & Scan\"",
+    "data": "N/A",
+    "expected": "\"Action Not Allowed\": \"3 of the selected mail items will not be scanned due to the following reason:\" / \"These mail items belong to a closed or deactivated store subscription.\""
    },
    {
-    "action": "Confirm",
-    "data": "N/A",
-    "expected": "Only the item assigned before the deactivation moves to the folder"
+    "action": "Close the dialog, keep the 3 items selected, click \"Move To\" ▾ and pick a folder",
+    "data": "Folder: QA-12734",
+    "expected": "All 3 items are moved (\"3 items have been moved to folder [ QA-12734 ].\"); no restriction dialog"
+   },
+   {
+    "action": "Move the 3 items back to Inbox",
+    "data": "Folder: Inbox",
+    "expected": "The items are back; no request was created"
    }
   ]
  },
@@ -3077,8 +3112,8 @@
    "AC-G17"
   ],
   "type": "API",
-  "title": "[Mailbox][API] check that the system should accept actions on items assigned before the deactivation and reject them on items assigned after it",
-  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation was scanned before the deactivation (it is in Scan Archive) and has the automatic Discard request created by the deactivation.",
+  "title": "[Mailbox][API] check that the system should accept move, favorite and email as PDF and reject other operations on items assigned before and after the deactivation",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. The Store B item assigned before the deactivation was scanned before the deactivation (it is in Scan Archive) and has the automatic Discard request created by the deactivation. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
   "priority": "High",
   "component": "PSM-12734 Mailbox - Closed Subscription Items",
   "labels": "API, Positive",
@@ -3089,14 +3124,115 @@
     "expected": "200 OK with data.token (Bearer token)"
    },
    {
-    "action": "Send the move-to-folder request for the Store B item assigned BEFORE the deactivation (endpoint = the request the Mailbox sends for this action; copy it from DevTools → Network on an active Store A item)",
-    "data": "folder: QA-12734",
-    "expected": "2xx; the item is moved (current behavior)"
+    "action": "Send favorite for the Store B item assigned BEFORE and for one assigned AFTER the deactivation",
+    "data": "PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/mark  body: {\"ids\":[<before id>]} then {\"ids\":[<after id>]}",
+    "expected": "200 for both (undo with /items/actions/unmark)"
    },
    {
-    "action": "Send the same request for a Store B item assigned AFTER the deactivation",
-    "data": "folder: QA-12734",
-    "expected": "422 with the subscription message; the item is not moved"
+    "action": "Send move-to-folder for both items",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/items/actions/move?user_folder_id=<folder id>&ids[]=<id>",
+    "expected": "200 for both; move them back afterwards"
+   },
+   {
+    "action": "Send Email as PDF for the AFTER item",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/items/<after id>/actions/email  body: as captured from the Mailbox Email PDF Copy dialog (To = account email)",
+    "expected": "200"
+   },
+   {
+    "action": "Send Pickup for both items",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/items/actions/pickup  body: {\"ids\":[<id>]}",
+    "expected": "422 with the subscription message for both; no Pickup Pending request"
+   },
+   {
+    "action": "Send Open & Scan for both items",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/items/actions/open  body: {\"ids\":[<id>]}",
+    "expected": "422 with the subscription message for both; no scan request"
+   }
+  ]
+ },
+ {
+  "id": "TC-79",
+  "covers": [
+   "AC-05",
+   "AC-G01",
+   "AC-G17"
+  ],
+  "type": "Functional",
+  "title": "[Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with Cleveland, OH and Albuquerque, NM Active; Albuquerque holds 1 item assigned today. Manager Super Admin helmy / 1234. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
+  "priority": "High",
+  "component": "PSM-12734 Mailbox - Closed Subscription Items",
+  "labels": "Functional, Positive",
+  "steps": [
+   {
+    "action": "Open the Manager and log in",
+    "data": "URL: https://managerbeta.postscanmail.com/  username: helmy, password: 1234",
+    "expected": "The Manager dashboard is displayed"
+   },
+   {
+    "action": "Open the customer and click \"Close Account\"",
+    "data": "URL: https://managerbeta.postscanmail.com/dashboard/customers/814092",
+    "expected": "\"Close Account Store Subscriptions\" lists All Subscriptions, Cleveland, OH 44113, Albuquerque, NM 87102"
+   },
+   {
+    "action": "Tick only Albuquerque, NM 87102, click Confirm, then \"Deactivate subscription\"",
+    "data": "N/A",
+    "expected": "\"Are you sure you want to deactivate this store subscription? Mail items for this store subscription will not be discarded and will keep their current statuses.\"; after confirming, the Albuquerque card moves to Deactivated Subscriptions and the account stays Active"
+   },
+   {
+    "action": "In the Operator app assign a new item to the customer at the Albuquerque store",
+    "data": "Operator: albuquerque-admin@softxpertdev.com / 12345678",
+    "expected": "The item is assigned (PSM-12698)"
+   },
+   {
+    "action": "Log in to the Mailbox as the customer",
+    "data": "URL: https://appbeta.postscanmail.com/login  email: qa.psm12734.multi@softxpertdev.com, password: 12345678",
+    "expected": "The Inbox lists both Albuquerque items with the \"Albuquerque, NM\" pill"
+   },
+   {
+    "action": "On the item assigned BEFORE the closing: star it, Move To QA-12734, Email PDF Copy",
+    "data": "To: qa.psm12734.multi@softxpertdev.com",
+    "expected": "All three succeed; no restriction dialog (undo star and move afterwards)"
+   },
+   {
+    "action": "On the same item click Open & Scan, Forward, Discard, Shred, Mail Handling → Pickup / Return to Mailroom, Rescan Item, Summarize Mail",
+    "data": "N/A",
+    "expected": "Each shows \"Action Not Allowed\" with \"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.\"; no request is created"
+   },
+   {
+    "action": "Repeat steps 6 and 7 on the item assigned AFTER the closing",
+    "data": "N/A",
+    "expected": "Same results as for the item assigned before the closing"
+   }
+  ]
+ },
+ {
+  "id": "TC-80",
+  "covers": [
+   "AC-05",
+   "AC-G17"
+  ],
+  "type": "API",
+  "title": "[Mailbox][API] check that the system should accept Email as PDF on a covered mail item",
+  "preconditions": "Beta. Account qa.psm12734.multi@softxpertdev.com (password: 12345678) is Active with two US store addresses: Store A Active and Store B Deactivated by the Customer. After the deactivation the Operator assigned 3 mail items (1 letter, 2 packages) to Store B (PSM-12698); Store B also holds 1 item assigned before the deactivation; Store A holds 3 active items. Update 2026-11-26 (tester): Move to folder, Star, Download and Email as PDF are enabled on items assigned before AND after the deactivation/closing (UI + API); every other operation is restricted on both.",
+  "priority": "Normal",
+  "component": "PSM-12734 Mailbox - Closed Subscription Items",
+  "labels": "API, Positive",
+  "steps": [
+   {
+    "action": "Send the Mailbox login request and copy data.token",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth  body: {\"username\":\"qa.psm12734.multi@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+    "expected": "200 OK with data.token (Bearer token)"
+   },
+   {
+    "action": "Send Email as PDF for a Store B item assigned after the deactivation",
+    "data": "POST https://ml-api-beta.maillabs.com/api/v2/items/<item id>/actions/email  body: as captured from the Mailbox Email PDF Copy dialog (To = qa.psm12734.multi@softxpertdev.com)",
+    "expected": "200; the email arrives with the item PDF"
+   },
+   {
+    "action": "GET the item",
+    "data": "N/A",
+    "expected": "Status unchanged; no new request"
    }
   ]
  }

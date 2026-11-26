@@ -1,0 +1,18 @@
+### Result
+2. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?from_date=1970-01-01%2000%3A00%3A00&to_date=2026-11-23%2009%3A17%3A12&status_ids%5B%5D=9&status_ids%5B%5D=11&page=1&account_statuses%5B%5D=0&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1795425448627
+3. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/shipments?from_date=1970-01-01%2000%3A00%3A00&to_date=2026-11-23%2009%3A17%3A12&status_ids%5B%5D=43&status_ids%5B%5D=45&status_ids%5B%5D=17&status_ids%5B%5D=19&page=1&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1795425449063
+4. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations?from_date=1970-01-01%2000%3A00%3A00&to_date=2026-11-23%2009%3A17%3A12&status_ids%5B%5D=67&status_ids%5B%5D=69&page=1&account_statuses%5B%5D=3&account_statuses%5B%5D=1&account_statuses%5B%5D=2&apply_measurement_conversion=1&_=1795425449139
+11. [GET] https://ml-api-beta.maillabs.com/api/v2/operators/actions/me?_=1795425450089 => [200] 
+22. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231 => [404] 
+26. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/quality-control-count?received_at_from=2026-10-23%2008%3A17%3A36&received_at_to=2026-11-23%2009%3A17%3A36&_=1795425456546 => [FAILED] net::ERR_ABORTED
+27. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/pending-operations-counts?_=1795425456549 => [200] 
+28. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/operations/actions/quality-control-count?received_at_from=2026-10-23%2008%3A17%3A36&received_at_to=2026-11-23%2009%3A17%3A36&_=1795425456550 => [200] 
+33. [GET] https://ml-api-beta.maillabs.com/api/v2/notifications/count?_=1795425456559 => [200] 
+37. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/account-store-subscriptions?sort_order=asc&sort_by=125&page=1&_=1795425456579 => [FAILED] net::ERR_ABORTED
+39. [GET] https://d3hb14vkzrxvla.cloudfront.net/v1/5f74e253-78d0-4664-b424-134405ce0231 => [404] 
+41. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/account-store-subscriptions?sort_order=asc&sort_by=125&page=1&filter_full_name_or_mailbox_number=1034&_=1795425473943 => [200] 
+42. [POST] https://ml-api-beta.maillabs.com/api/broadcasting/auth => [200] 
+43. [POST] https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items?_=1795425523536 => [200] 
+44. [GET] https://ml-api-beta.maillabs.com/api/v2/service-sites/101/account-store-subscriptions?sort_order=asc&sort_by=125&page=1&_=1795425527554
+
+Note: 31 static requests not shown, run with --static option to see them.

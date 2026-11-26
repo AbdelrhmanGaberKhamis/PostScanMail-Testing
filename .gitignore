@@ -12,3 +12,4 @@ node_modules/
 executions/
 PSM-Sync*/
 PSM-Sync*.zip
+.bs_session

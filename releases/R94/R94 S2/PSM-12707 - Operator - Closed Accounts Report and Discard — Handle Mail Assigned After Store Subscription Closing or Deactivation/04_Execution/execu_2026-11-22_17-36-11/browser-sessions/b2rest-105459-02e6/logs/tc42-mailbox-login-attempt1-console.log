@@ -1,0 +1,4 @@
+### Result
+Total messages: 1 (Errors: 1, Warnings: 0)
+
+[ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://ml-api-beta.maillabs.com/api/v2/stores?subdomain=appbeta.postscanmail.com&_=1795425333883:0

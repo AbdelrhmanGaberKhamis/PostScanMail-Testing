@@ -5,7 +5,7 @@
 const { chromium } = require('playwright');
 const [email, first, last, phone, url, shotDir = process.env.TEMP] = process.argv.slice(2);
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 1400 } });
+  const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}); const p = await b.newPage({ viewport: { width: 1366, height: 1400 } });
   const posts = []; p.on('response', async (r) => { if (/ml-api-beta/.test(r.url()) && r.request().method() !== 'GET') posts.push(`${r.request().method()} ${r.url().replace(/.*api\/v2/, '')} ${r.status()}`); });
   const shot = (n) => p.screenshot({ path: `${shotDir}/reg-${first}${last}-${n}.png`, fullPage: true }).catch(() => {});
   const vis = (sel) => p.locator(sel).filter({ visible: true });

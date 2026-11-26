@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items?_=1795428903555
+Auth: OP_ANA
+Sent: 2026-11-23T10:15:03.555Z
+Body: {"account_ids":[814119]}
+
+HTTP_STATUS:403
+Elapsed: 994 ms
+
+{"status":0,"errors":[{"code":257,"msg":"Recycle not allowed for account","uuid":"c0265910-e726-11f1-8eb2-8b2010afb7c2","data":[814119]}],"extra_data":{"257":[814119]}}

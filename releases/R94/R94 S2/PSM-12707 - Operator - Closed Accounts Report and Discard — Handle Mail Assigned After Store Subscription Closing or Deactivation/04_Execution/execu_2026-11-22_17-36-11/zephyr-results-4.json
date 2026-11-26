@@ -1,0 +1,7 @@
+[
+ {
+  "key": "PSM-T38850",
+  "status": "Pass",
+  "comment": "TC-37 beta 2026-11-23: operator 107241 deleted by Admin (Operator portal Settings > Operators > Delete; Manager has no operator delete) at 13:18:28 UTC; its open session then got 401 code 32 on Discard (uuid 5efef7a0-e740-11f1-a60d-210aa35a0c16), nothing discarded (10043/1771 still 1/1); login refused 404 code 34"
+ }
+]

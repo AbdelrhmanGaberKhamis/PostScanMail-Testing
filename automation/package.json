@@ -1,0 +1,23 @@
+{
+  "name": "psm-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PostScanMail Playwright + TypeScript automation (Page Object Model)",
+  "scripts": {
+    "auth": "playwright test --project=setup",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:operator": "playwright test --project=operator",
+    "test:mailbox": "playwright test --project=mailbox",
+    "test:manager": "playwright test --project=manager",
+    "test:api": "playwright test --project=api",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}

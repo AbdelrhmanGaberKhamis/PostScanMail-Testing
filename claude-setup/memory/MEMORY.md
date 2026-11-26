@@ -1,7 +1,7 @@
 - [After every execution](after-every-execution.md) — always deliver run summary page + bug reports in the user's template with click-by-click steps
 - [PostScanMail beta facts](postscanmail-beta-env-facts.md) — operatorbeta host (CLAUDE.md fixed), Integrations under SETTINGS, test handles, Figma token goes in .env
 - [PSM-12352 Operator rule](psm-12352-operator-no-zapier.md) — Operators must NOT access the Zapier page (menu or direct URL); D11 now expected
-- [PSM Jira bug filing](psm-jira-bug-filing.md) — PSM-12768 = D60, PSM-12769 = D61 (live); PSM-12630 = D53, PSM-12631 = D51, PSM-12636 = D50 (live); PSM-12630 fixed 11-05; PSM-12603 = D47 (fixed 11-05, status Approved by PO — no Done transition); PSM-12601 = D40, PSM-12602 = D44 (live, no story); required Bug fields (Is Live/Reported By/Caused By), Relates link, nader.hany id; PSM-12488 = D4, PSM-12489 = D14, PSM-12490 = D15 → PSM-12361, PSM-12499 = D28 → PSM-12485, PSM-12504 = D34 → PSM-12088, PSM-12505 = D36 → PSM-12097 (D6 not filed)
+- [PSM Jira bug filing](psm-jira-bug-filing.md) — PSM-12808..12811 = D62,D63,D67,D68 (PSM-12734, nader); PSM-12768 = D60, PSM-12769 = D61 (live); PSM-12630 = D53, PSM-12631 = D51, PSM-12636 = D50 (live); PSM-12630 fixed 11-05; PSM-12603 = D47 (fixed 11-05, status Approved by PO — no Done transition); PSM-12601 = D40, PSM-12602 = D44 (live, no story); required Bug fields (Is Live/Reported By/Caused By), Relates link, nader.hany id; PSM-12488 = D4, PSM-12489 = D14, PSM-12490 = D15 → PSM-12361, PSM-12499 = D28 → PSM-12485, PSM-12504 = D34 → PSM-12088, PSM-12505 = D36 → PSM-12097 (D6 not filed)
 - [Always test the API](always-test-api.md) — every run also tests the story's endpoints directly (authz, server-side rules, codes); beta = test server, any scenario OK
 - [Stop and ask](stop-and-ask.md) — on any question, stop and ask the user (regressions: record it, finish the rest, ask at the end)
 - [Prestage env](prestage-env.md) — prestage URLs/API host, same creds as beta, only abdelrhman@ exists; missing accounts: find in Manager, set pw 12345678 + email @softxpertdev.com
@@ -19,4 +19,10 @@
 - [Bug error uuid](bug-error-uuid.md) — every bug report includes the failing response's errors[].uuid + request + UTC time
 - [Show TC titles in chat](show-test-case-titles-in-chat.md) — always print every TC title in the reply, not a summary or file link
 - [Multi-device work](multi-device-work.md) — stories are also worked on from another device; check the story folder + Jira state before continuing, never redo finished phases
+- [Never cd into long run paths](never-cd-long-run-paths.md) — cwd under releases/…/browser-sessions passes MAX_PATH and kills every shell + subagent spawn; use absolute paths, no EnterWorktree tricks
 - [GitHub sync](github-sync.md) — private repo AbdelrhmanGaberKhamis/PostScanMail-Testing; `.\sync.ps1` (new PC: `-FirstTime`); .env by hand
+- [Executors on Sonnet](executors-on-sonnet.md) — spawn agentex executors with model sonnet; agentex enabled only in this project
+- [PSM-12707 pending-Discard rule](psm-12707-pending-discard-rule.md) — items with pending Discard not counted; all-pending row hidden = by design
+- [Automation phase decisions](automation-phase-decisions.md) — Playwright TS + POM in automation/, pilot PSM-12707, CI at M5
+- [iOS on BrowserStack](ios-browserstack-test-server.md) — iOS runs on BrowserStack (free 100 min, Helmy's acct), app mailbox-ios-test-5.11-992, test-server customer 593241, tools/bs_ios.js, never autoAcceptAlerts
+- [PSM-12734 update rule](psm-12734-update-rule.md) — 11-26: Move/Star/Download/Email PDF allowed on all covered items; Zephyr folder moved to R94 S2 Team C; PSM-12813 = D64, PSM-12814 = D69 (Discard API), PSM-12815..12820 = D70–D75 (Open&Scan, Return, Consolidate, Shred 9426; Ship 500 → Nada; old-account deactivate 500)

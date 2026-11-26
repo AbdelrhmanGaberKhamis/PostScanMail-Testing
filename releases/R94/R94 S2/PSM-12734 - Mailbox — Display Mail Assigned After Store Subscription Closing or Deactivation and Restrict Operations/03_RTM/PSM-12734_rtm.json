@@ -104,7 +104,7 @@
   },
   {
    "id": "AC-G01",
-   "text": "View only: the Customer can view and open covered items; every other action and request shows \"Action Not Allowed\" (Q1, PO comment 59980)",
+   "text": "Covered items: the Customer can view and open them, move them to a folder, star them, download them and email them as PDF; every other action and request shows \"Action Not Allowed\" (PO comment 59980, tester update 2026-11-26)",
    "source": "Gap Analysis",
    "priority": "High"
   },
@@ -140,7 +140,7 @@
   },
   {
    "id": "AC-G07",
-   "text": "The API rejects blocked operations on covered items with 422 and the \"Action Not Allowed\" text (Q6)",
+   "text": "The API rejects blocked operations on covered items with 422 and the \"Action Not Allowed\" text, and accepts Move, Star and Email as PDF (Q6, update 2026-11-26)",
    "source": "Gap Analysis",
    "priority": "High"
   },
@@ -200,7 +200,7 @@
   },
   {
    "id": "AC-G17",
-   "text": "Items assigned before the closing/deactivation keep their current behavior (PQ-1, PO comment 60152)",
+   "text": "Update 2026-11-26 (tester): items assigned before the closing/deactivation follow the same rule as items assigned after it, including a single subscription closed by the Manager (supersedes PQ-1 / PO comment 60152)",
    "source": "Gap Analysis",
    "priority": "High"
   },
@@ -228,7 +228,8 @@
    "covers": [
     "AC-01",
     "AC-G02"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-02",
@@ -240,7 +241,8 @@
    "covers": [
     "AC-02",
     "AC-G03"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-03",
@@ -251,7 +253,8 @@
    "priority": "Normal",
    "covers": [
     "AC-02"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-04",
@@ -262,7 +265,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G09"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-05",
@@ -274,7 +278,8 @@
    "covers": [
     "AC-05",
     "AC-11"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-06",
@@ -286,7 +291,8 @@
    "covers": [
     "AC-06",
     "AC-11"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-07",
@@ -298,7 +304,8 @@
    "covers": [
     "AC-07",
     "AC-11"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-08",
@@ -310,19 +317,21 @@
    "covers": [
     "AC-03",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-09",
    "key": "PSM-T38416",
-   "title": "[Mailbox][Functional] check that user should keep current operations on items assigned before the deactivation while new items are restricted",
+   "title": "[Mailbox][Functional] check that user should get the same rule on items assigned before and after the deactivation with Move, Star, Download and Email as PDF allowed and other operations restricted",
    "type": "Functional",
    "labels": "Functional, Positive",
    "priority": "High",
    "covers": [
     "AC-G02",
     "AC-G17"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-10",
@@ -333,7 +342,8 @@
    "priority": "High",
    "covers": [
     "AC-G02"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-11",
@@ -344,7 +354,8 @@
    "priority": "High",
    "covers": [
     "AC-G02"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-12",
@@ -355,7 +366,8 @@
    "priority": "High",
    "covers": [
     "AC-03"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-13",
@@ -367,7 +379,8 @@
    "covers": [
     "AC-03",
     "AC-G16"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-14",
@@ -378,7 +391,8 @@
    "priority": "High",
    "covers": [
     "AC-13"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-15",
@@ -390,18 +404,20 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-16",
    "key": "PSM-T38423",
-   "title": "[Mailbox][Functional] check that user should get the current Rescan behavior on a scanned item assigned before the deactivation",
+   "title": "[Mailbox][Functional] check that user should not request Rescan on a scanned item assigned before the deactivation",
    "type": "Functional",
-   "labels": "Functional, Positive",
+   "labels": "Functional, Negative",
    "priority": "Normal",
    "covers": [
     "AC-G17"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-17",
@@ -413,7 +429,8 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-18",
@@ -425,7 +442,8 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-19",
@@ -437,7 +455,8 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-20",
@@ -449,7 +468,8 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-21",
@@ -461,7 +481,8 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-22",
@@ -473,7 +494,8 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Failed"
   },
   {
    "id": "TC-23",
@@ -485,31 +507,34 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-24",
    "key": "PSM-T38431",
-   "title": "[Mailbox][Functional] check that user should not email as PDF a covered mail item",
+   "title": "[Mailbox][Functional] check that user should email as PDF a covered mail item",
    "type": "Functional",
-   "labels": "Functional, Negative",
+   "labels": "Functional, Positive",
    "priority": "Normal",
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-25",
    "key": "PSM-T38432",
-   "title": "[Mailbox][Functional] check that user should not download a covered mail item",
+   "title": "[Mailbox][Functional] check that user should download a covered mail item",
    "type": "Functional",
-   "labels": "Functional, Negative",
+   "labels": "Functional, Positive",
    "priority": "Normal",
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-26",
@@ -521,31 +546,34 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-27",
    "key": "PSM-T38434",
-   "title": "[Mailbox][Functional] check that user should not move to a folder a covered mail item",
+   "title": "[Mailbox][Functional] check that user should move a covered mail item to a folder",
    "type": "Functional",
-   "labels": "Functional, Negative",
+   "labels": "Functional, Positive",
    "priority": "Normal",
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-28",
    "key": "PSM-T38435",
-   "title": "[Mailbox][Functional] check that user should not add to favorites a covered mail item",
+   "title": "[Mailbox][Functional] check that user should add a covered mail item to favorites",
    "type": "Functional",
-   "labels": "Functional, Negative",
+   "labels": "Functional, Positive",
    "priority": "Low",
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-29",
@@ -557,7 +585,8 @@
    "covers": [
     "AC-05",
     "AC-G01"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-30",
@@ -568,7 +597,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G17"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-31",
@@ -580,7 +610,8 @@
    "covers": [
     "AC-06",
     "AC-08"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-32",
@@ -591,7 +622,8 @@
    "priority": "Normal",
    "covers": [
     "AC-06"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-33",
@@ -603,7 +635,8 @@
    "covers": [
     "AC-07",
     "AC-10"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-34",
@@ -614,7 +647,8 @@
    "priority": "High",
    "covers": [
     "AC-09"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-35",
@@ -625,7 +659,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G10"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-36",
@@ -636,7 +671,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G10"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-37",
@@ -647,7 +683,8 @@
    "priority": "Low",
    "covers": [
     "AC-06"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-38",
@@ -659,7 +696,8 @@
    "covers": [
     "AC-04",
     "AC-G04"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-39",
@@ -671,7 +709,8 @@
    "covers": [
     "AC-04",
     "AC-G05"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-40",
@@ -683,7 +722,8 @@
    "covers": [
     "AC-04",
     "AC-G05"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-41",
@@ -694,7 +734,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G05"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-42",
@@ -705,7 +746,8 @@
    "priority": "High",
    "covers": [
     "AC-G04"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-43",
@@ -716,7 +758,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G06"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-44",
@@ -727,7 +770,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G06"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-45",
@@ -739,7 +783,8 @@
    "covers": [
     "AC-12",
     "AC-G11"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-46",
@@ -751,7 +796,8 @@
    "covers": [
     "AC-12",
     "AC-G11"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-47",
@@ -763,7 +809,8 @@
    "covers": [
     "AC-12",
     "AC-G11"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-48",
@@ -774,7 +821,8 @@
    "priority": "Normal",
    "covers": [
     "AC-12"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-49",
@@ -785,7 +833,8 @@
    "priority": "Normal",
    "covers": [
     "AC-12"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-50",
@@ -797,7 +846,8 @@
    "covers": [
     "AC-14",
     "AC-G15"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-51",
@@ -808,7 +858,8 @@
    "priority": "Normal",
    "covers": [
     "AC-14"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-52",
@@ -819,7 +870,8 @@
    "priority": "High",
    "covers": [
     "AC-15"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-53",
@@ -830,7 +882,8 @@
    "priority": "Normal",
    "covers": [
     "AC-15"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-54",
@@ -841,7 +894,8 @@
    "priority": "Normal",
    "covers": [
     "AC-15"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-55",
@@ -852,7 +906,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G14"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-56",
@@ -863,7 +918,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G13"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-57",
@@ -875,18 +931,20 @@
    "covers": [
     "AC-16",
     "AC-G12"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-58",
    "key": "PSM-T38466",
-   "title": "[Mailbox][Functional] check that the system should cancel the earlier automatic Discard requests of items assigned before the deactivation when the account is closed",
+   "title": "[Mailbox][Functional] check that the system should keep the earlier automatic Discard requests of items assigned before the deactivation when the account is closed",
    "type": "Functional",
    "labels": "Functional, Positive",
    "priority": "High",
    "covers": [
     "AC-G12"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-59",
@@ -897,7 +955,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G12"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-60",
@@ -909,7 +968,8 @@
    "covers": [
     "AC-03",
     "AC-G08"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-61",
@@ -920,7 +980,8 @@
    "priority": "High",
    "covers": [
     "AC-G08"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-62",
@@ -931,7 +992,8 @@
    "priority": "Normal",
    "covers": [
     "AC-03"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-63",
@@ -943,7 +1005,8 @@
    "covers": [
     "AC-03",
     "AC-G02"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-64",
@@ -954,7 +1017,8 @@
    "priority": "Normal",
    "covers": [
     "REQ-01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-65",
@@ -966,7 +1030,8 @@
    "covers": [
     "AC-01",
     "AC-02"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-66",
@@ -977,7 +1042,8 @@
    "priority": "High",
    "covers": [
     "AC-G07"
-   ]
+   ],
+   "execution": "Failed"
   },
   {
    "id": "TC-67",
@@ -988,18 +1054,20 @@
    "priority": "High",
    "covers": [
     "AC-G07"
-   ]
+   ],
+   "execution": "Failed"
   },
   {
    "id": "TC-68",
    "key": "PSM-T38476",
-   "title": "[Mailbox][API] check that the system should reject move to folder, favorite and trash on a covered item with 422",
+   "title": "[Mailbox][API] check that the system should accept move to folder and favorite and reject trash on a covered mail item",
    "type": "API",
-   "labels": "API, Negative",
+   "labels": "API, Positive",
    "priority": "Normal",
    "covers": [
     "AC-G07"
-   ]
+   ],
+   "execution": "Failed"
   },
   {
    "id": "TC-69",
@@ -1011,7 +1079,8 @@
    "covers": [
     "AC-08",
     "AC-G07"
-   ]
+   ],
+   "execution": "Failed"
   },
   {
    "id": "TC-70",
@@ -1023,7 +1092,8 @@
    "covers": [
     "AC-G05",
     "AC-G07"
-   ]
+   ],
+   "execution": "Failed"
   },
   {
    "id": "TC-71",
@@ -1034,7 +1104,8 @@
    "priority": "Normal",
    "covers": [
     "AC-G07"
-   ]
+   ],
+   "execution": "Blocked"
   },
   {
    "id": "TC-72",
@@ -1045,7 +1116,8 @@
    "priority": "Normal",
    "covers": [
     "REQ-01"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-73",
@@ -1056,7 +1128,8 @@
    "priority": "Low",
    "covers": [
     "REQ-02"
-   ]
+   ],
+   "execution": "Failed"
   },
   {
    "id": "TC-74",
@@ -1067,7 +1140,8 @@
    "priority": "Low",
    "covers": [
     "REQ-02"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-75",
@@ -1078,7 +1152,8 @@
    "priority": "High",
    "covers": [
     "AC-G17"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-76",
@@ -1089,31 +1164,61 @@
    "priority": "Normal",
    "covers": [
     "AC-G17"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-77",
    "key": "PSM-T38485",
-   "title": "[Mailbox][Functional] check that user should see only items assigned after the deactivation counted as restricted in a mixed old and new selection",
+   "title": "[Mailbox][Functional] check that user should see items assigned before and after the deactivation all counted as restricted in a mixed selection",
    "type": "Functional",
    "labels": "Functional, Negative",
    "priority": "High",
    "covers": [
     "AC-06",
     "AC-G17"
-   ]
+   ],
+   "execution": "Passed"
   },
   {
    "id": "TC-78",
    "key": "PSM-T38486",
-   "title": "[Mailbox][API] check that the system should accept actions on items assigned before the deactivation and reject them on items assigned after it",
+   "title": "[Mailbox][API] check that the system should accept move, favorite and email as PDF and reject other operations on items assigned before and after the deactivation",
    "type": "API",
    "labels": "API, Positive",
    "priority": "High",
    "covers": [
     "AC-G07",
     "AC-G17"
-   ]
+   ],
+   "execution": "Failed"
+  },
+  {
+   "id": "TC-79",
+   "key": "PSM-T38890",
+   "title": "[Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account",
+   "type": "Functional",
+   "labels": "Functional, Positive",
+   "priority": "High",
+   "covers": [
+    "AC-05",
+    "AC-G01",
+    "AC-G17"
+   ],
+   "execution": "Passed"
+  },
+  {
+   "id": "TC-80",
+   "key": "PSM-T38891",
+   "title": "[Mailbox][API] check that the system should accept Email as PDF on a covered mail item",
+   "type": "API",
+   "labels": "API, Positive",
+   "priority": "Normal",
+   "covers": [
+    "AC-05",
+    "AC-G17"
+   ],
+   "execution": "Passed"
   }
  ],
  "open_gaps": [
@@ -1129,7 +1234,7 @@
   },
   {
    "id": "GAP-03",
-   "text": "Execution depends on PSM-12698 (assigning mail to closed/deactivated subscriptions), still To Do",
+   "text": "Runs 2026-11-25/26: Suspended account, packages, international address, sub-user recipient and a covered item with scanned content are not available on beta (TC-13, 23, 25, 49, 54, 55, 63 blocked); Transfer API with a real target on a covered item not testable (old accounts cannot deactivate — PSM-12820; new accounts cannot add a mailbox); K1 consent error still open",
    "priority": "Medium"
   }
  ]

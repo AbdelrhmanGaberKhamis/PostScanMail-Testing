@@ -1,0 +1,8 @@
+GET https://ml-api-beta.maillabs.com/api/v2C:/Program Files/Git/accounts/814119/account-store-subscriptions?_=1795426146019
+Auth: OP_ANA
+Sent: 2026-11-23T09:29:06.019Z
+
+HTTP_STATUS:404
+Elapsed: 2450 ms
+
+{"status":0,"errors":[{"code":88,"msg":"Route not found","uuid":"54c43e80-e720-11f1-b7eb-3114341cdba0"}]}

@@ -1,0 +1,9 @@
+PUT https://ml-api-beta.maillabs.com/api/v2/operators/107240?_=1795429793662
+Auth: OP_ANA
+Sent: 2026-11-23T10:29:53.662Z
+Body: {"is_blocked":1}
+
+HTTP_STATUS:200
+Elapsed: 1849 ms
+
+{"status":1,"data":{"id":107240,"email":"qa.psm12419.op@softxpertdev.com","first_name":"QA","last_name":"PSM12419","date_of_birth":null,"gender":0,"service_site_id":101,"office_phone":null,"cell_phone":null,"is_blocked":0,"is_admin":0,"notification_frequency_id":1,"operations_notifications_settings":null,"notification_preferences":"1111111111111001","last_notification_at":null,"is_receive_new_customer_notification":1,"log_in_success_times":0,"log_in_success_times_mobile":0,"is_receive_consent_form_notification":1,"is_receive_identity_verification_notification":1,"email_automatically_verified_at":null,"is_email_verified":1,"email_last_reverified_at":null}}

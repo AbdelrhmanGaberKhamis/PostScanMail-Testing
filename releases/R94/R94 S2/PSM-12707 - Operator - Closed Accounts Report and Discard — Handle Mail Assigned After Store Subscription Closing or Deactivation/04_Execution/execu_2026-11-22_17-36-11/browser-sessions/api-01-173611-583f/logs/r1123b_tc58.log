@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2C:/Program Files/Git/operations/actions/recycle-account-items
+Auth: OP_ANA
+Sent: 2026-11-23T09:18:33.180Z
+Body: {"account_ids":[600811]}
+
+HTTP_STATUS:null
+Elapsed: 10686 ms
+
+REQUEST FAILED: UND_ERR_CONNECT_TIMEOUT

@@ -309,6 +309,22 @@
       "url": "https://appbeta.postscanmail.com/login",
       "email": "qa.psm12707.b9@softxpertdev.com",
       "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12734_multi": {
+      "email": "qa.psm12734.multi@softxpertdev.com",
+      "note": "PSM-12734 main: account 814092, Store A Albuquerque mbx 15 Active, Store B Anaheim mbx 27199 Unsubscribed by customer 2026-11-12, Cleveland mbx 537 Active"
+    },
+    "qa12734_single": {
+      "email": "qa.psm12734.single@softxpertdev.com",
+      "note": "PSM-12734 single-address account 814091, Anaheim mbx 25533"
+    },
+    "qa12734_close": {
+      "email": "qa.psm12734.close@softxpertdev.com",
+      "note": "PSM-12734 disposable account 814126 for account-closure cases; Anaheim mbx 41922 deactivated by customer 2026-11-25 12:29:42, Albuquerque mbx 219 Active"
+    },
+    "qa12734_opclose": {
+      "email": "qa.psm12734.opclose@softxpertdev.com",
+      "note": "PSM-12734 account 814127; Anaheim mbx 37136 closed by Operator 2026-11-25 12:29:18, Albuquerque mbx 229 Active"
     }
   }
 }

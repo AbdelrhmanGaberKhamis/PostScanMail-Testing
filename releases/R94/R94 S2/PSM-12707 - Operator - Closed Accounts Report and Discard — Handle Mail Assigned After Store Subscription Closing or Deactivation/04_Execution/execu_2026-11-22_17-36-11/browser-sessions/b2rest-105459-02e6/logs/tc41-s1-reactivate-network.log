@@ -1,0 +1,6 @@
+### Result
+"{\"d\":[],\"out\":[]}"
+### Ran Playwright code
+```js
+await (async page => { const out=[]; page.on('response',async r=>{ if(r.url().includes('ml-api')&&r.request().method()!=='GET'){ out.push(new Date().toISOString()+' '+r.request().method()+' '+r.status()+' '+r.url().slice(0,200)+' BODY '+(r.request().postData()||'').slice(0,300)+' RESP '+(await r.text()).slice(0,600)); } }); await page.getByRole('button',{name:'Add',exact:true}).click(); await page.waitForTimeout(12000); const d=await page.locator('[role=dialog], .modal.show').allInnerTexts(); return JSON.stringify({d:d.map(x=>x.slice(0,600)),out}); })(page);
+```
