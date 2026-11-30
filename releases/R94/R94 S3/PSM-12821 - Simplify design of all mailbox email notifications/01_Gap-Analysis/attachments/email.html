@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mailbox user emails — PostScan Mail catalog</title>
+<style>
+  :root { --psm-blue: #3758a7; --psm-bg: #e8ecf4; --psm-ink: #37434F; --psm-muted: #545454; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: var(--psm-bg); color: var(--psm-ink); }
+  .top { background: linear-gradient(135deg, #2d4789, var(--psm-blue)); color: #fff; padding: 28px 32px; }
+  .top h1 { margin: 0 0 8px; font-size: 1.75rem; }
+  .top p { margin: 0; opacity: 0.92; max-width: 760px; line-height: 1.5; font-size: 0.95rem; }
+  .layout { display: flex; max-width: 1400px; margin: 0 auto; gap: 24px; padding: 24px; align-items: flex-start; }
+  nav { flex: 0 0 260px; position: sticky; top: 16px;
+    background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    max-height: 90vh; overflow-y: auto; }
+  nav h3 { margin: 12px 0 6px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--psm-blue); }
+  nav ul { margin: 0 0 8px; padding-left: 18px; }
+  nav a { color: var(--psm-muted); font-size: 0.82rem; text-decoration: none; }
+  nav a:hover { color: var(--psm-blue); text-decoration: underline; }
+  main { flex: 1; min-width: 0; }
+  .email-card { background: #fff; border-radius: 12px; margin-bottom: 28px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(55,88,167,.12); border: 1px solid #dfe3e7; }
+  .card-head { padding: 18px 22px; border-bottom: 3px solid var(--psm-blue); }
+  .pill { display: inline-block; background: #e8eef8; color: var(--psm-blue); font-size: 0.68rem;
+    font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+  .card-head h2 { margin: 10px 0 6px; font-size: 1.2rem; }
+  .subject { margin: 0; color: var(--psm-muted); font-size: 0.95rem; }
+  .meta { margin: 6px 0 0; font-size: 0.8rem; color: #888; }
+  .preview-outer { background: linear-gradient(180deg, #b8c0d0, #c5cbd6); padding: 24px; }
+  .preview-frame { width: 100%; height: 560px; border: 0; background: #F0F0F0; border-radius: 6px; }
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    nav { position: static; max-height: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Mailbox user emails</h1>
+  <p>Previews use sample data and inlined <code>storeSignature</code> / <code>OperationCompletedHeader</code> partials.
+  Only mailables sent to <strong>User</strong> (mailbox customers). Regenerate: <code>python3 scripts/generate_mailbox_email_catalog.py</code></p>
+</div>
+<div class="layout">
+  <nav><div class="nav-group"><h3>Account &amp; onboarding</h3><ul><li><a href="#accountcreatedmail">AccountCreatedMail</a></li><li><a href="#accounttransferredmail">AccountTransferredMail</a></li><li><a href="#usercreatedmail">UserCreatedMail</a></li><li><a href="#notifyuserwithcompleteregisterationmail">NotifyUserWithCompleteRegisterationMail</a></li><li><a href="#retailaccountcreatedmail">RetailAccountCreatedMail</a></li></ul></div><div class="nav-group"><h3>Password &amp; security</h3><ul><li><a href="#forgotpasswordmail">ForgotPasswordMail</a></li><li><a href="#changepasswordmail">ChangePasswordMail</a></li><li><a href="#forceresetpasswordmail">ForceResetPasswordMail</a></li><li><a href="#deleteusermail">DeleteUserMail</a></li><li><a href="#retailuserforgotpasswordmail">RetailUserForgotPasswordMail</a></li></ul></div><div class="nav-group"><h3>Billing &amp; lifecycle</h3><ul><li><a href="#billingstatementsummarizedemail">BillingStatementSummarizedEmail</a></li><li><a href="#creditcardexpirationmail">CreditCardExpirationMail</a></li><li><a href="#accountfinalnoticemail">AccountFinalNoticeMail</a></li><li><a href="#accountforcecardchangefinalnoticemail">AccountForceCardChangeFinalNoticeMail</a></li><li><a href="#accountterminationmail">AccountTerminationMail</a></li><li><a href="#subscriptionclosedmail">SubscriptionClosedMail</a></li><li><a href="#notifyuserwithgraceperiodmail">NotifyUserWithGracePeriodMail</a></li><li><a href="#notifyaccountwithsuspensionmail">NotifyAccountWithSuspensionMail</a></li><li><a href="#alertrecurlyaccountstoupdate">AlertRecurlyAccountsToUpdate</a></li></ul></div><div class="nav-group"><h3>Address changes</h3><ul><li><a href="#subscribetoaddressmail">SubscribeToAddressMail</a></li><li><a href="#editaccountaddressmail">EditAccountAddressMail</a></li><li><a href="#deactivateaddressmail">DeactivateAddressMail</a></li><li><a href="#restoreaccountaddressmail">RestoreAccountAddressMail</a></li></ul></div><div class="nav-group"><h3>Mail operations</h3><ul><li><a href="#assigncompletedmail">AssignCompletedMail</a></li><li><a href="#scancompletedmail">ScanCompletedMail</a></li><li><a href="#aisummarycompletedmail">AiSummaryCompletedMail</a></li><li><a href="#forwardcompletedmail">ForwardCompletedMail</a></li><li><a href="#consolidationcompletemail">ConsolidationCompleteMail</a></li><li><a href="#consolidationcancellationmail">ConsolidationCancellationMail</a></li><li><a href="#mailoperationcancellationmail">MailOperationCancellationMail</a></li><li><a href="#undooperationmail">UndoOperationMail</a></li><li><a href="#transferitemsmail">TransferItemsMail</a></li><li><a href="#itemcontentmail">ItemContentMail</a></li></ul></div><div class="nav-group"><h3>Consent / 1583</h3><ul><li><a href="#consentformstatusemail">ConsentFormStatusEmail</a></li><li><a href="#consentformdeclinedreasonsmail">ConsentFormDeclinedReasonsMail</a></li><li><a href="#notifyuserwithreceivedconsentformmail">NotifyUserWithReceivedConsentFormMail</a></li><li><a href="#notifytocomplete1583mail">NotifyToComplete1583Mail</a></li></ul></div><div class="nav-group"><h3>Other</h3><ul><li><a href="#notifycustomerwithnewrecipientmail">NotifyCustomerWithNewRecipientMail</a></li><li><a href="#trustpilotinvitationmail">TrustpilotInvitationMail</a></li><li><a href="#submitguestshipmentmail">SubmitGuestShipmentMail</a></li></ul></div></nav>
+  <main>
+<section class="email-card" id="accountcreatedmail">
+  <header class="card-head">
+    <span class="pill">Account &amp; onboarding</span>
+    <h2>AccountCreatedMail</h2>
+    <p class="subject">Subject: <strong>Welcome to Sample Mail Center!</strong></p>
+    <p class="meta">Template: <code>emails/accountCreated.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="AccountCreatedMail" srcdoc="&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot; &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+        &lt;!-- Facebook sharing information tags --&gt;
+        &lt;meta property=&quot;og:title&quot; content=&quot;Welcome to Sample Mail Center!&quot; /&gt;
+        &lt;title&gt;Welcome to Sample Mail Center!&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body marginwidth=&quot;0&quot; marginheight=&quot;0&quot; offset=&quot;0&quot; topmargin=&quot;0&quot; leftmargin=&quot;0&quot; style=&quot;background-color: #F0F0F0; font-family: arial; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px;&quot;&gt;
+        &lt;center&gt;
+            &lt;table id=&quot;bodyTable&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px; border-collapse: collapse ! important;&quot;&gt;&lt;tr&gt;
+                    &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                        &lt;table id=&quot;templateContainer&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background-color: #FFF; border: 5px solid #F0F0F0;; border-top: 0 none; box-shadow: 0 0 5px #13171C; width: 600px; color: #545454; font: 14px/20px arial;&quot;&gt;
+                            &lt;tr&gt;
+                                &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                                    &lt;!-- // Begin Template Header \ --&gt;
+                                    &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; id=&quot;templateHeader&quot;&gt;
+                                        &lt;tr&gt;
+                                            &lt;td class=&quot;headerContent&quot; valign=&quot;top&quot; style=&quot;color: #545454; font-family: Helvetica; font-size: 20px; font-weight: bold; line-height: 100%; padding: 0px; text-align: left; vertical-align: middle; border-bottom: 1px solid #DFE3E7;&quot;&gt;
+                                                
+                                            &lt;/td&gt;
+                                            &lt;td style=&quot;width: 100%; padding-left: 20px; font-weight: bold; font-size: 28px; line-height: 30px; font-family: Arial; color: #545454; border-bottom: 1px solid #DFE3E7;&quot;&gt;
+                                            &lt;/td&gt;
+                                        &lt;/tr&gt;
+                                    &lt;/table&gt;
+                                    &lt;!-- // End Template Header \ --&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                                    &lt;!-- // Begin Template Body \ --&gt;
+                                    &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; id=&quot;templateBody&quot;&gt;
+                                        &lt;tr&gt;
+                                            &lt;td valign=&quot;top&quot; width=&quot;600&quot;&gt;
+                                                &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot;&gt;
+                                                    &lt;tr&gt;
+                                                        &lt;td valign=&quot;top&quot;&gt;
+                                                            &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot;&gt;
+                                                                &lt;tr&gt;
+                                                                    &lt;td valign=&quot;top&quot; class=&quot;bodyContent&quot;&gt;
+                                                                        &lt;!-- // Begin Module: Standard Content \ --&gt;
+                                                                        &lt;table border=&quot;0&quot; cellpadding=&quot;20&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot;&gt;
+                                                                            &lt;tr&gt;
+                                                                                &lt;td valign=&quot;top&quot;&gt;
+                                                                                    &lt;div mc:edit=&quot;std_content00&quot; style=&quot;color: #545454;&quot;&gt;
+                                                                                        &lt;h3 style=&quot;color: #37434F;&quot;&gt;Dear Jane Doe,&lt;/h3&gt;
+                                                                                        
+                                                                                            Welcome to Sample Mail Center. Your new mailbox has been created, and you&#x27;re almost ready to begin managing your mail online.
+                                                                                        
+                                                                                            Welcome to Sample Mail Center. Your new mailbox is ready, and you can begin managing your mail online.
+                                                                                        
+                                                                                        &lt;br&gt;
+                                                                                        &lt;br&gt;
+                                                                                        &lt;h4 style=&quot;color:#37434F; margin: 0;&quot;&gt;&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&lt;/h4&gt;
+                                                                                        &lt;br&gt;
+                                                                                        
+                                                                                            
+                                                                                                &lt;br&gt;&lt;br&gt;
+                                                                                            
+                                                                                            )
+                                                                                                &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+                                                                                                &lt;br&gt;
+                                                                                            
+                                                                                            &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+                                                                                            &lt;br&gt;
+                                                                                            Jane Doe
+                                                                                            &lt;br&gt;
+                                                                                            &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;  &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;   &amp;&amp; intval($accountStoreSubscription[&#x27;store&#x27;][&#x27;show_mailbox_number&#x27;] ?? 0) === 1) PMB &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;, &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+                                                                                        
+                                                                                        &lt;br&gt;&lt;br&gt;
+                                                                                        
+                                                                                            &lt;h4 style=&quot;color:#37434F; margin: 0;&quot;&gt;Your login information:&lt;/h4&gt;
+                                                                                            Username: jane.doe
+                                                                                             === false)
+                                                                                                &lt;br&gt;Password: Use this &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/set-password/sample&quot;&gt;link&lt;/a&gt; to set your account password.
+                                                                                            
+                                                                                            &lt;br&gt;&lt;br&gt;
+                                                                                        
+                                                                                        
+                                                                                            To fully activate your account, you&#x27;ll need to complete a secure identity verification through Persona.
+                                                                                        
+                                                                                            Your account is ready to use. If verification is required based on the type of mail or package you receive, we&#x27;ll notify you and guide you through the next steps.
+                                                                                        
+                                                                                        &lt;br&gt;&lt;br&gt;
+                                                                                        Please &lt;a target=&quot;_blank&quot; href=&quot;&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;/login&quot;&gt;log in&lt;/a&gt; to your new mailbox for more details.
+                                                                                        &lt;br&gt;&lt;br&gt;
+                                                                                        We&#x27;re happy to have you on board.
+                                                                                    &lt;/div&gt;
+                                                                                &lt;/td&gt;
+                                                                            &lt;/tr&gt;
+                                                                           
+                                                                            &lt;tr&gt;
+                                                                                &lt;td valign=&quot;top&quot; style=&quot;color: rgb(68, 68, 68); font-family: Helvetica; font-size: 12px; line-height: 150%; padding: 0px 20px 20px; text-align: left;&quot; mc:edit=&quot;footer_content01&quot; class=&quot;footerContent&quot;&gt;
+                                                                                    &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866
+                                                                                &lt;/td&gt;
+                                                                            &lt;/tr&gt;
+                                                                        &lt;/table&gt;
+                                                                        &lt;!-- // End Module: Standard Content \ --&gt;
+                                                                    &lt;/td&gt;
+                                                                &lt;/tr&gt;
+                                                            &lt;/table&gt;
+                                                        &lt;/td&gt;
+                                                    &lt;/tr&gt;
+                                                &lt;/table&gt;
+                                            &lt;/td&gt;
+                                        &lt;/tr&gt;
+                                    &lt;/table&gt;
+                                    
+                                    &lt;!-- // End Template Body \ --&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                                    &lt;!-- // Begin Template Footer \ --&gt;
+                                    &lt;table border=&quot;0&quot; cellpadding=&quot;10&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; id=&quot;templateFooter&quot;&gt;
+                                    &lt;/table&gt;
+                                    &lt;!-- // End Template Footer \ --&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/table&gt;
+                        &lt;br /&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+        &lt;/center&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
+</section>
+<section class="email-card" id="accounttransferredmail">
+  <header class="card-head">
+    <span class="pill">Account &amp; onboarding</span>
+    <h2>AccountTransferredMail</h2>
+    <p class="subject">Subject: <strong>Welcome to Sample Mail Center</strong></p>
+    <p class="meta">Template: <code>emails/accountTransferred.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="AccountTransferredMail" srcdoc="&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot; &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;!-- Facebook sharing information tags --&gt;
+    &lt;meta property=&quot;og:title&quot; content=&quot;Welcome to Sample Mail Center&quot; /&gt;
+&lt;/head&gt;
+&lt;body marginwidth=&quot;0&quot; marginheight=&quot;0&quot; offset=&quot;0&quot; topmargin=&quot;0&quot; leftmargin=&quot;0&quot; style=&quot;background-color: #F0F0F0; font-family: arial; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px;&quot;&gt;
+&lt;center&gt;
+    &lt;table id=&quot;bodyTable&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px; border-collapse: collapse ! important;&quot;&gt;&lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                &lt;table id=&quot;templateContainer&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background-color: #FFF; border: 5px solid #F0F0F0;; border-top: 0 none; box-shadow: 0 0 5px #13171C; width: 600px; color: #545454; font: 14px/20px arial;&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- // Begin Template Header \ --&gt;
+                            &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; id=&quot;templateHeader&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;headerContent&quot; valign=&quot;top&quot; style=&quot;color: #545454; font-family: Helvetica; font-size: 20px; font-weight: bold; line-height: 100%; padding: 0px; text-align: left; vertical-align: middle; border-bottom: 1px solid #DFE3E7;&quot;&gt;
+
+                                    &lt;/td&gt;
+                                    &lt;td style=&quot;width: 100%; padding-left: 20px; font-weight: bold; font-size: 28px; line-height: 30px; font-family: Arial; color: #545454; border-bottom: 1px solid #DFE3E7;&quot;&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                            &lt;!-- // End Template Header \ --&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- // Begin Template Body \ --&gt;
+                            &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; id=&quot;templateBody&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td valign=&quot;top&quot; width=&quot;600&quot;&gt;
+                                        &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot;&gt;
+                                            &lt;tr&gt;
+                                                &lt;td valign=&quot;top&quot;&gt;
+                                                    &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot;&gt;
+                                                        &lt;tr&gt;
+                                                            &lt;td valign=&quot;top&quot; class=&quot;bodyContent&quot;&gt;
+                                                                &lt;!-- // Begin Module: Standard Content \ --&gt;
+                                                                &lt;table border=&quot;0&quot; cellpadding=&quot;20&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot;&gt;
+                                                                    &lt;tr&gt;
+                                                                        &lt;td valign=&quot;top&quot;&gt;
+                                                                            &lt;div mc:edit=&quot;std_content00&quot; style=&quot;color: #545454;&quot;&gt;
+                                                                                &lt;h3 style=&quot;color: #37434F;&quot;&gt;Hi Jane &lt;/h3&gt;
+                                                                                We have transferred your account to another processing facility
+                                                                                &lt;br&gt;
+                                                                                &lt;br&gt;
+                                                                                &lt;h4 style=&quot;color:#37434F; margin: 0;&quot;&gt;Your new mailing address: &lt;/h4&gt;
+                                                                                &lt;ul style=&quot;list-style-type: square;&quot;&gt;
+                                                                                    &lt;li&gt;&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;  PMB 1001
+                                                                                        &lt;br&gt;
+                                                                                        &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; ,&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+                                                                                &lt;/ul&gt;
+                                                                                Please notify your senders of your new mailing address.
+                                                                                &lt;br&gt;&lt;br&gt;
+                                                                                &lt;strong&gt;- The Sample Mail Center team&lt;/strong&gt;
+                                                                            &lt;/div&gt;
+                                                                        &lt;/td&gt;
+                                                                    &lt;/tr&gt;
+
+                                                                    &lt;tr&gt;
+                                                                        &lt;td valign=&quot;top&quot; style=&quot;color: rgb(68, 68, 68); font-family: Helvetica; font-size: 12px; line-height: 150%; padding: 0px 20px 20px; text-align: left;&quot; mc:edit=&quot;footer_content01&quot; class=&quot;footerContent&quot;&gt;
+                                                                        &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+                                                                        &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+                                                                        &#x27;phone&#x27; =&gt; $supportPhone,
+                                                                        ])
+                                                                        &lt;/td&gt;
+                                                                    &lt;/tr&gt;
+                                                                &lt;/table&gt;
+                                                                &lt;!-- // End Module: Standard Content \ --&gt;
+                                                            &lt;/td&gt;
+                                                        &lt;/tr&gt;
+                                                    &lt;/table&gt;
+                                                &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                        &lt;/table&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+
+                            &lt;!-- // End Template Body \ --&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- // Begin Template Footer \ --&gt;
+                            &lt;table border=&quot;0&quot; cellpadding=&quot;10&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; id=&quot;templateFooter&quot;&gt;
+                            &lt;/table&gt;
+                            &lt;!-- // End Template Footer \ --&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+                &lt;br /&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
+</section>
+<section class="email-card" id="usercreatedmail">
+  <header class="card-head">
+    <span class="pill">Account &amp; onboarding</span>
+    <h2>UserCreatedMail</h2>
+    <p class="subject">Subject: <strong>Welcome to Sample Mail Center</strong></p>
+    <p class="meta">Template: <code>emails/userCreated.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="UserCreatedMail" srcdoc="&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot; &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+        &lt;!-- Facebook sharing information tags --&gt;
+        &lt;meta property=&quot;og:title&quot; content=&quot;Welcome to Sample Mail Center&quot; /&gt;
+        &lt;title&gt;Welcome to Sample Mail Center&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body marginwidth=&quot;0&quot; marginheight=&quot;0&quot; offset=&quot;0&quot; topmargin=&quot;0&quot; leftmargin=&quot;0&quot; style=&quot;background-color: #F0F0F0; font-family: arial; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px;&quot;&gt;
+        &lt;center&gt;
+            &lt;table id=&quot;bodyTable&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px; border-collapse: collapse ! important;&quot;&gt;
+                &lt;tr&gt;
+                    &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                        &lt;table id=&quot;templateContainer&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background-color: #FFF; border: 5px solid #F0F0F0;; border-top: 0 none; box-shadow: 0 0 5px #13171C;  width: 600px; color: #545454; font: 14px/20px arial;&quot;&gt;
+                            &lt;tr&gt;
+                                &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                                    &lt;!-- // Begin Template Body  --&gt;
+                                    &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; id=&quot;templateBody&quot;&gt;
+                                        &lt;tr&gt;
+                                            &lt;td valign=&quot;top&quot; width=&quot;600&quot;&gt;
+                                                &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot;&gt;
+                                                    &lt;tr&gt;
+                                                        &lt;td valign=&quot;top&quot;&gt;
+                                                            &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot;&gt;
+                                                                &lt;tr&gt;
+                                                                    &lt;td valign=&quot;top&quot; class=&quot;bodyContent&quot;&gt;
+                                                                        &lt;!-- // Begin Module: Standard Content  --&gt;
+                                                                        &lt;table border=&quot;0&quot; cellpadding=&quot;20&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot;&gt;
+                                                                            &lt;tr&gt;
+                                                                                &lt;td valign=&quot;top&quot;&gt;
+                                                                                    &lt;div mc:edit=&quot;std_content00&quot; style=&quot;color: #545454;&quot;&gt;
+                                                                                        &lt;h3 style=&quot;color: #37434F;&quot;&gt;Dear Jane Doe,&lt;/h3&gt;
+                                                                                        Welcome to Sample Mail Center! John Admin has added you as a user to their Sample Mail Center account.&lt;br /&gt;
+                                                                                        &lt;br /&gt;
+                                                                                        &lt;h4 style=&quot;color:#37434F; margin: 0;&quot;&gt; Your PostScan Mail address is:&lt;/h4&gt;
+                                                                                        &lt;ul&gt;
+                                                                                            
+                                                                                            &lt;li&gt;&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;  &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; &lt;br&gt; &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; ,&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;  PMB &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+                                                                                                
+                                                                                        &lt;/ul&gt;
+                                                                                        &lt;h4 style=&quot;color:#37434F; margin: 0;&quot;&gt;Your Login Information:&lt;/h4&gt;&lt;br /&gt;
+                                                                                        Username: jane.doe
+                                                                                        &lt;br /&gt;Password: Use this &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/set-password/sample&quot;&gt;link&lt;/a&gt; to set up your password.
+                                                                                        We&#x27;re happy to have you on board.
+                                                                                        &lt;br /&gt;
+                                                                                    &lt;/div&gt;
+                                                                                &lt;/td&gt;
+                                                                            &lt;/tr&gt;
+                                                                            &lt;tr&gt;
+                                                                                &lt;td valign=&quot;top&quot; style=&quot;color: rgb(68, 68, 68); font-family: Helvetica; font-size: 12px; line-height: 150%; padding: 0px 20px 20px; text-align: left;&quot; mc:edit=&quot;footer_content01&quot; class=&quot;footerContent&quot;&gt;
+                                                                                    &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+                                                                                    &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+                                                                                    &#x27;phone&#x27; =&gt; $supportPhone,
+                                                                                    ])
+                                                                                &lt;/td&gt;
+                                                                            &lt;/tr&gt;
+                                                                        &lt;/table&gt;
+                                                                        &lt;!-- // End Module: Standard Content  --&gt;
+                                                                    &lt;/td&gt;
+                                                                &lt;/tr&gt;
+                                                            &lt;/table&gt;
+                                                        &lt;/td&gt;
+                                                    &lt;/tr&gt;
+                                                &lt;/table&gt;
+                                            &lt;/td&gt;
+                                        &lt;/tr&gt;
+                                    &lt;/table&gt;
+                                    &lt;!-- // End Template Body  --&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                                    &lt;!-- // Begin Template Footer  --&gt;
+                                    &lt;table border=&quot;0&quot; cellpadding=&quot;10&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; id=&quot;templateFooter&quot;&gt;
+                                    &lt;/table&gt;
+                                    &lt;!-- // End Template Footer  --&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/table&gt;
+                        &lt;br /&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+        &lt;/center&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
+</section>
+<section class="email-card" id="notifyuserwithcompleteregisterationmail">
+  <header class="card-head">
+    <span class="pill">Account &amp; onboarding</span>
+    <h2>NotifyUserWithCompleteRegisterationMail</h2>
+    <p class="subject">Subject: <strong>Welcome to Sample Mail Center</strong></p>
+    <p class="meta">Template: <code>emails/notifyCompleteRegisterationMail.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="NotifyUserWithCompleteRegisterationMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Welcome to Sample Mail Center&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;&lt;style&gt;
+    .footer {
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 75px;
+      background-color: rgb(224, 224, 224);
+      color: white;
+      text-align: center;
+    }
+    .center {
+        margin: auto;
+        width: 50%;
+        padding: 30px;
+        color: #888988;
+        text-align: center;
+        text-transform: uppercase;
+        }
+    &lt;/style&gt;
+
+
+&lt;p&gt;Dear Jane,&lt;/p&gt; &lt;br&gt;
+
+
+&lt;p&gt;Simply visit our website and you will be able to start where you left off. &lt;/p&gt;
+
+&lt;p&gt;If you have any questions about claiming your virtual mailing address, please feel free to contact us and we will be happy to assist. &lt;/p&gt; 
+
+&lt;p&gt;Details of your plan and your billing date can be found on your receipt.&lt;/p&gt; &lt;br&gt;
+
+&lt;a title=&quot;Complete Sign Up&quot;  href=&quot;https://app.postscanmail.com/login&quot; style=&quot;text-align: center; color: #fff; font: bold 16px/16px arial; text-decoration: none; display: block; width: 150px; padding: 12px 6px; border: 1px solid #3758a7; border-radius: 5px; background-color: #3758a7;&quot; target=&quot;_blank&quot;&gt;Complete Sign Up&lt;/a&gt;
+&lt;br&gt;
+&lt;br&gt;
+&lt;hr style=&quot;border-top: 0px #e9ecefad;&quot;&gt;
+&lt;tr&gt;
+    &lt;td valign=&quot;top&quot; style=&quot;color: rgb(68, 68, 68); font-family: Helvetica, Sans-serif; font-size: 12px; line-height: 150%; padding: 0px 20px 20px; text-align: left;&quot; mc:edit=&quot;footer_content01&quot; class=&quot;footerContent&quot;&gt;
+    &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+    &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+    &#x27;phone&#x27; =&gt; $supportPhone,
+    ])
+    &lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="retailaccountcreatedmail">
+  <header class="card-head">
+    <span class="pill">Account &amp; onboarding</span>
+    <h2>RetailAccountCreatedMail</h2>
+    <p class="subject">Subject: <strong>Welcome to ShipDesk!</strong></p>
+    <p class="meta">Template: <code>emails/retailAccountCreatedEmail.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="RetailAccountCreatedMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Welcome to ShipDesk!&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hi Jane, &lt;br&gt;&lt;br&gt;
+
+
+Welcome to &lt;b&gt;ShipDesk!&lt;/b&gt; We&#x27;re excited to have you on board. With our platform, you can easily create shipping labels and manage all your shipments in one place. &lt;br&gt;&lt;br&gt;
+
+To get started, please &lt;a href=&quot;https://app.postscanmail.com/activate/sample&quot;&gt;Activate your account.&lt;/a&gt;&lt;br&gt;&lt;br&gt;
+
+
+If you have any questions, our support team is here to help. You can reach us anytime at support&lt;br&gt;&lt;br&gt;
+
+Happy Shipping!&lt;br&gt;&lt;br&gt;
+&amp;mdash; The ShipDesk Team&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="forgotpasswordmail">
+  <header class="card-head">
+    <span class="pill">Password &amp; security</span>
+    <h2>ForgotPasswordMail</h2>
+    <p class="subject">Subject: <strong>Password Reset Request – Sample Mail Center</strong></p>
+    <p class="meta">Template: <code>emails/resetPassword.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ForgotPasswordMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Password Reset Request – Sample Mail Center&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hi Jane, &lt;br&gt;&lt;br&gt;
+
+&lt;span style=&quot;display: block;&quot;&gt;
+    We received a request to reset your PostScan Mail password. If you didn’t make this request, you can safely disregard this message.&lt;br&gt;&lt;br&gt;
+&lt;/span&gt;
+To proceed, click the link below to reset your password:&lt;br&gt;&lt;br&gt;
+&lt;span&gt;&lt;a title=&quot;Reset Password&quot; href=&quot;https://app.postscanmail.com/login/forgot-password/?resetToken=sample&quot; style=&quot;text-align: center; color: #fff; font: bold 16px/16px arial; text-decoration: none; display: block; width: 180px; padding: 12px 6px; border: 1px solid #3758a7; border-radius: 5px; background-color: #3758a7;&quot; target=&quot;_blank&quot;&gt;Reset Your Password&lt;/a&gt;
+&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+&lt;b&gt;&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&lt;b&gt;&lt;br&gt;
+📧 support&lt;br&gt;
+📞 1 (800) 624-5866 &lt;br&gt;&lt;br&gt;
+
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="changepasswordmail">
+  <header class="card-head">
+    <span class="pill">Password &amp; security</span>
+    <h2>ChangePasswordMail</h2>
+    <p class="subject">Subject: <strong>Sample Mail Center Password change</strong></p>
+    <p class="meta">Template: <code>emails/changePassword.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ChangePasswordMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Sample Mail Center Password change&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear  Jane,&lt;br&gt; &lt;br&gt;
+Your Sample Mail Center password has recently changed. You don&#x27;t need to do anything; this message
+is simply a notification to protect the security of your account.&lt;br&gt; &lt;br&gt;
+Please note, your new password may take awhile to activate. If it doesn&#x27;t work on your first try,
+please try again later.&lt;br&gt; &lt;br&gt;
+Best Regards,&lt;br&gt; &lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="forceresetpasswordmail">
+  <header class="card-head">
+    <span class="pill">Password &amp; security</span>
+    <h2>ForceResetPasswordMail</h2>
+    <p class="subject">Subject: <strong>Sample Mail Center - Reset Password</strong></p>
+    <p class="meta">Template: <code>emails/forceResetPassword.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ForceResetPasswordMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Sample Mail Center - Reset Password&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe, &lt;br&gt;&lt;br&gt;
+
+Your account password has been changed by your administrator.
+&lt;br&gt;&lt;br&gt;
+Username: jane.doe
+&lt;br&gt;&lt;br&gt;
+&lt;a title=&quot;Reset Password&quot; href=&quot;https://app.postscanmail.com/login/forgot-password/?resetToken=sample&quot; style=&quot;text-align: center; color: #fff; font: bold 16px/16px arial; text-decoration: none; display: block; width: 150px; padding: 12px 6px; border: 1px solid #3758a7; border-radius: 5px; background-color: #3758a7;&quot; target=&quot;_blank&quot;&gt;Reset Password&lt;/a&gt;
+&lt;br&gt;&lt;br&gt;
+Best Regards,
+&lt;br&gt;&lt;br&gt;
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="deleteusermail">
+  <header class="card-head">
+    <span class="pill">Password &amp; security</span>
+    <h2>DeleteUserMail</h2>
+    <p class="subject">Subject: <strong>Sample Mail Center User Account Deleted</strong></p>
+    <p class="meta">Template: <code>emails/deleteDeactivatedUser.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="DeleteUserMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Sample Mail Center User Account Deleted&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane,&lt;br&gt; &lt;br&gt;
+
+We would like to inform you that your PostScan Mail account has been deleted, and all of your mail has been transferred to John Admin&#x27;s mailbox.
+&lt;br&gt; &lt;br&gt;
+Best Regards,
+&lt;br&gt;
+PostScan Mail Team
+&lt;br&gt; &lt;br&gt;
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="retailuserforgotpasswordmail">
+  <header class="card-head">
+    <span class="pill">Password &amp; security</span>
+    <h2>RetailUserForgotPasswordMail</h2>
+    <p class="subject">Subject: <strong>Password Reset – ShipDesk</strong></p>
+    <p class="meta">Template: <code>emails/resetRetailUserPassword.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="RetailUserForgotPasswordMail" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Password Reset&lt;/title&gt;
+&lt;/head&gt;
+&lt;body style=&quot;margin:0; padding:0; background-color:#f4f6fb; font-family: Arial, Helvetica, sans-serif; color:#1f2937;&quot;&gt;
+  &lt;table role=&quot;presentation&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; width=&quot;100%&quot; style=&quot;background-color:#f4f6fb;&quot;&gt;
+    &lt;tr&gt;
+      &lt;td align=&quot;center&quot; style=&quot;padding:24px;&quot;&gt;
+        &lt;!-- Container --&gt;
+        &lt;table role=&quot;presentation&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; width=&quot;600&quot; style=&quot;max-width:600px; background-color:#ffffff; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,0.04); border:1px solid #e5e7eb;&quot;&gt;
+          &lt;!-- Header --&gt;
+          &lt;tr&gt;
+            &lt;td style=&quot;background-color:#3758a7; padding:16px 24px;&quot;&gt;
+              &lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot;&gt;
+                &lt;tr&gt;
+                  &lt;td align=&quot;center&quot;&gt;
+                    &lt;img src=&quot;&quot; alt=&quot;ShipDesk&quot; style=&quot;display:block; height:30.2px; width:auto;&quot;&gt;
+                  &lt;/td&gt;
+                &lt;/tr&gt;
+              &lt;/table&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;!-- Body --&gt;
+          &lt;tr&gt;
+            &lt;td style=&quot;padding:24px 24px 8px 24px;&quot;&gt;
+              &lt;div style=&quot;font-size:18px; font-weight:600; margin-bottom:12px;&quot;&gt;Hi Jane,&lt;/div&gt;
+              &lt;div style=&quot;font-size:14px; line-height:22px; color:#374151;&quot;&gt;
+                We received a request to reset your ShipDesk password. To proceed, please click the link below. This link will expire in &lt;b&gt;7 days&lt;/b&gt;:
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;!-- CTA --&gt;
+          &lt;tr&gt;
+            &lt;td style=&quot;padding:8px 24px 8px 24px;&quot;&gt;
+              &lt;table role=&quot;presentation&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;left&quot;&gt;
+                &lt;tr&gt;
+                  &lt;td align=&quot;center&quot; bgcolor=&quot;#3758a7&quot; style=&quot;border-radius:6px;&quot;&gt;
+                    &lt;a href=&quot;https://app.postscanmail.com/login/forgot-password/?resetToken=sample&quot; target=&quot;_blank&quot; style=&quot;display:inline-block; padding:12px 18px; color:#ffffff; text-decoration:none; font-weight:bold; font-size:14px; border:1px solid #3758a7; border-radius:6px;&quot;&gt;
+                      Reset Your Password
+                    &lt;/a&gt;
+                  &lt;/td&gt;
+                &lt;/tr&gt;
+              &lt;/table&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;!-- Note --&gt;
+          &lt;tr&gt;
+            &lt;td style=&quot;padding:8px 24px 16px 24px;&quot;&gt;
+              &lt;div style=&quot;font-size:14px; line-height:22px; color:#374151;&quot;&gt;
+                If you didn’t request a password reset, you can safely ignore this email—your account will remain secure.
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;!-- Signature --&gt;
+          &lt;tr&gt;
+            &lt;td style=&quot;font-size:14px; line-height:22px; color:#374151; padding:8px 24px 16px 24px;&quot;&gt;
+              &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/table&gt;
+        &lt;!-- /Container --&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="billingstatementsummarizedemail">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>BillingStatementSummarizedEmail</h2>
+    <p class="subject">Subject: <strong>Receipt for your PostScan Mail subscription</strong></p>
+    <p class="meta">Template: <code>emails/billingStatementSummarized.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="BillingStatementSummarizedEmail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Receipt for your PostScan Mail subscription&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;&lt;style&gt;
+    .footer {
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 75px;
+      background-color: rgb(224, 224, 224);
+      color: white;
+      text-align: center;
+    }
+    .center {
+        margin: auto;
+        width: 50%;
+        padding: 30px;
+        color: #888988;
+        text-align: center;
+        }
+    &lt;/style&gt;
+
+
+&lt;p&gt;Hello Jane,&lt;/p&gt; &lt;br&gt;
+
+
+&lt;p&gt;Thank you for using PostScan Mail. Attached is your receipt (as a PDF) for your records. Details of your plan and your date of billing can be found on your receipt.&lt;/p&gt; 
+
+    &lt;p&gt;If you&#x27;re looking to manage your subscription or update your credit card details, you can do so under the Settings section of your mailbox. &lt;/p&gt;
+
+        &lt;p&gt;Need assistance with something else? Reply to this email and we&#x27;ll be happy to help.&lt;/p&gt;
+&lt;br&gt;
+&lt;hr style=&quot;border-top: 0px #e9ecefad;&quot;&gt;
+&lt;br&gt;
+&lt;tr&gt;
+    &lt;td valign=&quot;top&quot; style=&quot;color: rgb(68, 68, 68); font-family: Helvetica; font-size: 12px; line-height: 150%; padding: 0px 20px 20px; text-align: left;&quot; mc:edit=&quot;footer_content01&quot; class=&quot;footerContent&quot;&gt;
+    &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+    &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+    &#x27;phone&#x27; =&gt; $supportPhone,
+    ])
+    &lt;/td&gt;
+&lt;/tr&gt;
+&lt;/td&gt;
+&lt;br&gt;
+&lt;br&gt;
+    &lt;div class=&quot;footer&quot;&gt;
+      &lt;p class=&quot;center&quot;&gt;WWW.POSTSCANMAIL.COM&lt;/p&gt;
+    &lt;/div&gt;
+
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="creditcardexpirationmail">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>CreditCardExpirationMail</h2>
+    <p class="subject">Subject: <strong>Your credit card expires soon!</strong></p>
+    <p class="meta">Template: <code>emails/creditCardExpiringAlert.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="CreditCardExpirationMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Your credit card expires soon!&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;&lt;br /&gt;
+Dear Jane Doe,
+&lt;br /&gt;
+&lt;br /&gt;
+Your credit card ending in 4242 is going to expire soon.
+&lt;br /&gt;
+&lt;br /&gt;
+Please update your credit card information to ensure your use of Sample Mail Center is uninterrupted.
+&lt;br /&gt;
+&lt;br /&gt;
+To update your credit card information:
+&lt;br /&gt;
+&lt;br /&gt;
+&lt;br /&gt;
+1) &lt;a href=&quot;https://app.postscanmail.com/login&quot;&gt;Log in&lt;/a&gt; to your account
+&lt;br /&gt;
+2) Click on &quot;Settings&quot;
+&lt;br /&gt;
+3) Click on &quot;Credit Card Information&quot;
+&lt;br /&gt;
+4) Click on &quot;Change Credit Card&quot;
+&lt;br /&gt;
+&lt;br /&gt;
+&lt;br /&gt;
+Thank You,
+&lt;br /&gt;
+&lt;br /&gt;
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="accountfinalnoticemail">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>AccountFinalNoticeMail</h2>
+    <p class="subject">Subject: <strong>Your PostScan Mail account will be closed soon.</strong></p>
+    <p class="meta">Template: <code>emails/accountFinalNotice.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="AccountFinalNoticeMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Your PostScan Mail account will be closed soon.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe, &lt;br&gt;&lt;br&gt;
+
+Your PostScan Mail account has been suspended for non-payment, your current overdue balance is $24.99&lt;br&gt;&lt;br&gt;
+
+Your account will be automatically closed on March 15, 2026 and all mail received will be returned to sender, so we would highly recommend that you log into your account to pay your overdue balance. 
+&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="accountforcecardchangefinalnoticemail">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>AccountForceCardChangeFinalNoticeMail</h2>
+    <p class="subject">Subject: <strong>Your PostScan Mail account is about to be closed</strong></p>
+    <p class="meta">Template: <code>emails/accountForceCardChangeFinalNotice.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="AccountForceCardChangeFinalNoticeMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Your PostScan Mail account is about to be closed&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hello Jane Doe, &lt;br&gt;&lt;br&gt;
+
+Due to an issue with payment processing, your PostScan Mail account will be closed. If you would like for the account to remain open, please log in and provide us with updated payment information.&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="accountterminationmail">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>AccountTerminationMail</h2>
+    <p class="subject">Subject: <strong>Your PostScan Mail account has been closed.</strong></p>
+    <p class="meta">Template: <code>emails/accountTermination.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="AccountTerminationMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Your PostScan Mail account has been closed.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe, &lt;br&gt;&lt;br&gt;
+
+Your PostScan Mail account has been closed, any mail in our possession will be recycled and new mail received will be returned to sender. &lt;br&gt;&lt;br&gt;
+
+If you would like to reopen your account, please contact our support team. &lt;br&gt;&lt;br&gt;
+
+Sincerely,
+&lt;br&gt;&lt;br&gt;
+PostScan Mail &lt;br&gt;&lt;br&gt;
+1 (800) 624-5866&lt;br&gt;
+, 
+&#x27;phone&#x27; =&gt; config(&#x27;maillabs.defaultSignature.tollFree&#x27;),
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="subscriptionclosedmail">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>SubscriptionClosedMail</h2>
+    <p class="subject">Subject: <strong>Your Store Subscription has been closed.</strong></p>
+    <p class="meta">Template: <code>emails/subscriptionClosed.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="SubscriptionClosedMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Your Store Subscription has been closed.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe,
+&lt;br&gt;&lt;br&gt;
+
+Your subscription for the address at Anaheim, CA 92801 has been deactivated. Any mail currently held at this address will be recycled, and new mail received will be returned to the sender.
+&lt;br&gt;&lt;br&gt;
+
+Your PostScan Mail account and other active subscriptions remain unaffected. If you’d like to reactivate this address, you can do so at any time directly from your mailbox.
+
+Sincerely,
+&lt;br&gt;&lt;br&gt;
+PostScan Mail &lt;br&gt;&lt;br&gt;
+1 (800) 624-5866&lt;br&gt;
+, 
+&#x27;phone&#x27; =&gt; config(&#x27;maillabs.defaultSignature.tollFree&#x27;),
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="notifyuserwithgraceperiodmail">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>NotifyUserWithGracePeriodMail</h2>
+    <p class="subject">Subject: <strong>Account in Grace Period</strong></p>
+    <p class="meta">Template: <code>emails/notifyUserWithGracePeriod.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="NotifyUserWithGracePeriodMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Account in Grace Period&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;&lt;style&gt;
+    .center {
+        margin: auto;
+        width: 50%;
+        padding: 30px;
+        color: #888988;
+        text-align: center;
+        }
+    &lt;/style&gt;
+
+&lt;div style=&quot;font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin: 30px 6px 20px;&quot;&gt;
+    Dear Jane,
+    &lt;br&gt;
+    &lt;br&gt;
+    We are having trouble charging the payment method associated with your account.
+    &lt;br&gt;
+    &lt;br&gt;
+    Please &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/login&quot;&gt;log in&lt;/a&gt; to try your payment method again or change payment information
+    &lt;br&gt;
+    &lt;br&gt;
+    &lt;tr&gt;
+        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+            &lt;table id=&quot;templateHeader&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background-color: #ffffff;&quot;&gt;
+                &lt;tr&gt;
+                    &lt;td valign=&quot;top&quot; style=&quot;font-family: Helvetica; font-size: 20px; font-weight: bold; line-height: 100%; padding: 12px 0px 12px 0px; text-align: center; vertical-align: middle;&quot;&gt;
+                        &lt;a title=&quot;Access my Account&quot; target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/login&quot; style=&quot;vertical-align: middle; text-align: center; color: #fff; font: bold 16px/16px arial; text-decoration: none; padding: 12px 16px; border-radius: 20px; border: 1px solid #3758a7; background-color: #3758a7; margin-left: 40px;&quot;&gt;Access my Account&lt;/a&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;br&gt;
+    &lt;br&gt;
+    Failure to make another payment will result in your account being &lt;b&gt;suspended&lt;/b&gt;, and you will be unable to take any actions with your mail items until payment information is updated and your balance is settled.    
+    &lt;br&gt;
+    &lt;br&gt;
+    If you have any questions, please feel free to contact us at 1 (800) 624-5866 or online at support
+    &lt;br&gt;
+    &lt;br&gt;
+    Sincerely,
+    &lt;br&gt;
+    &lt;br&gt;
+    &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+    &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+    &#x27;phone&#x27; =&gt; $supportPhone,
+    ])
+&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="notifyaccountwithsuspensionmail">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>NotifyAccountWithSuspensionMail</h2>
+    <p class="subject">Subject: <strong>Account Suspension</strong></p>
+    <p class="meta">Template: <code>emails/notifyAccountWithSuspension.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="NotifyAccountWithSuspensionMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Account Suspension&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hello Jane Doe, &lt;br&gt;&lt;br&gt;
+
+We&#x27;re having trouble charging the payment method you have on file, your account is now in suspended state. We will continue to receive your mail deliveries, however, you will have limited access to your account until you are able to update your payment method.
+&lt;br&gt;&lt;br&gt;
+In order to update your payment method, you will need to log into your mailbox account, go to Settings &gt; Subscription &amp; Billing &gt; Payment Method.
+&lt;br&gt;&lt;br&gt;
+
+Sincerely, &lt;br&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="alertrecurlyaccountstoupdate">
+  <header class="card-head">
+    <span class="pill">Billing &amp; lifecycle</span>
+    <h2>AlertRecurlyAccountsToUpdate</h2>
+    <p class="subject">Subject: <strong>Please update your payment information</strong></p>
+    <p class="meta">Template: <code>emails/alertRecurlyAccountsToUpdate.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="AlertRecurlyAccountsToUpdate" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Please update your payment information&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane, &lt;br&gt;&lt;br&gt;
+
+We are in the process of migrating to a more stable payment gateway,&lt;br&gt;
+please log into your account to update your payment information.&lt;br&gt;
+It&#x27;s important to do this to avoid service interruptions and a potential suspension of your account.
+
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="subscribetoaddressmail">
+  <header class="card-head">
+    <span class="pill">Address changes</span>
+    <h2>SubscribeToAddressMail</h2>
+    <p class="subject">Subject: <strong>New Address Notification</strong></p>
+    <p class="meta">Template: <code>emails/addAddress.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="SubscribeToAddressMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;New Address Notification&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe,
+&lt;br&gt;
+&lt;br&gt;
+We&#x27;re writing to inform you that a new address has been added to your account by your administrator.
+Please use and distribute the address(es) exactly as written.
+&lt;br&gt;
+&lt;br&gt;
+
+New Address:&lt;br&gt;
+
+123 Main St, Anaheim, CA 92801
+&lt;br&gt;
+&lt;br&gt;
+Best Regards,
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="editaccountaddressmail">
+  <header class="card-head">
+    <span class="pill">Address changes</span>
+    <h2>EditAccountAddressMail</h2>
+    <p class="subject">Subject: <strong>Address Change Notification</strong></p>
+    <p class="meta">Template: <code>emails/editAddress.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="EditAccountAddressMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Address Change Notification&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe,
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+We&#x27;re writing to inform you that an address has been changed in your account.
+Sample Mail Center won&#x27;t be able to receive mail for you at your old address:
+&lt;br&gt;
+
+
+456 Old Blvd, Los Angeles, CA 90001
+&lt;br&gt;
+&lt;br&gt;
+
+Please send your new address to all your contacts so that you can still receive your mail.
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+
+
+New Address:
+&lt;br&gt;
+
+123 Main St, Anaheim, CA 92801
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+
+Best Regards,
+&lt;br&gt;
+&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])
+
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="deactivateaddressmail">
+  <header class="card-head">
+    <span class="pill">Address changes</span>
+    <h2>DeactivateAddressMail</h2>
+    <p class="subject">Subject: <strong>Address Removal Notification</strong></p>
+    <p class="meta">Template: <code>emails/deactivateAddress.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="DeactivateAddressMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Address Removal Notification&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;
+Dear Jane Doe,
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+We&#x27;re writing to inform you that an address will be removed from your account.&lt;br&gt;
+&lt;br&gt;
+By April 1, 2026 Sample Mail Center won&#x27;t be able to receive mail for you on that address.
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+Removed Address:
+&lt;br&gt;
+&lt;br&gt;
+
+123 Main St, Anaheim, CA 92801
+&lt;br&gt;
+&lt;br&gt;
+
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+
+Best Regards,
+&lt;br&gt;
+&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="restoreaccountaddressmail">
+  <header class="card-head">
+    <span class="pill">Address changes</span>
+    <h2>RestoreAccountAddressMail</h2>
+    <p class="subject">Subject: <strong>Address Restoring Notification</strong></p>
+    <p class="meta">Template: <code>emails/restoreAccountAddress.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="RestoreAccountAddressMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Address Restoring Notification&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe,
+&lt;br&gt;
+&lt;br&gt;
+We&#x27;re writing to inform you that an address has been restored in your account.
+You will be able to receive mail at this address.
+&lt;br&gt;
+&lt;br&gt;
+
+Restored Address:&lt;br&gt;
+
+123 Main St, Anaheim, CA 92801
+&lt;br&gt;
+&lt;br&gt;
+Best Regards,
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="assigncompletedmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>AssignCompletedMail</h2>
+    <p class="subject">Subject: <strong>Sample Mail Center – New Mail Delivered</strong></p>
+    <p class="meta">Template: <code>emails/AssignCompleted.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="AssignCompletedMail" srcdoc="&lt;!DOCTYPE html PUBLIC&quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot;&quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;link href=&quot;&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot; /&gt;
+    &lt;title&gt;*|MC:SUBJECT|*&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body marginwidth=&quot;0&quot; marginheight=&quot;0&quot; offset=&quot;0&quot; topmargin=&quot;0&quot; leftmargin=&quot;0&quot; style=&quot;background-color: #F0F0F0; height: 100% !
+        important; width: 100% ! important; margin: 0px; padding: 0px;&quot;&gt;
+&lt;center&gt;
+    &lt;table id=&quot;bodyTable&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot;
+           style=&quot;background-color: #F0F0F0; height: 100% ! important;
+                width: 100% ! important; margin: 0px; padding: 0px;
+                border-collapse: collapse ! important;&quot;&gt;
+        &lt;tr&gt;
+            &lt;td id=&quot;bodyCell&quot; valign=&quot;top&quot; align=&quot;center&quot; style=&quot;height: 100% !
+                        important; width: 100% ! important; margin: 0px;
+                        padding: 20px;&quot;&gt;
+                &lt;!-- BEGIN TEMPLATE // --&gt;
+                &lt;table id=&quot;templateContainer&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;border: 5px solid
+                            #F0F0F0; width: 600px;&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- BEGIN HEADER // --&gt;
+                            &lt;table id=&quot;templateHeader&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;
+                                &lt;tr style=&quot;background-color:#3758a7; width:100%; height: 48px&quot;&gt;
+                                    &lt;td style=&quot;width: 100%;
+                                                 font-size: 16px; font-family: Lato , Helvetica;
+                                                 font-weight: 600;
+                                                 font-style: normal;
+                                                line-height: 0.63; color: white;&quot;&gt; 
+                                                &lt;p style=&quot;margin: 0 0 0 20px;&quot;&gt;New Mail Delivered &lt;/p&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt; &lt;!-- // END HEADER --&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- BEGIN BODY // --&gt;
+                            &lt;table id=&quot;templateBody&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background-color:
+                                        #FFF; border-bottom: 1px solid
+                                        #DFE3E7;&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content00&quot; style=&quot;color: #545454;
+                                                font-family: Helvetica;
+                                                font-size: 14px; line-height:
+                                                150%; padding: 20px; text-align:
+                                                left;&quot;&gt;
+                                        &lt;h1 style=&quot;color: #37434F !
+                                                    important; display: block;
+                                                    font-family: Helvetica;
+                                                    font-weight: bold;
+                                                    letter-spacing: normal;
+                                                    line-height: 100%; margin:0; text-align:
+                                                    left; font-size: 16px;&quot;&gt;You
+                                            have new mail for
+                                            Sample Mail Center Mailbox
+                                            #1001&lt;/h1&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot; style=&quot;padding: 0 20px;
+                                                color: #545454; font-family:
+                                                Helvetica; font-size: 14px;
+                                                line-height: 150%; text-align:
+                                                left;&quot;&gt;
+                                        &lt;table width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;5px&quot; border=&quot;0&quot; style=&quot;background-color:
+                                                    #DFE3E7;
+                                                    border-collapse: collapse !
+                                                    important;&quot;&gt;
+                                            &lt;tr&gt;
+                                                &lt;td style=&quot;font-weight:bold; padding-left: 20px;padding-top: 10px;&quot;&gt;
+                                                    Mail ID: &lt;/td&gt;
+                                                &lt;td style=&quot;padding-top: 10px;&quot;&gt;
+                                                    M-48291 &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                            &lt;tr&gt;
+                                                &lt;td style=&quot;font-weight:bold; padding-left: 20px;&quot;&gt;
+                                                    Mail Sender: &lt;/td&gt;
+                                                &lt;td&gt; Acme Corp &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                            &lt;tr&gt;
+                                                &lt;td style=&quot;font-weight:bold; padding-left: 20px; padding-bottom:10px;&quot;&gt;
+                                                    Receiving Cost:
+                                                &lt;/td&gt;
+                                                &lt;td&gt;
+                                                    $0.50
+                                                &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                        &lt;/table&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot; style=&quot;padding: 20px 20px 0;
+                                                color: #545454; font-family:
+                                                Helvetica; font-size: 14px;
+                                                line-height: 150%; text-align:
+                                                center;&quot;&gt; &lt;img id=&quot;bodyImage&quot; mc:allowtext=&quot;&quot; mc:edit=&quot;body_image&quot;
+                                                             mc:label=&quot;body_image&quot; style=&quot;max-width: 560px;
+                                                    display: inline; height:
+                                                    auto;&quot; src=&quot;&quot; /&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                
+                                &lt;tr&gt;
+                                    &lt;td&gt;
+                                    &lt;h3 style=&quot;color: #545454 !
+                                                    important; display: block;
+                                                    font-family: Helvetica;
+                                                    font-size: 16px; font-style:
+                                                    normal; font-weight: normal;
+                                                    letter-spacing: normal;
+                                                    line-height: 150%; margin:20px 20px; text-align:
+                                                    left;&quot;&gt;For more details &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/login&quot;
+                                                                               style=&quot;color: #606060;
+                                                        font-weight: normal;
+                                                        text-decoration:
+                                                        underline;&quot;&gt;login&lt;/a&gt; to
+                                            your account. &lt;/h3&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td valign=&quot;top&quot; style=&quot;color: rgb(68, 68, 68); font-family: Helvetica; line-height: 150%; padding: 0px 20px 20px; text-align: left;&quot; mc:edit=&quot;footer_content01&quot; class=&quot;footerContent&quot;&gt;
+                                        &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+                                        &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+                                        &#x27;phone&#x27; =&gt; $supportPhone,
+                                        ])
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+
+
+"></iframe>
+  </div>
+</section>
+<section class="email-card" id="scancompletedmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>ScanCompletedMail</h2>
+    <p class="subject">Subject: <strong>Sample Mail Center – Scan Complete</strong></p>
+    <p class="meta">Template: <code>emails/ScanCompleted.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ScanCompletedMail" srcdoc="&lt;!DOCTYPE html
+        PUBLIC &quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot; &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;title&gt;*|MC:SUBJECT|*&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body marginwidth=&quot;0&quot; marginheight=&quot;0&quot; offset=&quot;0&quot; topmargin=&quot;0&quot; leftmargin=&quot;0&quot;
+      style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px;&quot;&gt;
+&lt;center&gt;
+    &lt;table id=&quot;bodyTable&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot;
+           style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px; border-collapse: collapse ! important;&quot;&gt;
+        &lt;tr&gt;
+            &lt;td id=&quot;bodyCell&quot; valign=&quot;top&quot; align=&quot;center&quot;
+                style=&quot;height: 100% ! important; width: 100% ! important; margin: 0px; padding: 20px;&quot;&gt;
+                &lt;!-- BEGIN TEMPLATE // --&gt;
+                &lt;table id=&quot;templateContainer&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                       style=&quot;border: 5px solid #F0F0F0;  width: 600px;&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- BEGIN HEADER // --&gt;
+                            &lt;table id=&quot;templateHeader&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                                   style=&quot;background-color: #FFF; border-bottom: 1px solid #DFE3E7; border-top: 5px solid #545454;&quot;&gt;
+                                &lt;tr style=&quot;background-color:#3758a7&quot;&gt;
+                                    &lt;td class=&quot;headerContent&quot; valign=&quot;top&quot;
+                                        style=&quot;color: #545454; font-family: Helvetica; font-size: 20px; font-weight: bold; line-height: 100%; padding: 0px; text-align: left; vertical-align: middle;&quot;&gt;
+                                    &lt;/td&gt;
+                                    &lt;td
+                                            style=&quot;width: 100%; padding-left: 20px; font-weight: bold; font-size: 20px; padding-right: 10px; line-height: 20px; font-family: Arial; color: white;text-align:  right;&quot;&gt;
+                                        Scan Complete &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt; &lt;!-- // END HEADER --&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- BEGIN BODY // --&gt;
+                            &lt;table id=&quot;templateBody&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                                   style=&quot;background-color: #FFF; border-bottom: 1px solid #DFE3E7;&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content00&quot;
+                                        style=&quot;color: #545454; font-family: Helvetica; font-size: 16px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                        &lt;h3
+                                                style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                            Dear Jane Doe,&lt;/h3&gt;
+                                        &lt;h1
+                                                style=&quot;color: #37434F ! important; display: block; font-family: Helvetica; font-style: italic; font-weight: bold; letter-spacing: normal; line-height: 100%; margin: 0px 0px 10px; text-align: left; font-size: 20px;&quot;&gt;
+                                            We have recently completed a scan for Sample Mail Center Mailbox
+                                            #1001&lt;/h1&gt;
+                                            
+                                                Scanned content has been attached to this email. &lt;br /&gt;
+                                            
+                                        &lt;h3
+                                                style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                            For more details &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/login&quot;
+                                                                style=&quot;color: #606060; font-weight: normal; text-decoration: underline;&quot;&gt;login&lt;/a&gt;
+                                            to your account. &lt;/h3&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot;
+                                        style=&quot;padding: 0 20px; background-color: #DFE3E7; color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; text-align: left;&quot;&gt;
+                                        &lt;table width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;5px&quot; border=&quot;0&quot;
+                                               style=&quot;background-color: #DFE3E7; border-radius: 7px 7px 7px 7px; border-collapse: collapse ! important;&quot;&gt;
+                                            &lt;tr&gt;
+                                                &lt;td style=&quot;font-weight:bold;&quot;&gt; Mail ID: &lt;/td&gt;
+                                                &lt;td&gt; M-48291 &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                            &lt;tr&gt;
+                                                &lt;td style=&quot;font-weight:bold;&quot;&gt; Mail Sender: &lt;/td&gt;
+                                                &lt;td&gt; Acme Corp &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                             &amp;&amp; $isPdfAttached)
+                                                &lt;tr&gt;
+                                                    &lt;td style=&quot;font-weight:bold;&quot;&gt; No. of Scanned Pages: &lt;/td&gt;
+                                                    &lt;td&gt; &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; &lt;/td&gt;
+                                                &lt;/tr&gt;                                            
+                                            
+                                            &lt;tr&gt;
+                                                &lt;td style=&quot;font-weight:bold;&quot;&gt; Scan Cost: &lt;/td&gt;
+                                                &lt;td&gt; $1.25 &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                        &lt;/table&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;bodyContent&quot;
+                                            style=&quot;padding: 20px 20px 0; color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; text-align: left;&quot;&gt;
+                                            &lt;img id=&quot;bodyImage&quot; mc:allowtext=&quot;&quot; mc:edit=&quot;body_image&quot;
+                                                 mc:label=&quot;body_image&quot;
+                                                 style=&quot;max-width: 560px; display: inline; height: auto;&quot;
+                                                 src=&quot;&quot; /&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                
+                                
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;bodyContent&quot;
+                                            style=&quot;padding: 20px 20px 0; color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; text-align: left;&quot;&gt;
+                                            &lt;img id=&quot;bodyImage&quot; mc:allowtext=&quot;&quot; mc:edit=&quot;body_image&quot;
+                                                 mc:label=&quot;body_image&quot;
+                                                 style=&quot;max-width: 560px; display: inline; height: auto;&quot;
+                                                 src=&quot;&quot; /&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                
+                                
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;bodyContent&quot;
+                                            style=&quot;padding: 20px 20px 0; color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; text-align: left;&quot;&gt;
+                                            &lt;img id=&quot;bodyImage&quot; mc:allowtext=&quot;&quot; mc:edit=&quot;body_image&quot;
+                                                 mc:label=&quot;body_image&quot;
+                                                 style=&quot;max-width: 560px; display: inline; height: auto;&quot;
+                                                 src=&quot;&quot; /&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot;
+                                        style=&quot;padding: 20px 20px 0; color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; text-align: left;&quot;&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content01&quot;
+                                        style=&quot;color: rgb(80, 80, 80); font-family: Helvetica; font-size: 14px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                        &lt;h4
+                                                style=&quot;color: rgb(68, 68, 68) ! important; display: block; font-family: Helvetica; font-size: 14px; font-style: italic; font-weight: normal; letter-spacing: normal; line-height: 100%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                            Thanks for choosing Sample Mail Center!&lt;/h4&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;footerContent&quot; valign=&quot;top&quot; mc:edit=&quot;footer_content00&quot;
+                                        style=&quot;color: rgb(68, 68, 68); font-family: Helvetica; font-size: 12px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+                                &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+                                &#x27;phone&#x27; =&gt; $supportPhone,
+                                ])
+
+
+
+
+&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="aisummarycompletedmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>AiSummaryCompletedMail</h2>
+    <p class="subject">Subject: <strong>Sample Mail Center – AI Summary</strong></p>
+    <p class="meta">Template: <code>emails/AiSummaryCompleted.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="AiSummaryCompletedMail" srcdoc="&lt;!DOCTYPE html
+        PUBLIC &quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot; &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;title&gt;*|MC:SUBJECT|*&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body marginwidth=&quot;0&quot; marginheight=&quot;0&quot; offset=&quot;0&quot; topmargin=&quot;0&quot; leftmargin=&quot;0&quot;
+      style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px;&quot;&gt;
+&lt;center&gt;
+    &lt;table id=&quot;bodyTable&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot;
+           style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px; border-collapse: collapse ! important;&quot;&gt;
+        &lt;tr&gt;
+            &lt;td id=&quot;bodyCell&quot; valign=&quot;top&quot; align=&quot;center&quot;
+                style=&quot;height: 100% ! important; width: 100% ! important; margin: 0px; padding: 20px;&quot;&gt;
+                &lt;!-- BEGIN TEMPLATE // --&gt;
+                &lt;table id=&quot;templateContainer&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                       style=&quot;border: 5px solid #F0F0F0;  width: 600px;&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- BEGIN HEADER // --&gt;
+                            &lt;table id=&quot;templateHeader&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                                   style=&quot;background-color: #FFF; border-bottom: 1px solid #DFE3E7; border-top: 5px solid #545454;&quot;&gt;
+                                &lt;tr style=&quot;background-color:#3758a7&quot;&gt;
+                                    &lt;td class=&quot;headerContent&quot; valign=&quot;top&quot;
+                                        style=&quot;color: #545454; font-family: Helvetica; font-size: 20px; font-weight: bold; line-height: 100%; padding: 0px; text-align: left; vertical-align: middle;&quot;&gt;
+                                    &lt;/td&gt;
+                                    &lt;td
+                                            style=&quot;width: 100%; padding-left: 20px; font-weight: bold; font-size: 20px; padding-right: 10px; line-height: 20px; font-family: Arial; color: white;text-align:  right;&quot;&gt;
+                                        AI Summary Complete &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt; &lt;!-- // END HEADER --&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- BEGIN BODY // --&gt;
+                            &lt;table id=&quot;templateBody&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                                   style=&quot;background-color: #FFF; border-bottom: 1px solid #DFE3E7;&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content00&quot;
+                                        style=&quot;color: #545454; font-family: Helvetica; font-size: 16px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                        &lt;h3
+                                                style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                            Hi Jane Doe,&lt;/h3&gt;
+                                        &lt;h1
+                                                style=&quot;color: #37434F ! important; display: block; font-family: Helvetica; font-style: italic; font-weight: bold; letter-spacing: normal; line-height: 100%; margin: 0px 0px 10px; text-align: left; font-size: 20px;&quot;&gt;
+                                            Your requested AI summary is ready for the following mail item:&lt;/h1&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot;
+                                        style=&quot;padding: 0 20px; background-color: #DFE3E7; color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; text-align: left;&quot;&gt;
+                                        &lt;table width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;5px&quot; border=&quot;0&quot;
+                                               style=&quot;background-color: #DFE3E7; border-radius: 7px 7px 7px 7px; border-collapse: collapse ! important;&quot;&gt;
+                                            &lt;tr&gt;
+                                                &lt;td style=&quot;font-weight:bold;&quot;&gt; Sender: &lt;/td&gt;
+                                                &lt;td&gt; Acme Corp &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                            &lt;tr&gt;
+                                                &lt;td style=&quot;font-weight:bold;&quot;&gt; Mail ID: &lt;/td&gt;
+                                                &lt;td&gt; M-48291 &lt;/td&gt;
+                                            &lt;/tr&gt;
+                                            )
+                                                &lt;tr&gt;
+                                                    &lt;td style=&quot;font-weight:bold;&quot;&gt; Received: &lt;/td&gt;
+                                                    &lt;td&gt; &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; &lt;/td&gt;
+                                                &lt;/tr&gt;
+                                            
+                                        &lt;/table&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                 &amp;&amp; !empty($aiSummaryText))
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content01&quot;
+                                            style=&quot;color: #545454; font-family: Helvetica; font-size: 16px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                            &lt;h3
+                                                    style=&quot;color: #37434F ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: bold; letter-spacing: normal; line-height: 150%; margin: 20px 0px 10px; text-align: left;&quot;&gt;
+                                                AI Summary&lt;/h3&gt;
+                                            &lt;div style=&quot;color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; padding: 15px; background-color: #F5F5F5; border-left: 3px solid #DFE3E7; margin-bottom: 10px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;&quot;&gt;
+                                                Item damaged during processing.
+                                            &lt;/div&gt;
+                                            &lt;p style=&quot;color: #999999; font-family: Helvetica; font-size: 12px; font-style: italic; margin-top: 10px; margin-bottom: 10px;&quot;&gt;
+                                                &lt;em&gt;This is an AI-generated summary provided for convenience. Please review the original document for complete and accurate information.&lt;/em&gt;
+                                            &lt;/p&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content02&quot;
+                                        style=&quot;color: #545454; font-family: Helvetica; font-size: 16px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                         &amp;&amp; !empty($aiSummaryText))
+                                            &lt;h3
+                                                    style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                                You can view the full mail item and scanned content in your Sample Mail Center mailbox: &lt;/h3&gt;
+                                            &lt;h3
+                                                    style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                                &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.commail/search?itemBarcode=&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&quot;
+                                                                style=&quot;color: #606060; font-weight: normal; text-decoration: underline;&quot;&gt;View Mail Item&lt;/a&gt;
+                                            &lt;/h3&gt;
+                                        
+                                            &lt;h3
+                                                    style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                                You can view the summary securely in your Sample Mail Center mailbox. &lt;/h3&gt;
+                                            &lt;h3
+                                                    style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                                &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.commail/search?itemBarcode=&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&amp;tab=ai-summary&quot;
+                                                                style=&quot;color: #606060; font-weight: normal; text-decoration: underline;&quot;&gt;View Summary&lt;/a&gt;
+                                            &lt;/h3&gt;
+                                        
+                                        &lt;h3
+                                                style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 14px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 10px 0px 0px; text-align: left;&quot;&gt;
+                                            If you didn&#x27;t request this summary or have questions, please contact our support team. &lt;/h3&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content03&quot;
+                                        style=&quot;color: rgb(80, 80, 80); font-family: Helvetica; font-size: 14px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                        &lt;h4
+                                                style=&quot;color: rgb(68, 68, 68) ! important; display: block; font-family: Helvetica; font-size: 14px; font-style: italic; font-weight: normal; letter-spacing: normal; line-height: 100%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                            Thanks,&lt;br&gt;Sample Mail Center Support&lt;/h4&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;footerContent&quot; valign=&quot;top&quot; mc:edit=&quot;footer_content00&quot;
+                                        style=&quot;color: rgb(68, 68, 68); font-family: Helvetica; font-size: 12px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+                                &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+                                &#x27;phone&#x27; =&gt; $supportPhone,
+                                ])
+
+"></iframe>
+  </div>
+</section>
+<section class="email-card" id="forwardcompletedmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>ForwardCompletedMail</h2>
+    <p class="subject">Subject: <strong>Sample Mail Center – Forward Complete</strong></p>
+    <p class="meta">Template: <code>emails/ForwardCompleted.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ForwardCompletedMail" srcdoc="&lt;!DOCTYPE html
+        PUBLIC &quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot; &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;title&gt;*|MC:SUBJECT|*&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body marginwidth=&quot;0&quot; marginheight=&quot;0&quot; offset=&quot;0&quot; topmargin=&quot;0&quot; leftmargin=&quot;0&quot;
+      style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px;&quot;&gt;
+&lt;center&gt;
+    &lt;table id=&quot;bodyTable&quot; width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot;
+           style=&quot;background-color: #F0F0F0; height: 100% ! important; width: 100% ! important; margin: 0px; padding: 0px; border-collapse: collapse ! important;&quot;&gt;
+        &lt;tr&gt;
+            &lt;td id=&quot;bodyCell&quot; valign=&quot;top&quot; align=&quot;center&quot;
+                style=&quot;height: 100% ! important; width: 100% ! important; margin: 0px; padding: 20px;&quot;&gt;
+                &lt;!-- BEGIN TEMPLATE // --&gt;
+                &lt;table id=&quot;templateContainer&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                       style=&quot;border: 5px solid #F0F0F0;  width: 600px;&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                            &lt;!-- BEGIN HEADER // --&gt;
+                            &lt;table id=&quot;templateHeader&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                                   style=&quot;background-color: #FFF; border-bottom: 1px solid #DFE3E7; border-top: 5px solid #545454;&quot;&gt;
+                                &lt;tr style=&quot;background-color:#3758a7&quot;&gt;
+                                    &lt;td class=&quot;headerContent&quot; valign=&quot;top&quot;
+                                        style=&quot;color: #545454; font-family: Helvetica; font-size: 20px; font-weight: bold; line-height: 100%; padding: 0px; text-align: left; vertical-align: middle;&quot;&gt;
+                                    &lt;/td&gt;
+                                    &lt;td
+                                            style=&quot;width: 100%; padding-left: 20px; font-weight: bold; font-size: 20px; padding-right: 10px; line-height: 20px; font-family: Arial; color: white;text-align:  right;&quot;&gt;
+                                        Forward Complete &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt; &lt;!-- // END HEADER --&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+
+                        &lt;tr&gt;
+                            &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                                &lt;!-- BEGIN BODY // --&gt;
+                                &lt;table id=&quot;templateBody&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;
+                                    style=&quot;background-color: #FFF; border-bottom: 1px solid #DFE3E7;&quot;&gt;
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content00&quot;
+                                            style=&quot;color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                            &lt;h3
+                                                style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                                Dear Jane Doe,&lt;/h3&gt;
+                                            &lt;h1
+                                                style=&quot;color: #37434F ! important; display: block; font-family: Helvetica; font-style: italic; font-weight: bold; letter-spacing: normal; line-height: 100%; margin: 0px 0px 10px; text-align: left; font-size: 20px;&quot;&gt;
+                                                A shipment from Sample Mail Center Mailbox #1001 is on its way.
+                                            &lt;/h1&gt;
+                                            &lt;h3
+                                                style=&quot;color: #545454 ! important; display: block; font-family: Helvetica; font-size: 16px; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 150%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                                For more details &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/login&quot;
+                                                    style=&quot;color: #606060; font-weight: normal; text-decoration: underline;&quot;&gt;log
+                                                    in&lt;/a&gt; to your account. &lt;/h3&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;bodyContent&quot;
+                                            style=&quot;padding: 0 20px; background-color: #DFE3E7; color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; text-align: left;&quot;&gt;
+                                            &lt;table width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;5px&quot; border=&quot;0&quot;
+                                                style=&quot;background-color: #DFE3E7; border-radius: 7px 7px 7px 7px; border-collapse: collapse ! important;&quot;&gt;
+                                                
+                                                   &lt;tr&gt;
+                                                        &lt;td style=&quot;font-weight:bold;&quot;&gt;Tracking No.:&lt;/td&gt;
+                                                        &lt;td&gt;&lt;a style=&quot;color:) #606060  #06c &quot; target=&quot;_blank&quot; href=&quot;https://track.aftership.com/9400111899223197428490?courier=&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&quot;&gt;9400111899223197428490&lt;/a&gt;&lt;/td&gt;
+                                                   &lt;/tr&gt;
+                                                
+                                                
+                                                    &lt;tr&gt;
+                                                        &lt;td style=&quot;font-weight:bold;&quot;&gt; Mail ID: &lt;/td&gt;
+                                                        &lt;td&gt; M-48291 &lt;/td&gt;
+                                                    &lt;/tr&gt;
+                                                
+                                                
+                                                        &lt;tr&gt;
+                                                            &lt;td style=&quot;font-weight:bold;&quot;&gt; Mail Sender: &lt;/td&gt;
+                                                            &lt;td&gt; Acme Corp &lt;/td&gt;
+                                                        &lt;/tr&gt;
+                                                
+                                                &lt;tr&gt;
+                                                    &lt;td style=&quot;font-weight:bold;&quot;&gt; Shipment Method: &lt;/td&gt;
+                                                    &lt;td&gt; USPS Priority &lt;/td&gt;
+
+                                                &lt;/tr&gt;
+
+
+                                                    &lt;tr&gt;
+                                                    &lt;td style=&quot;font-weight:bold;&quot;&gt; Shipping Address: &lt;/td&gt;
+                                                    &lt;td&gt; Jane Doe, 789 Ship St, Austin, TX 78701 &lt;/td&gt;
+                                                &lt;/tr&gt;
+                                                &lt;tr&gt;
+                                                    &lt;td style=&quot;font-weight:bold;&quot;&gt; Shipment Cost: &lt;/td&gt;
+                                                    &lt;td&gt; $&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; &lt;/td&gt;
+                                                &lt;/tr&gt;
+                                            &lt;/table&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                    
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;bodyContent&quot;
+                                            style=&quot;padding: 20px 20px 0; color: #545454; font-family: Helvetica; font-size: 14px; line-height: 150%; text-align: left;&quot;&gt;
+                                            &lt;img id=&quot;bodyImage&quot; mc:allowtext=&quot;&quot; mc:edit=&quot;body_image&quot;
+                                                 mc:label=&quot;body_image&quot;
+                                                 style=&quot;max-width: 560px; display: inline; height: auto;&quot;
+                                                 src=&quot;&quot; /&gt; &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                    
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;bodyContent&quot; valign=&quot;top&quot; mc:edit=&quot;body_content01&quot;
+                                            style=&quot;color: rgb(80, 80, 80); font-family: Helvetica; font-size: 14px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                            &lt;h4
+                                                style=&quot;color: rgb(68, 68, 68) ! important; display: block; font-family: Helvetica; font-size: 14px; font-style: italic; font-weight: normal; letter-spacing: normal; line-height: 100%; margin: 0px 0px 10px; text-align: left;&quot;&gt;
+                                                Thanks for choosing Sample Mail Center!&lt;/h4&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                    &lt;tr&gt;
+                                        &lt;td class=&quot;footerContent&quot; valign=&quot;top&quot; mc:edit=&quot;footer_content00&quot;
+                                            style=&quot;color: rgb(68, 68, 68); font-family: Helvetica; font-size: 12px; line-height: 150%; padding: 20px; text-align: left;&quot;&gt;
+                                        &lt;/td&gt;
+                                    &lt;/tr&gt;
+                                    &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+                                    &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+                                    &#x27;phone&#x27; =&gt; $supportPhone,
+                                    ])"></iframe>
+  </div>
+</section>
+<section class="email-card" id="consolidationcompletemail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>ConsolidationCompleteMail</h2>
+    <p class="subject">Subject: <strong>Consolidate Complete</strong></p>
+    <p class="meta">Template: <code>emails/ConsolidationCompleted.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ConsolidationCompleteMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Consolidate Complete&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe, &lt;br&gt;
+We have recently completed a consolidation for Sample Mail Center &lt;br&gt;
+Mailbox 1001 &lt;br&gt;
+For more details &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/login&quot;
+        style=&quot;color: #606060; font-weight: normal; text-decoration: underline;&quot;&gt;login&lt;/a&gt; to your account.&lt;br&gt;&lt;br&gt;
+        
+Mail ID: M-48291&lt;br&gt;&lt;br&gt;
+Thanks for choosing Sample Mail Center!&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="consolidationcancellationmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>ConsolidationCancellationMail</h2>
+    <p class="subject">Subject: <strong>Your Consolidation Request is Cancelled</strong></p>
+    <p class="meta">Template: <code>emails/consolidationCancelled.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ConsolidationCancellationMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Your Consolidation Request is Cancelled&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe, &lt;br&gt;&lt;br&gt;
+
+Location has submitted a cancellation on the following consolidation request, please review the reason for cancellation.
+
+&lt;h3&gt;Cancellation reason:&lt;/h3&gt;
+Item damaged during processing.
+
+
+&lt;h3&gt;List of Mail ID&#x27;s:&lt;/h3&gt;
+
+    &lt;p&gt;&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="mailoperationcancellationmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>MailOperationCancellationMail</h2>
+    <p class="subject">Subject: <strong>Request cancelled</strong></p>
+    <p class="meta">Template: <code>emails/mailOperationCancellation.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="MailOperationCancellationMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Request cancelled&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hello Jane, &lt;br&gt;&lt;br&gt;
+
+The mailroom has canceled your Open &amp;amp; Scan request for the following reason:&lt;br&gt;&lt;br&gt;
+
+Item damaged during processing.&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])
+
+
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="undooperationmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>UndoOperationMail</h2>
+    <p class="subject">Subject: <strong>(MailOperation subject constants)</strong></p>
+    <p class="meta">Template: <code>emails/UndoOperation.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="UndoOperationMail" srcdoc="&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot; &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+&lt;head&gt;
+    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;title&gt;Scan Undone&lt;/title&gt;
+&lt;/head&gt;
+&lt;body style=&quot;background-color: #F0F0F0; margin: 0; padding: 0;&quot;&gt;
+&lt;center&gt;
+    &lt;table width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background-color: #F0F0F0; border-collapse: collapse;&quot;&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot; style=&quot;padding: 20px;&quot;&gt;
+                &lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;border: 5px solid #F0F0F0;&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td style=&quot;background-color: #3758a7; color: #FFF; font-family: Lato, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; padding: 16px 20px;&quot;&gt;
+                            Scan Undone
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td style=&quot;background-color: #FFF; border-bottom: 1px solid #DFE3E7; color: #545454; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 150%; padding: 20px;&quot;&gt;
+                            &lt;p style=&quot;margin: 0 0 10px;&quot;&gt;Dear Jane Doe,&lt;/p&gt;
+                            &lt;p style=&quot;margin: 0 0 20px;&quot;&gt;Your open &amp;amp; scan request was reversed.&lt;/p&gt;
+
+                            &lt;table width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;5&quot; border=&quot;0&quot; style=&quot;background-color: #DFE3E7; border-collapse: collapse; overflow-wrap: anywhere; table-layout: fixed; word-break: break-all;&quot;&gt;
+                                )
+                                    &lt;tr&gt;
+                                        &lt;td width=&quot;120&quot; style=&quot;font-weight: bold; padding: 10px 5px 5px 20px; white-space: nowrap;&quot;&gt;Mail Item:&lt;/td&gt;
+                                        &lt;td style=&quot;padding-top: 10px;&quot;&gt;M-48291&lt;/td&gt;
+                                    &lt;/tr&gt;
+                                
+                                &lt;tr&gt;
+                                    &lt;td width=&quot;120&quot; style=&quot;font-weight: bold; padding-left: 20px; white-space: nowrap;&quot;&gt;Operation:&lt;/td&gt;
+                                    &lt;td&gt;Scan Undone&lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td width=&quot;120&quot; style=&quot;font-weight: bold; padding: 5px 5px 10px 20px; white-space: nowrap;&quot;&gt;Date:&lt;/td&gt;
+                                    &lt;td style=&quot;padding-bottom: 10px;&quot;&gt;2026-03-29 14:30:00&lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+
+                            &lt;p style=&quot;margin: 20px 0 10px;&quot;&gt;The mail item is available in your inbox again.&lt;/p&gt;
+                            &lt;p style=&quot;color: #444; margin: 0 0 10px;&quot;&gt;Thank you,&lt;/p&gt;
+
+                            &lt;div style=&quot;margin-top: 2px;&quot;&gt;
+                                &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866,
+                                    &#x27;supportEmail&#x27; =&gt; $supportEmail,
+                                    &#x27;phone&#x27; =&gt; $supportPhone,
+                                ])
+                            &lt;/div&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
+</section>
+<section class="email-card" id="transferitemsmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>TransferItemsMail</h2>
+    <p class="subject">Subject: <strong>Item Transferred</strong></p>
+    <p class="meta">Template: <code>emails/TransferItemsMail.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="TransferItemsMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Item Transferred&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear John Admin, &lt;br&gt;&lt;br&gt;
+
+Your mail item was moved from your inbox to Jane Doe&#x27;s inbox.&lt;br&gt;
+For more details &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.comlogin&quot;
+        style=&quot;color: #606060; font-weight: normal; text-decoration: underline;&quot;&gt;log in&lt;/a&gt; to your account.&lt;br&gt;&lt;br&gt;
+        
+    Mail ID: &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&lt;br&gt; 
+    Mail Sender: &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;&lt;br&gt;
+    Mail Type: Letter&lt;br&gt;
+
+
+ Comment: Moved per your request.&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="itemcontentmail">
+  <header class="card-head">
+    <span class="pill">Mail operations</span>
+    <h2>ItemContentMail</h2>
+    <p class="subject">Subject: <strong>(user-defined subject)</strong></p>
+    <p class="meta">Template: <code>emails/itemContent.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ItemContentMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;(user-defined subject)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;&lt;tr&gt;
+    &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+        Please find the requested document attached.
+    &lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="consentformstatusemail">
+  <header class="card-head">
+    <span class="pill">Consent / 1583</span>
+    <h2>ConsentFormStatusEmail</h2>
+    <p class="subject">Subject: <strong>1583 / ID accepted or declined</strong></p>
+    <p class="meta">Template: <code>emails/consentFormStatus.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ConsentFormStatusEmail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;1583 / ID accepted or declined&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hello Jane,&lt;br&gt;&lt;br&gt;
+
+ === intval($acceptedStatus))
+    We would like to inform you that we have received your
+    )
+        ID Verification
+    
+        USPS Form 1583
+    
+    and it has been accepted by your local mailroom. You can now start using your PostScan Mail address: &lt;br/&gt;&lt;br&gt;
+    Jane Doe&lt;br&gt;
+
+    
+        &lt;span&gt;
+              123 Main St, Anaheim, CA 92801&lt;br&gt;PMB 1001, Anaheim, CA 92801
+        &lt;/span&gt;
+        &lt;br&gt;
+    
+
+
+ === intval($declinedtatus))
+    Your
+    )
+        ID verification
+    
+        USPS 1583 form
+    
+    has been declined by the mailroom for the following reason:&lt;br&gt;&lt;br&gt;
+
+    Item damaged during processing.&lt;br&gt;
+
+    If you need additional assistance, please contact us and we will be happy to provide further guidance.&lt;br&gt;&lt;br&gt;
+
+
+
+
+&lt;br&gt;Sincerely,&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="consentformdeclinedreasonsmail">
+  <header class="card-head">
+    <span class="pill">Consent / 1583</span>
+    <h2>ConsentFormDeclinedReasonsMail</h2>
+    <p class="subject">Subject: <strong>Form declined</strong></p>
+    <p class="meta">Template: <code>emails/consentFormDeclinedUser.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="ConsentFormDeclinedReasonsMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Form declined&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hello Jane Doe,&lt;br&gt;&lt;br&gt;
+
+Your 
+)
+    ID Verification
+
+    USPS Form 1583 
+
+has been declined by the mailroom for the following reason:&lt;br&gt;&lt;br&gt;
+
+&lt;ol&gt;
+    &lt;ul style=&quot;list-style-type:disc;&quot;&gt;
+        &lt;li&gt;Item damaged during processing.&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/ol&gt;
+
+&lt;br&gt;
+    We’re happy to help if you have any questions or need additional assistance, please contact us.&lt;br&gt;&lt;br&gt;
+
+    Sincerely,&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="notifyuserwithreceivedconsentformmail">
+  <header class="card-head">
+    <span class="pill">Consent / 1583</span>
+    <h2>NotifyUserWithReceivedConsentFormMail</h2>
+    <p class="subject">Subject: <strong>Thank you for completing Form 1583</strong></p>
+    <p class="meta">Template: <code>emails/notifyUserWithReceivedConsentForm.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="NotifyUserWithReceivedConsentFormMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Thank you for completing Form 1583&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;&lt;style&gt;
+    .center {
+        margin: auto;
+        width: 50%;
+        padding: 30px;
+        color: #888988;
+        text-align: center;
+        }
+    &lt;/style&gt;
+
+&lt;div style=&quot;font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin: 30px 6px 20px;&quot;&gt;
+    Dear Jane,
+    &lt;br&gt;
+    &lt;br&gt;
+    Thank you for completing the notarization process for USPS form 1583, providing lawful consent for our agents to handle your mail.
+    &lt;br&gt;
+    &lt;br&gt;
+    No action is needed from you at this time. Your application has been automatically sent to your subscribed location for processing and review. Once that step is completed by your mail agents, you will be notified if your account is fully verified and active, or if a complication in the application requires your response.
+    &lt;br&gt;
+    &lt;br&gt;
+    In case of complications, it is not recommended to file a Change of Address order with the US Postal Service or provide your contacts with your new subscribed address until you receive an email stating that your application has been accepted and your account is fully active.
+    &lt;br&gt;
+    &lt;br&gt;
+    If you have any questions, please feel free to contact us at 1 (800) 624-5866 or online at support
+    &lt;br&gt;
+    &lt;br&gt;
+    Sincerely,
+    &lt;br&gt;
+    &lt;br&gt;
+    &lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+    &#x27;supportEmail&#x27; =&gt; $supportEmail, 
+    &#x27;phone&#x27; =&gt; $supportPhone,
+    ])
+&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="notifytocomplete1583mail">
+  <header class="card-head">
+    <span class="pill">Consent / 1583</span>
+    <h2>NotifyToComplete1583Mail</h2>
+    <p class="subject">Subject: <strong>Submit your USPS Form 1583</strong></p>
+    <p class="meta">Template: <code>emails/notifyToComplete1583Alert.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="NotifyToComplete1583Mail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Submit your USPS Form 1583&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hello Jane,
+
+&lt;p&gt;The United States Postal Service (USPS) regulates how your mail can be received and handled. As a commercial mail-receiving agency (CMRA), PostScan Mail and our operators are required by the USPS to collect a notarized copy of this form. The USPS Form 1583 authorizes us to receive mail on your behalf.&lt;/p&gt;
+
+&lt;p&gt;The easiest and quickest way to complete the Postal Consent Form is using the USPS Form 1583 wizard, which is accessible &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/login&quot; &gt;within your account&lt;/a&gt; by going to Settings &gt; Account Settings &gt; USPS Form 1583. Our online wizard will provide a step-by-step guide for filling out this form and will then allow you to download a PDF for a local notary or to submit it directly to us via our online notary partner.&lt;/p&gt;
+
+&lt;p&gt;If you choose to find a notary on your own, notaries can be found almost everywhere in the United States. Banks and mail centers will usually have a notary on staff, or you can do a &lt;a target=&quot;_blank&quot; href=&quot;https://www.google.com/maps?q=notaries+near+me&quot;&gt;quick web search&lt;/a&gt; to find notaries in your area.&lt;/p&gt;
+
+&lt;p&gt;1. &lt;b&gt;If sending by mail:&lt;/b&gt;  Send the original copy (NOT a photocopy) along with your photocopied IDs to our primary processing facility in Anaheim, CA:&lt;/p&gt;
+
+&lt;p&gt;PostScan Mail&lt;/p&gt;
+
+&lt;p&gt;Att: Account Setup&lt;/p&gt;
+
+&lt;p&gt;1950 W Corporate Way&lt;/p&gt;
+
+&lt;p&gt;Anaheim, CA 92801&lt;/p&gt;
+
+&lt;p&gt;2. &lt;b&gt;If dropping off in person:&lt;/b&gt; Visit your local PostScan Mail address and bring the pre-filled USPS Form 1583 form with you along with an ID. Make sure to check the location’s hours or call ahead to ensure they will be available to receive and notarize your form. Some locations may accept the form without a notarization.&lt;/p&gt;
+
+&lt;p&gt;3. &lt;b&gt;If using an online notary:&lt;/b&gt; If you choose to use our online notary partner, they will send the notarized form directly to us. Make sure to fill out the &lt;a target=&quot;_blank&quot; href=&quot;https://app.postscanmail.com/settings/usps-form&quot;&gt;USPS Form 1583 wizard&lt;/a&gt; within your PostScan Mail account under Settings &gt; Account Settings &gt; USPS Form 1583, the last page will prompt you to send it electronically to our online notary provider who will connect you with a live notary via webcam.&lt;/p&gt;
+
+&lt;p&gt;If you need help or have any questions, please don&#x27;t hesitate to email us at 1583&lt;/p&gt;
+
+&lt;p&gt;Sincerely,&lt;/p&gt;
+
+&lt;p&gt;PostScan Mail Support&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="notifycustomerwithnewrecipientmail">
+  <header class="card-head">
+    <span class="pill">Other</span>
+    <h2>NotifyCustomerWithNewRecipientMail</h2>
+    <p class="subject">Subject: <strong>New Recipient Added</strong></p>
+    <p class="meta">Template: <code>emails/notifyCustomerWithNewRecipient.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="NotifyCustomerWithNewRecipientMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;New Recipient Added&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Dear Jane Doe,
+&lt;br&gt;
+&lt;br&gt;
+We&#x27;ve started to receive mail items for Jane Doe and have added them as an additional recipient to your mailbox account.
+
+)
+    Please note that additional recipients &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt; will be charged based on the applicable additional recipient pricing: &lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+
+&lt;br&gt;
+&lt;br&gt;
+&lt;strong&gt;Sample Mail Center&lt;/strong&gt;&lt;br&gt;
+&lt;a style=&quot;color: rgb(96, 96, 96); font-weight: normal; text-decoration: underline;&quot; href=&quot;mailto:support&lt;/a&gt;&lt;br&gt;
+
+&lt;em style=&quot;color:#888;&quot;&gt;[dynamic]&lt;/em&gt;
+
+1 (800) 624-5866, 
+&#x27;supportEmail&#x27; =&gt; $supportEmail, 
+&#x27;phone&#x27; =&gt; $supportPhone,
+])&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="trustpilotinvitationmail">
+  <header class="card-head">
+    <span class="pill">Other</span>
+    <h2>TrustpilotInvitationMail</h2>
+    <p class="subject">Subject: <strong>How has your experience been with PostScan Mail?</strong></p>
+    <p class="meta">Template: <code>emails/trustpilotInvitation.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="TrustpilotInvitationMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;How has your experience been with PostScan Mail?&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hi Jane,&lt;br&gt;&lt;br&gt;
+
+Thank you for using PostScan Mail.&lt;br&gt;&lt;br&gt;
+
+We’d love to hear about your experience so far. Your feedback helps us improve our service and helps others choose a reliable mail and package management service.&lt;br&gt;&lt;br&gt;
+
+If you have a moment, you can leave a review here:&lt;br&gt;&lt;br&gt;
+
+&lt;a href=&quot;https://www.trustpilot.com/sample&quot; style=&quot;display: inline-block; background-color: #3758a7; color: #fff; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-size: 16px; font-weight: bold;&quot;&gt;Share Your Experience&lt;/a&gt;&lt;br&gt;&lt;br&gt;
+
+It only takes a minute, and we truly appreciate your time.&lt;br&gt;&lt;br&gt;
+
+If there’s anything we can do better, feel free to reply to this email. We’re always here to help. &lt;br&gt;&lt;br&gt;
+
+Best regards,&lt;br&gt;
+PostScan Mail Team&lt;br&gt;
+notification
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section>
+<section class="email-card" id="submitguestshipmentmail">
+  <header class="card-head">
+    <span class="pill">Other</span>
+    <h2>SubmitGuestShipmentMail</h2>
+    <p class="subject">Subject: <strong>Shipment Confirmation - ShipDesk</strong></p>
+    <p class="meta">Template: <code>emails/submitGuestShipment.blade.php</code></p>
+  </header>
+  <div class="preview-outer">
+    <iframe class="preview-frame" title="SubmitGuestShipmentMail" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;background:#F0F0F0;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#545454;&quot;&gt;&lt;center&gt;&lt;table width=&quot;600&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;background:#fff;border:5px solid #F0F0F0;box-shadow:0 0 5px #13171C;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:#3758a7;color:#fff;font-weight:bold;padding:14px 20px;font-size:18px;&quot;&gt;Shipment Confirmation - ShipDesk&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px;&quot;&gt;Hi Jane Doe, &lt;br&gt;&lt;br&gt;
+
+Your shipment is on its way. 
+
+)
+ We’ve attached your shipment receipt for your records.
+    
+        
+    
+    &lt;br&gt;&lt;br&gt;
+
+If you have any questions or need assistance, you can contact us at (800) 266-4554 or support&lt;br&gt;&lt;br&gt;
+
+Best Regards,&lt;br&gt;
+
+Sample Mail Center&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/center&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+  </div>
+</section></main>
+</div>
+</body>
+</html>

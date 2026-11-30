@@ -7897,5 +7897,378 @@
       "PSM-T38942",
       "PSM-T38949"
     ]
+  },
+  {
+    "at": "2026-11-30T15:59:16.681Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S3/PSM-12821 - Simplify design of all mailbox email notifications/02_Test-Cases/PSM-12821_Email-Notifications_Zephyr.csv",
+    "story": "PSM-12821",
+    "folder": "R94 S3 Team C/PSM-12821 - Simplify design of all mailbox email notifications",
+    "created": [
+      {
+        "key": "PSM-T38975",
+        "name": "[Mailbox][UI] check that the system should send the \"Welcome to <Store>!\" account-created email in the new white-card layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38976",
+        "name": "[Mailbox][UI] check that the system should send the account-transferred welcome email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38977",
+        "name": "[Mailbox][UI] check that the system should send the user-created welcome email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38978",
+        "name": "[Mailbox][UI] check that the system should send the complete-registration reminder email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38979",
+        "name": "[Mailbox][UI] check that the system should send the \"Welcome to ShipDesk!\" retail-account email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38980",
+        "name": "[Mailbox][UI] check that the system should send the \"Password Reset Request\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38981",
+        "name": "[Mailbox][UI] check that the system should send the \"Password change\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38982",
+        "name": "[Mailbox][UI] check that the system should send the force \"Reset Password\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38983",
+        "name": "[Mailbox][UI] check that the system should send the \"User Account Deleted\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38984",
+        "name": "[Mailbox][UI] check that the system should send the \"Password Reset – ShipDesk\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38985",
+        "name": "[Mailbox][UI] check that the system should send the \"Receipt for your PostScan Mail subscription\" email in the new layout with unchanged amounts and line items"
+      },
+      {
+        "key": "PSM-T38986",
+        "name": "[Mailbox][UI] check that the system should send the \"Your credit card expires soon!\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38987",
+        "name": "[Mailbox][UI] check that the system should send the \"account will be closed soon\" final-notice email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38988",
+        "name": "[Mailbox][UI] check that the system should send the force-card-change final-notice email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38989",
+        "name": "[Mailbox][UI] check that the system should send the \"account has been closed\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38990",
+        "name": "[Mailbox][UI] check that the system should send the \"Store Subscription has been closed\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38991",
+        "name": "[Mailbox][UI] check that the system should send the \"Account in Grace Period\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38992",
+        "name": "[Mailbox][UI] check that the system should send the \"Account Suspension\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38993",
+        "name": "[Mailbox][UI] check that the system should send the \"Please update your payment information\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38994",
+        "name": "[Mailbox][UI] check that the system should send the \"New Address Notification\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38995",
+        "name": "[Mailbox][UI] check that the system should send the \"Address Change Notification\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38996",
+        "name": "[Mailbox][UI] check that the system should send the \"Address Removal Notification\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38997",
+        "name": "[Mailbox][UI] check that the system should send the \"Address Restoring Notification\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T38998",
+        "name": "[Mailbox][UI] check that the system should send the \"New Mail Delivered\" email matching the reference layout with Mail ID, Mail Sender and Receiving Cost rows"
+      },
+      {
+        "key": "PSM-T38999",
+        "name": "[Mailbox][UI] check that the system should send the \"Scan Complete\" email in the new layout with unchanged mail details and links"
+      },
+      {
+        "key": "PSM-T39000",
+        "name": "[Mailbox][UI] check that the system should send the \"AI Summary\" email in the new layout with Sender, Mail ID and Received rows and the \"View Summary\" link"
+      },
+      {
+        "key": "PSM-T39001",
+        "name": "[Mailbox][UI] check that the system should send the \"Forward Complete\" email in the new layout with unchanged shipment and tracking details"
+      },
+      {
+        "key": "PSM-T39002",
+        "name": "[Mailbox][UI] check that the system should send the \"Consolidate Complete\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39003",
+        "name": "[Mailbox][UI] check that the system should send the \"Consolidation Request is Cancelled\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39004",
+        "name": "[Mailbox][UI] check that the system should send the \"Request cancelled\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39005",
+        "name": "[Mailbox][UI] check that the system should send the undo-operation email in the new layout with its operation-specific subject and heading"
+      },
+      {
+        "key": "PSM-T39006",
+        "name": "[Mailbox][UI] check that the system should send the \"Item Transferred\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39007",
+        "name": "[Mailbox][UI] check that the system should send the Email-as-PDF email in the new layout with the user-entered subject and the PDF attached"
+      },
+      {
+        "key": "PSM-T39008",
+        "name": "[Mailbox][UI] check that the system should send the Form 1583 accepted/declined status email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39009",
+        "name": "[Mailbox][UI] check that the system should send the \"Form declined\" reasons email in the new layout with every decline reason listed"
+      },
+      {
+        "key": "PSM-T39010",
+        "name": "[Mailbox][UI] check that the system should send the \"Thank you for completing Form 1583\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39011",
+        "name": "[Mailbox][UI] check that the system should send the \"Submit your USPS Form 1583\" reminder email in the new layout with unchanged content and subject"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T16:00:34.651Z",
+    "action": "cycle",
+    "cycle": "PSM-R12",
+    "name": "PSM-12821 - Simplify design of all mailbox email notifications",
+    "story": "PSM-12821",
+    "added": [
+      "PSM-T38983",
+      "PSM-T38984",
+      "PSM-T38981",
+      "PSM-T38982",
+      "PSM-T38980",
+      "PSM-T39010",
+      "PSM-T39011",
+      "PSM-T38978",
+      "PSM-T38979",
+      "PSM-T39009",
+      "PSM-T38998",
+      "PSM-T38976",
+      "PSM-T38999",
+      "PSM-T38977",
+      "PSM-T39007",
+      "PSM-T38996",
+      "PSM-T39008",
+      "PSM-T38997",
+      "PSM-T38975",
+      "PSM-T39005",
+      "PSM-T38994",
+      "PSM-T39006",
+      "PSM-T38995",
+      "PSM-T39003",
+      "PSM-T38992",
+      "PSM-T39004",
+      "PSM-T38993",
+      "PSM-T39001",
+      "PSM-T38990",
+      "PSM-T39002",
+      "PSM-T38991",
+      "PSM-T39000",
+      "PSM-T38989",
+      "PSM-T38987",
+      "PSM-T38988",
+      "PSM-T38985",
+      "PSM-T38986"
+    ]
+  },
+  {
+    "at": "2026-11-30T16:00:58.824Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S3/PSM-12821 - Simplify design of all mailbox email notifications/02_Test-Cases/PSM-12821_Email-Notifications_Zephyr.csv",
+    "story": "PSM-12821",
+    "folder": "R94 S3 Team C/PSM-12821 - Simplify design of all mailbox email notifications",
+    "created": []
+  },
+  {
+    "at": "2026-11-30T16:01:48.935Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S3/PSM-12821 - Simplify design of all mailbox email notifications/02_Test-Cases/PSM-12821_Email-Notifications_Zephyr.csv",
+    "story": "PSM-12821",
+    "folder": "R94 S3 Team C/PSM-12821 - Simplify design of all mailbox email notifications",
+    "created": []
+  },
+  {
+    "at": "2026-11-30T16:02:28.651Z",
+    "action": "push",
+    "csv": "C:/Users/abdel/AppData/Local/Temp/claude/29c13844c5695f07/58079ce6-09d9-46bc-83b8-93858fe33f66/scratchpad/tc39_Zephyr.csv",
+    "story": "PSM-12821",
+    "folder": "R94 S3 Team C/PSM-12821 - Simplify design of all mailbox email notifications",
+    "created": []
+  },
+  {
+    "at": "2026-11-30T16:09:53.830Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S3/PSM-12821 - Simplify design of all mailbox email notifications/02_Test-Cases/PSM-12821_Email-Notifications_Zephyr.csv",
+    "story": "PSM-12821",
+    "folder": "R94 S3 Team C/PSM-12821 - Simplify design of all mailbox email notifications",
+    "created": [
+      {
+        "key": "PSM-T39028",
+        "name": "[Mailbox][UI] check that the system should send the \"New Recipient Added\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39029",
+        "name": "[Mailbox][UI] check that the system should send the Trustpilot \"How has your experience been\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39030",
+        "name": "[Mailbox][UI] check that the system should send the \"Shipment Confirmation - ShipDesk\" email in the new layout with unchanged content and subject"
+      },
+      {
+        "key": "PSM-T39031",
+        "name": "[Mailbox][UI] check that the system should use the same outer frame, card width and spacing on every email"
+      },
+      {
+        "key": "PSM-T39032",
+        "name": "[Mailbox][UI] check that the system should show no new icons, banners or buttons compared with the old design"
+      },
+      {
+        "key": "PSM-T39033",
+        "name": "[Mailbox][UI] check that the system should render every text color with contrast of at least 4.5:1 on the white card"
+      },
+      {
+        "key": "PSM-T39034",
+        "name": "[Mailbox][UI] check that the system should list several items in rows in a multi-item Forward Complete email"
+      },
+      {
+        "key": "PSM-T39035",
+        "name": "[Mailbox][UI] check that the system should wrap a 100-character sender name and long address values without breaking the label/value alignment"
+      },
+      {
+        "key": "PSM-T39036",
+        "name": "[Mailbox][UI] check that the system should send New Mail Delivered without an empty image box when the envelope image setting is off"
+      },
+      {
+        "key": "PSM-T39037",
+        "name": "[Mailbox][UI] check that the system should keep the store/brand name and signature in emails from a second brand"
+      },
+      {
+        "key": "PSM-T39038",
+        "name": "[Mailbox][UI] check that the system should send the same new layout to a notification CC address"
+      },
+      {
+        "key": "PSM-T39039",
+        "name": "[Mailbox][Figma] check that the system should render New Mail Delivered matching the reference screenshot: card, heading, divided rows, no header bar"
+      },
+      {
+        "key": "PSM-T39040",
+        "name": "[Mailbox][Figma] check that the system should render AI Summary Ready in the reference layout instead of the old blue-header design"
+      },
+      {
+        "key": "PSM-T39041",
+        "name": "[Mailbox][Functional] check that user should open the same mail-item page from the \"View this mail\" link in New Mail Delivered as before the redesign"
+      },
+      {
+        "key": "PSM-T39042",
+        "name": "[Mailbox][Functional] check that user should get working mailto/tel links for the support email and phone in the footer"
+      },
+      {
+        "key": "PSM-T39043",
+        "name": "[Mailbox][Functional] check that user should download a billing statement PDF in the new white-card layout with unchanged amounts, dates and line items"
+      },
+      {
+        "key": "PSM-T39044",
+        "name": "[Mailbox][Functional] check that user should get the new layout on billing PDFs for both an account statement and a per-store statement"
+      },
+      {
+        "key": "PSM-T39045",
+        "name": "[Mailbox][Authentication] check that user should be sent to the login page when opening an email's mail link while logged out"
+      },
+      {
+        "key": "PSM-T39046",
+        "name": "[Mailbox][Authentication] check that user should reset the password from the redesigned reset email, and that a used reset link should be rejected"
+      },
+      {
+        "key": "PSM-T39047",
+        "name": "[Mailbox][Authorization] check that user should not see another account's mail item when opening that account's email link"
+      },
+      {
+        "key": "PSM-T39048",
+        "name": "[Mailbox][UI] check that the system should render New Mail Delivered and the billing receipt correctly in the catch-all webmail on desktop Chrome"
+      },
+      {
+        "key": "PSM-T39049",
+        "name": "[Mailbox][UI] check that the system should render New Mail Delivered and the billing receipt correctly in the catch-all webmail on desktop Edge"
+      },
+      {
+        "key": "PSM-T39050",
+        "name": "[Mailbox][Mobile view] check that the system should show the card at full screen width with equal side padding and no horizontal scroll on a mobile viewport"
+      },
+      {
+        "key": "PSM-T39051",
+        "name": "[Mailbox][Mobile view] check that the system should keep label/value alignment and dividers for the billing receipt and Forward Complete on a mobile viewport"
+      },
+      {
+        "key": "PSM-T39052",
+        "name": "[Mailbox][Responsiveness] check that the system should stack text, rows and images without horizontal scroll at 320 px and 375 px widths"
+      },
+      {
+        "key": "PSM-T39053",
+        "name": "[Mailbox][Mobile view] check that the system should keep the card and text readable in the catch-all webmail dark mode"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T16:10:29.072Z",
+    "action": "cycle-add",
+    "cycle": "PSM-R12",
+    "added": [
+      "PSM-T39028",
+      "PSM-T39029",
+      "PSM-T39030",
+      "PSM-T39031",
+      "PSM-T39032",
+      "PSM-T39033",
+      "PSM-T39034",
+      "PSM-T39035",
+      "PSM-T39036",
+      "PSM-T39037",
+      "PSM-T39038",
+      "PSM-T39039",
+      "PSM-T39040",
+      "PSM-T39041",
+      "PSM-T39042",
+      "PSM-T39043",
+      "PSM-T39044",
+      "PSM-T39045",
+      "PSM-T39046",
+      "PSM-T39047",
+      "PSM-T39048",
+      "PSM-T39049",
+      "PSM-T39050",
+      "PSM-T39051",
+      "PSM-T39052",
+      "PSM-T39053"
+    ]
   }
 ]

@@ -1,0 +1,1135 @@
+{
+  "story_id": "PSM-12821",
+  "story_title": "Simplify design of all mailbox email notifications",
+  "module": "Email Notifications",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-01",
+      "text": "All PostScan Mail emails (40 mailbox-user emails) use the updated shared layout",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-02",
+      "text": "Blue header box removed; content inside a single white card, no gray fill in card or mail details",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-03",
+      "text": "Existing title moves into the card as a left-aligned heading, keeping its notification-specific wording",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-04",
+      "text": "Mail details in rows: label left, value right, thin light-gray dividers, consistent vertical spacing",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-05",
+      "text": "Spacing between title, intro text and mail details is consistent across emails",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-06",
+      "text": "Text remains dark enough for normal readability (measured as contrast >= 4.5:1)",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-07",
+      "text": "No new icons, banners or buttons are added",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-08",
+      "text": "All existing content unchanged: greeting, sign-off, support email/phone, details and values, images/previews, links and destinations, status, footer, disclaimers",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-09",
+      "text": "Every email keeps its existing subject line",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-10",
+      "text": "Layout displays correctly in the agreed desktop email clients",
+      "source": "Story AC",
+      "priority": "Medium",
+      "status": "Partial",
+      "note": "Agreed client = catch-all Roundcube webmail on Chrome/Edge (tester decision); real Gmail/Outlook clients not covered"
+    },
+    {
+      "id": "AC-11",
+      "text": "Mobile: card fills width with equal side padding; text, rows, images stack without horizontal scroll; dividers and alignment kept",
+      "source": "Story AC",
+      "priority": "Medium",
+      "status": "Partial",
+      "note": "Checked with browser device emulation of the catch-all webmail, not in native mobile mail apps"
+    },
+    {
+      "id": "AC-G01",
+      "text": "Outer frame (gray or none) is accepted but must be identical on every email",
+      "source": "Gap Analysis",
+      "priority": "Low"
+    },
+    {
+      "id": "AC-G02",
+      "text": "Billing statement PDFs also use the new design with unchanged values",
+      "source": "Gap Analysis",
+      "priority": "High",
+      "note": "No PDF-specific design reference; judged against the email layout"
+    },
+    {
+      "id": "AC-G03",
+      "text": "Emails without detail rows show heading + intro + body in the card with no empty row area",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G04",
+      "text": "Multi-item / table emails render each item in the row style",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G05",
+      "text": "Long values wrap without breaking label/value alignment",
+      "source": "Gap Analysis",
+      "priority": "Low"
+    },
+    {
+      "id": "AC-G06",
+      "text": "New Mail Delivered without envelope image shows no empty image box",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-01",
+      "text": "Notification CC recipients receive the same layout",
+      "source": "Implied",
+      "priority": "Low"
+    },
+    {
+      "id": "REQ-02",
+      "text": "Brand/store identity (name, support details, signature) is kept for non-PostScan brands",
+      "source": "Implied",
+      "priority": "Low"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Welcome to <Store>!\" account-created email in the new white-card layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the account-transferred welcome email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the user-created welcome email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the complete-registration reminder email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Welcome to ShipDesk!\" retail-account email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Password Reset Request\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Password change\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the force \"Reset Password\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"User Account Deleted\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Password Reset – ShipDesk\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Receipt for your PostScan Mail subscription\" email in the new layout with unchanged amounts and line items",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Your credit card expires soon!\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"account will be closed soon\" final-notice email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the force-card-change final-notice email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"account has been closed\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Store Subscription has been closed\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Account in Grace Period\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Edge",
+      "priority": "Low",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Account Suspension\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Please update your payment information\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"New Address Notification\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Address Change Notification\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Address Removal Notification\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Address Restoring Notification\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"New Mail Delivered\" email matching the reference layout with Mail ID, Mail Sender and Receiving Cost rows",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Scan Complete\" email in the new layout with unchanged mail details and links",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"AI Summary\" email in the new layout with Sender, Mail ID and Received rows and the \"View Summary\" link",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Forward Complete\" email in the new layout with unchanged shipment and tracking details",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Consolidate Complete\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Consolidation Request is Cancelled\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Request cancelled\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the undo-operation email in the new layout with its operation-specific subject and heading",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Item Transferred\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the Email-as-PDF email in the new layout with the user-entered subject and the PDF attached",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the Form 1583 accepted/declined status email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Form declined\" reasons email in the new layout with every decline reason listed",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Thank you for completing Form 1583\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Submit your USPS Form 1583\" reminder email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"New Recipient Added\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the Trustpilot \"How has your experience been\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the \"Shipment Confirmation - ShipDesk\" email in the new layout with unchanged content and subject",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should use the same outer frame, card width and spacing on every email",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-05",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should show no new icons, banners or buttons compared with the old design",
+      "type": "UI",
+      "labels": "UI, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-07"
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should render every text color with contrast of at least 4.5:1 on the white card",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-06"
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should list several items in rows in a multi-item Forward Complete email",
+      "type": "UI",
+      "labels": "UI, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-04",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should wrap a 100-character sender name and long address values without breaking the label/value alignment",
+      "type": "UI",
+      "labels": "UI, Boundary",
+      "priority": "Low",
+      "covers": [
+        "AC-04",
+        "AC-11",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send New Mail Delivered without an empty image box when the envelope image setting is off",
+      "type": "UI",
+      "labels": "UI, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-G06",
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should keep the store/brand name and signature in emails from a second brand",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-02",
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-48",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should send the same new layout to a notification CC address",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-01",
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-49",
+      "key": "",
+      "title": "[Mailbox][Figma] check that the system should render New Mail Delivered matching the reference screenshot: card, heading, divided rows, no header bar",
+      "type": "Figma",
+      "labels": "Figma, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-50",
+      "key": "",
+      "title": "[Mailbox][Figma] check that the system should render AI Summary Ready in the reference layout instead of the old blue-header design",
+      "type": "Figma",
+      "labels": "Figma, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-51",
+      "key": "",
+      "title": "[Mailbox][Functional] check that user should open the same mail-item page from the \"View this mail\" link in New Mail Delivered as before the redesign",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-52",
+      "key": "",
+      "title": "[Mailbox][Functional] check that user should get working mailto/tel links for the support email and phone in the footer",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-53",
+      "key": "",
+      "title": "[Mailbox][Functional] check that user should download a billing statement PDF in the new white-card layout with unchanged amounts, dates and line items",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-54",
+      "key": "",
+      "title": "[Mailbox][Functional] check that user should get the new layout on billing PDFs for both an account statement and a per-store statement",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-55",
+      "key": "",
+      "title": "[Mailbox][Authentication] check that user should be sent to the login page when opening an email's mail link while logged out",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-56",
+      "key": "",
+      "title": "[Mailbox][Authentication] check that user should reset the password from the redesigned reset email, and that a used reset link should be rejected",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-57",
+      "key": "",
+      "title": "[Mailbox][Authorization] check that user should not see another account's mail item when opening that account's email link",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-08"
+      ]
+    },
+    {
+      "id": "TC-58",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should render New Mail Delivered and the billing receipt correctly in the catch-all webmail on desktop Chrome",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-59",
+      "key": "",
+      "title": "[Mailbox][UI] check that the system should render New Mail Delivered and the billing receipt correctly in the catch-all webmail on desktop Edge",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-10"
+      ]
+    },
+    {
+      "id": "TC-60",
+      "key": "",
+      "title": "[Mailbox][Mobile view] check that the system should show the card at full screen width with equal side padding and no horizontal scroll on a mobile viewport",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-11"
+      ]
+    },
+    {
+      "id": "TC-61",
+      "key": "",
+      "title": "[Mailbox][Mobile view] check that the system should keep label/value alignment and dividers for the billing receipt and Forward Complete on a mobile viewport",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-11",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-62",
+      "key": "",
+      "title": "[Mailbox][Responsiveness] check that the system should stack text, rows and images without horizontal scroll at 320 px and 375 px widths",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Boundary",
+      "priority": "Normal",
+      "covers": [
+        "AC-11"
+      ]
+    },
+    {
+      "id": "TC-63",
+      "key": "",
+      "title": "[Mailbox][Mobile view] check that the system should keep the card and text readable in the catch-all webmail dark mode",
+      "type": "Mobile view",
+      "labels": "Mobile view, Edge",
+      "priority": "Low",
+      "covers": [
+        "AC-06"
+      ]
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "text": "Outer frame is an open Product decision (tests accept gray or none, consistent across emails)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-02",
+      "text": "No Figma / measurable spec (card width, colors, font sizes); screenshot used in reference mode",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-03",
+      "text": "Heading for emails with user-defined/operation-specific subjects (Email as PDF, Undo) not defined",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-04",
+      "text": "Billing PDFs in scope but no PDF design reference",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-05",
+      "text": "9 emails only sent by scheduled jobs/commands; Grace Period email disabled in code (KB #11)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-06",
+      "text": "Dark-mode and plain-text (text/plain) part behavior not specified",
+      "priority": "Low"
+    }
+  ]
+}
