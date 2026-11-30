@@ -1,0 +1,1322 @@
+{
+  "info": {
+    "name": "PSM-12734 – Mailbox item operations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Item operations used to test PSM-12734 (beta). Run \"Login (get token)\" first; it stores {{token}}."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://ml-api-beta.maillabs.com/api/v2"
+    },
+    {
+      "key": "email",
+      "value": "qa.psm12734.pickup@softxpertdev.com"
+    },
+    {
+      "key": "password",
+      "value": "12345678"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "item_id",
+      "value": "6186376"
+    },
+    {
+      "key": "user_id",
+      "value": "806751"
+    },
+    {
+      "key": "to_user_id",
+      "value": "0"
+    },
+    {
+      "key": "destination_id",
+      "value": "106802"
+    },
+    {
+      "key": "alias_id",
+      "value": "837612"
+    },
+    {
+      "key": "folder_id",
+      "value": "0"
+    },
+    {
+      "key": "rescan_type",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login (get token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "const t = (j.data && j.data.token) || j.data;",
+              "if (typeof t === 'string') pm.collectionVariables.set('token', t);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"{{email}}\",\"password\":\"{{password}}\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users/actions/auth",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "actions",
+            "auth"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Open & Scan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/open",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "open"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Open & Scan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/cancel-open",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "cancel-open"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rescan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rescan_items\":[{\"id\":{{item_id}},\"rescan_type\":{{rescan_type}},\"comment\":\"qa\"}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/rescan",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "rescan"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Rescan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/cancel-rescan",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "cancel-rescan"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pickup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/pickup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "pickup"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Pickup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/cancel-pickup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "cancel-pickup"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Discard (recycle)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}],\"ddc\":0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/recycle",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "recycle"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Discard",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/cancel-recycle",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "cancel-recycle"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Shred",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}],\"ddc\":0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/shred",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "shred"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Shred",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/cancel-shred",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "cancel-shred"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Return to Sender",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}],\"comment\":\"qa\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/return",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "return"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}],\"to_user_id\":{{to_user_id}},\"comment\":\"qa\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/transfer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "transfer"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consolidate (mark)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/mark-for-consolidation",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "mark-for-consolidation"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Unmark from consolidation",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/unmark-from-consolidation",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "unmark-from-consolidation"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Add shipping address",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"first_name\":\"QA\",\"shipment_destination_phone\":\"2025550177\",\"country_code\":\"US\",\"zip_code\":\"78701\",\"state\":\"TX\",\"city\":\"Austin\",\"address1\":\"100 Congress Ave\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users/{{user_id}}/shipment-destinations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{user_id}}",
+            "shipment-destinations"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Forward (ship)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"destination_id\":{{destination_id}},\"is_insured\":0,\"method_id\":106,\"ddc\":0,\"insurance\":0,\"is_documents_only\":0,\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/ship",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "ship"
+          ]
+        }
+      }
+    },
+    {
+      "name": "AI Summary (request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/items/{{item_id}}/content-ai-summaries/actions/request",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "{{item_id}}",
+            "content-ai-summaries",
+            "actions",
+            "request"
+          ]
+        }
+      }
+    },
+    {
+      "name": "AI Summary (retry)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/items/{{item_id}}/content-ai-summaries/actions/retry",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "{{item_id}}",
+            "content-ai-summaries",
+            "actions",
+            "retry"
+          ]
+        }
+      }
+    },
+    {
+      "name": "AI Summary (resummarize)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/items/{{item_id}}/content-ai-summaries/actions/resummarize",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "{{item_id}}",
+            "content-ai-summaries",
+            "actions",
+            "resummarize"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Scanned Copy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/delete-digital",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "delete-digital"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Email as PDF",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"aliases\":[{{alias_id}}],\"to_email\":\"{{email}}\",\"subject\":\"Mail item\",\"message\":\"qa\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/{{item_id}}/actions/email",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "{{item_id}}",
+            "actions",
+            "email"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Download content",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/{{item_id}}/actions/download",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "{{item_id}}",
+            "actions",
+            "download"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Download file name",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/items/{{item_id}}/actions/download-file-name?use_ai_generated_filename=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "{{item_id}}",
+            "actions",
+            "download-file-name"
+          ],
+          "query": [
+            {
+              "key": "use_ai_generated_filename",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Star (favorite)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/mark",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "mark"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Unstar",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/unmark",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "unmark"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Move to folder",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/move?user_folder_id={{folder_id}}&ids[]={{item_id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "move"
+          ],
+          "query": [
+            {
+              "key": "user_folder_id",
+              "value": "{{folder_id}}"
+            },
+            {
+              "key": "ids[]",
+              "value": "{{item_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Restore from Trash",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/restore-trashed",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "restore-trashed"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete permanently",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ids\":[{{item_id}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/actions/delete-permanent",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "actions",
+            "delete-permanent"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mark as read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/items/{{item_id}}/actions/read",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "{{item_id}}",
+            "actions",
+            "read"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Item history",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/items/{{item_id}}/actions/history?page=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items",
+            "{{item_id}}",
+            "actions",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Items list (Inbox)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/items?page=1&is_trashed=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "is_trashed",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

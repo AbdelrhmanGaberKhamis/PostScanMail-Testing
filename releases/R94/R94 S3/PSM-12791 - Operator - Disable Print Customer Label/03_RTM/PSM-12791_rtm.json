@@ -1,0 +1,312 @@
+{
+  "story_id": "PSM-12791",
+  "story_title": "Operator - Disable Print Customer Label",
+  "module": "Customer Details",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-01",
+      "text": "The printer icon beside the customer name is removed from the customer details page",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-02",
+      "text": "The Print Customer Label dialog and its printing action are no longer accessible in Operator",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G01",
+      "text": "Removal is permanent for every store and every Operator role (no setting)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G02",
+      "text": "Upload Mail \"1. Label Mail Items\" barcode label printing stays unchanged (out of scope, regression)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-01",
+      "text": "Customer name header keeps its position/style with no empty gap after the icon removal",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-02",
+      "text": "The rest of customer details (actions, tabs, customer data API) works unchanged",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-03",
+      "text": "Responsive / mobile widths show no icon and a correct header",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-04",
+      "text": "Customer details stay protected: logged-out redirect to login, 401 without token, no cross-store access",
+      "source": "Implied",
+      "priority": "Medium"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "",
+      "title": "[Operator][UI] check that operator should not see the printer icon beside the customer name on the customer details page",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should not be able to open the Print Customer Label dialog from the customer details page",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "",
+      "title": "[Operator][UI] check that operator should not see the printer icon on any customer details tab (Profile, Billing, Users, Notes, Subscription)",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should not see the printer icon for Active, Invited and Closed customers",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should not see the printer icon for Individual and Business customer accounts",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "",
+      "title": "[Operator][UI] check that the system should keep the customer name header position and style with no empty gap after the icon removal",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should still use the other customer details actions (Add Recipient, Remote Login, Mailbox save, tabs) after the icon removal",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "Normal",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should not reach the Print Customer Label dialog through page refresh, browser Back/Forward or a direct customer URL",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should not find a Print Customer Label action on any other Operator page (Customers list row, Mail, Upload Mail)",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should not see the printer icon after switching to another store",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should not see the old printer icon after a hard refresh following the deployment (cached front end)",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Low",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "",
+      "title": "[Operator][Functional] check that the system should no longer load the Print Customer Label dialog in the Operator front-end bundle",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Low",
+      "covers": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should still see the \"1. Label Mail Items\" section on the Upload Mail page",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should still be able to start barcode label printing from \"1. Label Mail Items\" (printer connection check)",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "",
+      "title": "[Operator][Functional] check that operator should not be able to click Print in \"1. Label Mail Items\" while the barcode field is empty",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "",
+      "title": "[Operator][Responsiveness] check that operator should not see the printer icon on the customer details page at tablet width (768 px)",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "",
+      "title": "[Operator][Mobile view] check that operator should not see the printer icon and the header should wrap correctly at mobile width (375 px)",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "REQ-01",
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "",
+      "title": "[Operator][Authorization] check that a non-admin operator user should not see the printer icon on the customer details page",
+      "type": "Authorization",
+      "labels": "Authorization, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "",
+      "title": "[Operator][Authentication] check that the system should redirect to the login page when a logged-out operator opens a customer details URL",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "",
+      "title": "[Operator][Authorization] check that the system should block the operator from opening the customer details of a customer in another store",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "",
+      "title": "[Operator][API] check that the system should still return the customer name and mailbox number in the customer details endpoint",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "Normal",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "",
+      "title": "[Operator][API] check that the system should return 401 for the customer details endpoint without a valid token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-04"
+      ]
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "text": "Physical DYMO printing cannot be verified on beta (no printer); AC-G02 regression covers the flow up to the printer-connection check",
+      "priority": "Low"
+    }
+  ]
+}

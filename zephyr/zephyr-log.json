@@ -7433,5 +7433,469 @@
         "status": "Pass"
       }
     ]
+  },
+  {
+    "at": "2026-11-30T12:55:17.096Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S3/PSM-12561 - Registered Agent – Display Brand Support Email Instead of Store Email in Web Mailbox/02_Test-Cases/PSM-12561_Registered-Agent-Brand-Email_Zephyr.csv",
+    "story": "PSM-12561",
+    "folder": "R94 S3 Team C/PSM-12561 Registered Agent – Display Brand Support Email Instead of Store Email in Web Mailbox",
+    "created": [
+      {
+        "key": "PSM-T38892",
+        "name": "[Mailbox][Functional] check that user should see the brand support email in the Registered Agent Email field"
+      },
+      {
+        "key": "PSM-T38893",
+        "name": "[Mailbox][Functional] check that user should not see the store contact email in the Email field when it differs from the brand support email"
+      },
+      {
+        "key": "PSM-T38894",
+        "name": "[Mailbox][Functional] check that user should see each store's own brand support email for addresses at stores of different brands"
+      },
+      {
+        "key": "PSM-T38895",
+        "name": "[Mailbox][Functional] check that user should see the store support email when the store has no brand store"
+      },
+      {
+        "key": "PSM-T38896",
+        "name": "[Mailbox][Functional] check that user should see the store's own support email when the store is its own brand store"
+      },
+      {
+        "key": "PSM-T38897",
+        "name": "[Mailbox][Functional] check that user should see the same brand email when Registered Agent details are opened from the single-address and multi-address views"
+      },
+      {
+        "key": "PSM-T38898",
+        "name": "[Mailbox][Functional] check that user should copy the brand support email with the Email copy action"
+      },
+      {
+        "key": "PSM-T38899",
+        "name": "[Mailbox][Functional] check that user should see the updated brand support email after it is changed in Manager"
+      },
+      {
+        "key": "PSM-T38900",
+        "name": "[Mailbox][UI] check that user should see the Registered Agent name, physical address, phone, annual fees and renewal date unchanged"
+      },
+      {
+        "key": "PSM-T38901",
+        "name": "[Mailbox][UI] check that user should see the Email field with its existing label and position"
+      },
+      {
+        "key": "PSM-T38902",
+        "name": "[Mailbox][Functional] check that user should use the existing Registered Agent actions without change"
+      },
+      {
+        "key": "PSM-T38903",
+        "name": "[Mailbox][Authorization] check that admin sub-user should see the brand support email in Registered Agent details"
+      },
+      {
+        "key": "PSM-T38904",
+        "name": "[Mailbox][Authentication] check that the system should redirect user to login when the session expires before opening Registered Agent details"
+      },
+      {
+        "key": "PSM-T38905",
+        "name": "[Mailbox][Responsiveness] check that user should see the brand support email in Registered Agent details on tablet and mobile viewports"
+      },
+      {
+        "key": "PSM-T38906",
+        "name": "[Mailbox][Mobile] check that user should see the brand support email in Registered Agent details on the iOS app"
+      },
+      {
+        "key": "PSM-T38907",
+        "name": "[Mailbox][Mobile] check that user should see the brand support email in Registered Agent details on the Android app"
+      },
+      {
+        "key": "PSM-T38908",
+        "name": "[Mailbox][Mobile] check that user should see the store support email on the mobile apps when the store has no brand store"
+      },
+      {
+        "key": "PSM-T38909",
+        "name": "[Mailbox][API] check that the system should return brand_store.support_email when with_brand_store=1"
+      },
+      {
+        "key": "PSM-T38910",
+        "name": "[Mailbox][API] check that the system should omit brand_store when with_brand_store is not sent"
+      },
+      {
+        "key": "PSM-T38911",
+        "name": "[Mailbox][API] check that the system should reject a non-boolean with_brand_store with 422"
+      },
+      {
+        "key": "PSM-T38912",
+        "name": "[Mailbox][API] check that the system should return 401 for the subscriptions request without a token"
+      },
+      {
+        "key": "PSM-T38913",
+        "name": "[Mailbox][API] check that the system should return no brand_store for a store without a brand store"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T12:55:51.795Z",
+    "action": "cycle",
+    "cycle": "PSM-R9",
+    "name": "PSM-12561 - Registered Agent – Display Brand Support Email Instead of Store Email in Web Mailbox",
+    "story": "PSM-12561",
+    "added": [
+      "PSM-T38895",
+      "PSM-T38896",
+      "PSM-T38893",
+      "PSM-T38894",
+      "PSM-T38892",
+      "PSM-T38903",
+      "PSM-T38904",
+      "PSM-T38912",
+      "PSM-T38901",
+      "PSM-T38913",
+      "PSM-T38902",
+      "PSM-T38910",
+      "PSM-T38899",
+      "PSM-T38911",
+      "PSM-T38900",
+      "PSM-T38897",
+      "PSM-T38898",
+      "PSM-T38909",
+      "PSM-T38907",
+      "PSM-T38908",
+      "PSM-T38905",
+      "PSM-T38906"
+    ]
+  },
+  {
+    "at": "2026-11-30T13:34:46.869Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/02_Test-Cases/PSM-12791_Print-Customer-Label_Zephyr.csv",
+    "story": "PSM-12791",
+    "folder": "R94 S3 Team C/PSM-12791 Operator - Disable Print Customer Label",
+    "created": [
+      {
+        "key": "PSM-T38914",
+        "name": "[Operator][UI] check that operator should not see the printer icon beside the customer name on the customer details page"
+      },
+      {
+        "key": "PSM-T38915",
+        "name": "[Operator][Functional] check that operator should not be able to open the Print Customer Label dialog from the customer details page"
+      },
+      {
+        "key": "PSM-T38916",
+        "name": "[Operator][UI] check that operator should not see the printer icon on any customer details tab (Profile, Billing, Users, Notes, Subscription)"
+      },
+      {
+        "key": "PSM-T38917",
+        "name": "[Operator][Functional] check that operator should not see the printer icon for Active, Invited and Closed customers"
+      },
+      {
+        "key": "PSM-T38918",
+        "name": "[Operator][Functional] check that operator should not see the printer icon for Individual and Business customer accounts"
+      },
+      {
+        "key": "PSM-T38919",
+        "name": "[Operator][UI] check that the system should keep the customer name header position and style with no empty gap after the icon removal"
+      },
+      {
+        "key": "PSM-T38920",
+        "name": "[Operator][Functional] check that operator should still use the other customer details actions (Add Recipient, Remote Login, Mailbox save, tabs) after the icon removal"
+      },
+      {
+        "key": "PSM-T38921",
+        "name": "[Operator][Functional] check that operator should not reach the Print Customer Label dialog through page refresh, browser Back/Forward or a direct customer URL"
+      },
+      {
+        "key": "PSM-T38922",
+        "name": "[Operator][Functional] check that operator should not find a Print Customer Label action on any other Operator page (Customers list row, Mail, Upload Mail)"
+      },
+      {
+        "key": "PSM-T38923",
+        "name": "[Operator][Functional] check that operator should not see the printer icon after switching to another store"
+      },
+      {
+        "key": "PSM-T38924",
+        "name": "[Operator][Functional] check that operator should not see the old printer icon after a hard refresh following the deployment (cached front end)"
+      },
+      {
+        "key": "PSM-T38925",
+        "name": "[Operator][Functional] check that the system should no longer load the Print Customer Label dialog in the Operator front-end bundle"
+      },
+      {
+        "key": "PSM-T38926",
+        "name": "[Operator][Functional] check that operator should still see the \"1. Label Mail Items\" section on the Upload Mail page"
+      },
+      {
+        "key": "PSM-T38927",
+        "name": "[Operator][Functional] check that operator should still be able to start barcode label printing from \"1. Label Mail Items\" (printer connection check)"
+      },
+      {
+        "key": "PSM-T38928",
+        "name": "[Operator][Functional] check that operator should not be able to click Print in \"1. Label Mail Items\" while the barcode field is empty"
+      },
+      {
+        "key": "PSM-T38929",
+        "name": "[Operator][Responsiveness] check that operator should not see the printer icon on the customer details page at tablet width (768 px)"
+      },
+      {
+        "key": "PSM-T38930",
+        "name": "[Operator][Mobile view] check that operator should not see the printer icon and the header should wrap correctly at mobile width (375 px)"
+      },
+      {
+        "key": "PSM-T38931",
+        "name": "[Operator][Authorization] check that a non-admin operator user should not see the printer icon on the customer details page"
+      },
+      {
+        "key": "PSM-T38932",
+        "name": "[Operator][Authentication] check that the system should redirect to the login page when a logged-out operator opens a customer details URL"
+      },
+      {
+        "key": "PSM-T38933",
+        "name": "[Operator][Authorization] check that the system should block the operator from opening the customer details of a customer in another store"
+      },
+      {
+        "key": "PSM-T38934",
+        "name": "[Operator][API] check that the system should still return the customer name and mailbox number in the customer details endpoint"
+      },
+      {
+        "key": "PSM-T38935",
+        "name": "[Operator][API] check that the system should return 401 for the customer details endpoint without a valid token"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T13:35:43.887Z",
+    "action": "cycle",
+    "cycle": "PSM-R10",
+    "name": "PSM-12791 - Operator - Disable Print Customer Label",
+    "story": "PSM-12791",
+    "added": [
+      "PSM-T38925",
+      "PSM-T38914",
+      "PSM-T38926",
+      "PSM-T38915",
+      "PSM-T38934",
+      "PSM-T38923",
+      "PSM-T38935",
+      "PSM-T38924",
+      "PSM-T38932",
+      "PSM-T38921",
+      "PSM-T38933",
+      "PSM-T38922",
+      "PSM-T38930",
+      "PSM-T38931",
+      "PSM-T38920",
+      "PSM-T38929",
+      "PSM-T38918",
+      "PSM-T38919",
+      "PSM-T38927",
+      "PSM-T38916",
+      "PSM-T38928",
+      "PSM-T38917"
+    ]
+  },
+  {
+    "at": "2026-11-30T15:16:52.712Z",
+    "action": "push",
+    "csv": "releases/R94/R94 S3/PSM-12773 - Operator — Sequential Mailbox Number Display/02_Test-Cases/PSM-12773_Sequential-Mailbox-Number_Zephyr.csv",
+    "story": "PSM-12773",
+    "folder": "R94 S3 Team C/PSM-12773 Operator — Sequential Mailbox Number Display",
+    "created": [
+      {
+        "key": "PSM-T38936",
+        "name": "[Operator][Functional] check that operator should see the next available mailbox number in Your Address when Sequential is selected and Hide mailbox number is unchecked"
+      },
+      {
+        "key": "PSM-T38937",
+        "name": "[Operator][Functional] check that operator should see the lowest free number inside the range when there are gaps between assigned numbers"
+      },
+      {
+        "key": "PSM-T38938",
+        "name": "[Operator][Functional] check that operator should see the first number of the range when no number in the range is assigned"
+      },
+      {
+        "key": "PSM-T38939",
+        "name": "[Operator][Functional] check that operator should see the lowest From value when several ranges exist and none of their numbers is assigned"
+      },
+      {
+        "key": "PSM-T38940",
+        "name": "[Operator][Functional] check that operator should see the first free number of the next range in ascending order when the lower range is full"
+      },
+      {
+        "key": "PSM-T38941",
+        "name": "[Operator][Functional] check that operator should see a released, unassigned mailbox number when every number in the range is assigned and all numbers up to it are held"
+      },
+      {
+        "key": "PSM-T38942",
+        "name": "[Operator][Functional] check that operator should see the first free number after a full range instead of the highest assigned number + 1"
+      },
+      {
+        "key": "PSM-T38943",
+        "name": "[Operator][Functional] check that operator should see the lowest free in-range number, not a released number, when both exist"
+      },
+      {
+        "key": "PSM-T38944",
+        "name": "[Operator][Functional] check that operator should see the next available number skip a number set manually inside the range"
+      },
+      {
+        "key": "PSM-T38945",
+        "name": "[Operator][Functional] check that operator should see the same next available number on every reload when no customer is added"
+      },
+      {
+        "key": "PSM-T38946",
+        "name": "[Operator][Functional] check that operator should see the correct prefix (#, PMB, Suite, Unit) before the next available number for each Default Address Type alias"
+      },
+      {
+        "key": "PSM-T38947",
+        "name": "[Operator][Functional] check that operator should see only their own store's next available number when two Sequential stores are compared"
+      },
+      {
+        "key": "PSM-T38948",
+        "name": "[Operator][Functional] check that the system should assign the displayed number to the next new customer registered in the store"
+      },
+      {
+        "key": "PSM-T38949",
+        "name": "[Operator][Functional] check that operator should see the following number after the displayed number is assigned and the page is reloaded"
+      },
+      {
+        "key": "PSM-T38950",
+        "name": "[Operator][Functional] check that the system should keep existing customers' mailbox numbers unchanged after the range is changed and saved"
+      },
+      {
+        "key": "PSM-T38951",
+        "name": "[Operator][Functional] check that operator should see an outdated number until reload when another customer takes the displayed number while the page is open"
+      },
+      {
+        "key": "PSM-T38952",
+        "name": "[Operator][Functional] check that operator should see the revalidated next available number after changing the range and clicking Save, without reloading the page"
+      },
+      {
+        "key": "PSM-T38953",
+        "name": "[Operator][Functional] check that operator should see the displayed number unchanged while the range is edited but not yet saved"
+      },
+      {
+        "key": "PSM-T38954",
+        "name": "[Operator][Functional] check that operator should see the next available number after switching from Random to Sequential and saving"
+      },
+      {
+        "key": "PSM-T38955",
+        "name": "[Operator][Functional] check that operator should not be able to save a range whose From is greater than its To, and the displayed number should stay unchanged"
+      },
+      {
+        "key": "PSM-T38957",
+        "name": "[Operator][Functional] check that operator should not be able to save overlapping ranges, and the displayed number should stay unchanged"
+      },
+      {
+        "key": "PSM-T38958",
+        "name": "[Operator][Functional] check that operator should not see the mailbox number or its prefix in Your Address when Hide mailbox number is checked"
+      },
+      {
+        "key": "PSM-T38959",
+        "name": "[Operator][Functional] check that operator should see the prefix and the next available number again when Hide mailbox number is unchecked"
+      },
+      {
+        "key": "PSM-T38960",
+        "name": "[Operator][Functional] check that operator should keep the mailbox number hidden after saving with Hide mailbox number checked and reloading"
+      },
+      {
+        "key": "PSM-T38961",
+        "name": "[Operator][Functional] check that operator should see the Random display unchanged (a sample number with the configured Mailbox Length digits) when Random is selected"
+      },
+      {
+        "key": "PSM-T38962",
+        "name": "[Operator][Functional] check that operator should not see the mailbox number when Random is selected and Hide mailbox number is checked"
+      },
+      {
+        "key": "PSM-T38963",
+        "name": "[Operator][Functional] check that the system should still assign a random number of the configured length to a new customer when Random is selected"
+      },
+      {
+        "key": "PSM-T38964",
+        "name": "[Operator][Authorization] check that a non-admin operator should see the same next available number as the admin in Mailbox Settings"
+      },
+      {
+        "key": "PSM-T38965",
+        "name": "[Operator][Authentication] check that the system should redirect to the login page when Mailbox Settings is opened without a session"
+      },
+      {
+        "key": "PSM-T38966",
+        "name": "[Operator][Authentication] check that the system should redirect to the login page when the session expires on Mailbox Settings"
+      },
+      {
+        "key": "PSM-T38967",
+        "name": "[Operator][API] check that the system should return the next available mailbox number for the operator's store in the settings response"
+      },
+      {
+        "key": "PSM-T38968",
+        "name": "[Operator][API] check that the system should return the revalidated next number after the ranges are updated with POST /stores/{id}"
+      },
+      {
+        "key": "PSM-T38969",
+        "name": "[Operator][API] check that the system should not reserve or change any number or range when the next available number is read"
+      },
+      {
+        "key": "PSM-T38970",
+        "name": "[Operator][API] check that the system should return 401 when the store settings API is called without a token"
+      },
+      {
+        "key": "PSM-T38971",
+        "name": "[Operator][API] check that the system should return 403 when an operator requests another store's settings"
+      },
+      {
+        "key": "PSM-T38972",
+        "name": "[Operator][Responsiveness] check that operator should see the full Your Address block without overflow at tablet width (768 px)"
+      },
+      {
+        "key": "PSM-T38973",
+        "name": "[Operator][Mobile view] check that operator should see the Your Address block readable at mobile width (375 px)"
+      },
+      {
+        "key": "PSM-T38974",
+        "name": "[Operator][Functional] check that operator should not see the number of a closed subscription that was not released"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-30T15:18:04.303Z",
+    "action": "cycle",
+    "cycle": "PSM-R11",
+    "name": "PSM-12773 - Operator — Sequential Mailbox Number Display",
+    "story": "PSM-12773",
+    "added": [
+      "PSM-T38961",
+      "PSM-T38962",
+      "PSM-T38940",
+      "PSM-T38960",
+      "PSM-T38958",
+      "PSM-T38936",
+      "PSM-T38959",
+      "PSM-T38937",
+      "PSM-T38957",
+      "PSM-T38954",
+      "PSM-T38955",
+      "PSM-T38974",
+      "PSM-T38952",
+      "PSM-T38953",
+      "PSM-T38938",
+      "PSM-T38939",
+      "PSM-T38972",
+      "PSM-T38950",
+      "PSM-T38973",
+      "PSM-T38951",
+      "PSM-T38970",
+      "PSM-T38971",
+      "PSM-T38969",
+      "PSM-T38947",
+      "PSM-T38948",
+      "PSM-T38967",
+      "PSM-T38945",
+      "PSM-T38968",
+      "PSM-T38946",
+      "PSM-T38965",
+      "PSM-T38943",
+      "PSM-T38966",
+      "PSM-T38944",
+      "PSM-T38963",
+      "PSM-T38941",
+      "PSM-T38964",
+      "PSM-T38942",
+      "PSM-T38949"
+    ]
   }
 ]

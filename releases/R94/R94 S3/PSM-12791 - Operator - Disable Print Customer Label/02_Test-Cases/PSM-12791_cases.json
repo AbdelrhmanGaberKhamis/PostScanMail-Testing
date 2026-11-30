@@ -1,0 +1,1022 @@
+[
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-01"
+    ],
+    "type": "UI",
+    "priority": "High",
+    "labels": "UI, Positive",
+    "title": "[Operator][UI] check that operator should not see the printer icon beside the customer name on the customer details page",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Active customer QA Single12734 (account #236217, mailbox 25533) exists in the Anaheim store.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Look at the page header to the right of the customer name",
+        "data": "N/A",
+        "expected": "The header shows only the customer name \"QA Single12734\"; no printer icon (printing.png) is displayed next to it"
+      },
+      {
+        "action": "Hover over the area right of the customer name and inspect it with browser DevTools (Elements)",
+        "data": "Selector: img.printer / img[src*=\"printing.png\"]",
+        "expected": "The cursor does not change to a pointer and no element img.printer or img[src*=\"printing.png\"] exists in the page header"
+      }
+    ],
+    "id": "TC-01"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-02"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Negative",
+    "title": "[Operator][Functional] check that operator should not be able to open the Print Customer Label dialog from the customer details page",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Active customer QA Single12734 (account #236217, mailbox 25533) exists in the Anaheim store.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Click the customer name and the empty area to its right in the page header",
+        "data": "N/A",
+        "expected": "Nothing opens; no \"Print Customer Label\" dialog is displayed"
+      },
+      {
+        "action": "Press Tab repeatedly from the \"< Customers\" back link through the header and press Enter on each focused element in the header",
+        "data": "N/A",
+        "expected": "Focus moves from the back link to the tabs (Profile, Billing, Users, Notes, Subscription); no print control receives focus and no \"Print Customer Label\" dialog opens"
+      },
+      {
+        "action": "Search the whole page for the text \"Print Customer Label\" (Ctrl+F)",
+        "data": "Text: Print Customer Label",
+        "expected": "0 matches on the page"
+      }
+    ],
+    "id": "TC-02"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-01"
+    ],
+    "type": "UI",
+    "priority": "Normal",
+    "labels": "UI, Positive",
+    "title": "[Operator][UI] check that operator should not see the printer icon on any customer details tab (Profile, Billing, Users, Notes, Subscription)",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Active customer QA Single12734 (account #236217) exists in the Anaheim store.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Look at the page header to the right of the customer name",
+        "data": "N/A",
+        "expected": "The header shows only the customer name \"QA Single12734\"; no printer icon (printing.png) is displayed next to it"
+      },
+      {
+        "action": "Click the Billing tab and look at the header",
+        "data": "N/A",
+        "expected": "The Billing tab content loads; the header shows the customer name with no printer icon"
+      },
+      {
+        "action": "Click the Users tab and look at the header",
+        "data": "N/A",
+        "expected": "The Users tab content loads; no printer icon in the header"
+      },
+      {
+        "action": "Click the Notes tab and look at the header",
+        "data": "N/A",
+        "expected": "The Notes tab content loads; no printer icon in the header"
+      },
+      {
+        "action": "Click the Subscription tab and look at the header",
+        "data": "N/A",
+        "expected": "The Subscription tab content loads; no printer icon in the header"
+      },
+      {
+        "action": "Click the Profile tab again",
+        "data": "N/A",
+        "expected": "The Profile tab content loads; no printer icon in the header"
+      }
+    ],
+    "id": "TC-03"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-01",
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Operator][Functional] check that operator should not see the printer icon for Active, Invited and Closed customers",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Customers in the Anaheim store: Active QA Single12734 (#236217, mailbox 25533), Invited QA A6PSM12534 (#160892, mailbox 14913), Closed QA Close12734 (#159797, mailbox 41922).",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers, set the Status filter to Active and open the Active customer",
+        "data": "Search: 25533",
+        "expected": "The details page of QA Single12734 opens with Status Active; no printer icon next to the name"
+      },
+      {
+        "action": "Go back to Customers, set the Status filter to Invited and open the Invited customer",
+        "data": "Search: 14913",
+        "expected": "The details page of QA A6PSM12534 opens with Status Invited; no printer icon next to the name"
+      },
+      {
+        "action": "Go back to Customers, set the Status filter to Closed and open the Closed customer",
+        "data": "Search: 41922",
+        "expected": "The details page of QA Close12734 opens with Status Closed; no printer icon next to the name"
+      },
+      {
+        "action": "Repeat for one customer of every other status available in the Status filter (e.g. Suspended / Pending), if any exist",
+        "data": "Status filter: each remaining value",
+        "expected": "No customer details page shows the printer icon, whatever the status"
+      }
+    ],
+    "id": "TC-04"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-01",
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "priority": "Normal",
+    "labels": "Functional, Positive",
+    "title": "[Operator][Functional] check that operator should not see the printer icon for Individual and Business customer accounts",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Individual customer QA Single12734 (#236217) and Business customer Abdelrhman Is1 Testing1 (business name \"aa\", #900386, mailbox 19172) exist in the Anaheim store.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Check the Account card Type and the header",
+        "data": "N/A",
+        "expected": "Type = Individual; no printer icon next to the customer name"
+      },
+      {
+        "action": "Go back to Customers and open the Business customer",
+        "data": "Search: 19172",
+        "expected": "The details page of Abdelrhman Is1 Testing1 opens at https://operatorbeta.postscanmail.com/customers/900386"
+      },
+      {
+        "action": "Check the Account card Type and the header",
+        "data": "N/A",
+        "expected": "Type = Business; no printer icon next to the customer name"
+      }
+    ],
+    "id": "TC-05"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "UI",
+    "priority": "Normal",
+    "labels": "UI, Positive",
+    "title": "[Operator][UI] check that the system should keep the customer name header position and style with no empty gap after the icon removal",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Active customer QA Single12734 (#236217) exists. Desktop browser at 1600×1000.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Compare the header with another customer page header style (e.g. Customers page title)",
+        "data": "N/A",
+        "expected": "The customer name keeps its font, size, weight and left alignment under the \"< Customers\" back link"
+      },
+      {
+        "action": "Check the space to the right of the customer name",
+        "data": "N/A",
+        "expected": "No empty clickable placeholder, broken image, border or extra spacing where the printer icon used to be"
+      },
+      {
+        "action": "Check the tabs row and the Add Recipient / Remote Login / Close Account buttons below the header",
+        "data": "N/A",
+        "expected": "Tabs and buttons keep their position; nothing shifts or overlaps"
+      }
+    ],
+    "id": "TC-06"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "Functional",
+    "priority": "Normal",
+    "labels": "Functional, Regression",
+    "title": "[Operator][Functional] check that operator should still use the other customer details actions (Add Recipient, Remote Login, Mailbox save, tabs) after the icon removal",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Active customer QA Single12734 (#236217, mailbox 25533) exists.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Check the Account card values",
+        "data": "N/A",
+        "expected": "Account # 236217, Name QA Single12734, Status Active, Plan, Plan Type, Type and Source are displayed"
+      },
+      {
+        "action": "Click Add Recipient, then Cancel / close the dialog",
+        "data": "N/A",
+        "expected": "The Add Recipient dialog opens and closes without errors"
+      },
+      {
+        "action": "Click Remote Login",
+        "data": "N/A",
+        "expected": "A new tab opens the customer Mailbox (appbeta) in a remote session; close that tab"
+      },
+      {
+        "action": "Click the ✓ next to the Mailbox field without changing the value",
+        "data": "Mailbox: 25533",
+        "expected": "The mailbox number stays 25533 and no error is shown"
+      },
+      {
+        "action": "Open each tab (Billing, Users, Notes, Subscription)",
+        "data": "N/A",
+        "expected": "Each tab loads its content without console or API errors"
+      }
+    ],
+    "id": "TC-07"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-02"
+    ],
+    "type": "Functional",
+    "priority": "Normal",
+    "labels": "Functional, Edge",
+    "title": "[Operator][Functional] check that operator should not reach the Print Customer Label dialog through page refresh, browser Back/Forward or a direct customer URL",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Active customer QA Single12734 (#236217) exists.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Open the customer details URL directly in the address bar",
+        "data": "URL: https://operatorbeta.postscanmail.com/customers/236217",
+        "expected": "The details page of QA Single12734 opens; no printer icon and no Print Customer Label dialog"
+      },
+      {
+        "action": "Press F5 to refresh the page",
+        "data": "N/A",
+        "expected": "The page reloads with no printer icon and no dialog"
+      },
+      {
+        "action": "Click Billing, then press browser Back and Forward",
+        "data": "N/A",
+        "expected": "Navigation between Profile and Billing works; no printer icon and no dialog at any point"
+      },
+      {
+        "action": "Open the URL with print-like suffixes",
+        "data": "URLs: https://operatorbeta.postscanmail.com/customers/236217/print; https://operatorbeta.postscanmail.com/customers/236217?print=1",
+        "expected": "Neither URL opens a Print Customer Label dialog (Not Found page or the normal details page without the icon)"
+      }
+    ],
+    "id": "TC-08"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-02"
+    ],
+    "type": "Functional",
+    "priority": "Normal",
+    "labels": "Functional, Negative",
+    "title": "[Operator][Functional] check that operator should not find a Print Customer Label action on any other Operator page (Customers list row, Mail, Upload Mail)",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers and check the actions of a customer row (envelope / remote login icons and the expand arrow)",
+        "data": "N/A",
+        "expected": "Row actions show no printer icon and no \"Print Customer Label\" option"
+      },
+      {
+        "action": "Expand a customer row with the arrow",
+        "data": "N/A",
+        "expected": "The expanded row shows no printer icon / print label action"
+      },
+      {
+        "action": "Open Mail → Requests and Mail → Upload Mail",
+        "data": "URL: https://operatorbeta.postscanmail.com/upload-mail",
+        "expected": "No \"Print Customer Label\" button or dialog; Upload Mail shows only \"1. Label Mail Items\" (mail barcode labels)"
+      },
+      {
+        "action": "Open Settings and Reports and search each page for \"Print Customer Label\"",
+        "data": "Text: Print Customer Label",
+        "expected": "0 matches on every page"
+      }
+    ],
+    "id": "TC-09"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "priority": "Normal",
+    "labels": "Functional, Positive",
+    "title": "[Operator][Functional] check that operator should not see the printer icon after switching to another store",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. The operator has access to at least two stores (store switcher in the user menu). If the operator has only one store, mark Blocked.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Open the user menu (anaheim admin ▾) and switch to the second store",
+        "data": "Store: second store in the list",
+        "expected": "The Operator portal reloads for the second store"
+      },
+      {
+        "action": "Click Customers and open any Active customer of that store",
+        "data": "N/A",
+        "expected": "The customer details page opens"
+      },
+      {
+        "action": "Look at the page header to the right of the customer name",
+        "data": "N/A",
+        "expected": "The header shows only the customer name \"<customer of the second store>\"; no printer icon (printing.png) is displayed next to it"
+      },
+      {
+        "action": "Switch back to the Anaheim store and open QA Single12734",
+        "data": "Search: 25533",
+        "expected": "The details page opens with no printer icon"
+      }
+    ],
+    "id": "TC-10"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-01"
+    ],
+    "type": "Functional",
+    "priority": "Low",
+    "labels": "Functional, Edge",
+    "title": "[Operator][Functional] check that operator should not see the old printer icon after a hard refresh following the deployment (cached front end)",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. The same browser profile was used to open a customer details page before the PSM-12791 deployment (old bundle cached).",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Open the customer details page without clearing the cache",
+        "data": "URL: https://operatorbeta.postscanmail.com/customers/236217",
+        "expected": "The page loads; note whether the printer icon is shown"
+      },
+      {
+        "action": "Press Ctrl+F5 (hard refresh)",
+        "data": "N/A",
+        "expected": "The page reloads with the new main/chunk files (new hashes in DevTools Network)"
+      },
+      {
+        "action": "Look at the page header to the right of the customer name",
+        "data": "N/A",
+        "expected": "The header shows only the customer name \"QA Single12734\"; no printer icon (printing.png) is displayed next to it"
+      }
+    ],
+    "id": "TC-11"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-02"
+    ],
+    "type": "Functional",
+    "priority": "Low",
+    "labels": "Functional, Edge",
+    "title": "[Operator][Functional] check that the system should no longer load the Print Customer Label dialog in the Operator front-end bundle",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Browser DevTools available.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Open DevTools → Sources/Network, press Ctrl+Shift+F and search all loaded scripts",
+        "data": "Text: Print Customer Label",
+        "expected": "0 results in the loaded JS files (before the change the customer-details chunk contained the dialog)"
+      },
+      {
+        "action": "Search all loaded scripts for the customer label print method",
+        "data": "Text: printCustomerFolderLabel",
+        "expected": "0 results"
+      },
+      {
+        "action": "Search all loaded scripts for the printer icon image",
+        "data": "Text: assets/img/printing.png",
+        "expected": "0 results in the customer-details chunk"
+      }
+    ],
+    "id": "TC-12"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Regression",
+    "title": "[Operator][Functional] check that operator should still see the \"1. Label Mail Items\" section on the Upload Mail page",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Open Mail → Upload Mail",
+        "data": "URL: https://operatorbeta.postscanmail.com/upload-mail",
+        "expected": "The Upload Mail page is displayed"
+      },
+      {
+        "action": "Check the first section of the page",
+        "data": "N/A",
+        "expected": "Heading \"1. Label Mail Items\" is displayed with the barcode number field and a Print button"
+      },
+      {
+        "action": "Check the remaining upload sections",
+        "data": "N/A",
+        "expected": "The following upload sections keep their numbering and fields (unchanged from before the release)"
+      }
+    ],
+    "id": "TC-13"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Regression",
+    "title": "[Operator][Functional] check that operator should still be able to start barcode label printing from \"1. Label Mail Items\" (printer connection check)",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. No DYMO printer / DYMO Connect service on the test PC (if one is connected, the label prints instead).",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Open Mail → Upload Mail",
+        "data": "URL: https://operatorbeta.postscanmail.com/upload-mail",
+        "expected": "\"1. Label Mail Items\" is displayed"
+      },
+      {
+        "action": "Enter a barcode number in the barcode field",
+        "data": "Barcode: 1",
+        "expected": "The value is accepted and the Print button becomes enabled"
+      },
+      {
+        "action": "Click Print",
+        "data": "N/A",
+        "expected": "The DYMO printer check runs: without a printer a \"printer not connected\"-type message is shown (with a printer the label prints); no JS error in the console"
+      },
+      {
+        "action": "Check the Print button after the check",
+        "data": "N/A",
+        "expected": "The spinner / \"printing in progress\" state ends and the Print button is usable again"
+      }
+    ],
+    "id": "TC-14"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "Normal",
+    "labels": "Functional, Negative",
+    "title": "[Operator][Functional] check that operator should not be able to click Print in \"1. Label Mail Items\" while the barcode field is empty",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Open Mail → Upload Mail",
+        "data": "URL: https://operatorbeta.postscanmail.com/upload-mail",
+        "expected": "\"1. Label Mail Items\" is displayed"
+      },
+      {
+        "action": "Leave the barcode field empty and check the Print button",
+        "data": "Barcode: (empty)",
+        "expected": "The Print button is disabled"
+      },
+      {
+        "action": "Type a value, then delete it",
+        "data": "Barcode: 5 → (empty)",
+        "expected": "The Print button becomes enabled and then disabled again"
+      }
+    ],
+    "id": "TC-15"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-01",
+      "REQ-03"
+    ],
+    "type": "Responsiveness",
+    "priority": "Normal",
+    "labels": "Responsiveness, Positive",
+    "title": "[Operator][Responsiveness] check that operator should not see the printer icon on the customer details page at tablet width (768 px)",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Browser DevTools device toolbar set to 768×1024.",
+    "steps": [
+      {
+        "action": "Set the browser viewport to tablet size",
+        "data": "Viewport: 768×1024",
+        "expected": "The viewport is resized"
+      },
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Look at the page header to the right of the customer name",
+        "data": "N/A",
+        "expected": "The header shows only the customer name \"QA Single12734\"; no printer icon (printing.png) is displayed next to it"
+      },
+      {
+        "action": "Rotate to landscape",
+        "data": "Viewport: 1024×768",
+        "expected": "The header shows the customer name only; layout has no overlap or horizontal scroll"
+      }
+    ],
+    "id": "TC-16"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-01",
+      "REQ-01",
+      "REQ-03"
+    ],
+    "type": "Mobile view",
+    "priority": "Normal",
+    "labels": "Mobile view, Positive",
+    "title": "[Operator][Mobile view] check that operator should not see the printer icon and the header should wrap correctly at mobile width (375 px)",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Browser DevTools device toolbar set to iPhone SE / 375×667.",
+    "steps": [
+      {
+        "action": "Set the browser viewport to mobile size",
+        "data": "Viewport: 375×667",
+        "expected": "The viewport is resized"
+      },
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Look at the page header to the right of the customer name",
+        "data": "N/A",
+        "expected": "The header shows only the customer name \"QA Single12734\"; no printer icon (printing.png) is displayed next to it"
+      },
+      {
+        "action": "Check the header and tabs layout",
+        "data": "N/A",
+        "expected": "A long customer name wraps inside the page width; no empty icon space, no overlap with the tabs, no horizontal scroll"
+      }
+    ],
+    "id": "TC-17"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Authorization",
+    "priority": "Normal",
+    "labels": "Authorization, Positive",
+    "title": "[Operator][Authorization] check that a non-admin operator user should not see the printer icon on the customer details page",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. A non-admin operator user of the Anaheim store exists (<NON_ADMIN_OPERATOR_EMAIL>, password 12345678; create it in Operator → Settings → Users if missing).",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the non-admin operator user",
+        "data": "email: <NON_ADMIN_OPERATOR_EMAIL>, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Look at the page header to the right of the customer name",
+        "data": "N/A",
+        "expected": "The header shows only the customer name \"QA Single12734\"; no printer icon (printing.png) is displayed next to it"
+      },
+      {
+        "action": "Search the page for the dialog title",
+        "data": "Text: Print Customer Label",
+        "expected": "0 matches"
+      }
+    ],
+    "id": "TC-18"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "REQ-04"
+    ],
+    "type": "Authentication",
+    "priority": "Normal",
+    "labels": "Authentication, Negative",
+    "title": "[Operator][Authentication] check that the system should redirect to the login page when a logged-out operator opens a customer details URL",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Active customer QA Single12734 (#236217) exists.",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Click Customers in the top menu",
+        "data": "N/A",
+        "expected": "The Customers list is displayed with the Search field, Status and HIPAA Status filters"
+      },
+      {
+        "action": "Search the customer in the Search field and click the customer row",
+        "data": "Search: 25533 (QA Single12734)",
+        "expected": "The customer details page opens at https://operatorbeta.postscanmail.com/customers/236217 with the Profile tab selected"
+      },
+      {
+        "action": "Log out from the user menu (anaheim admin ▾ → Logout)",
+        "data": "N/A",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Paste the customer details URL in the address bar",
+        "data": "URL: https://operatorbeta.postscanmail.com/customers/236217",
+        "expected": "The login page is displayed; customer details are not shown and the account API call returns 401"
+      },
+      {
+        "action": "Log in again",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "After login the customer details page (or the home page) opens with no printer icon"
+      }
+    ],
+    "id": "TC-19"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "REQ-04"
+    ],
+    "type": "Authorization",
+    "priority": "Normal",
+    "labels": "Authorization, Negative",
+    "title": "[Operator][Authorization] check that the system should block the operator from opening the customer details of a customer in another store",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. Account number of a customer that belongs to a store the operator has no access to (<OTHER_STORE_ACCOUNT_NO>, taken from Manager).",
+    "steps": [
+      {
+        "action": "Open the Operator portal login page",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed with Email and Password fields"
+      },
+      {
+        "action": "Log in as the operator admin",
+        "data": "email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator home page (Mail → Requests) is displayed; close the 2FA recommendation / feedback popups if shown"
+      },
+      {
+        "action": "Open the other store customer URL directly",
+        "data": "URL: https://operatorbeta.postscanmail.com/customers/<OTHER_STORE_ACCOUNT_NO>",
+        "expected": "The customer details are not displayed (empty / not found state or redirect to the default page); no customer name, no printer icon"
+      },
+      {
+        "action": "Check the account request in DevTools Network",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_number=<OTHER_STORE_ACCOUNT_NO>",
+        "expected": "The response returns no account of the other store (empty data) or 401/403"
+      }
+    ],
+    "id": "TC-20"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "API",
+    "priority": "Normal",
+    "labels": "API, Positive",
+    "title": "[Operator][API] check that the system should still return the customer name and mailbox number in the customer details endpoint",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. API client (Postman / curl). Active customer QA Single12734 (#236217, mailbox 25533).",
+    "steps": [
+      {
+        "action": "Log in as the operator through the API",
+        "data": "POST https://ml-api-beta.maillabs.com/api/v2/operators/actions/auth; body: {\"email\":\"anaheim-admin@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":true}",
+        "expected": "200; data contains the Bearer token"
+      },
+      {
+        "action": "Send the customer details request used by the page",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_number=236217&page=1&with_latest_account_store_subscription=1&with_plan=1; header Authorization: Bearer <token>",
+        "expected": "200; one account with account_number 236217"
+      },
+      {
+        "action": "Check the returned fields",
+        "data": "N/A",
+        "expected": "main_user.first_name + last_name = \"QA Single12734\"; latest_account_store_subscription.mailbox_number = 25533 (same values the old label used)"
+      },
+      {
+        "action": "Check the response for errors",
+        "data": "N/A",
+        "expected": "No errors[] array; response time under 3 s"
+      }
+    ],
+    "id": "TC-21"
+  },
+  {
+    "status": "Draft",
+    "component": "Customer Details",
+    "covers": [
+      "REQ-04"
+    ],
+    "type": "API",
+    "priority": "Normal",
+    "labels": "API, Negative",
+    "title": "[Operator][API] check that the system should return 401 for the customer details endpoint without a valid token",
+    "preconditions": "Beta environment with the PSM-12791 change deployed. Operator admin anaheim-admin@softxpertdev.com (Anaheim store, service site 101) is active. API client (Postman / curl).",
+    "steps": [
+      {
+        "action": "Send the customer details request without an Authorization header",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/accounts?filter_account_number=236217",
+        "expected": "401 Unauthorized; no account data in the response"
+      },
+      {
+        "action": "Send the same request with an invalid token",
+        "data": "Authorization: Bearer invalid.token.value",
+        "expected": "401 Unauthorized; no account data"
+      },
+      {
+        "action": "Send the same request with a customer (Mailbox) token instead of an operator token",
+        "data": "Token from POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth with abdelrhman@softxpertdev.com / 12345678, brand_id 6",
+        "expected": "401 or 403; no account data of the Anaheim store"
+      },
+      {
+        "action": "Record errors[].uuid of each rejected response",
+        "data": "N/A",
+        "expected": "Each error response contains errors[].code, msg and uuid"
+      }
+    ],
+    "id": "TC-22"
+  }
+]

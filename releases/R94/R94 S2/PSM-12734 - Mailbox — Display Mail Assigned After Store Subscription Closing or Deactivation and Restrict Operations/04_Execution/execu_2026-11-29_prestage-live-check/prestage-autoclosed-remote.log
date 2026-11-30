@@ -1,0 +1,2 @@
+MANAGER-CALLS POST /users/586418/actions/generate-token?_=1795971773675 -> 200 {"status":1,"data":"***"}
+URL https://app-prestage.postscanmail.com/login token MISSING

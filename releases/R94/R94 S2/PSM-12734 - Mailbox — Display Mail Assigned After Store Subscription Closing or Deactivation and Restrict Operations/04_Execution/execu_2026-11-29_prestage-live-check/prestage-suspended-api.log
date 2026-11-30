@@ -1,0 +1,4 @@
+2026-11-29T17:02:04.528Z  Customer login (qa.psm12734.pre3@softxpertdev.com, account 608779, Suspended)
+POST https://ml-api-prestage.maillabs.com/api/v2/users/actions/auth
+HTTP {"status":0,"errors":[{"code":2,"msg":"Account closed","uuid":"9a096020-ec16-11f1-b611-afff57d113dc"}]}
+

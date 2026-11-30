@@ -1,0 +1,340 @@
+{
+  "story_id": "PSM-12561",
+  "story_title": "Registered Agent – Display Brand Support Email Instead of Store Email in Web Mailbox",
+  "module": "Registered Agent",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-01",
+      "text": "Registered Agent details Email shows the support email of the store's brand instead of the store contact email",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-02",
+      "text": "Each store shows the support email of its own brand",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-03",
+      "text": "The updated email shows when the customer opens Registered Agent details in Web Mailbox",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-04",
+      "text": "Store without a brand store shows the store support email (fallback)",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-05",
+      "text": "Name, physical address, phone, annual fees and renewal date unchanged",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-06",
+      "text": "Existing Registered Agent functionality, layout and behavior unchanged",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-07",
+      "text": "Email field keeps its position, label and presentation",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G01",
+      "text": "The Email copy action copies the brand support email shown",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G02",
+      "text": "A brand support email changed in Manager shows on the next opening of the details (no caching)",
+      "source": "Gap Analysis",
+      "priority": "Low"
+    },
+    {
+      "id": "AC-G03",
+      "text": "iOS and Android apps show the brand support email in Registered Agent details (tester answer 2026-11-30)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-01",
+      "text": "GET user-alias-store-subscriptions with with_brand_store=1 returns store.brand_store.support_email; the flag is validated as boolean",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-02",
+      "text": "Without the flag the response is unchanged (brand_store omitted) for other callers",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-03",
+      "text": "Only authenticated users of the account (owner / admin sub-user) see Registered Agent details; no token or expired session → 401 / login",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-04",
+      "text": "Registered Agent details show the correct email on tablet and mobile viewports",
+      "source": "Implied",
+      "priority": "Low"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T38892",
+      "title": "[Mailbox][Functional] check that user should see the brand support email in the Registered Agent Email field",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-03"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T38893",
+      "title": "[Mailbox][Functional] check that user should not see the store contact email in the Email field when it differs from the brand support email",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T38894",
+      "title": "[Mailbox][Functional] check that user should see each store's own brand support email for addresses at stores of different brands",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T38895",
+      "title": "[Mailbox][Functional] check that user should see the store support email when the store has no brand store",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T38896",
+      "title": "[Mailbox][Functional] check that user should see the store's own support email when the store is its own brand store",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T38897",
+      "title": "[Mailbox][Functional] check that user should see the same brand email when Registered Agent details are opened from the single-address and multi-address views",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-03"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T38898",
+      "title": "[Mailbox][Functional] check that user should copy the brand support email with the Email copy action",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T38899",
+      "title": "[Mailbox][Functional] check that user should see the updated brand support email after it is changed in Manager",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T38900",
+      "title": "[Mailbox][UI] check that user should see the Registered Agent name, physical address, phone, annual fees and renewal date unchanged",
+      "type": "UI",
+      "labels": "UI, Regression",
+      "priority": "High",
+      "covers": [
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T38901",
+      "title": "[Mailbox][UI] check that user should see the Email field with its existing label and position",
+      "type": "UI",
+      "labels": "UI, Regression",
+      "priority": "Normal",
+      "covers": [
+        "AC-07"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T38902",
+      "title": "[Mailbox][Functional] check that user should use the existing Registered Agent actions without change",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "Normal",
+      "covers": [
+        "AC-06"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T38903",
+      "title": "[Mailbox][Authorization] check that admin sub-user should see the brand support email in Registered Agent details",
+      "type": "Authorization",
+      "labels": "Authorization, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-01",
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T38904",
+      "title": "[Mailbox][Authentication] check that the system should redirect user to login when the session expires before opening Registered Agent details",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T38905",
+      "title": "[Mailbox][Responsiveness] check that user should see the brand support email in Registered Agent details on tablet and mobile viewports",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T38906",
+      "title": "[Mailbox][Mobile] check that user should see the brand support email in Registered Agent details on the iOS app",
+      "type": "Mobile",
+      "labels": "Mobile, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T38907",
+      "title": "[Mailbox][Mobile] check that user should see the brand support email in Registered Agent details on the Android app",
+      "type": "Mobile",
+      "labels": "Mobile, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T38908",
+      "title": "[Mailbox][Mobile] check that user should see the store support email on the mobile apps when the store has no brand store",
+      "type": "Mobile",
+      "labels": "Mobile, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-G03",
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T38909",
+      "title": "[Mailbox][API] check that the system should return brand_store.support_email when with_brand_store=1",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T38910",
+      "title": "[Mailbox][API] check that the system should omit brand_store when with_brand_store is not sent",
+      "type": "API",
+      "labels": "API, Regression",
+      "priority": "Normal",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T38911",
+      "title": "[Mailbox][API] check that the system should reject a non-boolean with_brand_store with 422",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Low",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T38912",
+      "title": "[Mailbox][API] check that the system should return 401 for the subscriptions request without a token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T38913",
+      "title": "[Mailbox][API] check that the system should return no brand_store for a store without a brand store",
+      "type": "API",
+      "labels": "API, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-04"
+      ]
+    }
+  ],
+  "open_gaps": []
+}

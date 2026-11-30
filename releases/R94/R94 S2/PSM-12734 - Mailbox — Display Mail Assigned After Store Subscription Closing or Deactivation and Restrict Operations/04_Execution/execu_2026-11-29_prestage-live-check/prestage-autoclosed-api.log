@@ -1,0 +1,48 @@
+2026-11-29T17:03:16.612Z  (setup) shipping address
+POST https://ml-api-prestage.maillabs.com/api/v2/users/586418/shipment-destinations
+Body: {"first_name":"QA Pre3x12734","shipment_destination_phone":"2025550180","country_code":"US","zip_code":"78701","state":"TX","city":"Austin","address1":"100 Congress Ave"}
+HTTP 403 Forbidden
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c54f43a0-ec16-11f1-9a88-f37e203a28ee"}]}
+
+2026-11-29T17:03:17.129Z  Open & Scan – PSM-12815
+POST https://ml-api-prestage.maillabs.com/api/v2/items/actions/open
+Body: {"ids":[6426439]}
+HTTP 403 Forbidden
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c56a02c0-ec16-11f1-b37c-4950f19b5cd7"}]}
+
+2026-11-29T17:03:17.292Z  Pickup – PSM-12810
+POST https://ml-api-prestage.maillabs.com/api/v2/items/actions/pickup
+Body: {"ids":[6426440]}
+HTTP 403 Forbidden
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c583ad80-ec16-11f1-9b2e-13a5ddfa41eb"}]}
+
+2026-11-29T17:03:17.460Z  Return to Sender – PSM-12816
+POST https://ml-api-prestage.maillabs.com/api/v2/items/actions/return
+Body: {"ids":[6426441],"comment":"qa"}
+HTTP 403 Forbidden
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c59d81d0-ec16-11f1-a7aa-735fbb4d3701"}]}
+
+2026-11-29T17:03:17.628Z  Consolidate – PSM-12817
+PATCH https://ml-api-prestage.maillabs.com/api/v2/items/actions/mark-for-consolidation
+Body: {"ids":[6426442]}
+HTTP 403 Forbidden
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c5b822c0-ec16-11f1-85d5-27302af876c2"}]}
+
+2026-11-29T17:03:17.803Z  Shred – PSM-12818
+POST https://ml-api-prestage.maillabs.com/api/v2/items/actions/shred
+Body: {"ids":[6426445],"ddc":0}
+HTTP 403 Forbidden
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c5d1dd60-ec16-11f1-ae6c-8b4032ffd010"}]}
+
+2026-11-29T17:03:17.973Z  Forward / ship – PSM-12819
+POST https://ml-api-prestage.maillabs.com/api/v2/items/actions/ship
+Body: {"is_insured":0,"method_id":106,"ddc":0,"insurance":0,"is_documents_only":0,"ids":[6426446]}
+HTTP 403 Forbidden
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c5ec41a0-ec16-11f1-9962-ef17ad41fd09"}]}
+
+2026-11-29T17:03:18.145Z  Discard – PSM-12814
+POST https://ml-api-prestage.maillabs.com/api/v2/items/actions/recycle
+Body: {"ids":[6426439],"ddc":0}
+HTTP 403 Forbidden
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c60665e0-ec16-11f1-9541-31251c1e521b"}]}
+

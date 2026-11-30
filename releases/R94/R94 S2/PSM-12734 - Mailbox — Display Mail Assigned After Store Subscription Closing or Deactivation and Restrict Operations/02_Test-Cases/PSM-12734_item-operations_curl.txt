@@ -1,0 +1,218 @@
+# PSM-12734 – Mailbox item operations (beta). Replace {{token}} / {{item_id}} … or import the Postman collection next to this file.
+# Prestage: replace ml-api-beta with ml-api-prestage.
+
+# Login (get token)
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/users/actions/auth' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --data-raw '{"username":"{{email}}","password":"{{password}}","rememberMe":false,"brand_id":6,"recaptcha_token":null}'
+
+# Open & Scan
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/open' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Cancel Open & Scan
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/cancel-open' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Rescan
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/rescan' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"rescan_items":[{"id":{{item_id}},"rescan_type":{{rescan_type}},"comment":"qa"}]}'
+
+# Cancel Rescan
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/cancel-rescan' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Pickup
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/pickup' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Cancel Pickup
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/cancel-pickup' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Discard (recycle)
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/recycle' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}],"ddc":0}'
+
+# Cancel Discard
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/cancel-recycle' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Shred
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/shred' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}],"ddc":0}'
+
+# Cancel Shred
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/cancel-shred' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Return to Sender
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/return' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}],"comment":"qa"}'
+
+# Transfer
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/transfer' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}],"to_user_id":{{to_user_id}},"comment":"qa"}'
+
+# Consolidate (mark)
+curl --location --request PATCH 'https://ml-api-beta.maillabs.com/api/v2/items/actions/mark-for-consolidation' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Unmark from consolidation
+curl --location --request PATCH 'https://ml-api-beta.maillabs.com/api/v2/items/actions/unmark-from-consolidation' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Add shipping address
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/users/{{user_id}}/shipment-destinations' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"first_name":"QA","shipment_destination_phone":"2025550177","country_code":"US","zip_code":"78701","state":"TX","city":"Austin","address1":"100 Congress Ave"}'
+
+# Forward (ship)
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/ship' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"destination_id":{{destination_id}},"is_insured":0,"method_id":106,"ddc":0,"insurance":0,"is_documents_only":0,"ids":[{{item_id}}]}'
+
+# AI Summary (request)
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/{{item_id}}/content-ai-summaries/actions/request' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}'
+
+# AI Summary (retry)
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/{{item_id}}/content-ai-summaries/actions/retry' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}'
+
+# AI Summary (resummarize)
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/{{item_id}}/content-ai-summaries/actions/resummarize' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}'
+
+# Delete Scanned Copy
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/delete-digital' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Email as PDF
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/{{item_id}}/actions/email' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"aliases":[{{alias_id}}],"to_email":"{{email}}","subject":"Mail item","message":"qa"}'
+
+# Download content
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/{{item_id}}/actions/download' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{}'
+
+# Download file name
+curl --location --request GET 'https://ml-api-beta.maillabs.com/api/v2/items/{{item_id}}/actions/download-file-name?use_ai_generated_filename=0' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}'
+
+# Star (favorite)
+curl --location --request PATCH 'https://ml-api-beta.maillabs.com/api/v2/items/actions/mark' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Unstar
+curl --location --request PATCH 'https://ml-api-beta.maillabs.com/api/v2/items/actions/unmark' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Move to folder
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/move?user_folder_id={{folder_id}}&ids[]={{item_id}}' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{}'
+
+# Restore from Trash
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/actions/restore-trashed' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Delete permanently
+curl --location --request DELETE 'https://ml-api-beta.maillabs.com/api/v2/items/actions/delete-permanent' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}' \
+  --data-raw '{"ids":[{{item_id}}]}'
+
+# Mark as read
+curl --location --request POST 'https://ml-api-beta.maillabs.com/api/v2/items/{{item_id}}/actions/read' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}'
+
+# Item history
+curl --location --request GET 'https://ml-api-beta.maillabs.com/api/v2/items/{{item_id}}/actions/history?page=1' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}'
+
+# Items list (Inbox)
+curl --location --request GET 'https://ml-api-beta.maillabs.com/api/v2/items?page=1&is_trashed=0' \
+  --header 'Accept: application/json' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{token}}'

@@ -1,0 +1,526 @@
+{
+  "story_id": "PSM-12773",
+  "story_title": "Operator — Sequential Mailbox Number Display",
+  "module": "Mailbox Settings",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-01",
+      "text": "Sequential + Hide unchecked: Your Address shows the next available mailbox number, or the first number of the range when none is assigned",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-02",
+      "text": "Hide mailbox number checked: the mailbox number is hidden",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-03",
+      "text": "Only the displayed number changes; mailbox-number selection and assignment logic is unchanged",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-04",
+      "text": "The address display for Random is unchanged",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-05",
+      "text": "When the range changes, the displayed number is revalidated against the next available number and displayed",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G01",
+      "text": "Selection rule: lowest number from the first range From that no subscription holds; in-range first, then above the range; released/never-used = free; closed/deactivated stay taken until released; manual numbers skipped",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G02",
+      "text": "Several ranges are searched in ascending From order; none assigned → lowest From",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G03",
+      "text": "Revalidation happens after a successful Save, without page reload (not while editing)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G04",
+      "text": "Hide mailbox number hides alias prefix and number immediately on toggle, for Sequential and Random",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-01",
+      "text": "Each operator sees only their own store number; other store settings are forbidden; non-admin operator view",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-02",
+      "text": "Mailbox Settings page and store settings API require a valid Operator session (login redirect / 401)",
+      "source": "Implied",
+      "priority": "High"
+    },
+    {
+      "id": "REQ-03",
+      "text": "Your Address block is readable on tablet and mobile widths",
+      "source": "Implied",
+      "priority": "Low"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T38936",
+      "title": "[Operator][Functional] check that operator should see the next available mailbox number in Your Address when Sequential is selected and Hide mailbox number is unchecked",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T38937",
+      "title": "[Operator][Functional] check that operator should see the lowest free number inside the range when there are gaps between assigned numbers",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T38938",
+      "title": "[Operator][Functional] check that operator should see the first number of the range when no number in the range is assigned",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "High",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T38939",
+      "title": "[Operator][Functional] check that operator should see the lowest From value when several ranges exist and none of their numbers is assigned",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T38940",
+      "title": "[Operator][Functional] check that operator should see the first free number of the next range in ascending order when the lower range is full",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G01",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T38941",
+      "title": "[Operator][Functional] check that operator should see a released, unassigned mailbox number when every number in the range is assigned and all numbers up to it are held",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T38942",
+      "title": "[Operator][Functional] check that operator should see the first free number after a full range instead of the highest assigned number + 1",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T38943",
+      "title": "[Operator][Functional] check that operator should see the lowest free in-range number, not a released number, when both exist",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T38944",
+      "title": "[Operator][Functional] check that operator should see the next available number skip a number set manually inside the range",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-G01",
+        "AC-03"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T38945",
+      "title": "[Operator][Functional] check that operator should see the same next available number on every reload when no customer is added",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T38946",
+      "title": "[Operator][Functional] check that operator should see the correct prefix (#, PMB, Suite, Unit) before the next available number for each Default Address Type alias",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T38947",
+      "title": "[Operator][Functional] check that operator should see only their own store's next available number when two Sequential stores are compared",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-01",
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T38948",
+      "title": "[Operator][Functional] check that the system should assign the displayed number to the next new customer registered in the store",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-03",
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T38949",
+      "title": "[Operator][Functional] check that operator should see the following number after the displayed number is assigned and the page is reloaded",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-03"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T38950",
+      "title": "[Operator][Functional] check that the system should keep existing customers' mailbox numbers unchanged after the range is changed and saved",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "High",
+      "covers": [
+        "AC-03"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T38951",
+      "title": "[Operator][Functional] check that operator should see an outdated number until reload when another customer takes the displayed number while the page is open",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T38952",
+      "title": "[Operator][Functional] check that operator should see the revalidated next available number after changing the range and clicking Save, without reloading the page",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T38953",
+      "title": "[Operator][Functional] check that operator should see the displayed number unchanged while the range is edited but not yet saved",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T38954",
+      "title": "[Operator][Functional] check that operator should see the next available number after switching from Random to Sequential and saving",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-05",
+        "AC-01"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T38955",
+      "title": "[Operator][Functional] check that operator should not be able to save a range whose From is greater than its To, and the displayed number should stay unchanged",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T38957",
+      "title": "[Operator][Functional] check that operator should not be able to save overlapping ranges, and the displayed number should stay unchanged",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T38958",
+      "title": "[Operator][Functional] check that operator should not see the mailbox number or its prefix in Your Address when Hide mailbox number is checked",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-02",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T38959",
+      "title": "[Operator][Functional] check that operator should see the prefix and the next available number again when Hide mailbox number is unchecked",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-02",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T38960",
+      "title": "[Operator][Functional] check that operator should keep the mailbox number hidden after saving with Hide mailbox number checked and reloading",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-02"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T38961",
+      "title": "[Operator][Functional] check that operator should see the Random display unchanged (a sample number with the configured Mailbox Length digits) when Random is selected",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "High",
+      "covers": [
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T38962",
+      "title": "[Operator][Functional] check that operator should not see the mailbox number when Random is selected and Hide mailbox number is checked",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "Medium",
+      "covers": [
+        "AC-04",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T38963",
+      "title": "[Operator][Functional] check that the system should still assign a random number of the configured length to a new customer when Random is selected",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "Medium",
+      "covers": [
+        "AC-03",
+        "AC-04"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T38964",
+      "title": "[Operator][Authorization] check that a non-admin operator should see the same next available number as the admin in Mailbox Settings",
+      "type": "Authorization",
+      "labels": "Authorization, Positive",
+      "priority": "Medium",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T38965",
+      "title": "[Operator][Authentication] check that the system should redirect to the login page when Mailbox Settings is opened without a session",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T38966",
+      "title": "[Operator][Authentication] check that the system should redirect to the login page when the session expires on Mailbox Settings",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Medium",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T38967",
+      "title": "[Operator][API] check that the system should return the next available mailbox number for the operator's store in the settings response",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-01",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T38968",
+      "title": "[Operator][API] check that the system should return the revalidated next number after the ranges are updated with POST /stores/{id}",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-05"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T38969",
+      "title": "[Operator][API] check that the system should not reserve or change any number or range when the next available number is read",
+      "type": "API",
+      "labels": "API, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-03"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T38970",
+      "title": "[Operator][API] check that the system should return 401 when the store settings API is called without a token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T38971",
+      "title": "[Operator][API] check that the system should return 403 when an operator requests another store's settings",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T38972",
+      "title": "[Operator][Responsiveness] check that operator should see the full Your Address block without overflow at tablet width (768 px)",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T38973",
+      "title": "[Operator][Mobile view] check that operator should see the Your Address block readable at mobile width (375 px)",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T38974",
+      "title": "[Operator][Functional] check that operator should not see the number of a closed subscription that was not released",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-G01"
+      ]
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "text": "API: the endpoint/field that returns the next available number is not known until the technical document (PSM-12774) or the build is available — TC-31..TC-33 use the page network call",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-02",
+      "text": "Manager \"Release Mailbox Number\" UI path not yet verified on beta (TC-06, TC-08 setup)",
+      "priority": "Low"
+    }
+  ]
+}
