@@ -1,0 +1,22 @@
+Common facts for every PSM-12791 spec (prepared/verified 2026-12-01 on beta) — included in each executor prompt; not a spec on its own.
+
+- Story: PSM-12791 "Operator - Disable Print Customer Label" (Ready for Testing; dev Nada Rabea). Zephyr keys: TC-n = PSM-T(38913+n) (TC-01 = PSM-T38914 … TC-22 = PSM-T38935). Story cycle PSM-R10.
+- Source of steps/expected: `releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/02_Test-Cases/PSM-12791_cases.json` — read every TC you run there (steps + expected). Gap analysis (answers): `01_Gap-Analysis/PSM-12791_Gap-Analysis.md`.
+- Rules (story + tester answers 2026-11-30): the printer icon right of the customer name on Operator → Customers → customer details is removed, and the "Print Customer Label" dialog (customer name + mailbox, Print/Cancel) and its DYMO print are no longer reachable — permanently, every store, every Operator role. Mail → Upload Mail "1. Label Mail Items" (barcode label + Print, same DYMO service) is OUT of scope and must keep working unchanged. Operator web only.
+- BEFORE the change (baseline 2026-11-30): header `<img class="printer" src="assets/img/printing.png">` next to the name; click → modal "Print Customer Label". After deploy (2026-12-01) main bundle = main.c071721f3f5694fe.js; printing.png no longer referenced.
+- Operator URL https://operatorbeta.postscanmail.com/ (Customers list /customers, details /customers/<account_number>, Upload Mail /upload-mail). After login close the 2FA recommendation (Cancel) and "Share Your Feedback" (X) popups. Beta is slow (page loads up to 60 s): wait; one retry = infra.
+- Accounts (password = defaults.password; handles in environments/beta.json):
+  - `operator_admin` = anaheim-admin@softxpertdev.com (Anaheim store, service site 101).
+  - `operator_role` = qa.psm12419.op@softxpertdev.com — Anaheim (site 101) operator with the Operator (non-admin) role.
+  - `operator_albuquerque` = albuquerque-admin@softxpertdev.com (site 1022; web login may hang → put the API token in localStorage `auth_token` + `auth_token_date`).
+- Customers (Anaheim, QA-owned — READ-ONLY, change nothing):
+  - Active Individual: QA Single12734 — account # 236217, mailbox 25533 → /customers/236217
+  - Closed: QA Close12734 — 159797, mailbox 41922 → /customers/159797
+  - Invited: QA A6PSM12534 — 160892, mailbox 14913 → /customers/160892 (record the Status shown)
+  - Business: Abdelrhman Is1 Testing1 (business "aa") — 900386, mailbox 19172 → /customers/900386
+  - Albuquerque-only customer (NOT in Anaheim): Abdelrhman Storage — 161469 (GET /service-sites/101/accounts?filter_account_number=161469 as Anaheim returns empty data).
+  - NEVER open/use accounts named Nada / Mona / Rafik / Amr / Mostafa or containing "team".
+- API helper (never prints tokens): `MSYS_NO_PATHCONV=1 node tools/psm_op.js <operatorEmail> GET "<path>" > <SESSION_DIR>/logs/<name>.log`; base https://ml-api-beta.maillabs.com/api/v2. Customer details request used by the page: GET /service-sites/101/accounts?filter_account_number=<n>&page=1&with_latest_account_store_subscription=1&with_plan=1
+- Every console error / failed network call is a defect, except known noise: 404 on item images, store logo/favicon, Zoho, HelpScout Beacon, WebSocket on logout, "Route not found" on /operators/actions/me. Screenshot every TC (pass and fail). Record request/response + errors[].uuid + UTC time for every failure.
+- Do NOT click Close Account, do NOT change the mailbox number, do NOT add a recipient (open the dialog and cancel only). No DYMO printer on this PC.
+- Verdict per TC: PASS / FAIL (defect) / BLOCKED (reason). A TC whose expected result looks wrong vs the rules → QUESTION, with what you observed.

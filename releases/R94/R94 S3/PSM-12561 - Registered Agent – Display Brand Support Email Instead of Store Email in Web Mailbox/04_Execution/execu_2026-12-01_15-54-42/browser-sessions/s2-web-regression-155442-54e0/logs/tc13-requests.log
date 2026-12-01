@@ -1,0 +1,10 @@
+### Result
+1. [POST] https://ml-api-beta.maillabs.com/api/v2/users/actions/refresh => [200] 
+2. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/600811/account-store-subscriptions/262049/plan-features/34/plan-limits?_=1796133605043 => [200] 
+3. [GET] https://ml-api-beta.maillabs.com/api/v2/registered-agent-state-regulations/?state=HI&store_id=1174&user_alias_store_subscription_id=483766&_=1796133605049 => [200] 
+4. [GET] https://ml-api-beta.maillabs.com/api/v2/users/actions/me?with_extra_data=1&with_account_store_subscription_international_stores_count=1&with_account_store_subscriptions_count=1&with_enabled_registered_agent_stores_count=1&with_has_received_items=1&_=1796133605365 => [200] 
+5. [GET] https://ml-api-beta.maillabs.com/api/v2/registered-agent-state-regulations/HI/attachment?store_id=1174&user_alias_store_subscription_id=483766&return_count=1&_=1796133605750 => [200] 
+6. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/600811/account-store-subscriptions/all-account-store-subscriptions?with_active_subscriptions=1&with_store=1&_=1796133605758 => [200] 
+7. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/600811/account-store-subscriptions/all-account-store-subscriptions?with_active_subscriptions=1&with_store=1&_=1796133605759 => [200] 
+
+Note: 1 static request not shown, run with --static option to see it.

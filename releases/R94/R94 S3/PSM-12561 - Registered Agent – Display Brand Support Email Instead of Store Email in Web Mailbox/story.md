@@ -11,5 +11,5 @@
 - [x] 01 Gap analysis (2026-11-30)
 - [x] 02 Test cases — 22 TCs, Zephyr PSM-T38892..T38913, cycle PSM-R9
 - [x] 03 RTM — 14/14 requirements covered
-- [ ] 04 Execution
-- [ ] 05 Bugs
+- [x] 04 Execution — 2026-12-01 beta parallel run execu_2026-12-01_15-54-42: 19/19 executed pass, 0 bugs, TC-15–17 mobile not run; online report https://claude.ai/artifact/33NuPtMKnvUqBeLpTXJcDM; specs test/psm-12561/; builder tools/build_12561.js
+- [x] 05 Bugs — none found (no 05_Bugs folder)

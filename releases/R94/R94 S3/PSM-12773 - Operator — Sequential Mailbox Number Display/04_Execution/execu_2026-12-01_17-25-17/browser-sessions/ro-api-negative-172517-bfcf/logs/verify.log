@@ -1,0 +1,5 @@
+6 {"mailbox_length":5,"is_mailbox_sequential":1,"mailbox_address_alias_id":1,"show_mailbox_number":1,"enable_account_to_hide_mailbox_number":0,"store_mailbox_number_ranges":[{"id":2819,"instore_id":6,"from":1,"to":2}]}
+920 {"mailbox_length":4,"is_mailbox_sequential":1,"mailbox_address_alias_id":1,"show_mailbox_number":1,"enable_account_to_hide_mailbox_number":1,"store_mailbox_number_ranges":[{"id":1390,"instore_id":920,"from":10,"to":99},{"id":1391,"instore_id":920,"from":103,"to":999}]}
+/stores/6?with_extra_details=1 422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"ef323150-ed9b-11f1-8d84-2382bcda91f0"}],"validation":{"with_extra_details":["Parameter not allowed"]}}
+/stores/6 200 {"status":1,"data":{"id":6,"brand_instore_id":6,"business_name":"PostScan Mail","subdomain":"https:\/\/appbeta.postscanmail.com\/","website_link":"softxpertdev.com","logo_path":null,"support_email":"m
+/stores/6?with_extra_details=1&x=1 422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"efb8dc60-ed9b-11f1-98f5-9b8e4e8a83b1"}],"validation":{"with_extra_details":["Parameter not allowed"]}}

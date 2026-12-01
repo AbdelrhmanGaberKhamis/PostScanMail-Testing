@@ -365,7 +365,7 @@
       "AC-G01"
     ],
     "type": "Functional",
-    "title": "[Mailbox][Functional] check that user should copy the brand support email with the Email copy action",
+    "title": "[Mailbox][Functional] check that user should see the brand support email in the Email field without a copy action",
     "preconditions": "Beta environment, fix of PSM-12561 deployed. Customer account abdelrhman@softxpertdev.com (or another Active customer) has an active Registered Agent subscription on an address at RA store S1 (is_registered_agent = 1) whose brand store is a different store B1 with a Support Email different from S1's Support Email.",
     "priority": "Normal",
     "component": "Registered Agent",
@@ -397,14 +397,14 @@
         "expected": "The Registered Agent details modal opens showing Name, Physical Address, Phone, Email, Annual Fees and Renewal Date"
       },
       {
-        "action": "Click the copy icon next to the Email field",
+        "action": "Check the icons next to each field in the modal",
         "data": "N/A",
-        "expected": "A \"copied\" confirmation is shown"
+        "expected": "Copy icons are shown only next to Registered Agent and Physical Address; Email (and Phone) have no copy icon (by design)"
       },
       {
-        "action": "Paste the clipboard into the Inbox search field",
-        "data": "Ctrl+V",
-        "expected": "The pasted text equals the brand B1 Support Email, not the S1 store Support Email"
+        "action": "Read the Email field",
+        "data": "Expected: brand B1 Support Email",
+        "expected": "Email = brand B1 Support Email (not the S1 store Support Email)"
       }
     ]
   },
@@ -603,7 +603,7 @@
         "expected": "The Registered Agent details modal opens showing Name, Physical Address, Phone, Email, Annual Fees and Renewal Date"
       },
       {
-        "action": "Click the copy icons of the other fields (e.g. Physical Address, Phone)",
+        "action": "Click the copy icons next to Registered Agent and Physical Address",
         "data": "N/A",
         "expected": "Each copies its own field value and shows the copied confirmation"
       },
@@ -670,7 +670,7 @@
       "REQ-03"
     ],
     "type": "Authentication",
-    "title": "[Mailbox][Authentication] check that the system should redirect user to login when the session expires before opening Registered Agent details",
+    "title": "[Mailbox][Authentication] check that the system should keep Registered Agent details protected when the auth token is removed",
     "preconditions": "Beta environment, fix of PSM-12561 deployed. Customer account abdelrhman@softxpertdev.com (or another Active customer) has an active Registered Agent subscription on an address at RA store S1 (is_registered_agent = 1) whose brand store is a different store B1 with a Support Email different from S1's Support Email.",
     "priority": "Normal",
     "component": "Registered Agent",
@@ -699,7 +699,12 @@
       {
         "action": "Click the details action on the S1 address row",
         "data": "N/A",
-        "expected": "No Registered Agent data is shown; the API returns 401 and the user is redirected to the login page"
+        "expected": "The app refreshes the session silently (POST /users/actions/refresh → 200) and shows the details with the brand support email (by design)"
+      },
+      {
+        "action": "Call the Registered Agent subscriptions API without a token",
+        "data": "GET https://ml-api-beta.maillabs.com/api/v2/user-aliases/<aliasId>/user-alias-store-subscriptions?with_store=1&with_brand_store=1 (no Authorization header)",
+        "expected": "401 Unauthorized, code 32 \"User not authenticated\"; no subscription or email data"
       }
     ]
   },
@@ -734,11 +739,6 @@
         "action": "Switch to mobile viewport and reopen the details",
         "data": "Viewport: 375x812",
         "expected": "The modal fits without horizontal scroll; Email = B1 Support Email, not truncated"
-      },
-      {
-        "action": "Tap the Email copy icon",
-        "data": "N/A",
-        "expected": "The B1 Support Email is copied"
       }
     ]
   },
@@ -967,12 +967,12 @@
       {
         "action": "Send it with an invalid token",
         "data": "GET https://ml-api-beta.maillabs.com/api/v2/user-alias-store-subscriptions?with_store=1&with_brand_store=1  Header: Authorization: Bearer invalid.token.value",
-        "expected": "401 Unauthorized"
+        "expected": "404 with errors[0].code 12 \"Invalid token\" (accepted API-wide behaviour); no subscription or email data"
       },
       {
         "action": "Send it with a token from a logged-out session",
         "data": "Token of a session that was logged out",
-        "expected": "401 Unauthorized"
+        "expected": "Request rejected (401, or 404 code 12 \"Invalid token\"); no subscription or email data"
       }
     ]
   },

@@ -1,0 +1,6 @@
+### Result
+"{\"has1174\":false,\"has84\":true,\"text\":\"Appoint Us as Your Registered Agent\\nService Overview\\nPDF & Instructions\\nRegistered Agent:\\nPSM Registered Agent Inc.2\\nPhysical Address:\\ntest\\ntest, HI 213213\\nPhone:\\n1212-1212-1212\\nEmail:\\nme84@softxpertdev.com\\nAnnual Fees:\\n$5.00 per month, per business name, billed annually.\\nRenewal Date:\\n11/25/2026\\nClose\"}"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const t=document.querySelector(\'[role=dialog]\').innerText; return JSON.stringify({has1174:/me1174/i.test(t), has84:/me84@softxpertdev.com/.test(t), text:t}) }');
+```

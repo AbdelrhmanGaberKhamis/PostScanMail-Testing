@@ -1,0 +1,6 @@
+# no header 2026-12-01T13:59:46Z
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"71c99970-ed8f-11f1-9880-1f244c6b8997"}]}
+HTTP 401
+# invalid token 2026-12-01T13:59:46Z
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"721ba9d0-ed8f-11f1-9cab-6bea377fb24a"}]}
+HTTP 404

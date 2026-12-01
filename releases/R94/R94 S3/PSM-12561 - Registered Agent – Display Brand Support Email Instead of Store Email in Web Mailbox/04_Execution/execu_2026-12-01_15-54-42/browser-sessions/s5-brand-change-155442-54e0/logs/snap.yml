@@ -1,0 +1,328 @@
+- generic [ref=f3e1]:
+  - generic [ref=f3e5]:
+    - banner [ref=f3e7]:
+      - navigation [ref=f3e8]:
+        - generic [ref=f3e9]:
+          - button "" [ref=f3e10] [cursor=pointer]
+          - link [ref=f3e12] [cursor=pointer]:
+            - /url: "#"
+            - img "post scan mail manager logo" [ref=f3e13]
+        - generic [ref=f3e14]:
+          - generic [ref=f3e16] [cursor=pointer]:
+            - generic [ref=f3e17]: 
+            - generic [ref=f3e18]: "1"
+          - button "Helmy El-Mangoury Super Admin " [ref=f3e20] [cursor=pointer]:
+            - generic [ref=f3e21]:
+              - generic [ref=f3e22]: Helmy El-Mangoury
+              - generic [ref=f3e23]: Super Admin
+            - generic [ref=f3e24]: 
+          - text: 
+      - text:    
+    - list [ref=f3e26]:
+      - listitem [ref=f3e27]:
+        - generic [ref=f3e28]:
+          - generic [ref=f3e39] [cursor=pointer]: Stores
+          - generic [ref=f3e40]: 
+      - list [ref=f3e41]:
+        - listitem [ref=f3e42]:
+          - link "Store List" [ref=f3e43] [cursor=pointer]:
+            - /url: /dashboard/stores-list
+        - listitem [ref=f3e45]:
+          - link "Add New Store" [ref=f3e46] [cursor=pointer]:
+            - /url: /dashboard/store-registration
+        - listitem [ref=f3e48]:
+          - link "Registration URLs" [ref=f3e49] [cursor=pointer]:
+            - /url: /dashboard/registration-urls
+      - listitem [ref=f3e51]:
+        - link "Customers" [ref=f3e52] [cursor=pointer]:
+          - /url: /dashboard/customers
+      - listitem [ref=f3e55]:
+        - generic [ref=f3e56]:
+          - generic [ref=f3e58] [cursor=pointer]: ShipDesk
+          - generic [ref=f3e59]: 
+      - list [ref=f3e60]:
+        - listitem [ref=f3e61]:
+          - link "Online Shippers" [ref=f3e62] [cursor=pointer]:
+            - /url: /dashboard/online-shippers
+        - listitem [ref=f3e64]:
+          - link "Retail Shippers" [ref=f3e65] [cursor=pointer]:
+            - /url: /dashboard/retail-stores-list
+        - listitem [ref=f3e67]:
+          - link "Operator Requests" [ref=f3e68] [cursor=pointer]:
+            - /url: /dashboard/retail-stores-request-list
+        - listitem [ref=f3e70]:
+          - link "Registration URLs" [ref=f3e71] [cursor=pointer]:
+            - /url: /dashboard/shipper-registration-urls
+      - listitem [ref=f3e73]:
+        - link "Past Shipments" [ref=f3e74] [cursor=pointer]:
+          - /url: /dashboard/shipments
+      - listitem [ref=f3e77]:
+        - link "SOP Activity Dashboard" [ref=f3e78] [cursor=pointer]:
+          - /url: /dashboard/service-of-process-activity-dashboard
+      - listitem [ref=f3e81]:
+        - generic [ref=f3e82]:
+          - generic [ref=f3e84] [cursor=pointer]: Store Statistics
+          - generic [ref=f3e85]: 
+      - list [ref=f3e86]:
+        - listitem [ref=f3e87]:
+          - link "Billing Statistics" [ref=f3e88] [cursor=pointer]:
+            - /url: /dashboard/billing-statistics
+        - listitem [ref=f3e90]:
+          - link "Monthly Statistics" [ref=f3e91] [cursor=pointer]:
+            - /url: /dashboard/monthly-statistics
+        - listitem [ref=f3e93]:
+          - link "Operational Statistics" [ref=f3e94] [cursor=pointer]:
+            - /url: /dashboard/operational-statistics
+        - listitem [ref=f3e96]:
+          - link "Users Statistics" [ref=f3e97] [cursor=pointer]:
+            - /url: /dashboard/users-statistics
+        - listitem [ref=f3e99]:
+          - link "Performance Metrics" [ref=f3e100] [cursor=pointer]:
+            - /url: /dashboard/performance-metrics
+        - listitem [ref=f3e102]:
+          - link "Customer Statistics" [ref=f3e103] [cursor=pointer]:
+            - /url: /dashboard/customer-stats
+      - listitem [ref=f3e105]:
+        - link "Quality Control" [ref=f3e106] [cursor=pointer]:
+          - /url: /dashboard/quality-control
+      - listitem [ref=f3e109]:
+        - generic [ref=f3e110]:
+          - generic [ref=f3e118] [cursor=pointer]: Support
+          - generic [ref=f3e119]: 
+      - listitem [ref=f3e120]:
+        - link [ref=f3e121] [cursor=pointer]:
+          - /url: /dashboard/shipping-addresses-blocklist
+          - generic [ref=f3e123]: Shipping AddressBlocklist
+      - listitem [ref=f3e124]:
+        - link "Users" [ref=f3e125] [cursor=pointer]:
+          - /url: /dashboard/admins
+    - generic [ref=f3e131]:
+      - link "Store List" [ref=f3e133] [cursor=pointer]:
+        - /url: /dashboard/stores-list?filter=keep
+        - generic [aria-hidden] [ref=f3e134]: 
+        - text: Store List
+      - heading "Edit Store" [level=4] [ref=f3e135]
+      - generic [ref=f3e137]:
+        - heading "PostScan Mail - 6" [level=5] [ref=f3e138]
+        - generic [ref=f3e139]:
+          - button "Remote Login" [ref=f3e141] [cursor=pointer]
+          - button "Quality Control" [ref=f3e143] [cursor=pointer]
+      - tablist [ref=f3e144]:
+        - generic [ref=f3e145]: Information
+        - generic [ref=f3e146] [cursor=pointer]: Configuration
+        - generic [ref=f3e147]: Operators
+        - generic [ref=f3e148]: Payments
+        - generic [ref=f3e149]: Notes
+        - generic [ref=f3e150]: Support
+        - generic [ref=f3e151]: Plans
+        - generic [ref=f3e152]: "Release Mailbox #"
+        - generic [ref=f3e153]: Shipping Payments
+      - generic [ref=f3e154]:
+        - generic [ref=f3e155]:
+          - heading [level=5] [ref=f3e156]:
+            - img "store information" [ref=f3e157]
+            - text: Configuration
+          - generic [ref=f3e158]:
+            - generic [ref=f3e159]:
+              - generic [ref=f3e160]: Store Type
+              - combobox [disabled] [ref=f3e161]:
+                - option "PostScan Mail"
+                - option "Independent" [selected]
+            - generic [ref=f3e162]:
+              - generic [ref=f3e163]:
+                - generic [ref=f3e164]: Notifications Email
+                - textbox "Notifications Email" [ref=f3e165]: me@softxpertdev.com
+              - generic [ref=f3e166]:
+                - generic [ref=f3e167]: Support Phone
+                - textbox "Support Phone" [ref=f3e168]: 1212-1212-1212
+              - generic [ref=f3e169]:
+                - generic [ref=f3e170]: Support Email
+                - textbox "Support Email Subdomain" [active] [ref=f3e171]: me84@softxpertdev.com
+              - generic [ref=f3e172]:
+                - generic [ref=f3e173]: Subdomain
+                - textbox [disabled] [ref=f3e174]: https://appbeta.postscanmail.com/
+            - generic [ref=f3e175]:
+              - generic [ref=f3e176]:
+                - generic [ref=f3e177]: Software License Fee (%) - customers added by PSM
+                - spinbutton "Software License Fee (%) - customers added by PSM Software License Fee (%) - customers added by Store" [ref=f3e178]: "100.00"
+              - generic [ref=f3e179]:
+                - generic [ref=f3e180]: Software License Fee (%) - customers added by Store
+                - textbox [ref=f3e181]: "100"
+              - generic [ref=f3e182]:
+                - generic [ref=f3e183]: Max Shipping Material Cost ($)
+                - textbox "Max Shipping Material Cost ($)" [ref=f3e184]: "25.00"
+            - generic [ref=f3e185]:
+              - checkbox "Include Free Trial" [checked] [ref=f3e186]
+              - generic [ref=f3e187]: 
+              - generic [ref=f3e189]: Include Free Trial
+            - generic [ref=f3e190]:
+              - checkbox "Accept International Customers" [checked] [ref=f3e191]
+              - generic [ref=f3e192]: 
+              - generic [ref=f3e194]: Accept International Customers
+            - generic [ref=f3e195]:
+              - checkbox "Available For Signup" [checked] [ref=f3e196]
+              - generic [ref=f3e197]: 
+              - generic [ref=f3e199]: Available For Signup
+            - generic [ref=f3e200]:
+              - checkbox "Enable local pickup fees" [ref=f3e201]
+              - generic [ref=f3e202]: 
+              - generic [ref=f3e203]: Enable local pickup fees
+            - generic [ref=f3e204]:
+              - checkbox "Hide \"Contact & Login info\" Section" [checked] [ref=f3e205]
+              - generic [ref=f3e206]: 
+              - generic [ref=f3e208]: Hide "Contact & Login info" Section
+            - generic [ref=f3e209]:
+              - checkbox "Enable Credit Card Processing Fee" [checked] [ref=f3e210]
+              - generic [ref=f3e211]: 
+              - generic [ref=f3e213]: Enable Credit Card Processing Fee
+            - generic [ref=f3e214]:
+              - checkbox "Disable revenue share for new customers under the Onboarding status" [ref=f3e215]
+              - generic [ref=f3e216]: 
+              - generic [ref=f3e217]: Disable revenue share for new customers under the Onboarding status
+            - generic [ref=f3e218]:
+              - checkbox "Allow customers to hide mailbox number" [ref=f3e219]
+              - generic [ref=f3e220]: 
+              - generic [ref=f3e221]: Allow customers to hide mailbox number
+            - generic [ref=f3e222]:
+              - checkbox "This is a Company-Managed Location" [checked] [ref=f3e223]
+              - generic [ref=f3e224]: 
+              - generic [ref=f3e226]: This is a Company-Managed Location
+            - generic [ref=f3e227]:
+              - checkbox "Enable default UPS shipping account on ShipDesk" [checked] [ref=f3e228]
+              - generic [ref=f3e229]: 
+              - generic [ref=f3e231]: Enable default UPS shipping account on ShipDesk
+            - generic [ref=f3e232]:
+              - checkbox "Enable for Multi-Address Subscription" [checked] [ref=f3e233]
+              - generic [ref=f3e234]: 
+              - generic [ref=f3e236]: Enable for Multi-Address Subscription
+            - generic [ref=f3e237]:
+              - checkbox "Allow the store to use their own shipping accounts" [checked] [ref=f3e238]
+              - generic [ref=f3e239]: 
+              - generic [ref=f3e241]: Allow the store to use their own shipping accounts
+            - generic [ref=f3e242]:
+              - checkbox "Enable Service Tax Option" [checked] [ref=f3e243]
+              - generic [ref=f3e244]: 
+              - generic [ref=f3e246]: Enable Service Tax Option
+            - generic [ref=f3e247]:
+              - checkbox "Enable HIPAA Compliance" [checked] [ref=f3e248]
+              - generic [ref=f3e249]: 
+              - generic [ref=f3e251]: Enable HIPAA Compliance
+            - generic [ref=f3e252]:
+              - generic [ref=f3e253]: Shipping Labels
+              - generic [ref=f3e254]:
+                - generic [ref=f3e255]:
+                  - radio "Automated Labels" [checked] [ref=f3e256]
+                  - generic [ref=f3e258]: Automated Labels
+                - generic [ref=f3e259]:
+                  - radio "Manual Labels" [ref=f3e260]
+                  - generic [ref=f3e262]: Manual Labels
+            - generic [ref=f3e263]:
+              - generic [ref=f3e264]: Measurement Units System
+              - generic [ref=f3e265]:
+                - generic [ref=f3e266]:
+                  - radio "Imperial (lb/oz & inch)" [checked] [ref=f3e267]
+                  - generic [ref=f3e269]: Imperial (lb/oz & inch)
+                - generic [ref=f3e270]:
+                  - radio "Metric (kg/g & cm)" [ref=f3e271]
+                  - generic [ref=f3e273]: Metric (kg/g & cm)
+            - generic [ref=f3e274]:
+              - generic [ref=f3e275]: Customer Verification Requirements
+              - generic [ref=f3e276]:
+                - generic [ref=f3e277]:
+                  - radio "Allow Persona ID verification for non-USPS mail and require Form 1583 for USPS mail" [checked] [ref=f3e278]
+                  - generic [ref=f3e280]: Allow Persona ID verification for non-USPS mail and require Form 1583 for USPS mail
+                - generic [ref=f3e281]:
+                  - radio "Require Form 1583 for all customers" [ref=f3e282]
+                  - generic [ref=f3e284]: Require Form 1583 for all customers
+          - generic [ref=f3e285]:
+            - generic [ref=f3e286]: Default Address Type
+            - generic [ref=f3e287]:
+              - generic [ref=f3e288]: Your Address
+              - generic [ref=f3e289]:
+                - generic [ref=f3e290]:
+                  - text: 1950 W Corporate Way Anaheim 2
+                  - generic [ref=f3e291]: PMB
+                  - text: "1"
+                - generic [ref=f3e292]: Anaheim, CA 92801
+            - generic [ref=f3e293]:
+              - generic [ref=f3e294]: Choose Default Address Type
+              - button "PMB " [ref=f3e299] [cursor=pointer]:
+                - generic [ref=f3e300]:
+                  - generic [ref=f3e301]: PMB
+                  - generic [ref=f3e302]: 
+            - generic [ref=f3e303]:
+              - generic [ref=f3e304]: Customer Address Format Options
+              - generic [ref=f3e305]:
+                - generic [ref=f3e306]:
+                  - checkbox "PMB" [checked] [disabled] [ref=f3e307]
+                  - generic [ref=f3e308]: 
+                  - generic [ref=f3e310]: PMB
+                  - text: (Default Type)
+                - generic [ref=f3e311]:
+                  - checkbox "#" [checked] [ref=f3e312]
+                  - generic [ref=f3e313]: 
+                  - generic [ref=f3e315]: "#"
+                - generic [ref=f3e316]:
+                  - checkbox "Suite" [checked] [ref=f3e317]
+                  - generic [ref=f3e318]: 
+                  - generic [ref=f3e320]: Suite
+                - generic [ref=f3e321]:
+                  - checkbox "Unit" [checked] [ref=f3e322]
+                  - generic [ref=f3e323]: 
+                  - generic [ref=f3e325]: Unit
+          - heading "Disable Revenue Shares" [level=6] [ref=f3e326]
+          - generic [ref=f3e327]:
+            - generic [ref=f3e328]:
+              - checkbox "Additional Received" [ref=f3e329]
+              - generic [ref=f3e330]: 
+              - generic [ref=f3e331]: Additional Received
+            - generic [ref=f3e332]:
+              - checkbox "Additional Open & Scan" [ref=f3e333]
+              - generic [ref=f3e334]: 
+              - generic [ref=f3e335]: Additional Open & Scan
+            - generic [ref=f3e336]:
+              - checkbox "Handling Fees" [ref=f3e337]
+              - generic [ref=f3e338]: 
+              - generic [ref=f3e339]: Handling Fees
+            - generic [ref=f3e340]:
+              - checkbox "Package Storage" [ref=f3e341]
+              - generic [ref=f3e342]: 
+              - generic [ref=f3e343]: Package Storage
+            - generic [ref=f3e344]:
+              - checkbox "Mail Storage" [ref=f3e345]
+              - generic [ref=f3e346]: 
+              - generic [ref=f3e347]: Mail Storage
+            - generic [ref=f3e348]:
+              - checkbox "Shipping Markup" [ref=f3e349]
+              - generic [ref=f3e350]: 
+              - generic [ref=f3e351]: Shipping Markup
+            - generic [ref=f3e352]:
+              - checkbox "Additional Users and Recipients" [ref=f3e353]
+              - generic [ref=f3e354]: 
+              - generic [ref=f3e355]: Additional Users and Recipients
+            - generic [ref=f3e356]:
+              - checkbox "Local Pickup" [ref=f3e357]
+              - generic [ref=f3e358]: 
+              - generic [ref=f3e359]: Local Pickup
+            - generic [ref=f3e360]:
+              - checkbox "Mail Shred" [ref=f3e361]
+              - generic [ref=f3e362]: 
+              - generic [ref=f3e363]: Mail Shred
+        - generic [ref=f3e364]:
+          - button "Cancel" [ref=f3e365] [cursor=pointer]
+          - button "Submit" [ref=f3e366] [cursor=pointer]
+  - generic:
+    - generic:
+      - generic:
+        - generic: P
+        - generic: o
+        - generic: s
+        - generic: t
+        - generic: S
+        - generic: c
+        - generic: a
+        - generic: "n"
+        - generic: M
+        - generic: a
+        - generic: i
+        - generic: l

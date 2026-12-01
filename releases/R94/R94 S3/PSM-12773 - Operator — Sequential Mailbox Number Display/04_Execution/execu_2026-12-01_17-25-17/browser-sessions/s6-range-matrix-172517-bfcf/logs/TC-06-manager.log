@@ -1,0 +1,3 @@
+### Result
+85. [GET] https://ml-api-beta.maillabs.com/api/v2/account-store-subscriptions/available-for-release-mailbox?page=1&per_page=5&store_id=6&mailbox_number=5&_=1796139567854 => [200] 
+86. [GET] https://ml-api-beta.maillabs.com/api/v2/account-store-subscriptions/available-for-release-mailbox?page=2&per_page=5&store_id=6&mailbox_number=5&_=1796139576844 => [200] 

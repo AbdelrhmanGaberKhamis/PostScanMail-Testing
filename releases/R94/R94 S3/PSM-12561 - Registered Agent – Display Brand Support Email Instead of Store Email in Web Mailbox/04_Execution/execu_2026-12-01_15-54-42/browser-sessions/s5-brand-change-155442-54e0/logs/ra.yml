@@ -1,0 +1,159 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e6]:
+    - banner [ref=f6e8]:
+      - generic [ref=f6e9]:
+        - banner [ref=f6e12]:
+          - generic [ref=f6e14]:
+            - text: Annual plans are now available!
+            - link "Click here" [ref=f6e15] [cursor=pointer]:
+              - /url: /settings/plan-overview
+            - text: to upgrade and get two months free.
+        - button "Close banner" [ref=f6e16] [cursor=pointer]:
+          - generic [ref=f6e17]: 
+    - banner [ref=f6e19]:
+      - text: 
+      - link [ref=f6e20] [cursor=pointer]:
+        - /url: /mail/inbox
+      - generic [ref=f6e22]:
+        - generic: 
+        - textbox "Search by Sender Name or Mail ID" [ref=f6e23]:
+          - /placeholder: "Search by Sender Name or Mail ID "
+        - generic [ref=f6e24] [cursor=pointer]: 
+      - generic: 
+      - generic "Abdelrhman Gaber" [ref=f6e28] [cursor=pointer]
+      - text: 
+    - generic [ref=f6e29]:
+      - list [ref=f6e35]:
+        - listitem [ref=f6e36]:
+          - generic [ref=f6e37] [cursor=pointer]:
+            - generic [ref=f6e38]: User Settings
+            - generic [ref=f6e39]: 
+          - list [ref=f6e40]:
+            - listitem [ref=f6e41]:
+              - link "Mailing Addresses" [ref=f6e42] [cursor=pointer]:
+                - /url: /settings/mailing-addresses
+            - listitem [ref=f6e44]:
+              - link "Address Book" [ref=f6e45] [cursor=pointer]:
+                - /url: /settings/address-book
+            - listitem [ref=f6e47]:
+              - link "Personal Data" [ref=f6e48] [cursor=pointer]:
+                - /url: /settings/personal-data
+            - listitem [ref=f6e50]:
+              - link "Security" [ref=f6e51] [cursor=pointer]:
+                - /url: /settings/security
+            - listitem [ref=f6e53]:
+              - link "Notifications" [ref=f6e54] [cursor=pointer]:
+                - /url: /settings/notifications
+            - listitem [ref=f6e56]:
+              - link "Manage Folders" [ref=f6e57] [cursor=pointer]:
+                - /url: /settings/manage-folders
+            - listitem [ref=f6e59]:
+              - link "Mail Automations" [ref=f6e60] [cursor=pointer]:
+                - /url: /settings/automations
+        - listitem [ref=f6e62]:
+          - generic [ref=f6e63] [cursor=pointer]:
+            - generic [ref=f6e64]: Account Settings
+            - generic [ref=f6e65]: 
+          - list [ref=f6e66]:
+            - listitem [ref=f6e67]:
+              - link "Manage Addresses" [ref=f6e68] [cursor=pointer]:
+                - /url: /settings/addresses
+            - listitem [ref=f6e70]:
+              - link "Manage Recipients" [ref=f6e71] [cursor=pointer]:
+                - /url: /settings/manage-recipients
+            - listitem [ref=f6e73]:
+              - link "Registered Agent" [ref=f6e74] [cursor=pointer]:
+                - /url: /settings/registered-agent
+            - listitem [ref=f6e76]:
+              - link "Manage Mailboxes" [ref=f6e77] [cursor=pointer]:
+                - /url: /settings/manage-mailboxes
+            - listitem [ref=f6e79]:
+              - link "Access Users" [ref=f6e80] [cursor=pointer]:
+                - /url: /settings/access-users
+            - listitem [ref=f6e82]:
+              - link "Billing & Subscription" [ref=f6e83] [cursor=pointer]:
+                - /url: /settings/billing-statements
+            - listitem [ref=f6e85]:
+              - link "USPS Form 1583" [ref=f6e86] [cursor=pointer]:
+                - /url: /settings/usps-form
+            - listitem [ref=f6e88]:
+              - link "Change-of-Address" [ref=f6e89] [cursor=pointer]:
+                - /url: /settings/change-of-address
+        - listitem [ref=f6e91]:
+          - generic [ref=f6e92] [cursor=pointer]:
+            - generic [ref=f6e93]: Apps & Integrations
+            - generic [ref=f6e94]: 
+          - list [ref=f6e95]:
+            - listitem [ref=f6e96]:
+              - link "Developer API" [ref=f6e97] [cursor=pointer]:
+                - /url: /settings/developer-api
+            - listitem [ref=f6e99]:
+              - link "Zapier" [ref=f6e100] [cursor=pointer]:
+                - /url: /settings/integrations/zapier
+            - listitem [ref=f6e102]:
+              - generic [ref=f6e103] [cursor=pointer]: Launch ShipDesk
+        - listitem [ref=f6e105]:
+          - listitem [ref=f6e107]:
+            - generic [ref=f6e108]:
+              - paragraph [ref=f6e109]: "Here are your mailing addresses:"
+              - generic [ref=f6e110] [cursor=pointer]
+            - generic [ref=f6e111]:
+              - generic [ref=f6e112]:
+                - generic [ref=f6e113]:
+                  - generic [ref=f6e114]:
+                    - paragraph [ref=f6e115]: 1950 W Corporate Way PMB 32924 Anaheim 2
+                    - paragraph [ref=f6e116]: Anaheim, CA 92801
+                  - button "Copy" [ref=f6e117] [cursor=pointer]:
+                    - img "Copy"
+                - generic [ref=f6e118]:
+                  - generic [ref=f6e119]:
+                    - paragraph [ref=f6e120]: 1110 Boll Weevil Cir Ste D PMB 3021
+                    - paragraph [ref=f6e121]: Enterprise, 1110, AL 36330
+                  - button "Copy" [ref=f6e122] [cursor=pointer]:
+                    - img "Copy"
+              - button "INBOX" [ref=f6e124] [cursor=pointer]
+        - listitem [ref=f6e125]:
+          - generic [ref=f6e126] [cursor=pointer]:
+            - img "Mobile App"
+            - generic [ref=f6e127]: Get the Mobile App
+      - generic [ref=f6e131]:
+        - heading "Registered Agent" [level=1] [ref=f6e133]
+        - generic [ref=f6e136]:
+          - generic [ref=f6e137]:
+            - generic [ref=f6e138]: Recipient Name
+            - generic [ref=f6e139]: Assigned Mailbox
+            - generic [ref=f6e140]: Jurisdictions
+            - generic [ref=f6e141]: RA Status
+            - generic [ref=f6e143]: Updated On
+          - generic [ref=f6e144]:
+            - generic [ref=f6e145] [cursor=pointer]:
+              - generic [ref=f6e146]: 
+              - generic "Abdelrhman" [ref=f6e148]
+              - generic "Abdelrhman Is Testing" [ref=f6e150]
+              - generic "Enterprise, 1110, AL 36330" [ref=f6e152]:
+                - generic [ref=f6e154]:
+                  - generic [ref=f6e155]: Enterprise, 1110
+                  - generic [ref=f6e156]: ", AL 36330"
+                - generic [ref=f6e157]: "+1"
+              - generic [ref=f6e160]: 2 Enabled
+              - generic [ref=f6e165]: 12/01/2026
+            - generic [ref=f6e168]:
+              - generic [ref=f6e170]:
+                - generic "Anaheim, CA 92801" [ref=f6e171]:
+                  - generic [ref=f6e172]:
+                    - generic [ref=f6e173]: Anaheim
+                    - generic [ref=f6e174]: ", CA 92801"
+                - generic [ref=f6e177]:
+                  - generic [ref=f6e178] [cursor=pointer]
+                  - generic [ref=f6e180]: Show details
+                - generic "11/29/2026" [ref=f6e181]
+              - generic [ref=f6e183]:
+                - generic "Enterprise, 1110, AL 36330" [ref=f6e184]:
+                  - generic [ref=f6e185]:
+                    - generic [ref=f6e186]: Enterprise, 1110
+                    - generic [ref=f6e187]: ", AL 36330"
+                - generic [ref=f6e190]:
+                  - generic [ref=f6e191] [cursor=pointer]
+                  - generic [ref=f6e193]: Show details
+                - generic "12/01/2026" [ref=f6e194]
+  - generic:  

@@ -1,0 +1,56 @@
+2026-12-01T15:50:09Z
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":325}}"}
+404 {"status":0,"errors":[{"code":88,"msg":"Route not found","uuid":"ddbe1fc0-ed9e-11f1-a875-5b40bf44131d"}]}
+2026-12-01T15:50:10Z
+
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":325}}"}
+2026-12-01T15:50:23Z
+200 {"status":1,"data":["17"]}
+2026-12-01T15:50:24Z
+
+1342	17	920	15	594503	NULL
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":17}}"}
+{"step":"shot","name":"tc06-ui-after-release-17","yourAddress":"Your Address 102 Gold Ave SW PMB 17 Albuquerque, NM 87102","nextCalls":["200 {\"status\":1,\"data\":{\"mailbox_number\":17}}"]}
+== TC-08 ranges 103-999 only
+2026-12-01T15:50:57.308Z 200 {"status":1,"ranges":["103-999"],"seq":1,"len":4}
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":17}}"}
+{"step":"shot","name":"tc08-ui-range103-999","yourAddress":"Your Address 102 Gold Ave SW PMB 17 Albuquerque, NM 87102","nextCalls":["200 {\"status\":1,\"data\":{\"mailbox_number\":17}}"]}
+== restore ranges
+2026-12-01T15:51:14.844Z 200 {"status":1,"ranges":["10-99","103-999"],"seq":1,"len":4}
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":17}}"}
+== TC-27 Random 4
+2026-12-01T15:51:16.385Z 200 {"status":1,"ranges":["10-99","103-999"],"seq":0,"len":4}
+{"step":"shot","name":"tc27-1-ui-random","yourAddress":"Your Address 102 Gold Ave SW PMB 3233 Albuquerque, NM 87102","nextCalls":[]}
+== TC-27 add customer under Random
+added successfully
+
+467310	17	1	2026-12-01 15:53:13
+== TC-08 assignment check: Sequential 103-999
+2026-12-01T15:53:35.996Z 200 {"status":1,"ranges":["103-999"],"seq":1,"len":4}
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":325}}"}
+added successfully
+
+467311	325	1	2026-12-01 15:55:02
+
+1342	17	920	15	594503	814144
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":335}}"}
+== restore 920
+2026-12-01T15:55:34.969Z 200 {"status":1,"ranges":["10-99","103-999"],"seq":1,"len":4}
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":335}}"}
+{"step":"shot","name":"restore-920","yourAddress":"Your Address 102 Gold Ave SW PMB 335 Albuquerque, NM 87102","nextCalls":["200 {\"status\":1,\"data\":{\"mailbox_number\":335}}"]}
+== TC-08 retry with released 24
+"mailbox_number":"24"
+200 {"status":1,"data":["24"]}
+2026-12-01T15:56:08.686Z 200 {"status":1,"ranges":["103-999"],"seq":1,"len":4}
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":24}}"}
+{"step":"shot","name":"tc08-retry-ui-range103-999-released24","yourAddress":"Your Address 102 Gold Ave SW PMB 24 Albuquerque, NM 87102","nextCalls":["200 {\"status\":1,\"data\":{\"mailbox_number\":24}}"]}
+added successfully
+
+467312	24	1	2026-12-01 15:57:50
+id	mailbox_number	instore_id	released_by_id	released_from_id	reserved_by_id
+1342	17	920	15	594503	814144
+1343	24	920	15	650009	814146
+== restore 920
+2026-12-01T15:58:15.441Z 200 {"status":1,"ranges":["10-99","103-999"],"seq":1,"len":4}
+{"step":"next","res":"200 {\"status\":1,\"data\":{\"mailbox_number\":335}}"}
+{"step":"shot","name":"restore-920-final","yourAddress":"Your Address 102 Gold Ave SW PMB 335 Albuquerque, NM 87102","nextCalls":["200 {\"status\":1,\"data\":{\"mailbox_number\":335}}"]}

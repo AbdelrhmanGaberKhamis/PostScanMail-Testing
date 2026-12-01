@@ -1,0 +1,90 @@
+2026-12-01T16:02:05.314Z  PSM-12815 Open & Scan  item 6186404
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/open
+Body: {"ids":[6186404]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"87bb62f0-eda0-11f1-ae7c-9fad7c5b205b"}]}
+
+2026-12-01T16:02:05.582Z  PSM-12834 Rescan  item 6186404
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/rescan
+Body: {"rescan_items":[{"id":6186404,"rescan_type":1,"comment":"qa"}]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"8806ecd0-eda0-11f1-ab90-57498de32d1e"}]}
+
+2026-12-01T16:02:06.075Z  PSM-12810 Pickup  item 6186404
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/pickup
+Body: {"ids":[6186404]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"882db480-eda0-11f1-b318-f194c50a8154"}]}
+
+2026-12-01T16:02:06.329Z  PSM-12816 Return  item 6186404
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/return
+Body: {"ids":[6186404],"comment":"qa"}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"884aac10-eda0-11f1-9727-abc56f32ada2"}]}
+
+2026-12-01T16:02:06.518Z  PSM-12817 Consolidate  item 6186404
+PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/mark-for-consolidation
+Body: {"ids":[6186404]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"88689680-eda0-11f1-83be-e3c1fc484d41"}]}
+
+2026-12-01T16:02:06.715Z  PSM-12818 Shred  item 6186404
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/shred
+Body: {"ids":[6186404],"ddc":0}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"888bea20-eda0-11f1-b9ec-8776d50e2b98"}]}
+
+2026-12-01T16:02:06.946Z  PSM-12819 Ship  item 6186404
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/ship
+Body: {"destination_id":106802,"is_insured":0,"method_id":106,"ddc":0,"insurance":0,"is_documents_only":0,"ids":[6186404]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"88b989a0-eda0-11f1-8784-733242f05971"}]}
+
+2026-12-01T16:02:07.245Z  PSM-12815 Open & Scan  item 6186377
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/open
+Body: {"ids":[6186377]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"88e00da0-eda0-11f1-8cd1-a3fce2c1da67"}]}
+
+2026-12-01T16:02:07.497Z  PSM-12834 Rescan  item 6186377
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/rescan
+Body: {"rescan_items":[{"id":6186377,"rescan_type":1,"comment":"qa"}]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"89030120-eda0-11f1-a766-f799ade0ee8d"}]}
+
+2026-12-01T16:02:07.726Z  PSM-12810 Pickup  item 6186377
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/pickup
+Body: {"ids":[6186377]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"8927e220-eda0-11f1-9311-79bf1516bbea"}]}
+
+2026-12-01T16:02:07.968Z  PSM-12816 Return  item 6186377
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/return
+Body: {"ids":[6186377],"comment":"qa"}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"89446d30-eda0-11f1-8110-a758dd131239"}]}
+
+2026-12-01T16:02:08.155Z  PSM-12817 Consolidate  item 6186377
+PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/mark-for-consolidation
+Body: {"ids":[6186377]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"8962c4d0-eda0-11f1-bc4e-5f54bbfcbedc"}]}
+
+2026-12-01T16:02:08.355Z  PSM-12818 Shred  item 6186377
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/shred
+Body: {"ids":[6186377],"ddc":0}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"89873aa0-eda0-11f1-a113-55539f941e66"}]}
+
+2026-12-01T16:02:08.593Z  PSM-12819 Ship  item 6186377
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/ship
+Body: {"destination_id":106802,"is_insured":0,"method_id":106,"ddc":0,"insurance":0,"is_documents_only":0,"ids":[6186377]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"89af1fa0-eda0-11f1-94dc-f9731632cc50"}]}
+
+2026-12-01T16:02:08.854Z  PSM-12814 Discard  item 6186404
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/recycle
+Body: {"ids":[6186404],"ddc":0}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"89d21dd0-eda0-11f1-92de-4968a37c5422"}]}
+
