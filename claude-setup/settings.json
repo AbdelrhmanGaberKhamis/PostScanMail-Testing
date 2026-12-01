@@ -1,6 +1,6 @@
 {
   "enabledPlugins": {
-    "agentex@elgazzar-plugins": false,
+    "agentex@elgazzar-plugins": true,
     "postman@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {

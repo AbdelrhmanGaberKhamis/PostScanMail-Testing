@@ -1,12 +1,13 @@
 # Chat-history sync between PCs, dot-sourced by sync.ps1 (needs $root, $memLive, $cs).
-# Each PC exports its own Claude Code chats to claude-setup/chats/<COMPUTERNAME>/ with
+# Each PC exports its own Claude Code chats to claude-setup/chats/<COMPUTERNAME>-<machine id>/ with
 # secrets replaced by [REDACTED]; it imports the other PCs' folders into its own chat
 # folder. Local chats are never rewritten by export, and an import never replaces a
 # local chat that is the same size or longer.
 
 $chatLive  = Split-Path $memLive -Parent            # ~/.claude/projects/<project key>
 $chatRepo  = Join-Path $cs 'chats'
-$chatPc    = $env:COMPUTERNAME
+# Both PCs can share a computer name, so add the first 8 chars of the Windows MachineGuid.
+$chatPc    = '{0}-{1}' -f $env:COMPUTERNAME, (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Cryptography').MachineGuid.Substring(0, 8)
 $importLog = Join-Path $chatLive '.sync-imported.json'
 $textExt   = @('.jsonl', '.json', '.txt', '.md', '.log')
 $utf8      = New-Object System.Text.UTF8Encoding($false)
