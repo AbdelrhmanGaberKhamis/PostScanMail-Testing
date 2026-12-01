@@ -1,0 +1,246 @@
+2026-11-03 10:40:42 PM 9945d960-d7d7-11f1-a4a3-f997ec79eb76 █ Request #ce4627478c
+Message: Copied! Store logo not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/StoreService.php:150
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/favicon
+Method : GET
+IP : 154.180.144.103
+Parameters : {"_":"1793745640897"}
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/156.0.0.0 Safari\/537.36"]
+Authorization :
+Header : {"accept-encoding":["gzip, deflate, zstd"],"priority":["u=1, i"],"accept-language":["en-GB,en-US;q=0.9,en;q=0.8"],"referer":["https:\/\/appbeta.postscanmail.com\/"],"sec-fetch-dest":["empty"],"sec-fetch-mode":["cors"],"sec-fetch-site":["cross-site"],"origin":["https:\/\/appbeta.postscanmail.com"],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/156.0.0.0 Safari\/537.36"],"accept":["application\/json, text\/plain, *\/*"],"content-type":["application\/json"],"x-client-name":["mailbox"],"x-client-version":["v2.0"],"x-client-type":[…
+Request Id : ce4627478c2f572dd239a5dc31665b8f2523c571
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Http/Controllers/V2/StoreController.php:(101) App\Services\StoreService->getStoreFavIconName\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Controller.php:(54) App\Http\Controllers\V2\StoreController->getStoreFavIcon\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:(43) Illuminate\Routing\Controller->callAction\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Rout…
+2026-11-03 10:40:42 PM 994182c0-d7d7-11f1-af56-cf1f18c8d98e █ Request #6313d149b3
+Message: Copied! Store logo not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/StoreService.php:119
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/stores/6/actions/logo
+Method : GET
+IP : 154.180.144.103
+Parameters : {"is_colored":"1","_":"1793745640896"}
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/156.0.0.0 Safari\/537.36"]
+Authorization :
+Header : {"accept-encoding":["gzip, deflate, zstd"],"priority":["u=1, i"],"accept-language":["en-GB,en-US;q=0.9,en;q=0.8"],"referer":["https:\/\/appbeta.postscanmail.com\/"],"sec-fetch-dest":["empty"],"sec-fetch-mode":["cors"],"sec-fetch-site":["cross-site"],"origin":["https:\/\/appbeta.postscanmail.com"],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/156.0.0.0 Safari\/537.36"],"accept":["application\/json, text\/plain, *\/*"],"content-type":["application\/json"],"x-client-name":["mailbox"],"x-client-version":["v2.0"],"x-client-type":[…
+Request Id : 6313d149b302e30a69066505322e159ab01e8344
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Http/Controllers/V2/StoreController.php:(90) App\Services\StoreService->getStoreLogoImageName\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Controller.php:(54) App\Http\Controllers\V2\StoreController->getStoreLogo\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:(43) Illuminate\Routing\Controller->callAction\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routin…
+2026-11-03 10:40:17 PM 8ab16180-d7d7-11f1-9ddf-d5a2fc334d1f █ Event #
+Message: Copied! User not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/Base/BaseUserService.php:74
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com
+Method : GET
+IP : 127.0.0.1
+User Agent : ["Symfony"]
+Authorization :
+Header : {"host":["ml-api-beta.maillabs.com"],"user-agent":["Symfony"],"accept":["text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8"],"accept-language":["en-us,en;q=0.5"],"accept-charset":["ISO-8859-1,utf-8;q=0.7,*;q=0.7"]}
+Request Id : 5a369938c29f574f536ae4e6526924f0865363b8
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/MailOperationService.php:(559) App\Services\Base\BaseUserService->getUserById\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/MailOperationService.php:(546) App\Services\MailOperationService->handleAssignCompletedOperationsHipaaSubscription\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Listeners/AssignedCompletedListener.php:(31) App\Services\MailOperationService->handleAssignCompletedMailOperations\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Events/…
+2026-11-03 10:40:17 PM 8ab03720-d7d7-11f1-ac4e-2d256487fe61 █ Event #
+Message: Copied! UserAlias not found.
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/Base/BaseUserAliasService.php:24
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com
+Method : GET
+IP : 127.0.0.1
+User Agent : ["Symfony"]
+Authorization :
+Header : {"host":["ml-api-beta.maillabs.com"],"user-agent":["Symfony"],"accept":["text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8"],"accept-language":["en-us,en;q=0.5"],"accept-charset":["ISO-8859-1,utf-8;q=0.7,*;q=0.7"]}
+Request Id : 5a369938c29f574f536ae4e6526924f0865363b8
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/UserService.php:(1137) App\Services\Base\BaseUserAliasService->getUserAliasById\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(905) App\Services\UserService->getUserAliasById\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(221) App\Services\ActionLogService->handleAssignMailItemActionExtraData\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(56) App\Services\ActionLogService->handleCreatingExtraData\n #4 /var…
+2026-11-03 10:40:16 PM 8aadd370-d7d7-11f1-b613-4bbcc14ddc7d █ Event #
+Message: Copied! User not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/Base/BaseUserService.php:74
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com
+Method : GET
+IP : 127.0.0.1
+User Agent : ["Symfony"]
+Authorization :
+Header : {"host":["ml-api-beta.maillabs.com"],"user-agent":["Symfony"],"accept":["text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8"],"accept-language":["en-us,en;q=0.5"],"accept-charset":["ISO-8859-1,utf-8;q=0.7,*;q=0.7"]}
+Request Id : 5a369938c29f574f536ae4e6526924f0865363b8
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/MailOperationService.php:(559) App\Services\Base\BaseUserService->getUserById\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/MailOperationService.php:(546) App\Services\MailOperationService->handleAssignCompletedOperationsHipaaSubscription\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Listeners/AssignedCompletedListener.php:(31) App\Services\MailOperationService->handleAssignCompletedMailOperations\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Events/…
+2026-11-03 10:40:16 PM 8aabf4e0-d7d7-11f1-8719-a13f01ec19d7 █ Event #
+Message: Copied! UserAlias not found.
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/Base/BaseUserAliasService.php:24
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com
+Method : GET
+IP : 127.0.0.1
+User Agent : ["Symfony"]
+Authorization :
+Header : {"host":["ml-api-beta.maillabs.com"],"user-agent":["Symfony"],"accept":["text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8"],"accept-language":["en-us,en;q=0.5"],"accept-charset":["ISO-8859-1,utf-8;q=0.7,*;q=0.7"]}
+Request Id : 5a369938c29f574f536ae4e6526924f0865363b8
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/UserService.php:(1137) App\Services\Base\BaseUserAliasService->getUserAliasById\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(905) App\Services\UserService->getUserAliasById\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(221) App\Services\ActionLogService->handleAssignMailItemActionExtraData\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(56) App\Services\ActionLogService->handleCreatingExtraData\n #4 /var…
+2026-11-03 10:40:16 PM 8aa6e0e0-d7d7-11f1-93bb-9f353a0520cb █ Event #
+Message: Copied! User not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/Base/BaseUserService.php:74
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com
+Method : GET
+IP : 127.0.0.1
+User Agent : ["Symfony"]
+Authorization :
+Header : {"host":["ml-api-beta.maillabs.com"],"user-agent":["Symfony"],"accept":["text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8"],"accept-language":["en-us,en;q=0.5"],"accept-charset":["ISO-8859-1,utf-8;q=0.7,*;q=0.7"]}
+Request Id : 5a369938c29f574f536ae4e6526924f0865363b8
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/MailOperationService.php:(559) App\Services\Base\BaseUserService->getUserById\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/MailOperationService.php:(546) App\Services\MailOperationService->handleAssignCompletedOperationsHipaaSubscription\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Listeners/AssignedCompletedListener.php:(31) App\Services\MailOperationService->handleAssignCompletedMailOperations\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Events/…
+2026-11-03 10:40:16 PM 8aa2ed00-d7d7-11f1-b43b-35be49181976 █ Event #
+Message: Copied! UserAlias not found.
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/Base/BaseUserAliasService.php:24
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com
+Method : GET
+IP : 127.0.0.1
+User Agent : ["Symfony"]
+Authorization :
+Header : {"host":["ml-api-beta.maillabs.com"],"user-agent":["Symfony"],"accept":["text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8"],"accept-language":["en-us,en;q=0.5"],"accept-charset":["ISO-8859-1,utf-8;q=0.7,*;q=0.7"]}
+Request Id : 5a369938c29f574f536ae4e6526924f0865363b8
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/UserService.php:(1137) App\Services\Base\BaseUserAliasService->getUserAliasById\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(905) App\Services\UserService->getUserAliasById\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(221) App\Services\ActionLogService->handleAssignMailItemActionExtraData\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ActionLogService.php:(56) App\Services\ActionLogService->handleCreatingExtraData\n #4 /var…
+2026-11-03 10:40:07 PM 84fc1260-d7d7-11f1-b775-95cb6d37e5b2 █ Request #f8e9c235e2
+Message: Copied! The file "/var/wcs_psm/logos/carriers/carrier_1.png" does not exist
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ItemCarrierService.php:39
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/1/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : f8e9c235e269bf7fa5026ceac9eda5af4f93f03e
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Http/Controllers/V2/ItemCarrierController.php:(21) App\Services\ItemCarrierService->getCarrierImageInfo\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Controller.php:(54) App\Http\Controllers\V2\ItemCarrierController->image\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:(43) Illuminate\Routing\Controller->callAction\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illumina…
+2026-11-03 10:40:07 PM 84fc6420-d7d7-11f1-b42b-1d2e214cd381 █ Request #f8e9c235e2
+Message: Copied! File not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Exceptions/Handler.php:83
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/1/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : f8e9c235e269bf7fa5026ceac9eda5af4f93f03e
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php:(51) App\Exceptions\Handler->render\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:(182) Illuminate\Routing\Pipeline->handleException\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php:(52) Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\P\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src…
+‹ 1 2 3 4 5 6 7 8 › ##PAGES ‹,1,2,3,4,5,6,7,8,›
+-----
+2026-11-03 11:45:22 PM a2a5f0b0-d7e0-11f1-a8e0-6dd716d285e8 █ Request #f8e9c235e2
+Message: Copied! The file "/var/wcs_psm/logos/carriers/carrier_1.png" does not exist
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ItemCarrierService.php:39
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/1/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : f8e9c235e269bf7fa5026ceac9eda5af4f93f03e
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Http/Controllers/V2/ItemCarrierController.php:(21) App\Services\ItemCarrierService->getCarrierImageInfo\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Controller.php:(54) App\Http\Controllers\V2\ItemCarrierController->image\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:(43) Illuminate\Routing\Controller->callAction\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illumina…
+2026-11-03 11:45:22 PM a2a64e40-d7e0-11f1-a8c6-1da2de1c0ec8 █ Request #f8e9c235e2
+Message: Copied! File not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Exceptions/Handler.php:83
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/1/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : f8e9c235e269bf7fa5026ceac9eda5af4f93f03e
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php:(51) App\Exceptions\Handler->render\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:(182) Illuminate\Routing\Pipeline->handleException\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php:(52) Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\P\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src…
+2026-11-03 11:45:07 PM 98656840-d7e0-11f1-b3c3-a90c19188afa █ Request #852ae23324
+Message: Copied! File not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Exceptions/Handler.php:83
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/5/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : 852ae23324e32e1bfb8c9191561aae7735c66fa1
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php:(51) App\Exceptions\Handler->render\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:(182) Illuminate\Routing\Pipeline->handleException\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php:(52) Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\P\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src…
+2026-11-03 11:45:07 PM 986532e0-d7e0-11f1-952d-b98e6a9a26f9 █ Request #852ae23324
+Message: Copied! The file "/var/wcs_psm/logos/carriers/carrier_5.png" does not exist
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ItemCarrierService.php:39
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/5/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : 852ae23324e32e1bfb8c9191561aae7735c66fa1
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Http/Controllers/V2/ItemCarrierController.php:(21) App\Services\ItemCarrierService->getCarrierImageInfo\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Controller.php:(54) App\Http\Controllers\V2\ItemCarrierController->image\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:(43) Illuminate\Routing\Controller->callAction\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illumina…
+2026-11-03 11:45:07 PM 9862b640-d7e0-11f1-b715-5fe04b49d01a █ Request #2f4273ca12
+Message: Copied! File not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Exceptions/Handler.php:83
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/3/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : 2f4273ca127b5e4b377c4411527cfad615e538d6
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php:(51) App\Exceptions\Handler->render\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:(182) Illuminate\Routing\Pipeline->handleException\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php:(52) Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\P\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src…
+2026-11-03 11:45:07 PM 98627990-d7e0-11f1-93ff-830eee3ebde2 █ Request #2f4273ca12
+Message: Copied! The file "/var/wcs_psm/logos/carriers/carrier_3.png" does not exist
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ItemCarrierService.php:39
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/3/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : 2f4273ca127b5e4b377c4411527cfad615e538d6
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Http/Controllers/V2/ItemCarrierController.php:(21) App\Services\ItemCarrierService->getCarrierImageInfo\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Controller.php:(54) App\Http\Controllers\V2\ItemCarrierController->image\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:(43) Illuminate\Routing\Controller->callAction\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illumina…
+2026-11-03 11:45:07 PM 9860fe30-d7e0-11f1-bccc-d96f13ca5071 █ Request #87617b02c4
+Message: Copied! File not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Exceptions/Handler.php:83
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/4/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : 87617b02c4a390852b8dbda2346fb8addd5283ff
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php:(51) App\Exceptions\Handler->render\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:(182) Illuminate\Routing\Pipeline->handleException\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php:(52) Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\P\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src…
+2026-11-03 11:45:07 PM 9860c320-d7e0-11f1-ad58-8571424208bb █ Request #87617b02c4
+Message: Copied! The file "/var/wcs_psm/logos/carriers/carrier_4.png" does not exist
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Services/ItemCarrierService.php:39
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/4/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=\"127…
+Request Id : 87617b02c4a390852b8dbda2346fb8addd5283ff
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Http/Controllers/V2/ItemCarrierController.php:(21) App\Services\ItemCarrierService->getCarrierImageInfo\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Controller.php:(54) App\Http\Controllers\V2\ItemCarrierController->image\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:(43) Illuminate\Routing\Controller->callAction\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illumina…
+2026-11-03 11:45:07 PM 985bab30-d7e0-11f1-8e4e-558292eff77e █ Request #52d026e88b
+Message: Copied! File not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Exceptions/Handler.php:83
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/1/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["u=1, i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=…
+Request Id : 52d026e88ba2a4f25bf2ba91e01ec3bc102482dd
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php:(51) App\Exceptions\Handler->render\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:(182) Illuminate\Routing\Pipeline->handleException\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php:(52) Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\P\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src…
+2026-11-03 11:45:07 PM 985baaf0-d7e0-11f1-9b4c-f775e2655d96 █ Request #e6e0a6a053
+Message: Copied! File not found
+File: /var/www/ml-api_maillabs_com/betaVersions/ml_api/app/Exceptions/Handler.php:83
+Severity : Medium
+URL : https://ml-api-beta.maillabs.com/api/v2/item-carriers/2/image
+Method : GET
+IP : 154.180.68.160
+User Agent : ["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"]
+Authorization :
+Header : {"priority":["u=1, i"],"accept-encoding":["gzip, deflate, br, zstd"],"referer":["https:\/\/operatorbeta.postscanmail.com\/"],"sec-fetch-dest":["image"],"sec-fetch-mode":["no-cors"],"sec-fetch-site":["cross-site"],"accept":["image\/avif,image\/webp,image\/apng,image\/svg+xml,image\/*,*\/*;q=0.8"],"sec-ch-ua-platform":["\"Windows\""],"user-agent":["Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/127.0.6533.120 Safari\/537.36"],"sec-ch-ua-mobile":["?0"],"sec-ch-ua":["\"Not)A;Brand\";v=\"99\", \"HeadlessChrome\";v=\"127\", \"Chromium\";v=…
+Request Id : e6e0a6a053ec7276d9bda86ad2cf09ac47b818e1
+#0 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php:(51) App\Exceptions\Handler->render\n #1 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:(182) Illuminate\Routing\Pipeline->handleException\n #2 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php:(52) Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\P\n #3 /var/www/ml-api_maillabs_com/betaVersions/ml_api/vendor/laravel/framework/src…
+‹ 1 2 3 4 5 6 7 › ##PAGES ‹,1,2,3,4,5,6,7,›
+-----

@@ -1,0 +1,1971 @@
+[
+  {
+    "id": "TC-01",
+    "covers": [
+      "AC-01",
+      "AC-G04",
+      "AC-G12"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
+    "preconditions": "test account B (PSM-12725, Store 6 + a second store subscription): account Active; Store 6 subscription Deactivated by the Customer; second store subscription Active with item B2 assigned 30+ days ago. The Developer Dashboard run is approved by the tester.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "In Operator → Assign Mail, upload a new letter and assign it to the recipient of test account B (PSM-12725, Store 6 + a second store subscription)",
+        "data": "Recipient: test account B (PSM-12725, Store 6 + a second store subscription) owner; Store 6; item X1 on the Deactivated Store 6 subscription",
+        "expected": "Assignment succeeds and the item appears in the recipient list with today's assignment date; note the barcode"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account B id>; date: assignment date of X1 + 30 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "No storage line and no storage cost is logged for X1 (subscription Deactivated)"
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: B2",
+        "expected": "B2 on the Active subscription is still charged for the new days (clock_source=assigned_at)"
+      },
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account B (PSM-12725, Store 6 + a second store subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" increases only by B2's new days; X1 adds nothing"
+      }
+    ],
+    "zephyrKey": "PSM-T38727"
+  },
+  {
+    "id": "TC-02",
+    "covers": [
+      "AC-01",
+      "AC-G12"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should not accrue storage on items of the Closed store subscription while items on the account's Suspended subscription keep accruing",
+    "preconditions": "test account S (PSM-12725, Store 6, account Suspended): account Suspended (status 2); Store 6 subscription Closed; a second store subscription Suspended with item S0 assigned 30+ days ago (past its free days). Run approved by the tester.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "In Operator → Assign Mail, upload a new letter and assign it to the recipient of test account S (PSM-12725, Store 6, account Suspended)",
+        "data": "Recipient: test account S (PSM-12725, Store 6, account Suspended) owner; Store 6; item S1 on the Closed Store 6 subscription",
+        "expected": "Assignment succeeds and the item appears in the recipient list with today's assignment date; note the barcode"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account S id>; date: assignment date of S1 + 30 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: S1",
+        "expected": "No storage line or cost is logged for S1 (its subscription is Closed)"
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: S0",
+        "expected": "S0 (Suspended subscription) is still charged: clock_source=assigned_at and a \"storage cost is\" line for each new day"
+      },
+      {
+        "action": "Check the account's outstanding fees in Manager → Customers → <account S> → Billing",
+        "data": "N/A",
+        "expected": "Storage for S0 is added to the outstanding fees; nothing is added for S1"
+      }
+    ],
+    "zephyrKey": "PSM-T38728"
+  },
+  {
+    "id": "TC-03",
+    "covers": [
+      "AC-G04",
+      "AC-G12"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should not accrue storage on items assigned while the store subscription is Unsubscribed",
+    "preconditions": "test account B (PSM-12725, Store 6 + a second store subscription) with its Store 6 subscription Unsubscribed (status 6) and the second store subscription Active with item B2. Run approved by the tester.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "In Operator → Assign Mail, upload a new letter and assign it to the recipient of test account B (PSM-12725, Store 6 + a second store subscription)",
+        "data": "Recipient: test account B (PSM-12725, Store 6 + a second store subscription) owner; Store 6; item U1 on the Unsubscribed Store 6 subscription",
+        "expected": "Assignment succeeds and the item appears in the recipient list with today's assignment date; note the barcode"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account B id>; date: assignment date of U1 + 30 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: U1",
+        "expected": "No storage line or cost is logged for U1"
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: B2",
+        "expected": "B2 on the Active subscription keeps being charged"
+      },
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account B (PSM-12725, Store 6 + a second store subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" does not include U1"
+      }
+    ],
+    "zephyrKey": "PSM-T38729"
+  },
+  {
+    "id": "TC-04",
+    "covers": [
+      "AC-02",
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): Store 6 subscription Deactivated; item X1 assigned while deactivated (TC-01). Runs approved by the tester.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Resubscribe to the same Store 6 address: Settings → Mailing Addresses → Add Address → choose 1950 W Corporate Way, Anaheim (Store 6)",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription); same plan as before unless the case says otherwise",
+        "expected": "Store 6 subscription is Active again; note the reactivation date and time (UTC) = R"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N + 3 days (N = free storage days of the account's current plan (from the plan settings))",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "Line shows clock_source=storage_started_at and effective_storage_start = R date 00:00:00 (UTC), not the assignment date"
+      },
+      {
+        "action": "Count the storage cost lines logged for X1",
+        "data": "N/A",
+        "expected": "Exactly 3 charged days are logged (days N+1 to N+3 after R); no day before R is counted"
+      }
+    ],
+    "zephyrKey": "PSM-T38730"
+  },
+  {
+    "id": "TC-05",
+    "covers": [
+      "AC-04"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) reactivated on R with item X1 assigned while deactivated. N = free storage days of the account's current plan (from the plan settings). Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Boundary",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N - 1 days (last free day)",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "No \"storage cost is\" line for X1: still inside the free period"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "Still no storage cost for X1 on day N (the last free day)"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N + 1 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "Exactly one \"storage cost is: <plan daily price> $\" line, for day N+1"
+      }
+    ],
+    "zephyrKey": "PSM-T38731"
+  },
+  {
+    "id": "TC-06",
+    "covers": [
+      "AC-05",
+      "AC-04"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should charge the plan's daily storage fee only after the free storage days end",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) reactivated on R; item X1 assigned while deactivated; plan daily storage price P (e.g. $0.05). Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N + 5 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "Five \"storage cost is: P $\" lines for X1, one per day N+1 … N+5"
+      },
+      {
+        "action": "Read account_item_mail_storage for X1 (beta DB, read-only)",
+        "data": "item_mail_id of X1",
+        "expected": "days_in_storage = 5 and service_id = 17"
+      },
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" increased by 5 × P for X1"
+      }
+    ],
+    "zephyrKey": "PSM-T38732"
+  },
+  {
+    "id": "TC-07",
+    "covers": [
+      "AC-03",
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should charge storage using the plan current when the storage job runs after a plan change post-reactivation",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) reactivated on R on plan Starter; item X1 assigned while deactivated. Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Change the plan: Settings → Billing & Subscription → Plan Overview → Choose This Plan",
+        "data": "From Starter ($55/mo) to Standard ($20/mo)",
+        "expected": "Plan change is confirmed and Plan Overview shows Standard as CURRENT PLAN"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + (free days of Standard) + 2 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "getStoredItemPrice logs the planId of Standard (not Starter) for every charged date"
+      },
+      {
+        "action": "Compare the charged days with the Standard plan's free days",
+        "data": "N/A",
+        "expected": "The free period and daily price used are Standard's"
+      }
+    ],
+    "zephyrKey": "PSM-T38733"
+  },
+  {
+    "id": "TC-08",
+    "covers": [
+      "AC-04",
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should charge storage from the reactivation day when the current plan has 0 free storage days",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) on a plan with 0 free storage days (confirm the plan in Manager → Stores → Store 6 → Plans); item X2 assigned while deactivated. Run approved.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Functional, Boundary",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Resubscribe to the same Store 6 address: Settings → Mailing Addresses → Add Address → choose 1950 W Corporate Way, Anaheim (Store 6)",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription); same plan as before unless the case says otherwise",
+        "expected": "Store 6 subscription is Active again; note the reactivation date and time (UTC) = R"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + 1 day",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X2",
+        "expected": "Storage cost is logged starting on day R (day 1), with no free day"
+      },
+      {
+        "action": "Check that no day before R is charged",
+        "data": "N/A",
+        "expected": "First charged date = R"
+      }
+    ],
+    "zephyrKey": "PSM-T38734"
+  },
+  {
+    "id": "TC-09",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should start storage from the reopen date for items assigned while the account was Closed after a Manager reopens the account",
+    "preconditions": "test account C (PSM-12725, account to be closed and reopened by a Manager): account Closed by a Manager. Related bug PSM-12635. Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "In Operator → Assign Mail, upload a new letter and assign it to the recipient of test account C (PSM-12725, account to be closed and reopened by a Manager)",
+        "data": "Recipient: test account C (PSM-12725, account to be closed and reopened by a Manager) owner; Store 6; item C1 while the account is Closed",
+        "expected": "Assignment succeeds and the item appears in the recipient list with today's assignment date; note the barcode"
+      },
+      {
+        "action": "Open the Manager portal https://managerbeta.postscanmail.com/ and log in",
+        "data": "Manager super admin (helmy); Manager beta password",
+        "expected": "Manager dashboard opens with \"Super Admin\" under the user name"
+      },
+      {
+        "action": "Reopen the account: Manager → Customers → <account C> → Profile → Reopen Account",
+        "data": "test account C (PSM-12725, account to be closed and reopened by a Manager)",
+        "expected": "Account status becomes Active; note the reopen time = R"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account C id>; date: R + N + 2 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: C1",
+        "expected": "clock_source=storage_started_at, effective_storage_start = R date 00:00:00, not C1's assignment date; only days after the free period are charged"
+      }
+    ],
+    "zephyrKey": "PSM-T38735"
+  },
+  {
+    "id": "TC-10",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should keep accruing storage during a second closure after reactivation, with no free-day reset on the second reactivation",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): X1 assigned while deactivated; reactivated on R1; storage run on R1 + N + 2 (2 charged days). X1 has no pending Discard (cancel it first if the deactivation creates one). Runs approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Deactivate the Store 6 subscription as the Customer: Settings → Billing & Subscription → Close Account → close only the Store 6 address",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription); reason: Testing PSM-12725",
+        "expected": "Store 6 subscription status becomes Deactivated; the Customer deactivation process runs (Discard requests for items present)"
+      },
+      {
+        "action": "If X1 became \"Discard Pending\", cancel the Discard request",
+        "data": "item X1",
+        "expected": "X1 has no pending request"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: second deactivation date + 10 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "Storage IS logged for X1 for the days of the second closure (existing behavior applies after the first reactivation)"
+      },
+      {
+        "action": "Resubscribe to the same Store 6 address: Settings → Mailing Addresses → Add Address → choose 1950 W Corporate Way, Anaheim (Store 6)",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) (second reactivation R2); same plan as before unless the case says otherwise",
+        "expected": "Store 6 subscription is Active again; note the reactivation date and time (UTC) = R"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R2 + 1 day",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "Charging continues day by day with no new free period at R2; effective_storage_start stays R1"
+      }
+    ],
+    "zephyrKey": "PSM-T38736"
+  },
+  {
+    "id": "TC-11",
+    "covers": [
+      "AC-06"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should submit Discard requests automatically for items present when the Customer deactivates the subscription again after reactivation",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): reactivated on R; items X1 (assigned while closed) and X3 (assigned after R) are in the inbox with no pending request.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Deactivate the Store 6 subscription as the Customer: Settings → Billing & Subscription → Close Account → close only the Store 6 address",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription); reason: Testing PSM-12725",
+        "expected": "Store 6 subscription status becomes Deactivated; the Customer deactivation process runs (Discard requests for items present)"
+      },
+      {
+        "action": "Open the Inbox and check X1 and X3",
+        "data": "items X1, X3",
+        "expected": "Both items show the status \"Discard Pending\""
+      },
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "Open the Operator Discard queue for Store 6",
+        "data": "N/A",
+        "expected": "Discard requests for X1 and X3 are listed"
+      }
+    ],
+    "zephyrKey": "PSM-T38737"
+  },
+  {
+    "id": "TC-12",
+    "covers": [
+      "AC-07"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should keep item statuses without automatic Discard requests when an Operator closes the account after reactivation",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): reactivated on R; X1 and X3 have no pending request.",
+    "priority": "High",
+    "component": "Operator",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "Close the customer account from Operator → Customers → <account A> → Close Account",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription); reason: Testing PSM-12725",
+        "expected": "Account is closed without validation errors"
+      },
+      {
+        "action": "Open the account's items in Operator",
+        "data": "items X1, X3",
+        "expected": "Both keep their previous status; no Discard request is created"
+      },
+      {
+        "action": "Open the Operator Discard queue for Store 6",
+        "data": "N/A",
+        "expected": "No Discard request exists for X1 or X3"
+      }
+    ],
+    "zephyrKey": "PSM-T38738"
+  },
+  {
+    "id": "TC-13",
+    "covers": [
+      "AC-07"
+    ],
+    "type": "Functional",
+    "title": "[Manager][Functional] check that the system should keep item statuses without automatic Discard requests when a Manager deactivates the subscription after reactivation",
+    "preconditions": "test account B (PSM-12725, Store 6 + a second store subscription): Store 6 subscription reactivated on R; item B1 in the inbox with no pending request.",
+    "priority": "High",
+    "component": "Manager",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Manager portal https://managerbeta.postscanmail.com/ and log in",
+        "data": "Manager super admin (helmy); Manager beta password",
+        "expected": "Manager dashboard opens with \"Super Admin\" under the user name"
+      },
+      {
+        "action": "Deactivate the Store 6 subscription: Manager → Customers → <account B> → Subscription → deactivate Store 6",
+        "data": "test account B (PSM-12725, Store 6 + a second store subscription)",
+        "expected": "Store 6 subscription becomes Deactivated"
+      },
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account B (PSM-12725, Store 6 + a second store subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open item B1 in the Inbox",
+        "data": "item B1",
+        "expected": "B1 keeps its previous status; it is not \"Discard Pending\""
+      }
+    ],
+    "zephyrKey": "PSM-T38739"
+  },
+  {
+    "id": "TC-14",
+    "covers": [
+      "AC-08"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should keep pending Discard requests after the Customer resubscribes to the same address",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): deactivated by the Customer, so X1 and X3 are \"Discard Pending\".",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Resubscribe to the same Store 6 address: Settings → Mailing Addresses → Add Address → choose 1950 W Corporate Way, Anaheim (Store 6)",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription); same plan as before unless the case says otherwise",
+        "expected": "Store 6 subscription is Active again; note the reactivation date and time (UTC) = R"
+      },
+      {
+        "action": "Open the Inbox and check X1 and X3",
+        "data": "items X1, X3",
+        "expected": "Both items are still \"Discard Pending\""
+      },
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "Open the Operator Discard queue for Store 6",
+        "data": "N/A",
+        "expected": "Discard requests for X1 and X3 are still listed"
+      }
+    ],
+    "zephyrKey": "PSM-T38740"
+  },
+  {
+    "id": "TC-15",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should not accrue storage on items with a pending Discard request after reactivation",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): resubscribed on R; X1 is \"Discard Pending\". Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N + 5 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "No storage cost is logged for X1 while its Discard is pending"
+      },
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" does not include X1"
+      }
+    ],
+    "zephyrKey": "PSM-T38741"
+  },
+  {
+    "id": "TC-16",
+    "covers": [
+      "AC-09",
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should resume storage counting without a free-day reset after the Customer cancels a pending Discard post-resubscribe",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): resubscribed on R; X1 \"Discard Pending\"; no storage charged yet. Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open X1 and cancel its pending Discard request",
+        "data": "item X1",
+        "expected": "The Discard is cancelled and X1 returns to its previous status"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N + 2 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X1",
+        "expected": "Counting uses effective_storage_start = R (reactivation), not the cancel date; no new free-day period starts at the cancel"
+      },
+      {
+        "action": "Count the charged days for X1",
+        "data": "N/A",
+        "expected": "Charged days follow the current cancellation rule (pending-Discard days not counted); free days are not reset"
+      }
+    ],
+    "zephyrKey": "PSM-T38742"
+  },
+  {
+    "id": "TC-17",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that user should be able to cancel the pending Discard of any item of the resubscribed store subscription, including Operator Closed Account Discards",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): while deactivated, an Operator submitted a Closed Account Discard for X4 (PSM-12707); then the Customer resubscribed on R.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open X4 (Operator-created Discard) and cancel the pending Discard",
+        "data": "item X4",
+        "expected": "The cancel is accepted and X4 is no longer \"Discard Pending\""
+      },
+      {
+        "action": "Open X1 (Customer auto-Discard) and cancel the pending Discard",
+        "data": "item X1",
+        "expected": "The cancel is accepted"
+      },
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "Open the Operator Discard queue for Store 6",
+        "data": "N/A",
+        "expected": "X4 and X1 are no longer in the queue"
+      }
+    ],
+    "zephyrKey": "PSM-T38743"
+  },
+  {
+    "id": "TC-18",
+    "covers": [
+      "AC-10"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should keep storage unchanged on the account's other active store subscription while one subscription is deactivated and reactivated",
+    "preconditions": "test account B (PSM-12725, Store 6 + a second store subscription): Store 6 subscription Deactivated, second store Active with item B2 assigned 20+ days ago. Runs approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "In Operator → Assign Mail, upload a new letter and assign it to the recipient of test account B (PSM-12725, Store 6 + a second store subscription)",
+        "data": "Recipient: test account B (PSM-12725, Store 6 + a second store subscription) owner; Store 6; item B1 on Store 6 while deactivated",
+        "expected": "Assignment succeeds and the item appears in the recipient list with today's assignment date; note the barcode"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account B id>; date: today",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: B2",
+        "expected": "B2 (Active store) is charged as before: clock_source=assigned_at"
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: B1",
+        "expected": "B1 (Deactivated Store 6) has no storage cost"
+      },
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account B (PSM-12725, Store 6 + a second store subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Resubscribe to the same Store 6 address: Settings → Mailing Addresses → Add Address → choose 1950 W Corporate Way, Anaheim (Store 6)",
+        "data": "test account B (PSM-12725, Store 6 + a second store subscription); same plan as before unless the case says otherwise",
+        "expected": "Store 6 subscription is Active again; note the reactivation date and time (UTC) = R"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account B id>; date: R + N + 1 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: B2",
+        "expected": "B2 storage continues unchanged (no reset, no extra days) while only B1 restarts from R"
+      }
+    ],
+    "zephyrKey": "PSM-T38744"
+  },
+  {
+    "id": "TC-19",
+    "covers": [
+      "AC-G08"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should accrue storage from the reactivation date when the subscription is reactivated while the account is Suspended",
+    "preconditions": "test account S (PSM-12725, Store 6, account Suspended): account Suspended; Store 6 subscription Deactivated with S2 assigned while deactivated, then reactivated on R while the account stays Suspended. Run approved.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Manager portal https://managerbeta.postscanmail.com/ and log in",
+        "data": "Manager super admin (helmy); Manager beta password",
+        "expected": "Manager dashboard opens with \"Super Admin\" under the user name"
+      },
+      {
+        "action": "Confirm the account status on Manager → Customers → <account S>",
+        "data": "N/A",
+        "expected": "Account status shows Suspended; Store 6 subscription is Active"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account S id>; date: R + N + 2 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: S2",
+        "expected": "Storage starts from R (clock_source=storage_started_at) and 2 days are charged after the free period"
+      },
+      {
+        "action": "Check outstanding fees on Manager → Customers → <account S> → Billing",
+        "data": "N/A",
+        "expected": "The storage fee is added to the outstanding fees per the current suspended-account rules"
+      }
+    ],
+    "zephyrKey": "PSM-T38745"
+  },
+  {
+    "id": "TC-20",
+    "covers": [
+      "AC-G10"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): item X0 assigned while Active before the deactivation; then deactivated and reactivated on R. Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: X0 assignment date + N + 3 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X0",
+        "expected": "clock_source=assigned_at and effective_storage_start = X0 assignment date (not R)"
+      },
+      {
+        "action": "Compare X0 with an item assigned while closed (X1)",
+        "data": "items X0, X1",
+        "expected": "X0 counts from its assignment date; only X1 counts from R"
+      },
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "Storage for X0 is shown as before the story (unchanged amount for the same days)"
+      }
+    ],
+    "zephyrKey": "PSM-T38746"
+  },
+  {
+    "id": "TC-21",
+    "covers": [
+      "AC-G07"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should apply the avoid-storage rule to items assigned while closed before fees start, counting from the reactivation date",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): the \"avoid storage\" system rule is enabled (Settings → Mail Automations); X5 assigned while deactivated; reactivated on R. Runs approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Confirm the avoid-storage rule is ON in Settings → Mail Automations",
+        "data": "N/A",
+        "expected": "The system rule \"avoid storage\" is enabled"
+      },
+      {
+        "action": "With the tester's approval, check Developer Dashboard → Jobs → Avoid Storage after R + N - 1 days (or run its command for the account)",
+        "data": "accountId: <account A id>",
+        "expected": "The job selects X5 based on R (not its assignment date) and submits a Discard before the free period ends"
+      },
+      {
+        "action": "Open X5 in the Inbox",
+        "data": "item X5",
+        "expected": "X5 is \"Discard Pending\" before any storage fee is charged"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N + 2 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X5",
+        "expected": "No storage cost is logged for X5"
+      }
+    ],
+    "zephyrKey": "PSM-T38747"
+  },
+  {
+    "id": "TC-22",
+    "covers": [
+      "AC-G09",
+      "REQ-01"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should apply the same storage rule at an international store using that store's own storage settings",
+    "preconditions": "test account I (PSM-12725, international store <INTL_STORE_ID>): international store subscription Deactivated; item I1 assigned while deactivated. Store free days and price read from Manager → Stores → <INTL_STORE_ID>. Run approved.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account I (PSM-12725, international store <INTL_STORE_ID>) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Resubscribe to the same international store address",
+        "data": "test account I (PSM-12725, international store <INTL_STORE_ID>)",
+        "expected": "International store subscription is Active; note R"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account I id>; date: R + (store free days) + 2 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: I1",
+        "expected": "Counting starts at R with the international store's own free days and daily price"
+      }
+    ],
+    "zephyrKey": "PSM-T38748"
+  },
+  {
+    "id": "TC-23",
+    "covers": [
+      "AC-G04"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should keep the existing storage behavior for items of a Transferred store subscription",
+    "preconditions": "An account whose Store 6 subscription is Transferred (status 4) to another store, with item T1 assigned to the old store after the transfer. Run approved.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Functional, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "In Operator → Assign Mail, upload a new letter and assign it to the recipient of the transferred account (old Store 6 subscription)",
+        "data": "Recipient: the transferred account (old Store 6 subscription) owner; Store 6; item T1",
+        "expected": "Assignment succeeds and the item appears in the recipient list with today's assignment date; note the barcode"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <transferred account id>; date: today + N + 2 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: T1",
+        "expected": "T1 follows the existing behavior: clock_source=assigned_at (this story does not apply to Transferred)"
+      }
+    ],
+    "zephyrKey": "PSM-T38749"
+  },
+  {
+    "id": "TC-24",
+    "covers": [
+      "AC-04"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should not charge storage for items picked up or shredded before the free storage days end after reactivation",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): reactivated on R; items X6 and X7 assigned while deactivated. Run approved.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Functional, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Request Shred for X6 and Local Pickup for X7 on day R + 1",
+        "data": "items X6, X7",
+        "expected": "Both requests are accepted"
+      },
+      {
+        "action": "Open the Operator portal https://operatorbeta.postscanmail.com/ and log in",
+        "data": "Store 6 operator stephanie@softxpertdev.com; shared beta operator password",
+        "expected": "Operator dashboard of Store 6 (PostScan Mail - Anaheim) opens"
+      },
+      {
+        "action": "Complete the Shred of X6 and the Pickup of X7 in the Operator portal",
+        "data": "N/A",
+        "expected": "Both operations show Completed"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N + 5 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X6 / X7",
+        "expected": "No storage cost is logged for X6 or X7"
+      }
+    ],
+    "zephyrKey": "PSM-T38750"
+  },
+  {
+    "id": "TC-25",
+    "covers": [
+      "AC-05"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should collect the storage fees of these items with the next scheduled renewal",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): X1 has storage charged after reactivation (TC-06); next billing date shown in Usage Details. Renewal run approved by the tester.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "Note \"Mail items in storage\" amount = M and the next billing date"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Subscriptions for the account on the next billing date",
+        "data": "accountId: <account A id>; date: next billing date",
+        "expected": "Renewal run finishes successfully"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Billing Statements",
+        "data": "N/A",
+        "expected": "A new statement on the billing date includes the storage amount M together with the monthly subscription"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" restarts for the new period (storage already billed is not charged again)"
+      }
+    ],
+    "zephyrKey": "PSM-T38751"
+  },
+  {
+    "id": "TC-26",
+    "covers": [
+      "AC-G11",
+      "AC-02"
+    ],
+    "type": "UI",
+    "title": "[Mailbox][UI] check that user should see storage charges for these items on Current Monthly Usage with days counted from reactivation",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): X1 charged for 5 days after reactivation (TC-06).",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "UI, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" shows the count and amount including X1 (5 × P)"
+      },
+      {
+        "action": "Open the Quick Filter \"Accruing Storage\" in the left menu",
+        "data": "N/A",
+        "expected": "X1 is listed as accruing storage"
+      },
+      {
+        "action": "Open X1 details",
+        "data": "item X1",
+        "expected": "Storage information (if shown) reflects days counted from R, not from the assignment date"
+      }
+    ],
+    "zephyrKey": "PSM-T38752"
+  },
+  {
+    "id": "TC-27",
+    "covers": [
+      "AC-G11"
+    ],
+    "type": "UI",
+    "title": "[Mailbox][UI] check that user should see storage charges for these items on the billing statement after renewal",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): renewal done after storage was charged on X1 (TC-25).",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "UI, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Billing Statements",
+        "data": "N/A",
+        "expected": "The latest statement row shows the transaction date, details and charge amount"
+      },
+      {
+        "action": "Open the statement Receipt / PDF",
+        "data": "latest statement",
+        "expected": "The storage charge line is present with the amount from Usage Details before renewal"
+      }
+    ],
+    "zephyrKey": "PSM-T38753"
+  },
+  {
+    "id": "TC-28",
+    "covers": [
+      "AC-01",
+      "AC-G11"
+    ],
+    "type": "UI",
+    "title": "[Mailbox][UI] check that user should see no storage charge for these items on Current Monthly Usage while the subscription is deactivated",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): Store 6 subscription Deactivated; X1 assigned 30+ days ago; storage run done (TC-01).",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "UI, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" has no amount for X1"
+      },
+      {
+        "action": "Open the Quick Filters \"Accruing Storage\" and \"Near Storage Limit\"",
+        "data": "N/A",
+        "expected": "X1 is not listed in either filter"
+      }
+    ],
+    "zephyrKey": "PSM-T38754"
+  },
+  {
+    "id": "TC-29",
+    "covers": [
+      "AC-G11"
+    ],
+    "type": "Authorization",
+    "title": "[Mailbox][Authorization] check that user should see storage charges on Current Monthly Usage and statements only as the account owner or an admin sub-user",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) with an admin sub-user; X1 charged storage.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Authorization, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "Storage amount including X1 is visible"
+      },
+      {
+        "action": "Log out and log in as the admin sub-user of the account",
+        "data": "admin sub-user of account A",
+        "expected": "Inbox opens"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "The same storage amount is visible to the admin sub-user"
+      }
+    ],
+    "zephyrKey": "PSM-T38755"
+  },
+  {
+    "id": "TC-30",
+    "covers": [
+      "AC-G11"
+    ],
+    "type": "Authorization",
+    "title": "[Mailbox][Authorization] check that user should not access billing statements or Current Monthly Usage as a regular sub-user",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) with a regular (non-admin) sub-user.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Authorization, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "regular sub-user of account A; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Look for Settings → Billing & Subscription",
+        "data": "N/A",
+        "expected": "The Billing & Subscription menu is not shown to the regular sub-user"
+      },
+      {
+        "action": "Open https://appbeta.postscanmail.com/settings/usage-details directly",
+        "data": "N/A",
+        "expected": "Access is denied or the user is redirected; no storage amounts are shown"
+      }
+    ],
+    "zephyrKey": "PSM-T38756"
+  },
+  {
+    "id": "TC-31",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "Authorization",
+    "title": "[Mailbox][Authorization] check that user should only cancel pending Discards on items their role can access after resubscribing",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): resubscribed; X1 (owner's item) and X8 (regular sub-user's item) are \"Discard Pending\".",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "Authorization, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "regular sub-user of account A; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Open the Inbox",
+        "data": "N/A",
+        "expected": "Only the sub-user's own items (X8) are listed; X1 is not visible"
+      },
+      {
+        "action": "Cancel the pending Discard of X8",
+        "data": "item X8",
+        "expected": "The cancel is accepted for the sub-user's own item"
+      },
+      {
+        "action": "Try to cancel X1 by calling the cancel endpoint with the sub-user token (captured from DevTools)",
+        "data": "item id of X1; sub-user token",
+        "expected": "Request is rejected (403/404); X1 stays \"Discard Pending\""
+      }
+    ],
+    "zephyrKey": "PSM-T38757"
+  },
+  {
+    "id": "TC-32",
+    "covers": [
+      "AC-02",
+      "AC-G11"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): X1 charged storage after reactivation (TC-06); owner token generated with integration/psm_tokens.js.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "API, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Generate a fresh owner token for account A",
+        "data": "node integration/psm_tokens.js beta",
+        "expected": "Token is written to .env and /users/actions/me returns 200"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/accounts/<account A id>/usage-details with the owner token",
+        "data": "Authorization: Bearer <owner token A>",
+        "expected": "HTTP 200; the storage entry includes X1's charged days (5) and amount (5 × P)"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/accounts/<account A id>/outstanding-fees",
+        "data": "same token",
+        "expected": "HTTP 200; no storage for days before R is included"
+      }
+    ],
+    "zephyrKey": "PSM-T38758"
+  },
+  {
+    "id": "TC-33",
+    "covers": [
+      "AC-09",
+      "AC-G06"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should cancel a pending Discard through the API after resubscribing and return 200 with the item status restored",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): resubscribed; X1 \"Discard Pending\". Cancel endpoint confirmed in Stage 5 (API prep).",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "API, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Capture the cancel-request call in DevTools while cancelling a Discard in the Mailbox UI on another test item",
+        "data": "N/A",
+        "expected": "Method, path and body of the cancel endpoint are recorded"
+      },
+      {
+        "action": "Send the same cancel request for X1 with the owner token",
+        "data": "item id of X1; Bearer <owner token A>",
+        "expected": "HTTP 200; response shows X1 no longer has a pending Discard"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/items for the owner and find X1",
+        "data": "same token",
+        "expected": "X1 status is its previous status, not \"Discard Pending\""
+      }
+    ],
+    "zephyrKey": "PSM-T38761"
+  },
+  {
+    "id": "TC-34",
+    "covers": [
+      "AC-09"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should reject cancelling a pending Discard through the API while the subscription is still deactivated",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): Store 6 subscription Deactivated; X3 \"Discard Pending\".",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "API, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Send the cancel-Discard request for X3 with the owner token",
+        "data": "item id of X3; Bearer <owner token A>",
+        "expected": "HTTP 4xx with an \"Action not allowed\" style error (closed/deactivated subscription); no change"
+      },
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/items and find X3",
+        "data": "same token",
+        "expected": "X3 is still \"Discard Pending\""
+      },
+      {
+        "action": "Check the Operator Discard queue",
+        "data": "N/A",
+        "expected": "X3 is still listed"
+      }
+    ],
+    "zephyrKey": "PSM-T38762"
+  },
+  {
+    "id": "TC-35",
+    "covers": [
+      "AC-10"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should return 403/404 when a token reads another account's usage or cancels its Discard",
+    "preconditions": "Tokens for the owner of account 377 (PSM_BETA_TOKEN_OWNER) and for account A.",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "API, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/accounts/<account A id>/usage-details with the account 377 owner token",
+        "data": "Authorization: Bearer <account 377 owner token, from .env PSM_BETA_TOKEN_OWNER>",
+        "expected": "HTTP 403 or 404; no usage data returned"
+      },
+      {
+        "action": "Send the cancel-Discard request for X1 (account A) with the account 377 owner token",
+        "data": "item id of X1",
+        "expected": "HTTP 403 or 404; X1 unchanged"
+      },
+      {
+        "action": "Repeat both with the suspended-role token",
+        "data": "Authorization: Bearer <suspended-role token, from .env PSM_BETA_TOKEN_SUSPENDED>",
+        "expected": "HTTP 403 or 404"
+      }
+    ],
+    "zephyrKey": "PSM-T38763"
+  },
+  {
+    "id": "TC-36",
+    "covers": [
+      "AC-G11"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should return 401 from the usage and cancel-Discard endpoints without a valid token",
+    "preconditions": "Account A ids known.",
+    "priority": "Low",
+    "component": "Mailbox",
+    "labels": "API, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Send GET https://ml-api-beta.maillabs.com/api/v2/accounts/<account A id>/usage-details without an Authorization header",
+        "data": "N/A",
+        "expected": "HTTP 401"
+      },
+      {
+        "action": "Send the same request with an expired token",
+        "data": "expired owner token (older than 1 hour)",
+        "expected": "HTTP 401"
+      },
+      {
+        "action": "Send the cancel-Discard request for X1 without a token",
+        "data": "item id of X1",
+        "expected": "HTTP 401; X1 unchanged"
+      }
+    ],
+    "zephyrKey": "PSM-T38764"
+  },
+  {
+    "id": "TC-37",
+    "covers": [
+      "AC-02",
+      "AC-G01"
+    ],
+    "type": "DB",
+    "title": "[Mailbox][DB] check that the system should set item_mail.storage_started_at to the reactivation date (UTC) for items assigned while deactivated",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): X1 assigned while deactivated; reactivated on R (TC-04).",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "DB, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT i.id, i.assigned_at, im.storage_started_at, im.last_renewal_date FROM item i JOIN item_mail im ON im.item_id=i.id WHERE i.barcode='<X1 barcode>'",
+        "expected": "storage_started_at = R (UTC) and is later than assigned_at"
+      },
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "same query for X0 (assigned before deactivation)",
+        "expected": "storage_started_at equals X0's assigned_at (not R)"
+      },
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT status_id, action_id, causer_fn, created_at FROM account_status_log WHERE account_id=<account A id> ORDER BY created_at DESC LIMIT 5",
+        "expected": "The latest reactivation row time matches X1's storage_started_at within a few seconds"
+      },
+      {
+        "action": "Compare last_renewal_date with R + N",
+        "data": "N = plan free days",
+        "expected": "last_renewal_date = end of the free period counted from R"
+      }
+    ],
+    "zephyrKey": "PSM-T38765"
+  },
+  {
+    "id": "TC-38",
+    "covers": [
+      "AC-01"
+    ],
+    "type": "DB",
+    "title": "[Mailbox][DB] check that the system should create no account_item_mail_storage rows for these items in a storage run while the subscription is deactivated",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): storage run done while Store 6 is Deactivated (TC-01).",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "DB, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT id FROM item_mail WHERE item_id=(SELECT id FROM item WHERE barcode='<X1 barcode>')",
+        "expected": "Returns X1's item_mail_id"
+      },
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT * FROM account_item_mail_storage WHERE item_mail_id=<X1 item_mail_id>",
+        "expected": "0 rows"
+      },
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT subscription_status FROM account_instore_subscription WHERE account_id=<account A id> AND instore_id=6",
+        "expected": "subscription_status = 5 (Deactivated)"
+      }
+    ],
+    "zephyrKey": "PSM-T38766"
+  },
+  {
+    "id": "TC-39",
+    "covers": [
+      "AC-02",
+      "AC-G05"
+    ],
+    "type": "DB",
+    "title": "[Mailbox][DB] check that the system should exclude only the first deactivated period from days_in_storage and include the second closure after reactivation",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): X1 charged after reactivation; second closure/reactivation done (TC-10).",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "DB, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT days_in_storage, service_id FROM account_item_mail_storage WHERE item_mail_id=<X1 item_mail_id>",
+        "expected": "days_in_storage = charged days counted from R1 after the free period, INCLUDING the second closure days; the first closed period (before R1) is excluded; service_id = 17"
+      },
+      {
+        "action": "Compare with the Storage Renewal log lines for X1",
+        "data": "run uuids from TC-06 and TC-10",
+        "expected": "Number of charged days matches the DB value"
+      },
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT im.last_renewal_date FROM item_mail im WHERE im.id=<X1 item_mail_id>",
+        "expected": "last_renewal_date = date of the last charged day"
+      }
+    ],
+    "zephyrKey": "PSM-T38767"
+  },
+  {
+    "id": "TC-40",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "DB",
+    "title": "[Mailbox][DB] check that the system should record no new storage days for items with a pending Discard request",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): X1 \"Discard Pending\" after resubscribing; storage run done (TC-15).",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "DB, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT days_in_storage FROM account_item_mail_storage WHERE item_mail_id=<X1 item_mail_id>",
+        "expected": "Value is the same as before the run (no new days)"
+      },
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT last_status_id FROM item_mail WHERE id=<X1 item_mail_id>",
+        "expected": "last_status_id is the Discard Pending status"
+      },
+      {
+        "action": "Compare with the Storage Renewal log for the same run",
+        "data": "run uuid",
+        "expected": "No storage cost line for X1"
+      }
+    ],
+    "zephyrKey": "PSM-T38768"
+  },
+  {
+    "id": "TC-41",
+    "covers": [
+      "AC-10"
+    ],
+    "type": "DB",
+    "title": "[Mailbox][DB] check that the system should keep the storage rows of the account's other store subscription unchanged",
+    "preconditions": "test account B (PSM-12725, Store 6 + a second store subscription): TC-18 done (Store 6 deactivated/reactivated, second store Active).",
+    "priority": "Medium",
+    "component": "Mailbox",
+    "labels": "DB, Positive",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT days_in_storage FROM account_item_mail_storage WHERE item_mail_id=<B2 item_mail_id>",
+        "expected": "Days keep increasing by one per charged day, with no gap or reset caused by Store 6"
+      },
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT storage_started_at FROM item_mail WHERE id=<B2 item_mail_id>",
+        "expected": "storage_started_at is NULL or equals B2's assignment time (not R)"
+      },
+      {
+        "action": "Run the read-only query with node tools/pma_query.js",
+        "data": "SELECT instore_id, subscription_status FROM account_instore_subscription WHERE account_id=<account B id>",
+        "expected": "The second store subscription stayed Active (1) the whole time"
+      }
+    ],
+    "zephyrKey": "PSM-T38769"
+  },
+  {
+    "id": "TC-42",
+    "covers": [
+      "AC-G11"
+    ],
+    "type": "Responsiveness",
+    "title": "[Mailbox][Responsiveness] check that user should read the storage lines on Current Monthly Usage and statements at tablet width (768px) without overlap",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): storage charged on X1.",
+    "priority": "Low",
+    "component": "Mailbox",
+    "labels": "Responsiveness, UI",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Resize the browser to 768 × 1024",
+        "data": "N/A",
+        "expected": "Layout switches to tablet view without horizontal scrolling"
+      },
+      {
+        "action": "Open Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" label and amount are on one row, readable, not cut or overlapping"
+      },
+      {
+        "action": "Open Billing Statements",
+        "data": "N/A",
+        "expected": "Statement rows (date, details, amount) are readable without overlap"
+      }
+    ],
+    "zephyrKey": "PSM-T38770"
+  },
+  {
+    "id": "TC-43",
+    "covers": [
+      "AC-G11"
+    ],
+    "type": "Mobile view",
+    "title": "[Mailbox][Mobile view] check that user should read the storage lines on Current Monthly Usage and statements in mobile view (390px)",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): storage charged on X1.",
+    "priority": "Low",
+    "component": "Mailbox",
+    "labels": "Mobile view, UI",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Switch to a 390 × 844 mobile viewport",
+        "data": "N/A",
+        "expected": "The mobile layout with the collapsed menu is shown"
+      },
+      {
+        "action": "Open the menu → Settings → Billing & Subscription → Usage Details",
+        "data": "N/A",
+        "expected": "\"Mail items in storage\" and its amount are fully visible"
+      },
+      {
+        "action": "Open Billing Statements and the latest statement",
+        "data": "N/A",
+        "expected": "The storage amount is readable; no text is cut"
+      }
+    ],
+    "zephyrKey": "PSM-T38771"
+  },
+  {
+    "id": "TC-44",
+    "covers": [
+      "AC-05"
+    ],
+    "type": "Performance",
+    "title": "[Mailbox][Performance] check that the system should finish the Renew Storage command within 60 s for an account with 200 items across reactivated and active subscriptions",
+    "preconditions": "Account with ~200 items (part assigned while deactivated, part active). Baseline: all-accounts run on the release on 2026-11-18 (05 - Execution/PSM-12725_Storage_Job_Notes.md). Comparison run on master needs the tester's approval.",
+    "priority": "Low",
+    "component": "Mailbox",
+    "labels": "Performance",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "With the tester's approval, run Renew Storage for the account",
+        "data": "accountId: <perf account id>; date: today + 30 days",
+        "expected": "Run finishes"
+      },
+      {
+        "action": "Measure the duration from the first to the last Storage Renewal log line of the run",
+        "data": "run uuid",
+        "expected": "Duration ≤ 60 s"
+      },
+      {
+        "action": "With the tester's approval, repeat the same run after the release is merged to master (without PSM-12725 on the comparison build)",
+        "data": "same account, same date",
+        "expected": "Duration on the release is not more than 20% slower than without the task"
+      }
+    ],
+    "zephyrKey": "PSM-T38772"
+  },
+  {
+    "id": "TC-45",
+    "covers": [
+      "AC-G11"
+    ],
+    "type": "Performance",
+    "title": "[Mailbox][Performance] check that the system should serve the current monthly usage endpoint with p95 < 800 ms and < 1% errors at 50 concurrent users",
+    "preconditions": "Owner token of account A; load tool available (AgenTeX performance check).",
+    "priority": "Low",
+    "component": "Mailbox",
+    "labels": "Performance",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Load GET https://ml-api-beta.maillabs.com/api/v2/accounts/<account A id>/usage-details with 50 concurrent users for 2 minutes",
+        "data": "Bearer <owner token A>",
+        "expected": "p95 < 800 ms"
+      },
+      {
+        "action": "Read the error rate of the run",
+        "data": "N/A",
+        "expected": "Errors < 1%"
+      },
+      {
+        "action": "Repeat after merge to master (with approval) and compare",
+        "data": "same load",
+        "expected": "p95 on the release is not more than 20% slower than without the task"
+      }
+    ],
+    "zephyrKey": "PSM-T38773"
+  },
+  {
+    "id": "TC-46",
+    "covers": [
+      "AC-G02",
+      "AC-G10"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should keep counting storage from the assignment date for items assigned before the account was closed after a Manager reopens it",
+    "preconditions": "test account C (PSM-12725, account to be closed and reopened by a Manager): item C0 assigned while the account was Active (before closing), item C1 assigned while Closed; account then reopened by a Manager on R (TC-09). Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Manager portal https://managerbeta.postscanmail.com/ and log in",
+        "data": "Manager super admin (helmy); Manager beta password",
+        "expected": "Manager dashboard opens with \"Super Admin\" under the user name"
+      },
+      {
+        "action": "Open Manager → Customers → <account C> and confirm the account is Active after the reopen",
+        "data": "N/A",
+        "expected": "Status shows Active; reopen time R is in the activity log"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account C id>; date: C0 assignment date + N + 3 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: C0",
+        "expected": "clock_source=assigned_at and effective_storage_start = C0 assignment date (NOT the reopen date R)"
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: C1",
+        "expected": "clock_source=storage_started_at and effective_storage_start = R (only C1 restarts from the reopen)"
+      }
+    ],
+    "zephyrKey": "PSM-T38774"
+  },
+  {
+    "id": "TC-47",
+    "covers": [
+      "AC-G07"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should charge storage after the free days counted from reactivation when the avoid-storage rule is off",
+    "preconditions": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription): the \"avoid storage\" system rule is OFF (Settings → Mail Automations); X9 assigned while deactivated; reactivated on R. Run approved.",
+    "priority": "High",
+    "component": "Mailbox",
+    "labels": "Functional, Negative",
+    "coverage": "PSM-12725",
+    "steps": [
+      {
+        "action": "Open the Mailbox login page https://appbeta.postscanmail.com/login",
+        "data": "N/A",
+        "expected": "Login page shows Email, Password and the Log in button"
+      },
+      {
+        "action": "Log in to the Mailbox",
+        "data": "test account A (PSM-12725, Store 6, Starter monthly, 1 subscription) owner; shared beta test password",
+        "expected": "Inbox opens and the account name is shown in the header"
+      },
+      {
+        "action": "Confirm the avoid-storage rule is OFF in Settings → Mail Automations",
+        "data": "N/A",
+        "expected": "The system rule \"avoid storage\" is disabled"
+      },
+      {
+        "action": "With the tester's approval, run Developer Dashboard → Commands → Renew Storage for the account",
+        "data": "accountId: <account A id>; date: R + N + 2 days",
+        "expected": "Jobs → Storage Renewal shows a new run for the account ending with \"Storage renewal job has finished !\""
+      },
+      {
+        "action": "Open https://ml-api-beta.maillabs.com/developer-dashboard/storage-renewal filtered by the run uuid and find the item line",
+        "data": "item barcode: X9",
+        "expected": "X9 is NOT discarded automatically; exactly 2 storage cost lines are logged (days N+1 and N+2 after R)"
+      },
+      {
+        "action": "Open X9 in the Inbox",
+        "data": "item X9",
+        "expected": "X9 keeps its status (no Discard Pending) and appears under Quick Filter \"Accruing Storage\""
+      }
+    ],
+    "zephyrKey": "PSM-T38775"
+  }
+]

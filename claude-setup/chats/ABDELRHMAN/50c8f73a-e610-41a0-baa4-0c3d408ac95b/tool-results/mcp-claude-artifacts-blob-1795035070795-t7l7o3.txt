@@ -1,0 +1,10 @@
+# PSM-12725 – bug list (from the secondary PC, 2026-11-18)
+
+| ID | Status | Summary | Evidence | Relates to |
+|---|---|---|---|---|
+| D-01 | **Confirmed by the tester, waiting for the fix, NOT filed in Jira yet** | [Operator][Upload By Customer] Upload & Assign to a recipient whose store subscription is **Unsubscribed** (customer deactivation) uploads the item but refuses the assignment: "Unauthorized access" / "You are not authorized to perform this action. Please contact your administrator." The item stays unassigned. | Account 814109 (qa.psm12707.a3@softxpertdev.com), Store 6 subscription 467247 (mailbox 30673, Unsubscribed 2026-11-18 14:21:46 UTC), recipient "QA12707 A3" (alias 837590). Operator stephanie@softxpertdev.com. Failed item 6184229 / barcode 859974 (created 14:24:59, assigned_user_alias_id NULL, status 59). Control item 6184228 / 859973 assigned while Active. | PSM-12698 (assign to recipients of deactivated subscriptions); blocks ~25 PSM-12725 cases |
+| F-01 | Finding (to confirm) | A regular (non-admin) sub-user gets the account's billing data via API: usage-details, outstanding-fees, chargeable-storage-account-store-subscriptions → 200. | 04_Execution/api/PSM-12725_API_Role_Matrix_Results.md | TC-30 (PSM-T38756) |
+| F-02 | Finding (to confirm) | Suspended account owner gets 400 code 9426 "This account store subscription is suspended." from usage-details. | same | TC-19, TC-26 |
+| F-03 | Finding (low) | usage-details of an inactive foreign account returns 401 "Account inactive" instead of 403 (status checked before authorization). | same | TC-35 |
+| F-04 | Observation | usage-details for the large account 377 timed out once; retry 200. | same | TC-45 |
+| N-01 | Note | Business-rule refusals return HTTP 401: code 9433 "Account is only subscribed to this store." (customer deactivating the only store) and code 9431 "Account store subscription is not active" (cancel Discard while unsubscribed). 400/422 would fit better. | Execution log 14:19:06, 14:49:10 | – |

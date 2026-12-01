@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "PSM-12725",
+    "description": "Folder for the collection \"API Documentation - All Endpoints\". PSM-12725 Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation. Endpoints used by the story (no new endpoint added). Set {{baseUrl}} = https://ml-api-beta.maillabs.com/api/v2 and {{token}} = the role's bearer token (integration/psm_tokens.js). [WRITE] requests change data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "variable": [
+    { "key": "baseUrl", "value": "https://ml-api-beta.maillabs.com/api/v2" },
+    { "key": "accountId", "value": "377" },
+    { "key": "subscriptionId", "value": "" },
+    { "key": "itemId", "value": "" }
+  ],
+  "item": [
+    { "name": "E1 Usage details", "request": { "method": "GET", "url": "{{baseUrl}}/accounts/{{accountId}}/usage-details", "description": "Current monthly usage. Owner/admin 200; other account 403; no token 401. Observed 18 Nov: regular sub-user 200 (F-01), suspended owner 400 code 9426 (F-02)." } },
+    { "name": "E2 Outstanding fees", "request": { "method": "GET", "url": "{{baseUrl}}/accounts/{{accountId}}/outstanding-fees", "description": "Outstanding fees of the account." } },
+    { "name": "E3 Chargeable storage store subscriptions", "request": { "method": "GET", "url": "{{baseUrl}}/accounts/{{accountId}}/chargeable-storage-account-store-subscriptions", "description": "Store subscriptions that are chargeable for storage; a closed/deactivated/unsubscribed subscription should not be listed (PSM-12725)." } },
+    { "name": "E4 Billing statements", "request": { "method": "GET", "url": "{{baseUrl}}/billing-statements" } },
+    { "name": "E5 Items", "request": { "method": "GET", "url": "{{baseUrl}}/items" } },
+    { "name": "E6 [WRITE] Cancel Discard (cancel-recycle)", "request": { "method": "POST", "url": "{{baseUrl}}/items/actions/cancel-recycle", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"ids\": [{{itemId}}]\n}" }, "description": "Allowed after resubscribing for any item of the subscription (AC-G06); rejected while the subscription is still deactivated (TC-34)." } },
+    { "name": "E7 [WRITE] Discard (recycle)", "request": { "method": "POST", "url": "{{baseUrl}}/items/actions/recycle", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"ids\": [{{itemId}}],\n  \"ddc\": 0\n}" } } },
+    { "name": "E8 [WRITE] Deactivate store subscription (Customer)", "request": { "method": "POST", "url": "{{baseUrl}}/accounts/{{accountId}}/account-store-subscriptions/{{subscriptionId}}/actions/deactivate" } },
+    { "name": "E9 [WRITE] Subscribe / resubscribe to a store address", "request": { "method": "POST", "url": "{{baseUrl}}/accounts/{{accountId}}/actions/subscribe", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"_comment\": \"body to be captured from DevTools on first use\"\n}" } } },
+    { "name": "E10 [WRITE] Reopen account (Manager token)", "request": { "method": "POST", "url": "{{baseUrl}}/accounts/{{accountId}}/actions/reopen-account", "description": "Manager. Sets item_mail.storage_started_at for items assigned while closed (observed 18 Nov)." } },
+    { "name": "E11 [WRITE] Close store subscriptions (Manager token)", "request": { "method": "POST", "url": "{{baseUrl}}/accounts/{{accountId}}/account-store-subscriptions/actions/close", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"account_store_subscription_ids\": [{{subscriptionId}}]\n}" } } },
+    { "name": "E12a Account store subscriptions", "request": { "method": "GET", "url": "{{baseUrl}}/accounts/{{accountId}}/account-store-subscriptions" } },
+    { "name": "E12b Store subscription status counts", "request": { "method": "GET", "url": "{{baseUrl}}/accounts/{{accountId}}/account-store-subscriptions/status-counts", "description": "Counts by status: active, suspended, grace period, closed, deactivated, unsubscribed." } }
+  ]
+}

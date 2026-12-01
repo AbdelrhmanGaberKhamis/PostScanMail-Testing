@@ -1,4 +1,4 @@
-﻿# Two-PC sync through GitHub: project files + Claude memory/skill/settings.
+﻿# Two-PC sync through GitHub: project files + Claude memory/skill/settings + chat history (secrets redacted).
 #   powershell -ExecutionPolicy Bypass -File .\sync.ps1            (normal sync: save, pull, push)
 #   powershell -ExecutionPolicy Bypass -File .\sync.ps1 -FirstTime (new PC, right after git clone)
 # .env is never in Git: copy it by hand once per PC.
@@ -29,6 +29,7 @@ function Import-Claude {   # repo -> this PC's Claude setup
   Mirror (Join-Path $cs 'skills\qa-test-cycle') $sklLive
   Copy-Item (Join-Path $cs 'settings.json') $setLive -Force
 }
+. (Join-Path $root 'tools\chat-sync.ps1')   # Export-Chats / Import-Chats (chat history, secrets redacted)
 
 if ($FirstTime) {
   $stamp = Get-Date -Format 'yyyyMMdd-HHmm'
@@ -36,6 +37,7 @@ if ($FirstTime) {
   if (Test-Path $setLive) { Copy-Item $setLive (Join-Path $claude "settings.backup-$stamp.json") }
   git config core.longpaths true; git config pull.rebase false
   Import-Claude
+  Import-Chats
   if (Get-Command npm -ErrorAction SilentlyContinue) { npm install --silent } else { Write-Warning 'Install Node.js LTS, then run npm install here.' }
   if (Get-Command claude -ErrorAction SilentlyContinue) {
     claude plugin marketplace add MhmdElGazzar/elgazzar-plugins
@@ -50,12 +52,14 @@ if ($FirstTime) {
 
 # Normal sync: save local work, merge the other PC's work, apply, publish.
 Export-Claude
+Export-Chats
 git add -A
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) { git commit -q -m ("sync from {0} {1:yyyy-MM-dd HH:mm}" -f $env:COMPUTERNAME, (Get-Date)) }
 git pull --no-rebase --no-edit origin main
 if ($LASTEXITCODE -ne 0) { Write-Warning 'Pull stopped on a conflict: both PCs changed the same file. Resolve it (or ask Claude), then run sync again.'; exit 1 }
 Import-Claude
+Import-Chats
 git push -u origin main
 if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
 Write-Host 'Synced.'

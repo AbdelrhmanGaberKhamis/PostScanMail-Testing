@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"launchedWithDefaults":true,"description":"Execute PSM-12707 roles/discard spec","toolUseId":"toolu_01GSrE4oZWeqVkVU4hLquj4Z","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"claude-opus-5-5","pickedEffortModel":"claude-opus-5-5","finished":true}

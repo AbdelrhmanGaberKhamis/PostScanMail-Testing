@@ -1,0 +1,590 @@
+
+######## PSM-12419 | Operator - Assign Mail Items to Closed Accounts | Done
+## **User Story**
+
+**As an Operator,**  
+I want to assign mail items to recipients associated with Closed accounts,  
+so that incoming or returned mail can be correctly associated with the customer's mailbox after the account has been closed.
+
+## **Trigger**
+
+* **Upload New Mail → Upload By Customer**
+* **Assign Mail → Pending**
+* **Assign Mail → Flagged**
+* **Returned Mail**
+
+## **Acceptance Criteria**
+
+### **Recipient Availability**
+
+#### **Positive Scenarios**
+
+* Check that the user is authenticated, authorised, and active.
+* Check that **Closed account recipients** are displayed in the existing recipient selection/search results.
+* Check that **Active & suspended account recipients** continue to be displayed as they are currently.
+* Check that an Operator can select a recipient associated with a **Closed account** and continue with the existing mail upload/assignment flow.
+* Check that a recipient associated with a Closed account is clearly identified with a **Closed** status indicator.
+
+* Check that the recipients that has same mailbox number but was in different accounts (Mailbox # has been released) to be displayed with the same Mailbox # with different status.
+* Check that recipients associated with **Closed & Deleted accounts** are not displayed or available for mail assignment
+
+---
+
+### **Search**
+
+* Check that Closed-account recipients are returned when searching by **recipient name** wherever recipient-name search is currently supported.
+* Check that Closed-account recipients are returned when searching by **mailbox number** wherever mailbox-number search is currently supported.
+* Check that the **Closed** indicator remains visible in the search results.
+* Check that existing Active & suspended recipient search behavior remains unchanged.
+
+---
+
+### **Assignment**
+
+* Check that a mail item can be successfully assigned to an eligible Closed-account recipient using the existing assignment process.
+* Check that a successful assignment associates the mail item with the selected **mailbox and recipient**.
+* Check that assigning a mail item to a Closed account does **not reopen, reactivate, or change the account status**.
+* Check that the existing assignment success and error behavior remains unchanged.
+* Check that the existing Operator search, selection, and assignment workflow remain unchanged apart from displaying eligible Closed recipients and their status.
+
+    * Check that the truncated recipient names to display the full recipient name on hover
+    
+
+### **Permissions**
+
+* Check that existing Operator permissions for uploading/assigning mail continue to control access to assignment for both Active and Closed accounts.
+* Check that no additional permission is required solely because the selected recipient belongs to a Closed account.
+* Check that authorized Managers retain their existing assignment capabilities when using **Remote Login**, without introducing additional permissions.
+
+### **Notifications**
+
+* Check that the existing notification behavior is maintained for mail assigned to a Closed account.
+
+**On Failure**
+
+* Check that if the mail item cannot be assigned the existing error handling and messaging are displayed.
+* Check that the account remains in its existing **Closed** status when the operation fails.
+
+‌
+
+Affected areas:
+
+* Check that Mobile app is not affected and to keep it as is without affection (Means to not display the closed accounts recipients for mobile app)
+
+‌
+
+Design: <custom data-type="smartlink" data-id="id-0">https://www.figma.com/design/oyfuaFqDlZ72OASHFyjsXu/PSM-Operator-web?node-id=1965-1339&t=Ke38oZ3qI0Uvyncr-1</custom> 
+-- COMMENT Abdelrhman Gaber: Hi Amr,
+
+QA question on released mailbox numbers (AC-07):
+
+1. If two Closed accounts have the same mailbox number, what is the sort order in the recipient search / Upload By Customer list?
+2. If one account is Active and the other is Closed with the same mailbox number, what is the sort order, and which account receives mail uploaded by mailbox number only?
+
+Thanks
+-- COMMENT Abdelrhman Gaber: per <custom data-type="mention" data-id="id-0">@nader.hany</custom> the sort is alphabetic in general
+
+######## PSM-12428 | Mailbox - Handle Mail Items Assigned to Closed Accounts | Done
+## **User Story**
+
+**As a Customer, I want mail items received after my account is closed to be associated with my mailbox, so that the mail items are handled according to the applicable Closed Account process.** 
+
+## **Trigger**
+
+* Operator → Upload New Mail → Upload By Customer → Assign mail item to Closed account
+* Operator → Assign Mail → Pending → Assign mail item to Closed account
+* Operator → Assign Mail → Flagged → Assign mail item to Closed account
+* Operator → Returned Mail → Reassign mail item to Closed account
+
+## **Acceptance Criteria**
+
+* Check that the account is closed.
+* Check that the mail item is successfully assigned to the Closed mailbox user.
+* Check that the newly assigned mail item is displayed in **Operator → Reports → Closed Accounts**.
+* Check that the newly assigned mail item remains available for the Operator to take the existing **Discard** action.
+* Check that the Operator can discard the newly assigned mail item using the existing Discard workflow.
+* Check that the existing Discard workflow and resulting mail item status are applied without introducing a new disposal workflow for newly assigned mail items.
+* Check that the newly assigned mail item is included in the account's existing **Mail Items** count.
+* Check that the Operator can discard only mail items belonging to the applicable store.
+
+### **Manager Remote Login**
+
+* Check that an authorised Manager can view the newly assigned mail item when remotely accessing the Closed account.
+* Check that the mail item displays its current status.
+* Check that existing Closed Account restrictions continue to prevent restricted mail item actions.
+* Check that existing HIPAA permissions and restrictions continue to apply.
+
+### **Account Status**
+
+* Check that assigning a mail item does not reopen, reactivate, or change the Closed account status.
+* Check that the existing Closed Account restrictions continue to apply to the newly assigned mail item while the account remains closed.
+
+### **Account Reopening**
+
+* Check that when the account is reopened, the newly assigned mail items follow the existing account reopening behavior.
+* Check that any existing Discard request remains in place when the account is reopened before the request is processed.
+* Check that when the account is reopened after the Discard operation has started, the existing behavior for the in-progress operation is maintained.
+* Check that a mail item that has already reached **Discard Completed** is not restored when the account is reopened.
+
+**Affected areas**
+
+* Check that the current flows of the different cases after account closing shouldn’t be affected at all
+
+
+-- COMMENT Mona Emara: Hi <custom data-type="mention" data-id="id-0">@Amr Ibrahim mohamed</custom>, we need two more points clarified for this story before test design:
+
+1. **Audit trail:** Should assigning and discarding items on a Closed account be recorded in the account activity log?
+2. **Concurrency:** What is the expected behavior when the account is reopened while an Operator is discarding its items, or when two Operators try to discard the same item at the same time (e.g. the second attempt is blocked with an error, or ignored)?
+
+
+-- COMMENT Amr Ibrahim mohamed: <custom data-type="mention" data-id="id-0">@Mona Emara</custom>   
+1- Same as current:  
+ - If by customer will not be recorded in the activity log  
+ - If by manager or operator will be recorded  
+  
+2-   
+\- Same as current (I think discard is completed normally)  
+\- This cannot happen as item will be locked operator side
+
+######## PSM-12437 | Operator - View Mail Items Assigned After Account Closure | Done
+## **User Story**
+
+**As an Operator, I want to identify mail items assigned to a Closed account after the account was closed, so that I can distinguish and take the appropriate action on newly received mail items.**
+
+## **Trigger**
+
+* Operator → Reports → Closed Accounts
+
+## **Acceptance Criteria**
+
+### **New Items After Closing**
+
+* Check that a **New Items After Closing** column is displayed in the Closed Accounts report.
+* Check that the column displays the number of mail items assigned to the account **after the account closing date**.
+* Check that the number of new mail items is displayed separately from the existing **Mail Items** count.
+* Check that the **Mail Items** count continues to represent the total mail items associated with the account.
+* Check that the **New Items After Closing** count is updated when additional mail items are assigned after the account is closed.
+* Check that the count is displayed as **0** when no mail items were assigned after account closure.
+* Check that the Operator can identify the mail items associated with the **New Items After Closing** count and take the existing **Discard** action.
+
+### **Sorting**
+
+* Check that the **New Items After Closing** column supports **ascending and descending sorting**.
+
+    * Check that ascending sorting displays accounts from the lowest number of new items to the highest.
+    * Check that descending sorting displays accounts from the highest number of new items to the lowest.
+    
+* Check that sorting by **New Items After Closing** does not change the report's **current default sorting** when the page is initially opened.
+* Check that the existing default sorting is preserved when the Operator leaves and returns to the Closed Accounts report, according to the current report behavior.
+* Check that sorting the new column does not affect the existing sorting functionality of other columns.
+
+### **Existing Report Behavior**
+
+* Check that the existing Closed Accounts report layout and functionality remain unchanged apart from the new column.
+* Check that existing search, pagination, selection, and Discard functionality continue to work as currently implemented.
+* Check that the Operator can discard mail items only for the applicable store.
+
+‌
+
+‌
+
+‌
+
+[https://www.figma.com/design/oyfuaFqDlZ72OASHFyjsXu/PSM-Operator-web?node-id=1965-1010&t=Or9UlDpXPOqzMr1c-1](https://www.figma.com/design/oyfuaFqDlZ72OASHFyjsXu/PSM-Operator-web?node-id=1965-1010&t=Or9UlDpXPOqzMr1c-1)
+-- COMMENT Abdelrhman Gaber: **Question (QA):**
+
+1. In Figma (Reports → Closed Accounts, node 1965-1010) the "New Items After Closing" count is shown as a blue link when it is above 0, and 0 is grey.  
+  The user story does not mention the count being clickable (AC-07 only says the Operator can identify the items and use Discard).  
+  Should clicking the count open something (for example a list of the items assigned after closing), or is it only a number?
+2. The story counts items assigned after the account closing date, but the Technical Document (PSM-12438) counts from the store subscription's `deactivated_at` and says not to use `account.closed_at`. These can differ. Please confirm the count uses the account closed date.
+3. What happens if a closed account is reopened and then closed again?  
+  Should the items assigned after the first closing still appear and be counted, or should the count start again from 0 after the account is closed again?  
+  <custom data-type="mention" data-id="id-0">@Amr Ibrahim mohamed</custom> <custom data-type="mention" data-id="id-1">@Nada Rabea</custom> 
+
+
+-- COMMENT Nada Rabea: <custom data-type="mention" data-id="id-0">@Abdelrhman Gaber</custom>   
+In all four account closure cases, `account.closed_at` is equal to `account_instore_subscription.deactivated_at`
+-- COMMENT Amr Ibrahim mohamed: 1. No the count is not clickable
+2. For Nada
+3. The count should start again from 0 after the account is closed again
+
+<custom data-type="mention" data-id="id-0">@Abdelrhman Gaber</custom> <custom data-type="mention" data-id="id-1">@Nada Rabea</custom> 
+
+######## PSM-12446 | Mailbox - Calculate Additional Received Mail Fees for Closed Accounts | Done
+## **User Story**
+
+**As a Customer, I want mail items received while my account is closed to be included in my received mail calculation, so that any applicable additional fees can be collected after I reopen my account.**
+
+## **Trigger**
+
+* Mail item is successfully assigned to a **Closed account**.
+* Customer reopens the Closed account before the next billing cycle.
+
+## **Acceptance Criteria**
+
+* Check that every mail item successfully assigned to a Closed account is counted as an **additional received mail item** according to the existing received-mail calculation rules.
+* Check that the received mail item is calculated against the customer's **last subscription applicable to the same address/store before the account was closed**.
+* Check that the applicable additional received-mail fee is calculated according to the customer's last applicable subscription and existing pricing rules.
+* Check that the calculated additional fee is recorded against the customer's account while the account remains closed.
+* Check that the customer is **not charged or required to pay** the additional received-mail fee while the account remains Closed.
+* Check that the additional received-mail calculation is applied regardless of the account's closure reason.
+* Check that the additional received-mail calculation is applied regardless of the mail item's resulting status, including **Discard Pending**, **Discard Completed**, or the original mail item status for non-payment cases.
+
+    * Check to apply this to the newly received mail items only without affecting the old mail items in the account before closing.
+    
+* Check that multiple mail items assigned while the account is Closed are each included in the additional received-mail calculation.
+* **Storage fees:**
+
+    * Check that the assigned mail **will not be calculated as storage fees**.
+    
+* **Account Reopening**
+
+    * Check that accumulated additional received-mail fees remain associated with the customer's account after the account is reopened.
+    * Check that the accumulated additional received-mail fees are included in the **next billing cycle** after the account is reopened.
+    * Check that the customer is charged for the accumulated fees together with the next scheduled billing.
+    * Check that reopening the account does not trigger an immediate payment for the accumulated additional received-mail fees.
+    * Check that the accumulated additional received-mail fees do not cause or extend the customer's account suspension while the account is Closed.
+    
+* **Subscription & Billing**
+
+    * Check that the fee calculation uses the customer's **last applicable subscription for the specific address and store before closure** and is not recalculated based on a subscription obtained after reopening.
+    * Check that the existing billing and received-mail calculation rules remain unchanged for mail items received while the account is Active.
+    
+
+
+-- COMMENT Mona Emara: Hi <custom data-type="mention" data-id="id-0">@Amr Ibrahim mohamed</custom>, we need a few points clarified for this story:
+
+1. **Reassignment:** If a mail item assigned to a Closed account is later reassigned to another customer (e.g. it was assigned by mistake), should its additional received-mail fee be reversed, or kept on the closed account?
+2. **Account never reopened:** What should happen to the stored additional received-mail fees if the account is never reopened, or if it later becomes Closed & Deleted (kept, written off, or removed)?
+3. **Store with no previous subscription:** For a multi-address account, how should an item be priced if it is assigned at a store where the customer had no subscription before closure?
+4. **Storage after reopening:** Items assigned while the account is Closed are not charged storage fees. After the account is reopened, if these items stay in the mailbox, should storage be calculated from the reopening date only, or should the days before reopening also be counted? Note: the tech doc (PSM-12447) currently excludes these items from storage renewal permanently, even after reopening.
+5. **Taxes:** Do taxes apply to the additional received-mail fees for items assigned while Closed, the same as on normal statements?
+6. **Included allowance:** Items assigned while Closed should always be charged as additional items. However, the tech doc (PSM-12447) says the fee uses the existing included allowance before `price_after_limit`. Can you confirm 
+-- COMMENT Amr Ibrahim mohamed: <custom data-type="mention" data-id="id-0">@Mona Emara</custom>   
+1- Will keep the current behavior (Will stay as add’l fees)  
+2- Nothing will stay as dept on the account  
+3- In order to subscribe on an address the customer needs to select the plan first, so this case cannot be done  
+4- Need to confirm first before answering.  
+5- Same as current  
+6- I don’t get it, all mail items are gonna be counted as additional fees as per the last subscription plan on this specified address
+-- COMMENT Mona Emara: <custom data-type="mention" data-id="id-0">@Amr Ibrahim mohamed</custom> in point 3: if the customer canceled the subscription of an address before closing, this store can assign new items for him?
+
+######## PSM-12619 | [Feedback] - Disable Notifications for Mail Assigned to Closed Accounts | Done
+* Check that no notification is sent when a mail item is assigned to a Closed account.
+* Check that existing assignment notifications remain unchanged for active accounts.
+
+This replaces the previous requirement to maintain existing notification behavior for these assignments.
+
+######## PSM-12698 | Operator - Mail Assignment — Include Recipients of Deactivated Store Subscriptions | To Do
+## **Business Rules**
+
+A multi-address account may have one or more store subscriptions **deactivated by the Customer or closed by the Operator**.
+
+Mail can still be assigned to recipients associated with those subscriptions. Eligibility is evaluated **per store subscription**, independently of the overall account status.
+
+| **Store Subscription** | **Overall Account Status** | **Recipient Availability at That Store** | **Status Indicator** |
+| --- | --- | --- | --- |
+| Closed / Deactivated / Unsubscribed | Active | Available | Closed |
+| Closed / Deactivated / Unsubscribed | Suspended | Available | Closed |
+| Closed / Deactivated / Unsubscribed | Closed | Available | Closed |
+| Closed / Deactivated / Unsubscribed | Closed & Deleted | Not available | Not applicable |
+
+## **Acceptance Criteria**
+
+### **Recipient Availability and Display**
+
+* Check that recipient availability and the displayed status follow the table in recipient lists and search results.
+* Check that eligible recipients remain selectable even when the account has no active subscription at the applicable store.
+* Check that each available entry identifies the recipient and mailbox number so the Operator can select the intended recipient.
+* Check that recipients associated with active subscriptions retain their current availability.
+
+### **Search and Sorting**
+
+* Check that eligible recipients are returned when searching by **recipient name** or **mailbox number**, wherever each search is supported for mail assigning.
+* Check that recipient lists and search results are sorted alphabetically by **recipient name**, regardless of account or subscription status.
+* Check that hovering over a truncated recipient name displays the full name.
+
+### **Assignment and Reassignment**
+
+* Check that an eligible recipient can be selected to complete mail upload, assignment, or Returned Mail reassignment through the applicable flow.
+* Check that successful assignment associates the item with the selected **account, recipient, mailbox, and closed/deactivated store subscription**.
+* Check that the assigned item displays the **last address identifier configured by the Customer before the affected subscription was closed/deactivated**.
+* Check that neither successful nor failed assignment reactivates the subscription or changes the overall account status.
+* Check that the current assignment validation, success messages, and error handling remain applicable.
+
+### **Multi-Address and Multi-Store**
+
+* Check that recipient eligibility and the displayed subscription status are evaluated for the store where mail is being assigned, without changing recipient availability or subscription status at the account’s other stores.
+
+### **Permissions and Access**
+
+* Check that only authenticated, active Operators with upload/assignment permission can use the applicable flows, without requiring an additional permission for selecting a closed/deactivated subscription.
+* Check that authorised Managers can perform the same assignment actions through **Remote Login**, subject to their upload/assignment permissions.
+
+### **Activity Log**
+
+* Check that mail assignment and reassignment performed by an Operator or a Manager through Remote Login are **not** recorded in the account activity log, following the current logging behavior.
+
+## **Affected Areas**
+
+These requirements apply to **Operator Web**, including authorised **Manager Remote Login**, in:
+
+* **Upload New Mail → Upload By Customer**
+* **Assign Mail → Pending**
+* **Assign Mail → Flagged**
+* **Returned Mail → Assignment/Reassignment**
+* **AI recipient name, mailbox #, Sender name  recognition.**
+* **Mobile**
+
+
+
+######## PSM-12707 | Operator - Closed Accounts Report and Discard — Handle Mail Assigned After Store Subscription Closing or Deactivation | To Do
+## **Business Rules**
+
+A closed/deactivated store subscription is treated as **Closed at that store**, whether the overall account is **Active, Suspended, or Closed**.
+
+Assigned mail items after store subscription deactivation should be added under Reports → Closed accounts no matter the overall account status is Active, Suspended, or Closed.
+
+This story covers reporting and Discard handling for mail assigned **after the affected subscription’s closing/deactivation date**.
+
+| **Event** | **Expected Behavior** |
+| --- | --- |
+| Subscription is reactivated, then closed/deactivated again | Reset **New Items After Closing** to 0 and count from the latest closing/deactivation date |
+| Subscription is reactivated while Discard is pending | Keep the Discard request |
+| Subscription is reactivated while Discard is in progress | Continue Discard normally |
+| Subscription is reactivated after Discard Completed | Do not restore the item |
+| Subscription is deactivated again by customer | Preserve automatic Discard requests for items present under the current deactivation process |
+
+## **Acceptance Criteria**
+
+### **Report Availability and Store Scope**
+
+* Check that **Operator → Reports → Closed Accounts** includes the affected store subscription while it is closed/deactivated, regardless of the overall account status.
+* Check that the report displays mail items and counts for the applicable store without including items from the account’s other stores.
+* Check that newly assigned items are included in the report’s existing **Mail Items** total.
+
+### **New Items After Closing**
+
+* Check that a **New Items After Closing** column displays the number of applicable items currently associated with the subscription and assigned after its latest closing/deactivation date.
+* Check that the count updates as items are assigned, completed through Discard, returned to the mailroom, or reassigned away, excluding items that are no longer applicable.
+* Check that the count displays **0** when no qualifying items remain.
+* Check that the count remains **non-clickable**, including when greater than 0.
+* Check that the Operator can identify the qualifying items and access their Discard action without selecting the count.
+* Check that repeated closing/deactivation follows the reset rule in the table without deleting items or changing their statuses or pending requests.
+
+### **Sorting and Report Behavior**
+
+* Check that **New Items After Closing** supports ascending sorting from lowest to highest and descending sorting from highest to lowest.
+* Check that adding or sorting this column preserves the report’s current default sorting, including its current behavior when leaving and returning.
+* Check that existing search, pagination, selection, and sorting of other columns continue to work.
+
+### **Discard Access and Processing**
+
+* Check that an Operator with Discard permission can submit a Discard for qualifying items, including items assigned while the overall account is Active, Suspended, or Closed.
+* Check that Discard is restricted to items belonging to the applicable store.
+* Check that the current Discard confirmation, processing, statuses, and error handling apply without introducing a separate disposal workflow.
+* Check that completing Discard does not reactivate the subscription or change the overall account status.
+* Check that reactivation and repeat deactivation follow the Discard rules in the table.
+
+### **Item Locking and Activity Log**
+
+* Check that item locking prevents two Operators from discarding the same item simultaneously.
+* Check that Discard actions performed by an Operator or an authorised Manager using Operator functionality through Remote Login are recorded in the action log (Not the activity log).
+
+## **Affected Areas**
+
+* **Operator Web → Reports → Closed Accounts**
+* **Discard selection, confirmation, and processing**
+* **Store subscription deactivation/reactivation**
+* **Account activity log**
+
+
+
+######## PSM-12716 | Mailbox - Received-Mail Fees — Calculate and Collect Fees for Mail Assigned After Store Subscription Closing or Deactivation | To Do
+## **Business Rules**
+
+Mail assigned after a store subscription is closed/deactivated is charged as **additional received mail**, whether the overall account is **Active, Suspended, or Closed**.
+
+Pricing is determined by the affected address/store subscription. Collection is determined by the **overall account status**.
+
+| **Overall Account Status** | **Fee Collection** |
+| --- | --- |
+| Active | Collect with the normal monthly renewal, even if the affected subscription remains closed/deactivated |
+| Suspended | Add to outstanding fees and collect together with the account’s other outstanding fees |
+| Closed | Record without collecting while Closed; collect at the upcoming renewal after the account is reopened |
+
+## **Acceptance Criteria**
+
+### **Fee Calculation**
+
+* Check that each mail item successfully assigned after the subscription’s closing/deactivation date is counted as additional received mail.
+* Check that calculation uses the **additional received-mail rate from the last plan for the same address/store before closing/deactivation**, ignoring any unused included-mail allowance.
+* Check that existing tax rules apply to these fees.
+* Check that calculation applies regardless of the closing/deactivation reason.
+* Check that fees remain applicable regardless of the item’s resulting status, including **Discard Pending** and **Discard Completed**, except when the item is returned to the mailroom.
+* Check that later subscription or plan changes do not recalculate fees already recorded.
+
+### **Collection and Account Status**
+
+* Check that fees are recorded against the Customer’s account and collected according to the account-status table.
+* Check that reopening a Closed account preserves accumulated fees without triggering immediate payment.
+* Check that recording these fees while the account / subscription is closed / unsubscribed does not cause or extend account suspension.
+
+### **~~Returned Mail and Reassignment~~**
+
+* ~~Check that returned mail incurs no additional received-mail fee while unassigned, and starts counting and charging only after successful assignment/reassignment.~~
+* ~~Check that returning a previously charged item to the **mailroom** removes its additional received-mail fee under the current fee-adjustment behavior.~~
+
+    * ~~Check that returning an item to the **mailroom** removes its additional received-mail fee if unpaid, or automatically refunds it if already paid.~~
+    * ~~Check that a Manager can manually refund the additional received-mail fee from the **Manager app**.~~
+    
+* ~~Check that repeated assignment back to the same subscription follows the current repeated-assignment calculation without introducing a new charging rule.~~
+
+### **Multi-Address and Multi-Store**
+
+* Check that each item uses the last applicable plan for its own address/store, without using another subscription’s rate or allowance.
+
+## **Affected Areas**
+
+* Received-mail calculation following successful upload, assignment, or Returned Mail reassignment
+* Returned-to-mailroom fees handling.
+* Account fee records and outstanding balances.
+* Monthly renewal and billing after reopening.
+* Close & Delete settlement validation.
+
+
+-- COMMENT Amr Ibrahim mohamed: Please share the automatic account closure rules <custom data-type="mention" data-id="id-0">@Amr Ibrahim mohamed</custom> 
+-- COMMENT Amr Ibrahim mohamed: * Check that returned mail incurs no additional received-mail fee while unassigned, and starts counting and charging only after successful assignment/reassignment.  
+    
+  This criteria is not live  
+  as currently what’s implemented as per <custom data-type="mention" data-id="id-0">@mostafa ahmed</custom> & <custom data-type="mention" data-id="id-1">@Mona Emara</custom> is that the customer is paying the additional mail recieved although the mail item is returned to the mail room <custom data-type="mention" data-id="id-2">@Amr Ibrahim mohamed</custom> please re-confirm with Mayar
+
+
+-- COMMENT Amr Ibrahim mohamed: <custom data-type="mention" data-id="id-0">@Amr Ibrahim mohamed</custom>   
+1- Cannot be reverted although the operator / manager has returned the mail item to mail room
+
+######## PSM-12734 | Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations | To Do
+## **Business Rules**
+
+This story covers mail assigned **after the affected store subscription was closed/deactivated**, whether the overall account is **Active, Suspended, or Closed**.
+
+Restrictions apply to the affected items only. They do not change access or operations for the account’s other store subscriptions.
+
+| **Role** | **Viewing** | **Allowed Operations While the Subscription Is Closed/Deactivated** |
+| --- | --- | --- |
+| Customer | View items where account access permits | No mail operations |
+| Manager through Remote Login | View items and current status, subject to permissions and HIPAA restrictions | No mail operations |
+| Operator | View items through authorised Operator access | Assignment, reassignment, and Closed Account Discard only |
+
+## **Acceptance Criteria**
+
+### **Inbox Visibility**
+
+* Check that assigned items appear in the Customer inbox.
+* Check that each item displays its current status and the **last address identifier configured by the Customer before the subscription was closed/deactivated**.
+
+### **Operations and Automated Processing**
+
+* Check that viewing and permitted operations follow the role table, including when a Manager accesses the mailbox through Remote Login.
+* Check that automations and **Auto Scan** do not run on assigned items while the accoun is closed or store subscribtion is deactivated.
+
+### **Individual Item Validation**
+
+* Check that attempting a blocked operation on one covered item displays an **Action Not Allowed** message explaining that the item belongs to a closed/deactivated store subscription and cannot be processed.
+
+    * **Action Not Allowed**  
+      This mail item cannot be processed because it belongs to a closed or deactivated store subscription.
+    
+
+### **Multiple Item Validation**
+
+* Check that selecting both eligible and restricted items displays the current **Please Confirm** dialog, showing the number of excluded items and the closed/deactivated subscription reason.
+
+    * **Mixed Selection:**  
+      **Please Confirm**  
+      {Restricted count} of the selected mail items cannot be processed for the following reason:  
+      These mail items belong to a closed or deactivated store subscription.
+    * **All Selected Items Restricted**  
+      **Action Not Allowed**  
+      {Restricted count} of the selected mail items cannot be processed for the following reason:  
+      These mail items belong to a closed or deactivated store subscription.
+    
+* Check that confirming a mixed selection processes only eligible items through the requested operation.
+* Check that existing validation reasons for other excluded items remain displayed alongside the subscription restriction.
+* Check that no operation proceeds when all selected items are restricted, and the message identifies the excluded count and reasons.
+
+### **Validation Presentation**
+
+* Check that individual and bulk validation follow the supplied current message structure and the current controls for the requested operation, using the applicable presentation.
+
+### **Reactivation and Other Subscriptions**
+
+* Check that reactivating the affected subscription returns these items to the permitted operations for their current account status, item status, permissions, and pending requests.
+* Check that items belonging to other store subscriptions retain their own operation eligibility.
+
+### **Filter by address**
+
+* Check that the filter by address is still working & the customer is able to filter by the deactivated address that has mail items assigned from
+
+**USPS 1583 & IDV**
+
+* Check that assigning mail item to a deactivated subscription doesn’t trigger 1583/IDV requirement & doesn’t display banners or makes 1583/IDV appear or hide and also doesn’t display the address as eligible address for submitting 1583 form in the 1583 wizard.
+
+**Close account**
+
+* Check that closing an account that does contain mail items from a deactivated subscription, doesn’t submit discard requests for this mail items, but it should keep the current behavior for active subscription items
+
+## **Affected Areas**
+
+* **Customer Web → Inbox and mail operation controls**
+* **Manager → Remote Login → Customer mailbox**
+* **Automations and Auto Scan**
+* **Individual and bulk validation dialogs**
+
+
+-- COMMENT Amr Ibrahim mohamed: To be confirmed <custom data-type="mention" data-id="id-0">@Amr Ibrahim mohamed</custom> :
+
+* Move to folder
+* Add to favorites
+* Return to mailroom
+* Transfer
+
+
+-- COMMENT Amr Ibrahim mohamed: <custom data-type="mention" data-id="id-0">@Amr Ibrahim mohamed</custom> No
+
+######## PSM-12743 | Mail Assignment Notifications — Suppress Notifications for Closed or Deactivated Store Subscriptions | To Do
+## **Business Rules**
+
+Assignment notifications, including email, must not be sent for mail assigned to a closed/deactivated store subscription, regardless of the overall account status.
+
+Notification eligibility is evaluated for the **subscription receiving the mail item**.
+
+| **Overall Account Status** | **Receiving Store Subscription** | **Assignment Notifications** |
+| --- | --- | --- |
+| Active or Suspended | Closed / Deactivated | Do not send |
+| Active or Suspended | Active | Follow current notification settings and rules |
+| Closed | Any subscription eligible for assignment | Do not send |
+
+## **Acceptance Criteria**
+
+### **Notification Suppression**
+
+* Check that successful assignment or reassignment follows the table for **all assignment notifications, including email**, covering newly uploaded mail and returned mail.
+* Check that the same rules apply when assignment is performed by an Operator or an authorised Manager through Remote Login.
+
+### **Other Notifications and Subscriptions**
+
+* Check that suppressing notifications for one closed/deactivated subscription does not change notification settings or eligibility for the account’s other subscriptions.
+* Check that notifications triggered by events other than mail assignment/reassignment retain their current behavior.
+
+## **Affected Areas**
+
+Assignment notifications triggered through:
+
+* **Operator Web → Upload New Mail → Upload By Customer**
+* **Operator Web → Assign Mail → Pending**
+* **Operator Web → Assign Mail → Flagged**
+* **Operator Web → Returned Mail → Assignment/Reassignment**
+* **Authorised Manager Remote Login access to these flows**
+
+
