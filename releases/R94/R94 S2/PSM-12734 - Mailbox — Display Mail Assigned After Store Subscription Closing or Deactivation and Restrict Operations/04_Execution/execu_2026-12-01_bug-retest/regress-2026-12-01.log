@@ -1,0 +1,36 @@
+2026-12-01T16:02:31.220Z  Allowed – Star covered 6186377
+PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/mark
+Body: {"ids":[6186377]}
+HTTP 200 OK
+{"status":1,"data":{"successfullItemsCount":1}}
+
+2026-12-01T16:02:31.407Z  Allowed – Unstar covered 6186377
+PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/unmark
+Body: {"ids":[6186377]}
+HTTP 200 OK
+{"status":1,"data":{"successfullItemsCount":1}}
+
+2026-12-01T16:02:31.582Z  Eligible – Open & Scan 116523 (Albuquerque active)
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/open
+Body: {"ids":[6185942]}
+HTTP 200 OK
+{"status":1,"data":[6185942]}
+
+2026-12-01T16:02:31.888Z  Eligible – undo cancel-open
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/cancel-open
+Body: {"ids":[6185942]}
+HTTP 200 OK
+{"status":1,"data":[6185942]}
+
+2026-12-01T16:02:32.149Z  Eligible – Pickup 116523
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/pickup
+Body: {"ids":[6185942]}
+HTTP 200 OK
+{"status":1,"data":[6185942]}
+
+2026-12-01T16:02:32.475Z  Eligible – undo cancel-pickup
+POST https://ml-api-beta.maillabs.com/api/v2/items/actions/cancel-pickup
+Body: {"ids":[6185942]}
+HTTP 200 OK
+{"status":1,"data":[6185942]}
+

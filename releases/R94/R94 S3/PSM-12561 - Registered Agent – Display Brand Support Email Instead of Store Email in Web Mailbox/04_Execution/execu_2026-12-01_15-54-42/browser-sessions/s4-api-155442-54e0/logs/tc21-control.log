@@ -1,0 +1,6 @@
+# control: other endpoint invalid token 2026-12-01T13:59:53Z
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"75f95090-ed8f-11f1-a715-6d701ebd3feb"}]}
+HTTP 404
+# invalid token, 3 segments real-looking
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"7649a020-ed8f-11f1-bcd8-6fea4ad3e89c"}]}
+HTTP 404

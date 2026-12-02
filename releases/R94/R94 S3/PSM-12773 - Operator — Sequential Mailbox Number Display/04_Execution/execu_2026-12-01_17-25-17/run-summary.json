@@ -1,0 +1,965 @@
+{
+ "schemaVersion": 2,
+ "title": "PSM-12773 – Operator — Sequential Mailbox Number Display",
+ "date": "2026-12-01",
+ "run": {
+  "environment": "beta",
+  "mode": "parallel (4 qa-executors) + orchestrator store-920 chain",
+  "loginMode": "fresh",
+  "targetUrl": "https://operatorbeta.postscanmail.com/",
+  "startedAt": "2026-12-01T15:25:18Z",
+  "endedAt": "2026-12-01T16:10:00Z",
+  "history": [
+   {
+    "dir": "execu_2026-12-01_17-25-17"
+   }
+  ],
+  "story": {
+   "key": "PSM-12773",
+   "title": "Operator — Sequential Mailbox Number Display",
+   "pageTitle": "PSM-12773 execution report",
+   "lede": "Beta execution of the 38 PSM-12773 cases (Zephyr cycle PSM-R11): 4 parallel executors on three stores (6 Anaheim, 1146 Atlanta, read-only + API) plus an orchestrator chain on store 920 (Albuquerque) for the cases that create customers or release numbers.",
+   "verdictNotes": [
+    "Your Address now shows the real next mailbox number from GET /stores/{id}/next-mailbox-number instead of a random one; it is stable on reload, revalidated after Save (not while typing), and equals the number the next customer actually receives (TC-13/14/16).",
+    "Hide mailbox number, alias prefixes, Random display, range validation, auth and store isolation all behave as expected.",
+    "The three rule differences found (6-month reuse of closed numbers, released numbers first even outside the range / in Random mode, Manager release list) are existing assignment behaviour — confirmed on prestage and accepted by the tester. One Low layout defect remains (D76, draft)."
+   ],
+   "acsTitle": "Acceptance criteria",
+   "acs": [
+    [
+     "ok",
+     "AC-01 · next available / first number shown",
+     "TC-01, 02, 03, 07, 10, 11, 12, 13, 14, 16 — Pass"
+    ],
+    [
+     "ok",
+     "AC-02 · Hide mailbox number hides it",
+     "TC-22, 23, 24 — Pass"
+    ],
+    [
+     "ok",
+     "AC-03 · assignment logic unchanged (display = assignment)",
+     "TC-09, 13, 14, 15, 33 — Pass; TC-08/27 show display = assignment"
+    ],
+    [
+     "ok",
+     "AC-04 · Random unchanged",
+     "TC-25, 26, 27 — Pass"
+    ],
+    [
+     "ok",
+     "AC-05 · revalidated on range change",
+     "TC-17, 19, 20, 21, 32 — Pass"
+    ],
+    [
+     "ok",
+     "AC-G01 · selection rule (updated after Q1/Q2)",
+     "TC-05, 06, 08, 09, 31, 38 — Pass"
+    ],
+    [
+     "ok",
+     "AC-G02/G03/G04 · several ranges, after-Save, Hide scope",
+     "TC-04, 05, 17, 18, 22, 26 — Pass"
+    ],
+    [
+     "warn",
+     "REQ-03 · tablet / mobile",
+     "TC-36 Fail (D76, Low), TC-37 Pass with the same overflow"
+    ]
+   ],
+   "bugLede": "One Low layout defect (draft, not filed). The rule questions were resolved as existing behaviour (see Open questions).",
+   "questions": [
+    [
+     "Q1 — Closed numbers reused after ~6 months (TC-31, TC-38)",
+     "Resolved 2026-12-01: tester accepts the ~6-month reuse (existing assignment logic); the agreed rule is updated."
+    ],
+    [
+     "Q2 — Released numbers first, even outside the range and in Random mode (TC-08, TC-27)",
+     "Resolved: same on prestage (live code without PSM-12773) — store 920 with only range 6000–6010 assigned released 17; in Random mode assigned released 20 → existing behaviour, OK."
+    ],
+    [
+     "Q3 — Manager release list (TC-06)",
+     "Resolved: beta and prestage both offer status 0 and 6 (deactivated) numbers, not status 4 (closed) → existing behaviour, OK. Beta #5 (status 6) is releasable; 29/30 (status 4) are not."
+    ]
+   ],
+   "warningLabel": "Question",
+   "areaRules": [
+    [
+     "API",
+     "API"
+    ],
+    [
+     "Authorization|Authentication",
+     "Authentication / Authorization"
+    ],
+    [
+     "Responsiveness|Mobile",
+     "Responsive / Mobile"
+    ],
+    [
+     "Functional|UI",
+     "Functional"
+    ]
+   ],
+   "areaOrder": [
+    "Functional",
+    "Authentication / Authorization",
+    "API",
+    "Responsive / Mobile"
+   ]
+  }
+ },
+ "summary": {
+  "total": 38,
+  "passed": 37,
+  "failed": 1,
+  "blocked": 0,
+  "warning": 0,
+  "naDescoped": 0
+ },
+ "testCases": [
+  {
+   "id": "TC-01",
+   "key": "PSM-T38936",
+   "name": "TC-01 [Operator][Functional] check that operator should see the next available mailbox number in Your Address when Sequential is selected and Hide mailbox number is unchecked",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:31:00Z",
+   "endedAt": "2026-12-01T15:33:00Z",
+   "steps": [
+    {
+     "note": "Store 6, range 20–25 saved → \"1950 W Corporate Way Anaheim 2 PMB 21\" (20 held); API next-mailbox-number = 21; reload → still 21."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-01.png",
+     "caption": "Range 20–25 → PMB 21"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-02",
+   "key": "PSM-T38937",
+   "name": "TC-02 [Operator][Functional] check that operator should see the lowest free number inside the range when there are gaps between assigned numbers",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:33:00Z",
+   "endedAt": "2026-12-01T15:35:00Z",
+   "steps": [
+    {
+     "note": "Range 1–10 → PMB 8 (1–7 held); range 18–22 → PMB 18. UI = API each time."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-02b.png",
+     "caption": "Range 18–22 → PMB 18"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-03",
+   "key": "PSM-T38938",
+   "name": "TC-03 [Operator][Functional] check that operator should see the first number of the range when no number in the range is assigned",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:35:00Z",
+   "endedAt": "2026-12-01T15:36:00Z",
+   "steps": [
+    {
+     "note": "Range 8–19 (none assigned) → PMB 8, the first number of the range; API 8."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-03.png",
+     "caption": "Range 8–19 → PMB 8"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-04",
+   "key": "PSM-T38939",
+   "name": "TC-04 [Operator][Functional] check that operator should see the lowest From value when several ranges exist and none of their numbers is assigned",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:36:00Z",
+   "endedAt": "2026-12-01T15:38:00Z",
+   "steps": [
+    {
+     "note": "Ranges entered 33–38 then 8–15 → PMB 8 (lowest From). Saved ascending in DB (8–15, 33–38); the page keeps the typed order until reload."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-04.png",
+     "caption": "Two ranges → PMB 8"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-05",
+   "key": "PSM-T38940",
+   "name": "TC-05 [Operator][Functional] check that operator should see the first free number of the next range in ascending order when the lower range is full",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:38:00Z",
+   "endedAt": "2026-12-01T15:39:00Z",
+   "steps": [
+    {
+     "note": "Ranges 1–7 (full) + 21–28 → PMB 21 (not 8, which is outside the ranges); API 21."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-05.png",
+     "caption": "Lower range full → PMB 21"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-06",
+   "key": "PSM-T38941",
+   "name": "TC-06 [Operator][Functional] check that operator should see a released, unassigned mailbox number when every number in the range is assigned and all numbers up to it are held",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:50:00Z",
+   "endedAt": "2026-12-01T15:51:00Z",
+   "steps": [
+    {
+     "note": "Store 6: the executor could not find 5/29/30 in Manager \"Release Mailbox #\" (the search lists numbers containing the digits, 182 pages); a full API scan later found 5 (status 6) is releasable, 29/30 (status 4) are not — same as prestage (Q3). Re-run on store 920: 17 (closed 2026-06-26, still held) released through POST /stores/920/actions/released-mailbox-numbers (the Manager action) → 200 [\"17\"]; Your Address \"102 Gold Ave SW PMB 17\", API 17 (next was 325 before)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc06-ui-after-release-17.png",
+     "caption": "Store 920 after releasing 17 → PMB 17"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-07",
+   "key": "PSM-T38942",
+   "name": "TC-07 [Operator][Functional] check that operator should see the first free number after a full range instead of the highest assigned number + 1",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:29:00Z",
+   "endedAt": "2026-12-01T15:30:00Z",
+   "steps": [
+    {
+     "note": "Baseline range 1–2 (full), 1–7 held → PMB 8 (not 1/2, not 20, not highest + 1 = 747474748). API 8."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-07.png",
+     "caption": "Full range → PMB 8"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-08",
+   "key": "PSM-T38943",
+   "name": "TC-08 [Operator][Functional] check that operator should see the lowest free in-range number, not a released number, when both exist",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:50:00Z",
+   "endedAt": "2026-12-01T15:58:00Z",
+   "steps": [
+    {
+     "note": "Store 920, 24 released, ranges 103–999 only (325 free inside): page shows PMB 24 (outside the range) and the next customer (qa.psm12773.x2@) really got 24. Display = assignment (AC-03 OK). The backend uses released numbers before free in-range numbers; prestage (live code without PSM-12773) does the same (released 17 assigned with range 6000–6010 only) → existing behaviour, accepted by the tester (Q2)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc08-retry-ui-range103-999-released24.png",
+     "caption": "Range 103–999 + released 24 → PMB 24"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-09",
+   "key": "PSM-T38944",
+   "name": "TC-09 [Operator][Functional] check that operator should see the next available number skip a number set manually inside the range",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:43:00Z",
+   "endedAt": "2026-12-01T15:48:00Z",
+   "steps": [
+    {
+     "note": "Store 920 next = 320; Manager Add Customer with Mailbox Number 320 (qa.psm12773.m1@) → sub 467308 = 320; next → 325 (321–324 held), page shows PMB 325. Manual number skipped."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc09-2-ui-after-manual.png",
+     "caption": "After manual 320 → PMB 325"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-10",
+   "key": "PSM-T38945",
+   "name": "TC-10 [Operator][Functional] check that operator should see the same next available number on every reload when no customer is added",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:30:00Z",
+   "endedAt": "2026-12-01T15:31:00Z",
+   "steps": [
+    {
+     "note": "5 reloads + navigate away and back → PMB 8 every time (before the change the number was random 1/2)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-10.png",
+     "caption": "Stable PMB 8"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-11",
+   "key": "PSM-T38946",
+   "name": "TC-11 [Operator][Functional] check that operator should see the correct prefix (#, PMB, Suite, Unit) before the next available number for each Default Address Type alias",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:31:00Z",
+   "endedAt": "2026-12-01T15:35:00Z",
+   "steps": [
+    {
+     "note": "Store 1146 (Hide unchecked): PMB 132, Ste 132, Unit 132, # 132 after each Save; API alias ids 1/5/4/2. Note: choosing Suite/Unit also ticks them in Customer Address Format Options."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-11-Suite.png",
+     "caption": "Suite → \"Ste 132\""
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-12",
+   "key": "PSM-T38947",
+   "name": "TC-12 [Operator][Functional] check that operator should see only their own store's next available number when two Sequential stores are compared",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:28:00Z",
+   "endedAt": "2026-12-01T15:29:00Z",
+   "steps": [
+    {
+     "note": "Anaheim admin → PMB 8 from /stores/6/next-mailbox-number; Albuquerque admin → PMB 285 from /stores/920/…; store-6 token on /stores/920/next-mailbox-number → 403 code 15 (uuid e5115d70-ed9b-11f1-8b25-b35d5356ae61)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-12-albuquerque.png",
+     "caption": "Albuquerque admin sees store 920 number"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-13",
+   "key": "PSM-T38948",
+   "name": "TC-13 [Operator][Functional] check that the system should assign the displayed number to the next new customer registered in the store",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:33:00Z",
+   "endedAt": "2026-12-01T15:35:00Z",
+   "steps": [
+    {
+     "note": "Store 920 page showed PMB 285; Manager Add Customer qa.psm12773.a1@ (no card) → subscription 467305 mailbox 285. (Signup page could not be used: Account step \"Service is unavailable, please contact support.\" — POST /stores/920/crm/leads 503, not this story.)"
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc13-1-ui-before-a1.png",
+     "caption": "Displayed 285 → assigned 285"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-14",
+   "key": "PSM-T38949",
+   "name": "TC-14 [Operator][Functional] check that operator should see the following number after the displayed number is assigned and the page is reloaded",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:35:00Z",
+   "endedAt": "2026-12-01T15:37:00Z",
+   "steps": [
+    {
+     "note": "After 285: page PMB 291 (286–290 held by active subs); qa.psm12773.a2@ got 291; next 295 (292–294 held)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc14-2-ui-after-a2.png",
+     "caption": "After 291 assigned → PMB 295"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-15",
+   "key": "PSM-T38950",
+   "name": "TC-15 [Operator][Functional] check that the system should keep existing customers' mailbox numbers unchanged after the range is changed and saved",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:52:00Z",
+   "endedAt": "2026-12-01T15:56:00Z",
+   "steps": [
+    {
+     "note": "Range 100–200 saved (PMB 100); subs 467294/467295/467300 keep mailbox 3/4/6 (DB + Customers list identical before/after)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-15-after-customers.png",
+     "caption": "Existing numbers unchanged"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-16",
+   "key": "PSM-T38951",
+   "name": "TC-16 [Operator][Functional] check that operator should see an outdated number until reload when another customer takes the displayed number while the page is open",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:38:00Z",
+   "endedAt": "2026-12-01T15:40:00Z",
+   "steps": [
+    {
+     "note": "Page open with PMB 295; qa.psm12773.c1@ added → got 295; open page still PMB 295 without reload (accepted preview); reload → PMB 320."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc16-1-open-reloaded.png",
+     "caption": "After reload → PMB 320"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-17",
+   "key": "PSM-T38952",
+   "name": "TC-17 [Operator][Functional] check that operator should see the revalidated next available number after changing the range and clicking Save, without reloading the page",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:40:00Z",
+   "endedAt": "2026-12-01T15:44:00Z",
+   "steps": [
+    {
+     "note": "Saved 1–2 → 8, 21–28 → 21, 31–35 → 31, each without reload; next-mailbox-number fires after every Save (200)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-17b.png",
+     "caption": "After Save 21–28 → PMB 21 (no reload)"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-18",
+   "key": "PSM-T38953",
+   "name": "TC-18 [Operator][Functional] check that operator should see the displayed number unchanged while the range is edited but not yet saved",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:44:00Z",
+   "endedAt": "2026-12-01T15:46:00Z",
+   "steps": [
+    {
+     "note": "Typed 21–28 without Save → still PMB 8, no request sent; reload → range 1–2, PMB 8."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-18b.png",
+     "caption": "Unsaved edit → still PMB 8"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-19",
+   "key": "PSM-T38954",
+   "name": "TC-19 [Operator][Functional] check that operator should see the next available number after switching from Random to Sequential and saving",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:38:00Z",
+   "endedAt": "2026-12-01T15:40:00Z",
+   "steps": [
+    {
+     "note": "Store 1146 Random → Sequential: the page calls next-mailbox-number right on the toggle (before Save) and shows # 132; Save → POST 200 → next called again → # 132."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-19-a-toggle.png",
+     "caption": "Toggle to Sequential → # 132"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-20",
+   "key": "PSM-T38955",
+   "name": "TC-20 [Operator][Functional] check that operator should not be able to save a range whose From is greater than its To, and the displayed number should stay unchanged",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:40:00Z",
+   "endedAt": "2026-12-01T15:41:00Z",
+   "steps": [
+    {
+     "note": "From 300 To 200 → \"Invalid mailbox range.\"; Save sends nothing; number unchanged; reload → ranges unchanged."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-20.png",
+     "caption": "\"Invalid mailbox range.\""
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-21",
+   "key": "PSM-T38957",
+   "name": "TC-21 [Operator][Functional] check that operator should not be able to save overlapping ranges, and the displayed number should stay unchanged",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:41:00Z",
+   "endedAt": "2026-12-01T15:42:00Z",
+   "steps": [
+    {
+     "note": "Rows 100–109 and 105–120 → \"Mailbox range is overlapping.\"; Save sends nothing; reload → unchanged."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-21.png",
+     "caption": "\"Mailbox range is overlapping.\""
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-22",
+   "key": "PSM-T38958",
+   "name": "TC-22 [Operator][Functional] check that operator should not see the mailbox number or its prefix in Your Address when Hide mailbox number is checked",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:28:00Z",
+   "endedAt": "2026-12-01T15:30:00Z",
+   "steps": [
+    {
+     "note": "Store 1146 (Hide checked on load): no \"#\" and no number; uncheck → \"# 132\" immediately; check → both gone, no Save needed."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-22-a-loaded.png",
+     "caption": "Hide checked → no prefix, no number"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-23",
+   "key": "PSM-T38959",
+   "name": "TC-23 [Operator][Functional] check that operator should see the prefix and the next available number again when Hide mailbox number is unchecked",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:30:00Z",
+   "endedAt": "2026-12-01T15:30:00Z",
+   "steps": [
+    {
+     "note": "3 uncheck/check cycles → always \"# 132\" (next available, not random)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-23.png",
+     "caption": "Unchecked → # 132"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-24",
+   "key": "PSM-T38960",
+   "name": "TC-24 [Operator][Functional] check that operator should keep the mailbox number hidden after saving with Hide mailbox number checked and reloading",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:30:00Z",
+   "endedAt": "2026-12-01T15:31:00Z",
+   "steps": [
+    {
+     "note": "Saved Hide unchecked → reload shows number, show_mailbox_number=1; saved Hide checked → reload hidden, show_mailbox_number=0."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-24.png",
+     "caption": "Hidden after Save + reload"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-25",
+   "key": "PSM-T38961",
+   "name": "TC-25 [Operator][Functional] check that operator should see the Random display unchanged (a sample number with the configured Mailbox Length digits) when Random is selected",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:35:00Z",
+   "endedAt": "2026-12-01T15:37:00Z",
+   "steps": [
+    {
+     "note": "Random 4 digits → # 3198, reloads 3945 / 8187 / 4711 (4 digits); no next-mailbox-number call while Random."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-25.png",
+     "caption": "Random → 4-digit sample"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-26",
+   "key": "PSM-T38962",
+   "name": "TC-26 [Operator][Functional] check that operator should not see the mailbox number when Random is selected and Hide mailbox number is checked",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:37:00Z",
+   "endedAt": "2026-12-01T15:38:00Z",
+   "steps": [
+    {
+     "note": "Random + Hide checked → no prefix/number; uncheck → # 4711."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-26.png",
+     "caption": "Random + Hide"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-27",
+   "key": "PSM-T38963",
+   "name": "TC-27 [Operator][Functional] check that the system should still assign a random number of the configured length to a new customer when Random is selected",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:51:00Z",
+   "endedAt": "2026-12-01T15:53:00Z",
+   "steps": [
+    {
+     "note": "Store 920 set to Random (4 digits) after 17 was released; Manager Add Customer qa.psm12773.rnd@ → mailbox 17 (the released number), not a 4-digit random number. Random display unchanged (UI showed a 4-digit sample PMB 3233). Released-first also applies in Random mode on prestage (live code: Random store got released 20) → existing behaviour, accepted by the tester (Q2)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc27-1-ui-random.png",
+     "caption": "Random display (PMB 3233) — customer got 17"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-28",
+   "key": "PSM-T38964",
+   "name": "TC-28 [Operator][Authorization] check that a non-admin operator should see the same next available number as the admin in Mailbox Settings",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:30:00Z",
+   "endedAt": "2026-12-01T15:31:00Z",
+   "steps": [
+    {
+     "note": "Operator role (qa.psm12419.op@) opens Mailbox Settings with the same editable form; PMB value = role-token API value at that moment."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-28-operator-role.png",
+     "caption": "Non-admin operator view"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-29",
+   "key": "PSM-T38965",
+   "name": "TC-29 [Operator][Authentication] check that the system should redirect to the login page when Mailbox Settings is opened without a session",
+   "spec": "Authentication",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:31:00Z",
+   "endedAt": "2026-12-01T15:32:00Z",
+   "steps": [
+    {
+     "note": "No session → login page, no Your Address, no API call; direct API no token → 401 code 32 (uuid bdfc0900-ed9c-11f1-8c8f-6b7729d42a9d); after login PMB 8."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-29-nosession.png",
+     "caption": "No session → login page"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-30",
+   "key": "PSM-T38966",
+   "name": "TC-30 [Operator][Authentication] check that the system should redirect to the login page when the session expires on Mailbox Settings",
+   "spec": "Authentication",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:32:00Z",
+   "endedAt": "2026-12-01T15:34:00Z",
+   "steps": [
+    {
+     "note": "auth_token = \"expired\" + reload → login page; re-login works. /operators/actions/me answers 404 \"Invalid token\" (code 12) instead of 401 — known platform behaviour, accepted on PSM-12561/PSM-12088."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-30-expired.png",
+     "caption": "Expired token → login page"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-31",
+   "key": "PSM-T38967",
+   "name": "TC-31 [Operator][API] check that the system should return the next available mailbox number for the operator's store in the settings response",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:42:00Z",
+   "endedAt": "2026-12-01T15:43:00Z",
+   "steps": [
+    {
+     "note": "GET /stores/1146/next-mailbox-number → 200 {\"status\":1,\"data\":{\"mailbox_number\":132}} (integer; shape OK). 126/128/130 (accounts closed 2026-06..11) skipped while 132 (closed 2026-05-26) offered → backend reuses closed numbers after ~6 months — accepted by the tester (Q1, existing assignment logic)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-32",
+   "key": "PSM-T38968",
+   "name": "TC-32 [Operator][API] check that the system should return the revalidated next number after the ranges are updated with POST /stores/{id}",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:43:00Z",
+   "endedAt": "2026-12-01T15:50:00Z",
+   "steps": [
+    {
+     "note": "2000–2010 not free in 1146 (2004 held) → used 4000–4010: Save → API 4000, UI # 4000 (no reload); 4500–4505 + 4000–4010 entered higher first → 4000; restore → 132."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-32.png",
+     "caption": "Ranges 4000–4010 → # 4000"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-33",
+   "key": "PSM-T38969",
+   "name": "TC-33 [Operator][API] check that the system should not reserve or change any number or range when the next available number is read",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:50:00Z",
+   "endedAt": "2026-12-01T15:52:00Z",
+   "steps": [
+    {
+     "note": "5 reads → 132 each; released_mailbox_numbers (0 rows, 0 reserved), ranges and subscription count (1390) unchanged."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-34",
+   "key": "PSM-T38970",
+   "name": "TC-34 [Operator][API] check that the system should return 401 when the store settings API is called without a token",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:28:00Z",
+   "endedAt": "2026-12-01T15:29:00Z",
+   "steps": [
+    {
+     "note": "No token → 401 code 32 (uuid e6f2a7c0-ed9b-11f1-94ec-7b14c331dfb0); POST /stores/6 without token → 401, ranges unchanged. Notes: \"Bearer invalid\" → 404 code 12 (accepted platform behaviour); GET /stores/6?with_extra_details=1 without token → 422 \"Parameter not allowed\" (public store route, no extra details exposed)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-35",
+   "key": "PSM-T38971",
+   "name": "TC-35 [Operator][API] check that the system should return 403 when an operator requests another store's settings",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:29:00Z",
+   "endedAt": "2026-12-01T15:29:00Z",
+   "steps": [
+    {
+     "note": "Store-6 token → /stores/920 and /stores/1146 next-mailbox-number 403 code 15; GET /stores/920?with_extra_details=1 403; POST /stores/920 403; store 920 ranges unchanged. Customer token → 403; POST/PUT/DELETE on next-mailbox-number → 405; id \"abc\" → 404; 3 calls 203–264 ms."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-36",
+   "key": "PSM-T38972",
+   "name": "TC-36 [Operator][Responsiveness] check that operator should see the full Your Address block without overflow at tablet width (768 px)",
+   "spec": "Responsiveness",
+   "status": "failed",
+   "startedAt": "2026-12-01T15:34:00Z",
+   "endedAt": "2026-12-01T15:35:00Z",
+   "steps": [
+    {
+     "note": "768×1024: scrollWidth 776 > innerWidth 768 (8 px horizontal scroll) from the page wrappers; Your Address itself fully visible. Defect D76 (Low; may predate the story)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-36-tablet768.png",
+     "caption": "Tablet 768 px — 8 px overflow"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-37",
+   "key": "PSM-T38973",
+   "name": "TC-37 [Operator][Mobile view] check that operator should see the Your Address block readable at mobile width (375 px)",
+   "spec": "Mobile view",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:35:00Z",
+   "endedAt": "2026-12-01T15:37:00Z",
+   "steps": [
+    {
+     "note": "375×812: radios, From/To, Hide and Save reachable; Your Address readable; Hide toggles prefix + number. Same page overflow (scrollWidth 551) — counted under D76."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-37-mobile-shown.png",
+     "caption": "Mobile 375 px"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  },
+  {
+   "id": "TC-38",
+   "key": "PSM-T38974",
+   "name": "TC-38 [Operator][Functional] check that operator should not see the number of a closed subscription that was not released",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T15:46:00Z",
+   "endedAt": "2026-12-01T15:48:00Z",
+   "steps": [
+    {
+     "note": "Store 6 range 29–35 → PMB 29 (API 29). 29/30 = subscriptions deactivated 2020/2021 (status 4), never released. Closed long ago → reused after ~6 months; tester accepted the 6-month reuse (Q1), so PMB 29 is correct."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-38.png",
+     "caption": "Range 29–35 → PMB 29"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_17-25-17"
+  }
+ ],
+ "defects": [
+  {
+   "id": 76,
+   "severity": "Low",
+   "priority": "Low",
+   "story": "PSM-12773",
+   "status": "Draft — not filed",
+   "title": "Operator Mailbox Settings page scrolls horizontally on tablet (768 px) and mobile (375 px) widths",
+   "description": "On Operator → Settings → Mailbox Settings the page is wider than the viewport at tablet and mobile widths, so it scrolls sideways. The Your Address block itself stays visible. The Operator home page has no overflow at the same widths, so the cause is this page's layout wrappers (.page-container.with-side-menu / .row / .col). It may predate PSM-12773.",
+   "steps": [
+    "Open https://operatorbeta.postscanmail.com/ in Chrome and log in as anaheim-admin@softxpertdev.com.",
+    "Open DevTools → Toggle device toolbar → set the size to 768 × 1024.",
+    "Click Settings in the top menu, then Mailbox Settings in the left menu (https://operatorbeta.postscanmail.com/settings/mailbox-settings).",
+    "Scroll the page sideways, or run document.documentElement.scrollWidth and innerWidth in the Console.",
+    "Change the size to 375 × 812 and repeat step 4."
+   ],
+   "expected": "The page fits the viewport width (scrollWidth ≤ innerWidth) with no horizontal scrolling, like the Operator home page.",
+   "actual": "768 px: scrollWidth 776 vs innerWidth 768 (8 px sideways scroll). 375 px: scrollWidth 551 vs 375 (176 px). Content is not clipped.",
+   "shot": "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-36-tablet768.png",
+   "evidence": [
+    "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-36-tablet768.png",
+    "browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-37-mobile-shown.png"
+   ],
+   "related": "TC-36 (PSM-T38972), TC-37 (PSM-T38973) — REQ-03",
+   "reproducibility": "Always (2/2 widths)",
+   "env": "Beta — Operator https://operatorbeta.postscanmail.com/ (chunk 0.7ba6203b21063221.js, main.c071721f3f5694fe.js), Chrome (Playwright Chromium) 768×1024 and 375×812, 2026-12-01 15:34 UTC",
+   "tech": "No failing request (layout only). Overflowing elements: .page-container.with-side-menu, .row, .col (right edge 776 px at 768)."
+  }
+ ],
+ "questions": [
+  {
+   "title": "Q1 — Closed numbers reused after ~6 months (TC-31, TC-38)",
+   "detail": "Resolved 2026-12-01: tester accepts the ~6-month reuse (existing assignment logic); the agreed rule is updated."
+  },
+  {
+   "title": "Q2 — Released numbers first, even outside the range and in Random mode (TC-08, TC-27)",
+   "detail": "Resolved: same on prestage (live code without PSM-12773) — store 920 with only range 6000–6010 assigned released 17; in Random mode assigned released 20 → existing behaviour, OK."
+  },
+  {
+   "title": "Q3 — Manager release list (TC-06)",
+   "detail": "Resolved: beta and prestage both offer status 0 and 6 (deactivated) numbers, not status 4 (closed) → existing behaviour, OK. Beta #5 (status 6) is releasable; 29/30 (status 4) are not."
+  }
+ ],
+ "notes": [
+  [
+   "Signup blocked on beta",
+   "The customer signup page stops at the Account step with \"Service is unavailable, please contact support.\" (POST /stores/920/crm/leads 503). Customers for TC-13/14/16/09/27 were created with Manager → Add Customer (no card): qa.psm12773.a1@ (285), a2@ (291), c1@ (295), m1@ (320 manual), rnd@ (17), x1@ (325), x2@ (24) in store 920."
+  ],
+  [
+   "Data changes left on beta",
+   "Store 920: numbers 17 and 24 released (released_mailbox_numbers rows 1342/1343) and re-assigned to rnd@/x2@; 7 QA customers added. Store settings of 6, 920 and 1146 restored and verified (6: 1–2, PMB, shown, next 8; 920: 10–99 + 103–999, PMB, shown, next 335; 1146: 100–109 + 111–1000, #, hidden, next 132)."
+  ],
+  [
+   "Prestage comparison (2026-12-01 18:36–18:40 UTC)",
+   "Prestage store 920 (Manager admin): released 17 and 20, saved range 6000–6010, then Random 4; Manager Add Customer qa.psm12773.pre1@ → 17, qa.psm12773.pre2@ → 20; store restored to Sequential 7–9 (verified 200). Log: browser-sessions/prestage-baseline/logs/prestage-q2.log."
+  ],
+  [
+   "Known platform behaviour",
+   "Invalid/expired token → 404 code 12 \"Invalid token\" instead of 401 (accepted earlier on PSM-12088/PSM-12561). GET /stores/{id} without a token returns the public store profile (200) and rejects with_extra_details with 422 — public signup route, not this story."
+  ],
+  [
+   "Customer Address Format Options",
+   "Selecting Suite/Unit as Default Address Type also ticks them under Customer Address Format Options (existing behaviour; the executor unticked them on restore)."
+  ]
+ ]
+}

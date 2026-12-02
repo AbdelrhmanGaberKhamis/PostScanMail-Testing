@@ -1,0 +1,192 @@
+[
+ {
+  "key": "PSM-T38936",
+  "status": "Pass",
+  "comment": "Store 6, range 20–25 saved → \"1950 W Corporate Way Anaheim 2 PMB 21\" (20 held); API next-mailbox-number = 21; reload → still 21."
+ },
+ {
+  "key": "PSM-T38937",
+  "status": "Pass",
+  "comment": "Range 1–10 → PMB 8 (1–7 held); range 18–22 → PMB 18. UI = API each time."
+ },
+ {
+  "key": "PSM-T38938",
+  "status": "Pass",
+  "comment": "Range 8–19 (none assigned) → PMB 8, the first number of the range; API 8."
+ },
+ {
+  "key": "PSM-T38939",
+  "status": "Pass",
+  "comment": "Ranges entered 33–38 then 8–15 → PMB 8 (lowest From). Saved ascending in DB (8–15, 33–38); the page keeps the typed order until reload."
+ },
+ {
+  "key": "PSM-T38940",
+  "status": "Pass",
+  "comment": "Ranges 1–7 (full) + 21–28 → PMB 21 (not 8, which is outside the ranges); API 21."
+ },
+ {
+  "key": "PSM-T38941",
+  "status": "Pass",
+  "comment": "Store 6: the executor could not find 5/29/30 in Manager \"Release Mailbox #\" (the search lists numbers containing the digits, 182 pages); a full API scan later found 5 (status 6) is releasable, 29/30 (status 4) are not — same as prestage (Q3). Re-run on store 920: 17 (closed 2026-06-26, still held) released through POST /stores/920/actions/released-mailbox-numbers (the Manager action) → 200 [\"17\"]; Your Address \"102 Gold Ave SW PMB 17\", API 17 (next was 325 before)."
+ },
+ {
+  "key": "PSM-T38942",
+  "status": "Pass",
+  "comment": "Baseline range 1–2 (full), 1–7 held → PMB 8 (not 1/2, not 20, not highest + 1 = 747474748). API 8."
+ },
+ {
+  "key": "PSM-T38943",
+  "status": "Pass",
+  "comment": "Store 920, 24 released, ranges 103–999 only (325 free inside): page shows PMB 24 (outside the range) and the next customer (qa.psm12773.x2@) really got 24. Display = assignment (AC-03 OK). The backend uses released numbers before free in-range numbers; prestage (live code without PSM-12773) does the same (released 17 assigned with range 6000–6010 only) → existing behaviour, accepted by the tester (Q2)."
+ },
+ {
+  "key": "PSM-T38944",
+  "status": "Pass",
+  "comment": "Store 920 next = 320; Manager Add Customer with Mailbox Number 320 (qa.psm12773.m1@) → sub 467308 = 320; next → 325 (321–324 held), page shows PMB 325. Manual number skipped."
+ },
+ {
+  "key": "PSM-T38945",
+  "status": "Pass",
+  "comment": "5 reloads + navigate away and back → PMB 8 every time (before the change the number was random 1/2)."
+ },
+ {
+  "key": "PSM-T38946",
+  "status": "Pass",
+  "comment": "Store 1146 (Hide unchecked): PMB 132, Ste 132, Unit 132, # 132 after each Save; API alias ids 1/5/4/2. Note: choosing Suite/Unit also ticks them in Customer Address Format Options."
+ },
+ {
+  "key": "PSM-T38947",
+  "status": "Pass",
+  "comment": "Anaheim admin → PMB 8 from /stores/6/next-mailbox-number; Albuquerque admin → PMB 285 from /stores/920/…; store-6 token on /stores/920/next-mailbox-number → 403 code 15 (uuid e5115d70-ed9b-11f1-8b25-b35d5356ae61)."
+ },
+ {
+  "key": "PSM-T38948",
+  "status": "Pass",
+  "comment": "Store 920 page showed PMB 285; Manager Add Customer qa.psm12773.a1@ (no card) → subscription 467305 mailbox 285. (Signup page could not be used: Account step \"Service is unavailable, please contact support.\" — POST /stores/920/crm/leads 503, not this story.)"
+ },
+ {
+  "key": "PSM-T38949",
+  "status": "Pass",
+  "comment": "After 285: page PMB 291 (286–290 held by active subs); qa.psm12773.a2@ got 291; next 295 (292–294 held)."
+ },
+ {
+  "key": "PSM-T38950",
+  "status": "Pass",
+  "comment": "Range 100–200 saved (PMB 100); subs 467294/467295/467300 keep mailbox 3/4/6 (DB + Customers list identical before/after)."
+ },
+ {
+  "key": "PSM-T38951",
+  "status": "Pass",
+  "comment": "Page open with PMB 295; qa.psm12773.c1@ added → got 295; open page still PMB 295 without reload (accepted preview); reload → PMB 320."
+ },
+ {
+  "key": "PSM-T38952",
+  "status": "Pass",
+  "comment": "Saved 1–2 → 8, 21–28 → 21, 31–35 → 31, each without reload; next-mailbox-number fires after every Save (200)."
+ },
+ {
+  "key": "PSM-T38953",
+  "status": "Pass",
+  "comment": "Typed 21–28 without Save → still PMB 8, no request sent; reload → range 1–2, PMB 8."
+ },
+ {
+  "key": "PSM-T38954",
+  "status": "Pass",
+  "comment": "Store 1146 Random → Sequential: the page calls next-mailbox-number right on the toggle (before Save) and shows # 132; Save → POST 200 → next called again → # 132."
+ },
+ {
+  "key": "PSM-T38955",
+  "status": "Pass",
+  "comment": "From 300 To 200 → \"Invalid mailbox range.\"; Save sends nothing; number unchanged; reload → ranges unchanged."
+ },
+ {
+  "key": "PSM-T38957",
+  "status": "Pass",
+  "comment": "Rows 100–109 and 105–120 → \"Mailbox range is overlapping.\"; Save sends nothing; reload → unchanged."
+ },
+ {
+  "key": "PSM-T38958",
+  "status": "Pass",
+  "comment": "Store 1146 (Hide checked on load): no \"#\" and no number; uncheck → \"# 132\" immediately; check → both gone, no Save needed."
+ },
+ {
+  "key": "PSM-T38959",
+  "status": "Pass",
+  "comment": "3 uncheck/check cycles → always \"# 132\" (next available, not random)."
+ },
+ {
+  "key": "PSM-T38960",
+  "status": "Pass",
+  "comment": "Saved Hide unchecked → reload shows number, show_mailbox_number=1; saved Hide checked → reload hidden, show_mailbox_number=0."
+ },
+ {
+  "key": "PSM-T38961",
+  "status": "Pass",
+  "comment": "Random 4 digits → # 3198, reloads 3945 / 8187 / 4711 (4 digits); no next-mailbox-number call while Random."
+ },
+ {
+  "key": "PSM-T38962",
+  "status": "Pass",
+  "comment": "Random + Hide checked → no prefix/number; uncheck → # 4711."
+ },
+ {
+  "key": "PSM-T38963",
+  "status": "Pass",
+  "comment": "Store 920 set to Random (4 digits) after 17 was released; Manager Add Customer qa.psm12773.rnd@ → mailbox 17 (the released number), not a 4-digit random number. Random display unchanged (UI showed a 4-digit sample PMB 3233). Released-first also applies in Random mode on prestage (live code: Random store got released 20) → existing behaviour, accepted by the tester (Q2)."
+ },
+ {
+  "key": "PSM-T38964",
+  "status": "Pass",
+  "comment": "Operator role (qa.psm12419.op@) opens Mailbox Settings with the same editable form; PMB value = role-token API value at that moment."
+ },
+ {
+  "key": "PSM-T38965",
+  "status": "Pass",
+  "comment": "No session → login page, no Your Address, no API call; direct API no token → 401 code 32 (uuid bdfc0900-ed9c-11f1-8c8f-6b7729d42a9d); after login PMB 8."
+ },
+ {
+  "key": "PSM-T38966",
+  "status": "Pass",
+  "comment": "auth_token = \"expired\" + reload → login page; re-login works. /operators/actions/me answers 404 \"Invalid token\" (code 12) instead of 401 — known platform behaviour, accepted on PSM-12561/PSM-12088."
+ },
+ {
+  "key": "PSM-T38967",
+  "status": "Pass",
+  "comment": "GET /stores/1146/next-mailbox-number → 200 {\"status\":1,\"data\":{\"mailbox_number\":132}} (integer; shape OK). 126/128/130 (accounts closed 2026-06..11) skipped while 132 (closed 2026-05-26) offered → backend reuses closed numbers after ~6 months — accepted by the tester (Q1, existing assignment logic)."
+ },
+ {
+  "key": "PSM-T38968",
+  "status": "Pass",
+  "comment": "2000–2010 not free in 1146 (2004 held) → used 4000–4010: Save → API 4000, UI # 4000 (no reload); 4500–4505 + 4000–4010 entered higher first → 4000; restore → 132."
+ },
+ {
+  "key": "PSM-T38969",
+  "status": "Pass",
+  "comment": "5 reads → 132 each; released_mailbox_numbers (0 rows, 0 reserved), ranges and subscription count (1390) unchanged."
+ },
+ {
+  "key": "PSM-T38970",
+  "status": "Pass",
+  "comment": "No token → 401 code 32 (uuid e6f2a7c0-ed9b-11f1-94ec-7b14c331dfb0); POST /stores/6 without token → 401, ranges unchanged. Notes: \"Bearer invalid\" → 404 code 12 (accepted platform behaviour); GET /stores/6?with_extra_details=1 without token → 422 \"Parameter not allowed\" (public store route, no extra details exposed)."
+ },
+ {
+  "key": "PSM-T38971",
+  "status": "Pass",
+  "comment": "Store-6 token → /stores/920 and /stores/1146 next-mailbox-number 403 code 15; GET /stores/920?with_extra_details=1 403; POST /stores/920 403; store 920 ranges unchanged. Customer token → 403; POST/PUT/DELETE on next-mailbox-number → 405; id \"abc\" → 404; 3 calls 203–264 ms."
+ },
+ {
+  "key": "PSM-T38972",
+  "status": "Fail",
+  "comment": "D76 (draft). 768×1024: scrollWidth 776 > innerWidth 768 (8 px horizontal scroll) from the page wrappers; Your Address itself fully visible. Defect D76 (Low; may predate the story)."
+ },
+ {
+  "key": "PSM-T38973",
+  "status": "Pass",
+  "comment": "375×812: radios, From/To, Hide and Save reachable; Your Address readable; Hide toggles prefix + number. Same page overflow (scrollWidth 551) — counted under D76."
+ },
+ {
+  "key": "PSM-T38974",
+  "status": "Pass",
+  "comment": "Store 6 range 29–35 → PMB 29 (API 29). 29/30 = subscriptions deactivated 2020/2021 (status 4), never released. Closed long ago → reused after ~6 months; tester accepted the 6-month reuse (Q1), so PMB 29 is correct."
+ }
+]

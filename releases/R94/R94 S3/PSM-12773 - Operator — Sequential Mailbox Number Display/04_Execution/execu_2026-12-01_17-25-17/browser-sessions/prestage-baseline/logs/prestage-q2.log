@@ -1,0 +1,21 @@
+== Q2a: release 17, range 6000-6010 only
+2026-12-01T18:36:12Z
+200 {"status":1,"data":["17"]}
+2026-12-01T18:36:14.185Z 200 {"status":1,"ranges":["6000-6010"],"seq":1,"len":4}
+AFTER https://manager-prestage.postscanmail.com/dashboard/customers ess Name Signup Store City USPS Received Identity Verification Status No results were found P O S T S C A N M A I L Add Customer × Perso
+
+272021	17	1	2026-12-01 18:37:42
+
+385	17	920	15	594503	608795
+== Q2b: release 20, Random 4
+200 {"status":1,"data":["20"]}
+2026-12-01T18:38:07.429Z 200 {"status":1,"ranges":["6000-6010"],"seq":0,"len":4}
+AFTER https://manager-prestage.postscanmail.com/dashboard/customers ess Name Signup Store City USPS Received Identity Verification Status No results were found P O S T S C A N M A I L Add Customer × Perso
+
+272022	20	1	2026-12-01 18:39:33
+id	mailbox_number	instore_id	released_by_id	released_from_id	reserved_by_id
+385	17	920	15	594503	608795
+386	20	920	15	600918	608796
+== restore
+2026-12-01T18:39:57.392Z 200 {"status":1,"ranges":["7-9"],"seq":1,"len":4}
+2026-12-01T18:39:57Z

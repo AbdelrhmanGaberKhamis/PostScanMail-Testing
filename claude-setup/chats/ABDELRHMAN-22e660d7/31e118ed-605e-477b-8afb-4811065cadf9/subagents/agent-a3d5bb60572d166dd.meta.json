@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"PSM-12561 s4 API","toolUseId":"toolu_018eAJu74nNcd7uDks4aGB4r","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

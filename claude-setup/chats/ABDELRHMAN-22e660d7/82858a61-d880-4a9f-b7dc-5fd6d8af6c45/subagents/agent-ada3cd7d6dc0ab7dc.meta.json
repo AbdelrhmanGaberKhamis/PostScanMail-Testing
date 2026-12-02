@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"PSM-12791 statuses executor","toolUseId":"toolu_01KXm6mE7mfseiwaz1ep6Qde","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

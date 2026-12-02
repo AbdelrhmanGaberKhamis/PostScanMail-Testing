@@ -27,3 +27,5 @@
 - [iOS on BrowserStack](ios-browserstack-test-server.md) — iOS runs on BrowserStack (free 100 min, Helmy's acct), app mailbox-ios-test-5.11-992, test-server customer 593241, tools/bs_ios.js, never autoAcceptAlerts
 - [PSM-12734 update rule](psm-12734-update-rule.md) — 11-26: Move/Star/Download/Email PDF allowed on all covered items; Zephyr folder moved to R94 S2 Team C; PSM-12813 = D64, PSM-12814 = D69 (Discard API), PSM-12815..12820 = D70–D75 (Open&Scan, Return, Consolidate, Shred 9426; Ship 500 → Nada; old-account deactivate 500); PSM-12834 Rescan 9426 → Nada; active sprint now R94 S3 (11180)
 - [Catch-all inbox](catchall-inbox.md) — all @softxpertdev.com test emails readable in Roundcube catch-all; creds .env CATCHALL_*
+- [PSM-12773 number rules](psm-12773-number-rules.md) — next-mailbox-number endpoint; released numbers first (even Random), closed reused after ~6 months, Manager release status 0+6 — all accepted (same on prestage)
+- [Prestage baseline rule](prestage-baseline-rule.md) — doubtful pre-existing behaviour: compare on prestage; same there = OK, not a bug

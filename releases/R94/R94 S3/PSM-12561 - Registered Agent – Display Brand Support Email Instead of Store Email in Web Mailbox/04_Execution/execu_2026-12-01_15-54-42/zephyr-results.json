@@ -1,0 +1,97 @@
+[
+ {
+  "key": "PSM-T38892",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). abdelrhman@softxpertdev.com → Settings → Registered Agent → expand \"Abdelrhman\" → Show details on \"Enterprise, 1110, AL 36330\" (store 1174): Email = me84@softxpertdev.com (brand 6). Request GET /user-aliases/780007/user-alias-store-subscriptions?…&with_store=1&with_brand_store=1… → 200; uas 483766 store.support_email me1174@, store.brand_store {id 6, support_email me84@}. Fix deployed."
+ },
+ {
+  "key": "PSM-T38893",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). The store 1174 modal text contains no \"me1174\" (store email); only the brand email me84@softxpertdev.com is shown."
+ },
+ {
+  "key": "PSM-T38894",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Two brands, two emails: abdelrhman@ store 1174 (brand 6) → me84@softxpertdev.com; account 546789 via Manager Remote Login, store 8 DEMO (brand 8 = itself) → me@softxpertdev.com. Neither shows another brand's email."
+ },
+ {
+  "key": "PSM-T38895",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Tester decision: beta has no store without a brand store (DB: 0 stores with brand_instore_id NULL/0), so the fallback was checked on a self-brand store. Account 546789 (Manager Remote Login), store 8 (brand_instore_id 8): Email = me@softxpertdev.com = store 8 support email; not empty, no error. Response store.brand_store.support_email me@."
+ },
+ {
+  "key": "PSM-T38896",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Store 6 PostScan Mail (Anaheim CA, mbx 32924; its own brand store): Email = me84@softxpertdev.com, its own support email."
+ },
+ {
+  "key": "PSM-T38897",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Single-address account 116963 (Manager Remote Login, one RA row \"Tradewinds Advisory Services\", store 574, store email me@): Email = me84@softxpertdev.com (brand 6). Request GET /user-aliases/143143/user-alias-store-subscriptions?has_store_registered_agent=1&…&with_brand_store=1 → 200. Multi-address abdelrhman@ store 1174 → me84@, list request also carries with_brand_store=1."
+ },
+ {
+  "key": "PSM-T38898",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Updated by the tester (2026-12-01): there is no copy action on Email by design. The modal shows copy icons only next to Registered Agent and Physical Address; Email (and Phone) have none. Email = me84@softxpertdev.com."
+ },
+ {
+  "key": "PSM-T38899",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Manager → Stores → store 6 → Edit → Configuration → Support Email me84@ → ra.brand.qa@softxpertdev.com → Submit (\"The store has been updated successfully\"; DB confirmed 14:08). Mailbox: store 1174 and store 6 details both show ra.brand.qa@softxpertdev.com with no reload (no cached value). Restored to me84@softxpertdev.com (DB 14:10:40 and 14:11:24); store 1174 details show me84@ again."
+ },
+ {
+  "key": "PSM-T38900",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Store 1174 modal vs DB: Registered Agent \"PSM Registered Agent Inc.2\" (instore_registered_agent 1224), Physical Address \"test / test, HI 213213\", Phone 1212-1212-1212 (instore.support_phone), Annual Fees \"$5.00 per month, per business name, billed annually.\", Renewal Date 11/25/2026 (next_renewal_date 2026-11-25). All unchanged; only Email shows the brand email."
+ },
+ {
+  "key": "PSM-T38901",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Field order: Registered Agent, Physical Address, Phone, Email, Annual Fees, Renewal Date. Label \"Email:\" 16px/700 rgb(56,87,167) and value 16px/400 rgb(33,37,41), same as the other fields; value not clipped."
+ },
+ {
+  "key": "PSM-T38902",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Registered Agent copy → \"PSM Registered Agent Inc.2\"; Physical Address copy → \"test / test, HI, 213213\". Close and reopen → identical values; only known console noise. The Registered Agent page has no subscribe/manage buttons besides the row toggles (not clicked on purpose)."
+ },
+ {
+  "key": "PSM-T38903",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Manager → account 546789 → Users & Recipients → Remote Login as \"Abdelrhman1\" (Admin User); /users/actions/me = abdelrhman1, is_admin 1, account 546789. Settings → Registered Agent → store 8 details: Email = me@softxpertdev.com, same as the owner. No password changed."
+ },
+ {
+  "key": "PSM-T38904",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). By design (tester 2026-12-01): after removing auth_token/auth_token_date (also with cookies cleared) the app refreshes the session silently (POST /users/actions/refresh → 200) and shows the details. The API without a token is protected: GET /user-aliases/780007/user-alias-store-subscriptions?with_store=1&with_brand_store=1 → 401 code 32 \"User not authenticated\" (uuid a383c5a0-ed8f-11f1-94fc-e7831271876f, 14:01:10Z)."
+ },
+ {
+  "key": "PSM-T38905",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). 768×1024: no horizontal scroll, Email me84@ readable. 375×812: no horizontal scroll, Email wraps (me84@softx / pertdev.com) and is fully visible. (No Email copy step: no copy action on Email by design.)"
+ },
+ {
+  "key": "PSM-T38909",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Web request captured: GET /api/v2/user-aliases/780007/user-alias-store-subscriptions?has_store_registered_agent=0&with_user_alias=0&with_address=1&per_page=5&page=1&with_store=1&with_brand_store=1&with_registered_agent_subscription=1&with_store_registered_agent=1&with_latest_registered_agent_subscription=1 → 200, status 1; uas 483766 (store 1174) store.support_email me1174@, store.brand_store {id 6, support_email me84@}. Root /user-alias-store-subscriptions with the flag: every row carries store.brand_store."
+ },
+ {
+  "key": "PSM-T38910",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Without the flag and with with_brand_store=0 (alias path and root): 200, no brand_store key, store.support_email still present."
+ },
+ {
+  "key": "PSM-T38911",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). with_brand_store=abc → 422 \"The with brand store field must be true or false.\" (uuid 63261ef0-ed8f-11f1-81ba-e535e4e2b163); =5 → 422 (uuid 638e87e0-ed8f-11f1-b50a-897296fe2193); =1 → 200. Observation (note only, tester): =true is also rejected with 422 (uuid 6404de60-ed8f-11f1-9d38-03492f45fe26) although the message says \"true or false\"; the web sends 1."
+ },
+ {
+  "key": "PSM-T38912",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). No Authorization header → 401 code 32 \"User not authenticated\" (uuid 71c99970-ed8f-11f1-9880-1f244c6b8997), no data. Invalid bearer token → 404 code 12 \"Invalid token\" (uuid 721ba9d0-ed8f-11f1-9cab-6bea377fb24a), no data — accepted API-wide behaviour (tester 2026-12-01; same on /users/actions/me). Logged-out token step not executed."
+ },
+ {
+  "key": "PSM-T38913",
+  "status": "Pass",
+  "comment": "Run execu_2026-12-01_15-54-42 (beta, 2026-12-01). Store 6 row (uas 483765): brand_store.id 6 (itself), brand_store.support_email = store.support_email = me84@softxpertdev.com. DB: 0 stores with brand_instore_id NULL/0 (no store without a brand on beta; tester decision: self-brand stores cover the fallback)."
+ }
+]

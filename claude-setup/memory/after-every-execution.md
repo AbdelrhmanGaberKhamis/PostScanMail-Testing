@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 1f91554f-5dfb-4213-92ef-ce1f2cfd07be
-  modified: 2026-11-18T21:46:02.465Z
+  modified: 2026-12-01T14:39:50.544Z
 ---
 
 After every test execution (sequential, parallel or re-run), always deliver:
@@ -31,4 +31,10 @@ The user picks which bugs get written up; I suggest the assignee / Caused By and
 
 **Folder layout UPDATE (2026-11-02, replaces the executions/<story> rule above):** runs now live under the story's sprint folder: `releases/<Release>/<Sprint>/<KEY> - <Jira summary>/04_Execution/execu_<ts>/`, and the story's master bug list + reports go in `05_Bugs/` (see CLAUDE.md FOLDER LAYOUT). R93 S2 now holds PSM-12352, PSM-12361 and PSM-12485 (their runs were moved there). PSM-12097, PSM-12088 and PSM-12484 were also moved to R93 S2 (user choice, although Jira lists 12097/12088 in R93 S1); regression runs live in releases/R93/R93 S2/00_Sprint-Reports/09_Regression/. executions/ is now only a temporary landing folder. Current sprint R94 S1 (27 Oct - 16 Nov 2026).
 
+**PSM-12561 (2026-12-01, R94 S3):** online report https://claude.ai/artifact/33NuPtMKnvUqBeLpTXJcDM ; builder tools/build_12561.js "<run>" (ARTIFACT_URL env) + tools/render_run_page.js (prepend <!DOCTYPE html>); specs test/psm-12561/; run execu_2026-12-01_15-54-42; Zephyr cycle PSM-R9; 0 bugs. Tester decisions: no Email copy icon = by design, silent token refresh = by design, invalid token → 404 code 12 accepted, with_brand_store=true 422 = note; RA row toggle has no confirm — tell executors NEVER click it. Next bug id still D76.
+
 **PSM-12734 (2026-11-25, R94 S2):** online report https://claude.ai/artifact/LbTDXWK4XgVifdrEZWtU93 ; builder tools/build_12734.js + results in tools/psm12734_results.js (edit there) + tools/render_run_page.js (prepend <!DOCTYPE html>) + tools/build_12734_rtm.js "<run>" (adds execution) + tools/build_12734_progress.js; specs test/psm-12734/; run execu_2026-11-25_14-35-56; Zephyr story cycle PSM-R6. Bugs D62–D68 drafted (none filed), known issue K1 = API 403 code 123 consent on covered items (user: fixed later). Next id D69.
+
+**PSM-12791 (2026-12-01, R94 S3):** online report https://claude.ai/artifact/GuaDcP43Vbf38rraN4iua8 ; builder tools/build_12791.js "<run>" (+ tools/render_run_page.js); specs test/psm-12791/; run execu_2026-12-01_14-45-33: 22/22 Pass, 0 defects; Zephyr cycle PSM-R10 results set; Jira comment 61135 (cleanup note on unused dialog code). No bug ids used (next id still D69+ per PSM-12734).
+
+**PSM-12773 (2026-12-01, R94 S3):** online report https://claude.ai/artifact/Sx8PGraef1823rbPGqfXCN ; builder tools/build_12773.js "<run>" (ARTIFACT_URL env) + tools/render_run_page.js (now supports story.questions + warningLabel 'Question'; prepend <!DOCTYPE html>); specs test/psm-12773/ (00-common + 4 executors, one store each to avoid settings clashes); run execu_2026-12-01_17-25-17: 37 Pass / 1 Fail after Q1–Q3 resolved; Zephyr cycle PSM-R11 results set. D76 = Mailbox Settings horizontal overflow 768/375 (Low, draft). Next bug id D77. Customer-creation cases run by the orchestrator (tools/psm12773_reg.js, psm_mgr_add.js with STORE_SEARCH/MBX env) because parallel executors may not create accounts. Signup page on beta blocked 2026-12-01 (crm/leads 503) → use Manager Add Customer. Git Bash: pass Windows paths (C:/...) not /c/... to node with MSYS_NO_PATHCONV=1, or files land in C:\c\... (left an empty C:\c\Users\Lenovo\Desktop\PostScanMail-Testing tree to delete by hand).

@@ -19,7 +19,9 @@ const [email, first, last, phone, storeText, save] = process.argv.slice(2);
     await p.locator('input[name=first_name],input#first_name').filter({ visible: true }).first().fill(first); await p.locator('input[name=last_name],input#last_name').filter({ visible: true }).first().fill(last);
     await p.locator('input[name=email],input#email').filter({ visible: true }).first().fill(email); await p.locator('input[name=phone],input#phone').filter({ visible: true }).first().fill(phone);
     await p.locator('input[name=username],input#username').filter({ visible: true }).first().fill(email);
+    if (process.env.MBX) await modal().getByText('Mailbox Number', { exact: false }).first().locator('xpath=following::input[1]').fill(process.env.MBX);
     await modal().locator('app-dropdown-load-more .selected-item').first().click(); await p.waitForTimeout(3000);
+    if (process.env.STORE_SEARCH) { const si = modal().locator('app-dropdown-load-more input').filter({ visible: true }).first(); if (await si.count()) { await si.fill(process.env.STORE_SEARCH); await p.waitForTimeout(4000); } }
     await modal().locator('app-dropdown-load-more').getByText(storeText, { exact: false }).first().click(); await p.waitForTimeout(5000); await shot('1-store');
     console.log('STORE SEL', (await modal().locator('app-dropdown-load-more .selected-text').first().innerText()).trim());
     console.log('CTRLS', JSON.stringify(await modal().evaluate(m => [...m.querySelectorAll('input,select,button,[class*=select]')].filter(e => e.offsetParent).map(e => [e.tagName, e.className.toString().slice(0,40), (e.innerText||e.value||'').trim().slice(0,30)]))));

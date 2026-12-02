@@ -1,0 +1,558 @@
+{
+ "schemaVersion": 2,
+ "title": "PSM-12791 – Operator - Disable Print Customer Label",
+ "date": "2026-12-01",
+ "run": {
+  "environment": "beta",
+  "mode": "parallel (5 executors) + re-run",
+  "loginMode": "fresh",
+  "targetUrl": "https://operatorbeta.postscanmail.com/",
+  "startedAt": "2026-12-01T12:45:33Z",
+  "endedAt": "2026-12-01T13:31:00Z",
+  "history": [
+   {
+    "dir": "execu_2026-12-01_14-45-33"
+   }
+  ],
+  "story": {
+   "key": "PSM-12791",
+   "title": "Operator - Disable Print Customer Label",
+   "pageTitle": "PSM-12791 execution report",
+   "lede": "Beta execution of the 22 PSM-12791 cases (Zephyr cycle PSM-R10): 5 parallel browser sessions + API checks, then a re-run of Upload Mail label printing after barcode labels were enabled for site 101 and of the Invited status.",
+   "verdictNotes": [
+    "The printer icon is gone from Operator customer details (all tabs, statuses, account types, roles, stores, tablet and mobile widths) and the Print Customer Label dialog cannot be reached from the UI or by URL.",
+    "Upload Mail \"1. Label Mail Items\" (out of scope) still works: section shown for barcode-enabled sites, Print disabled while empty, DYMO check runs.",
+    "No defects. One cleanup note: the unused dialog component is still in the build."
+   ],
+   "acsTitle": "Acceptance criteria",
+   "acs": [
+    [
+     "ok",
+     "AC-01 · printer icon removed",
+     "TC-01, 03, 04, 05, 11, 16, 17 — Pass"
+    ],
+    [
+     "ok",
+     "AC-02 · dialog and printing not accessible",
+     "TC-02, 08, 09, 12 (note) — Pass"
+    ],
+    [
+     "ok",
+     "AC-G01 · every store and role",
+     "TC-04, 05, 10, 18 — Pass"
+    ],
+    [
+     "ok",
+     "AC-G02 · Label Mail Items unchanged",
+     "TC-13, 14, 15 — Pass (re-run)"
+    ]
+   ],
+   "bugLede": "No defects in this run.",
+   "blockers": [],
+   "areaRules": [
+    [
+     "UI|Functional",
+     "UI / Functional"
+    ],
+    [
+     "Responsiveness|Mobile",
+     "Responsive / Mobile"
+    ],
+    [
+     "Authorization|Authentication",
+     "Authentication / Authorization"
+    ],
+    [
+     "API",
+     "API"
+    ]
+   ],
+   "areaOrder": [
+    "UI / Functional",
+    "Responsive / Mobile",
+    "Authentication / Authorization",
+    "API"
+   ]
+  }
+ },
+ "summary": {
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "blocked": 0,
+  "warning": 0,
+  "naDescoped": 0
+ },
+ "testCases": [
+  {
+   "id": "TC-01",
+   "key": "PSM-T38914",
+   "name": "TC-01 [Operator][UI] check that operator should not see the printer icon beside the customer name on the customer details page",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:46:00Z",
+   "endedAt": "2026-12-01T12:48:00Z",
+   "steps": [
+    {
+     "note": "anaheim-admin@ → Customers → search 25533 → /customers/236217 (QA Single12734). img.printer / img[src*=\"printing.png\"] = 0; the h1 \"QA Single12734\" is the only child of its header (0 images)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/header-144533-0864/screenshots/tc01-header.png",
+     "caption": "Header shows only the customer name"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-02",
+   "key": "PSM-T38915",
+   "name": "TC-02 [Operator][Functional] check that operator should not be able to open the Print Customer Label dialog from the customer details page",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:48:00Z",
+   "endedAt": "2026-12-01T12:49:00Z",
+   "steps": [
+    {
+     "note": "Clicked the name and the area right of it; Tab through the tabs and fields; Enter on each tab. No modal (dialog count 0) and page text has no \"Print Customer Label\"."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/header-144533-0864/screenshots/tc02-after-clicks.png",
+     "caption": "No dialog after clicking the header"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-03",
+   "key": "PSM-T38916",
+   "name": "TC-03 [Operator][UI] check that operator should not see the printer icon on any customer details tab (Profile, Billing, Users, Notes, Subscription)",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:49:00Z",
+   "endedAt": "2026-12-01T12:50:00Z",
+   "steps": [
+    {
+     "note": "Profile, Billing, Users, Notes, Subscription and back to Profile: 0 header images, no dialog text on every tab."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/header-144533-0864/screenshots/tc03-tab-Subscription.png",
+     "caption": "Subscription tab — no icon"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-04",
+   "key": "PSM-T38917",
+   "name": "TC-04 [Operator][Functional] check that operator should not see the printer icon for Active, Invited and Closed customers",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:47:00Z",
+   "endedAt": "2026-12-01T13:30:00Z",
+   "steps": [
+    {
+     "note": "No icon for Active QA Single12734 (236217), Closed QA Close12734 (159797) and QA A6PSM12534 (160892, also Closed — test data said Invited), Onboarding Mark Smith (248348), Suspended Sikandar Kumar (272144) and — re-run with the tester's OK, read-only — Invited Noha A (24414 → /customers/223540, Status Invited). Payment Issue filter returned no rows; a Transferred row did not open a details page."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/rerun-144533-0864/screenshots/tc04-invited-row-click.png",
+     "caption": "Invited customer Noha A — no icon"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-05",
+   "key": "PSM-T38918",
+   "name": "TC-05 [Operator][Functional] check that operator should not see the printer icon for Individual and Business customer accounts",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:52:00Z",
+   "endedAt": "2026-12-01T12:54:00Z",
+   "steps": [
+    {
+     "note": "Individual QA Single12734 and Business Abdelrhman Is1 Testing1 (900386, business \"aa\", Closed): Type shown correctly, 0 icons, no dialog."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/statuses-144533-0864/screenshots/tc05-business.png",
+     "caption": "Business customer — no icon"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-06",
+   "key": "PSM-T38919",
+   "name": "TC-06 [Operator][UI] check that the system should keep the customer name header position and style with no empty gap after the icon removal",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:50:00Z",
+   "endedAt": "2026-12-01T12:51:00Z",
+   "steps": [
+    {
+     "note": "h1 28px / 700 / Helvetica Neue, left-aligned at x=135 directly under \"< Customers\" (x=135); the h1 is the only child (no placeholder/gap). Tabs in order; Add Recipient / Remote Login / Close Account on one row, not shifted."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/header-144533-0864/screenshots/tc06-header-layout.png",
+     "caption": "Header layout after the removal"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-07",
+   "key": "PSM-T38920",
+   "name": "TC-07 [Operator][Functional] check that operator should still use the other customer details actions (Add Recipient, Remote Login, Mailbox save, tabs) after the icon removal",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:51:00Z",
+   "endedAt": "2026-12-01T12:53:00Z",
+   "steps": [
+    {
+     "note": "Account card complete (236217, Active, Startup Mailroom, Monthly, Individual). Add Recipient opens and cancels. Remote Login reaches https://appbeta.postscanmail.com/mail/inbox (slow chain /remote-login → /notfound → /login → inbox — existing behaviour, not this story). Mailbox field shows 25533, ✓ disabled while unchanged. No 4xx/5xx, no console errors besides noise."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/header-144533-0864/screenshots/tc07-final.png",
+     "caption": "Customer details after the other actions"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-08",
+   "key": "PSM-T38921",
+   "name": "TC-08 [Operator][Functional] check that operator should not reach the Print Customer Label dialog through page refresh, browser Back/Forward or a direct customer URL",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:55:00Z",
+   "endedAt": "2026-12-01T12:58:00Z",
+   "steps": [
+    {
+     "note": "Direct URL, F5, Billing → Back → Forward: no icon, no dialog. /customers/236217/print → /notfound; /customers/236217?print=1 → normal details page, no dialog."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/statuses-144533-0864/screenshots/tc08-customers236217print1.png",
+     "caption": "?print=1 opens the normal page, no dialog"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-09",
+   "key": "PSM-T38922",
+   "name": "TC-09 [Operator][Functional] check that operator should not find a Print Customer Label action on any other Operator page (Customers list row, Mail, Upload Mail)",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:58:00Z",
+   "endedAt": "2026-12-01T13:05:00Z",
+   "steps": [
+    {
+     "note": "No \"Print Customer Label\" and no printer image on Mail → Requests, Upload New Mail (/mail/upload-mail), Settings, Reports and the Customers list rows (row of 25533: expand arrow + status dot only)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/statuses-144533-0864/screenshots/tc09-customers-row.png",
+     "caption": "Customers list row — no print action"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-10",
+   "key": "PSM-T38923",
+   "name": "TC-10 [Operator][Functional] check that operator should not see the printer icon after switching to another store",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:46:00Z",
+   "endedAt": "2026-12-01T12:50:00Z",
+   "steps": [
+    {
+     "note": "No store switcher exists (the user menu has only \"Log out\"; ShipDesk is a separate link). Second store checked with its own admin: albuquerque-admin@ → /customers/161469 (Abdelrhman Storage) → 0 printer icons, same build main.c071721f3f5694fe.js."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/responsive-144533-0864/screenshots/tc10-albuquerque-customer.png",
+     "caption": "Albuquerque store customer — no icon"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-11",
+   "key": "PSM-T38924",
+   "name": "TC-11 [Operator][Functional] check that operator should not see the old printer icon after a hard refresh following the deployment (cached front end)",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:47:00Z",
+   "endedAt": "2026-12-01T12:48:00Z",
+   "steps": [
+    {
+     "note": "Pre-deploy cache not reproducible. Main bundle main.c071721f3f5694fe.js (new hash); after reload still 0 icons."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/responsive-144533-0864/screenshots/tc11-after-reload.png",
+     "caption": "After reload — no icon"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-12",
+   "key": "PSM-T38925",
+   "name": "TC-12 [Operator][Functional] check that the system should no longer load the Print Customer Label dialog in the Operator front-end bundle",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:48:00Z",
+   "endedAt": "2026-12-01T12:48:00Z",
+   "steps": [
+    {
+     "note": "PASS with note (tester decision 2026-12-01): the dialog cannot be opened from the UI. Note: of the 17 loaded JS files only chunk 723.25b1612d9f36445a.js still contains the unused dialog — \"Print Customer Label\" 1, printCustomerFolderLabel 2, openCustomerFolderLabelPreview 1 (definition only, no caller); \"assets/img/printing.png\" 0. Cleanup comment sent to the developer on PSM-12791."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-13",
+   "key": "PSM-T38926",
+   "name": "TC-13 [Operator][Functional] check that operator should still see the \"1. Label Mail Items\" section on the Upload Mail page",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T13:27:00Z",
+   "endedAt": "2026-12-01T13:28:00Z",
+   "steps": [
+    {
+     "note": "Re-run after the tester turned on barcode labels for service site 101 (is_barcode_enabled 0 → 1; the first run found the section hidden because it was 0 — by design, not a regression). Bulk Upload tab: \"1. Label Mail Items\" (Barcode labels field, placeholder 1-100, Print), \"2. Choose Mail Type\", \"3. Upload Photo\"."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/rerun-144533-0864/screenshots/tc13-bulk.png",
+     "caption": "\"1. Label Mail Items\" on Upload New Mail"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-14",
+   "key": "PSM-T38927",
+   "name": "TC-14 [Operator][Functional] check that operator should still be able to start barcode label printing from \"1. Label Mail Items\" (printer connection check)",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T13:28:00Z",
+   "endedAt": "2026-12-01T13:29:00Z",
+   "steps": [
+    {
+     "note": "Barcode 1 → Print enabled → toast \"Please install a compatible DYMO printer.\" (no printer on the test PC); Print stays usable. Only the expected refused calls to the local DYMO service (127.0.0.1/localhost:41951 StatusConnected); no TypeError."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/rerun-144533-0864/screenshots/tc14-toast.png",
+     "caption": "DYMO check still runs"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-15",
+   "key": "PSM-T38928",
+   "name": "TC-15 [Operator][Functional] check that operator should not be able to click Print in \"1. Label Mail Items\" while the barcode field is empty",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-01T13:28:00Z",
+   "endedAt": "2026-12-01T13:28:00Z",
+   "steps": [
+    {
+     "note": "Print disabled: empty = true, \"5\" = false, cleared = true."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/rerun-144533-0864/screenshots/tc15-empty.png",
+     "caption": "Print disabled while the field is empty"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-16",
+   "key": "PSM-T38929",
+   "name": "TC-16 [Operator][Responsiveness] check that operator should not see the printer icon on the customer details page at tablet width (768 px)",
+   "spec": "Responsiveness",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:48:00Z",
+   "endedAt": "2026-12-01T12:48:00Z",
+   "steps": [
+    {
+     "note": "768×1024 and 1024×768: 0 icons; scrollWidth = innerWidth (768/768, 1024/1024)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/responsive-144533-0864/screenshots/tc16-768x1024.png",
+     "caption": "Tablet 768 px"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-17",
+   "key": "PSM-T38930",
+   "name": "TC-17 [Operator][Mobile view] check that operator should not see the printer icon and the header should wrap correctly at mobile width (375 px)",
+   "spec": "Mobile view",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:48:00Z",
+   "endedAt": "2026-12-01T12:48:00Z",
+   "steps": [
+    {
+     "note": "375×667: 0 icons; scrollWidth 375 = innerWidth; h1 at y=186 h=33.6, tabs start at y=240 — no overlap, no empty icon space."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/responsive-144533-0864/screenshots/tc17-375x667.png",
+     "caption": "Mobile 375 px"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-18",
+   "key": "PSM-T38931",
+   "name": "TC-18 [Operator][Authorization] check that a non-admin operator user should not see the printer icon on the customer details page",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:46:00Z",
+   "endedAt": "2026-12-01T12:47:00Z",
+   "steps": [
+    {
+     "note": "Non-admin operator qa.psm12419.op@ (Operator role) opens /customers/236217: no printer icon, no \"Print Customer Label\"."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/auth-144533-0864/screenshots/tc18-operator-role-details.png",
+     "caption": "Non-admin operator — no icon"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-19",
+   "key": "PSM-T38932",
+   "name": "TC-19 [Operator][Authentication] check that the system should redirect to the login page when a logged-out operator opens a customer details URL",
+   "spec": "Authentication",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:47:00Z",
+   "endedAt": "2026-12-01T12:49:00Z",
+   "steps": [
+    {
+     "note": "After logout, /customers/236217 redirects to the Operator login page; no customer data and no API call while logged out. Re-login → /mail/requests/all, no icon."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/auth-144533-0864/screenshots/tc19-loggedout.png",
+     "caption": "Logged out → login page"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-20",
+   "key": "PSM-T38933",
+   "name": "TC-20 [Operator][Authorization] check that the system should block the operator from opening the customer details of a customer in another store",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:49:00Z",
+   "endedAt": "2026-12-01T12:50:00Z",
+   "steps": [
+    {
+     "note": "anaheim-admin@ → /customers/161469 (Albuquerque-only customer) redirects to /customers?filter=keep; GET /service-sites/101/accounts?filter_account_number=161469 → 200 with data []; no customer data shown."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/auth-144533-0864/screenshots/tc20-other-store.png",
+     "caption": "Other-store customer not shown"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-21",
+   "key": "PSM-T38934",
+   "name": "TC-21 [Operator][API] check that the system should still return the customer name and mailbox number in the customer details endpoint",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:46:00Z",
+   "endedAt": "2026-12-01T12:46:00Z",
+   "steps": [
+    {
+     "note": "API (operator token): GET /service-sites/101/accounts?filter_account_number=236217&page=1&with_latest_account_store_subscription=1&with_plan=1 → 200, 1 account, name \"QA Single12734\", mailbox_number 25533, no errors; ~0.65 s."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  },
+  {
+   "id": "TC-22",
+   "key": "PSM-T38935",
+   "name": "TC-22 [Operator][API] check that the system should return 401 for the customer details endpoint without a valid token",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-01T12:46:00Z",
+   "endedAt": "2026-12-01T12:46:00Z",
+   "steps": [
+    {
+     "note": "No token → 401 code 32 \"User not authenticated\" (uuid 2a870690-ed85-11f1-9ac0-e5a0d0376b52); customer token (abdelrhman@) → 403 code 15 \"Unauthorized access\" (uuid 2b88e240-ed85-11f1-8f9a-bf63b4b22c4e). Invalid token → 404 code 12 \"Invalid token\" (uuid 2ad5e920-ed85-11f1-92ae-8dd116231d6c) — known platform behaviour, accepted out of scope on PSM-12088."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-01_14-45-33"
+  }
+ ],
+ "defects": [],
+ "notes": [
+  [
+   "Unused dialog code (TC-12)",
+   "Chunk 723.25b1612d9f36445a.js still contains the Print Customer Label component and printCustomerFolderLabel (no caller). Not a bug — the dialog is unreachable; cleanup comment on PSM-12791 for the developer."
+  ],
+  [
+   "Barcode labels (TC-13–15)",
+   "\"1. Label Mail Items\" only shows for service sites with is_barcode_enabled = 1. Anaheim (101) had 0; the tester turned it on 2026-12-01 for the re-run."
+  ],
+  [
+   "Remote Login chain (TC-07)",
+   "Remote Login lands on the inbox after /remote-login → /notfound → /login (~25 s). Existing behaviour, outside PSM-12791."
+  ],
+  [
+   "Invalid token → 404 (TC-22)",
+   "Known platform behaviour, accepted out of scope on PSM-12088."
+  ],
+  [
+   "Test data",
+   "QA A6PSM12534 (160892) is Closed, not Invited; Invited was covered with Noha A (read-only, tester OK)."
+  ]
+ ]
+}

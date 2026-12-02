@@ -63,7 +63,8 @@
       "priority": "High",
       "covers": [
         "AC-01"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-02",
@@ -74,7 +75,8 @@
       "priority": "High",
       "covers": [
         "AC-02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-03",
@@ -85,7 +87,8 @@
       "priority": "Normal",
       "covers": [
         "AC-01"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-04",
@@ -97,7 +100,8 @@
       "covers": [
         "AC-01",
         "AC-G01"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-05",
@@ -109,7 +113,8 @@
       "covers": [
         "AC-01",
         "AC-G01"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-06",
@@ -120,7 +125,8 @@
       "priority": "Normal",
       "covers": [
         "REQ-01"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-07",
@@ -131,7 +137,8 @@
       "priority": "Normal",
       "covers": [
         "REQ-02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-08",
@@ -142,7 +149,8 @@
       "priority": "Normal",
       "covers": [
         "AC-02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-09",
@@ -153,7 +161,8 @@
       "priority": "Normal",
       "covers": [
         "AC-02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-10",
@@ -164,7 +173,8 @@
       "priority": "Normal",
       "covers": [
         "AC-G01"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-11",
@@ -175,7 +185,8 @@
       "priority": "Low",
       "covers": [
         "AC-01"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-12",
@@ -186,7 +197,8 @@
       "priority": "Low",
       "covers": [
         "AC-02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-13",
@@ -197,7 +209,8 @@
       "priority": "High",
       "covers": [
         "AC-G02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-14",
@@ -208,7 +221,8 @@
       "priority": "High",
       "covers": [
         "AC-G02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-15",
@@ -219,7 +233,8 @@
       "priority": "Normal",
       "covers": [
         "AC-G02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-16",
@@ -231,7 +246,8 @@
       "covers": [
         "AC-01",
         "REQ-03"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-17",
@@ -244,7 +260,8 @@
         "AC-01",
         "REQ-01",
         "REQ-03"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-18",
@@ -255,7 +272,8 @@
       "priority": "Normal",
       "covers": [
         "AC-G01"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-19",
@@ -266,7 +284,8 @@
       "priority": "Normal",
       "covers": [
         "REQ-04"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-20",
@@ -277,7 +296,8 @@
       "priority": "Normal",
       "covers": [
         "REQ-04"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-21",
@@ -288,7 +308,8 @@
       "priority": "Normal",
       "covers": [
         "REQ-02"
-      ]
+      ],
+      "execution": "Passed"
     },
     {
       "id": "TC-22",
@@ -299,7 +320,8 @@
       "priority": "Normal",
       "covers": [
         "REQ-04"
-      ]
+      ],
+      "execution": "Passed"
     }
   ],
   "open_gaps": [

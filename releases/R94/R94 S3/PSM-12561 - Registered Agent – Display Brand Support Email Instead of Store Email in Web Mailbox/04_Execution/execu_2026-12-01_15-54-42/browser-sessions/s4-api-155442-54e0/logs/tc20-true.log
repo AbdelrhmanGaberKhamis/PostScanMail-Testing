@@ -1,0 +1,1 @@
+422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"6404de60-ed8f-11f1-9d38-03492f45fe26"}],"validation":{"with_brand_store":["The with brand store field must be true or false."]}}

@@ -8270,5 +8270,380 @@
       "PSM-T39052",
       "PSM-T39053"
     ]
+  },
+  {
+    "at": "2026-12-01T13:48:10.215Z",
+    "action": "results",
+    "cycle": "PSM-R10",
+    "results": []
+  },
+  {
+    "at": "2026-12-01T13:48:40.581Z",
+    "action": "results",
+    "cycle": "PSM-R10",
+    "results": [
+      {
+        "key": "PSM-T38914",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38915",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38916",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38917",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38918",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38919",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38920",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38921",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38922",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38923",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38924",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38925",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38926",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38927",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38928",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38929",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38930",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38931",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38932",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38933",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38934",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38935",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T14:54:25.473Z",
+    "action": "rename",
+    "key": "PSM-T38898",
+    "from": "[Mailbox][Functional] check that user should copy the brand support email with the Email copy action",
+    "to": "[Mailbox][Functional] check that user should see the brand support email in the Email field without a copy action"
+  },
+  {
+    "at": "2026-12-01T14:54:27.893Z",
+    "action": "rename",
+    "key": "PSM-T38904",
+    "from": "[Mailbox][Authentication] check that the system should redirect user to login when the session expires before opening Registered Agent details",
+    "to": "[Mailbox][Authentication] check that the system should keep Registered Agent details protected when the auth token is removed"
+  },
+  {
+    "at": "2026-12-01T14:55:33.341Z",
+    "action": "update",
+    "csv": "releases/R94/R94 S3/PSM-12561 - Registered Agent – Display Brand Support Email Instead of Store Email in Web Mailbox/02_Test-Cases/PSM-12561_Registered-Agent-Brand-Email_Zephyr.csv",
+    "updated": [
+      "PSM-T38904",
+      "PSM-T38912",
+      "PSM-T38902",
+      "PSM-T38898",
+      "PSM-T38905"
+    ]
+  },
+  {
+    "at": "2026-12-01T14:55:35.060Z",
+    "action": "results",
+    "cycle": "PSM-R9",
+    "results": []
+  },
+  {
+    "at": "2026-12-01T14:55:58.361Z",
+    "action": "results",
+    "cycle": "PSM-R9",
+    "results": [
+      {
+        "key": "PSM-T38892",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38893",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38894",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38895",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38896",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38897",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38898",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38899",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38900",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38901",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38902",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38903",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38904",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38905",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38909",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38910",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38911",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38912",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38913",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T18:41:01.195Z",
+    "action": "results",
+    "cycle": "PSM-R11",
+    "results": [
+      {
+        "key": "PSM-T38936",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38937",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38938",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38939",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38940",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38941",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38942",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38943",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38944",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38945",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38946",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38947",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38948",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38949",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38950",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38951",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38952",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38953",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38954",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38955",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38957",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38958",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38959",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38960",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38961",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38962",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38963",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38964",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38965",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38966",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38967",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38968",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38969",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38970",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38971",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38972",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T38973",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38974",
+        "status": "Pass"
+      }
+    ]
   }
 ]

@@ -9,7 +9,7 @@ const ST = S.run.story || {};
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const has = (rel) => rel && fs.existsSync(path.join(runDir, rel));
 const img = (rel) => `data:image/png;base64,${fs.readFileSync(path.join(runDir, rel)).toString('base64')}`;
-const LABEL = { passed: 'Pass', failed: 'Fail', blocked: 'Blocked', na: 'Not run', warning: 'Warning', flaky: 'Flaky' };
+const LABEL = { passed: 'Pass', failed: 'Fail', blocked: 'Blocked', na: 'Not run', warning: (ST.warningLabel || 'Warning'), flaky: 'Flaky' };
 const sum = S.summary;
 const areaOf = (c) => { for (const [re, a] of ST.areaRules || []) if (new RegExp(re).test(`${c.spec || ''} ${c.name}`)) return a; return 'Other'; };
 const order = ST.areaOrder || [...new Set(S.testCases.map(areaOf))];
@@ -98,15 +98,16 @@ a{color:var(--accent)}
   <div class="tile t-pass"><b>${sum.passed}</b><span>Pass</span></div>
   <div class="tile t-fail"><b>${sum.failed}</b><span>Fail</span></div>
   <div class="tile t-block"><b>${sum.blocked}</b><span>Blocked</span></div>
-  <div class="tile"><b>${sum.naDescoped || 0}</b><span>Not run</span></div>
+  ${sum.warning ? `<div class="tile t-block"><b>${sum.warning}</b><span>${esc(ST.warningLabel || 'Warning')}</span></div>` : ''}<div class="tile"><b>${sum.naDescoped || 0}</b><span>Not run</span></div>
   <div class="tile t-fail"><b>${defects.length}</b><span>Bugs</span></div>
   <div style="flex-basis:100%"><div class="bar" role="img" aria-label="${sum.passed} pass, ${sum.failed} fail, ${sum.blocked} blocked">
-  <i style="flex:${sum.passed};background:var(--pass)"></i><i style="flex:${sum.failed};background:var(--fail)"></i><i style="flex:${sum.blocked};background:var(--block)"></i><i style="flex:${sum.naDescoped || 0};background:var(--na)"></i></div></div>
+  <i style="flex:${sum.passed};background:var(--pass)"></i><i style="flex:${sum.failed};background:var(--fail)"></i><i style="flex:${sum.blocked + (sum.warning || 0)};background:var(--block)"></i><i style="flex:${sum.naDescoped || 0};background:var(--na)"></i></div></div>
 </section>
 <section class="verdict"><h2>Verdict</h2>${(ST.verdictNotes || []).map((n) => `<p>${n}</p>`).join('')}</section>
 ${ST.acs ? `<section><h2>${esc(ST.acsTitle || 'Beta bugs re-verified')}</h2><div class="tbl"><table class="rv"><thead><tr><th>Item</th><th>Result</th><th>Detail</th></tr></thead><tbody>
 ${ST.acs.map(([k, t, d]) => `<tr><td>${esc(t)}</td><td><span class="pill p-${rvState[k] ? rvState[k][1] : 'block'}">${esc(rvState[k] ? rvState[k][0] : k)}</span></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
 <section><h2>Checks</h2>${groups.map(([a, l]) => `<div class="group"><h3>${esc(a)} <small>${l.filter((c) => c.status === 'passed').length}/${l.length} pass</small></h3>${l.map(caseRow).join('')}</div>`).join('')}</section>
+${ST.questions && ST.questions.length ? `<section><h2>Open questions</h2><div class="tbl"><table class="rv"><thead><tr><th>Question</th><th>Detail</th></tr></thead><tbody>${ST.questions.map(([k, d]) => `<tr><td>${esc(k)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
 <section><h2>Bug list</h2><p class="lede">${esc(ST.bugLede || '')}</p><div class="bugs">${defects.map(bug).join('')}</div></section>
 ${ST.blockers && ST.blockers.length ? `<section><h2>Not verifiable</h2><div class="tbl"><table class="rv"><thead><tr><th>Cause</th><th>Checks</th><th>Detail</th><th>Needed</th></tr></thead><tbody>${ST.blockers.map((b) => `<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td>${esc(b[2])}</td><td>${esc(b[4])}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
 </main>`;

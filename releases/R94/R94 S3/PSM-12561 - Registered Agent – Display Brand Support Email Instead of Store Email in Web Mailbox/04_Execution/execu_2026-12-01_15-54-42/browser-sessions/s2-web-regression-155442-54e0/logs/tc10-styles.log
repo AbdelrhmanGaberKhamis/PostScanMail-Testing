@@ -1,0 +1,16 @@
+### Result
+[
+  "Registered Agent:|16px|700|rgb(56, 87, 167)|351|253|128|false",
+  "PSM Registered Agent Inc.2|16px|400|rgb(33, 37, 41)|498|253|195|false",
+  "Physical Address:|16px|700|rgb(56, 87, 167)|351|298|125|false",
+  "Phone:|16px|700|rgb(56, 87, 167)|351|351|50|false",
+  "1212-1212-1212|16px|400|rgb(33, 37, 41)|498|351|122|false",
+  "Email:|16px|700|rgb(56, 87, 167)|351|396|44|false",
+  "me84@softxpertdev.com|16px|400|rgb(33, 37, 41)|498|396|175|false",
+  "Annual Fees:|16px|700|rgb(56, 87, 167)|351|441|91|false",
+  "Renewal Date:|16px|700|rgb(56, 87, 167)|351|494|104|false"
+]
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll(\'[role=dialog] .modal-body *, dialog *\')].filter(e=>e.children.length==0&&/:$|@|Phone|\\|test|1212|Inc/.test(e.textContent)).map(e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();return [e.textContent.trim().slice(0,30),c.fontSize,c.fontWeight,c.color,Math.round(r.x),Math.round(r.y),Math.round(r.width),e.scrollWidth>e.clientWidth].join(\'|\')})');
+```
