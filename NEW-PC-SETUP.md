@@ -6,6 +6,13 @@ After setup, both PCs stay merged through `sync.ps1`.
 - Repo: https://github.com/AbdelrhmanGaberKhamis/PostScanMail-Testing (private, branch `main`, about 235 MB)
 - **OLD PC** means the PC that already has the project. **NEW PC** means the PC you are setting up.
 
+> **If the NEW PC belongs to a friend or teammate, this is a one-time copy:**
+> - They use **their own GitHub account**: do A2. Never sign in as AbdelrhmanGaberKhamis on their PC.
+> - In B9 they **must** replace `JIRA_EMAIL`, `JIRA_API_TOKEN`, `ZEPHYR_API_TOKEN`, `POSTMAN_API_KEY` and `FIGMA_TOKEN` with their own values.
+> - They run only `sync.ps1 -FirstTime` (B10), once. **They never run the plain `sync.ps1`**: it would push their memory, settings and chats into this repo. Skip the "Every day" section.
+> - When they have finished B13, the owner removes them: repo **Settings → Collaborators → Remove**.
+> - Shareable page version: https://claude.ai/artifact/J4uc7AG8gpdWPZ2DHBBGhL
+
 ---
 
 # PART A: on the OLD PC
