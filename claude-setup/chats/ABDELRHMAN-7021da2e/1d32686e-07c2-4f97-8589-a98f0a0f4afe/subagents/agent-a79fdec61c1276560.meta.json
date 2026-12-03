@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"Regression r15 PSM-12791 label","toolUseId":"toolu_014ucKzJQige6PDE6iGne6FA","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

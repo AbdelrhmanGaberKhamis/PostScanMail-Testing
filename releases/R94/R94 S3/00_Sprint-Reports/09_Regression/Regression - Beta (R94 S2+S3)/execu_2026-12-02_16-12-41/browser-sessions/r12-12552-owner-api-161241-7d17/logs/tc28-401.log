@@ -1,0 +1,4 @@
+no-auth 401 {"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"dca89990-ee5c-11f1-8351-a3a1a9cecbe5"}]}
+logout /users/actions/logout 200
+logged-out-token 404 {"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"dd874250-ee5c-11f1-8cc3-fb0bb2557ce8"}]}
+malformed 404 {"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"dda0ca40-ee5c-11f1-85e7-8d5e736230de"}]}

@@ -1,0 +1,59 @@
+820502 sections 1 status now: Accepted
+820503 sections 1 status now: Accepted
+820504 sections 1 status now: Accepted
+820507 sections 2 status now: Accepted
+820508 sections 1 status now: Accepted
+820509 sections 1 status now: Accepted
+820510 sections 1 status now: Accepted
+820512 sections 2 status now: Accepted
+820513 sections 2 status now: Accepted
+820514 sections 2 status now: Accepted
+820515 sections 2 status now: Accepted
+820516 sections 2 status now: Accepted
+820517 sections 2 status now: Accepted
+820518 sections 2 status now: Accepted
+820519 sections 2 status now: Accepted
+820520 sections 2 status now: Accepted
+820521 sections 2 status now: Accepted
+820522 sections 2 status now: Accepted
+820523 sections 2 status now: Accepted
+820524 sections 2 status now: Accepted
+820525 sections 2 status now: Accepted
+820526 sections 2 status now: Accepted
+820527 sections 2 status now: Accepted
+820528 sections 2 status now: Accepted
+820529 sections 2 status now: Accepted
+820530 sections 2 status now: Accepted
+820531 sections 2 status now: Accepted
+820532 sections 2 status now: Accepted
+820533 sections 2 status now: Accepted
+CALLS POST /api/v2/admins/actions/auth?_=1796220825991 200 {"username":"helmy","password":"1234"}
+PUT /api/v2/user-alias-store-subscriptions/544627?_=1796220855492 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544628?_=1796220878959 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544629?_=1796220902522 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544633?_=1796220930090 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544634?_=1796220953742 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544635?_=1796220977326 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544636?_=1796221000870 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544639?_=1796221028507 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544641?_=1796221056168 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544643?_=1796221083936 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544645?_=1796221111565 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544647?_=1796221139185 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544649?_=1796221166766 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544651?_=1796221194526 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544653?_=1796221222330 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544655?_=1796221249947 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544657?_=1796221277548 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544659?_=1796221305197 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544661?_=1796221332785 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544663?_=1796221360587 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544665?_=1796221388195 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544667?_=1796221415706 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544669?_=1796221443373 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544671?_=1796221470941 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544673?_=1796221498402 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544675?_=1796221526165 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544677?_=1796221553689 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544679?_=1796221581307 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/544681?_=1796221608838 200 {"consent_form_status":"2"}

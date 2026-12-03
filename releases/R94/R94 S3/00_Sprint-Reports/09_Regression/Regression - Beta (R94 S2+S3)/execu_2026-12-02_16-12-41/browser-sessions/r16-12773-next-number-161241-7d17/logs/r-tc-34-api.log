@@ -1,0 +1,32 @@
+R-TC-34 2026-12-02T14:29:01Z
+-- GET /stores/6/next-mailbox-number (no token)
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"b8333ba0-ee5c-11f1-b1ab-27893429d0b4"}]}
+HTTP 401
+-- GET /stores/6?with_extra_details=1 (no token)
+{"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"b88a2f10-ee5c-11f1-b6fd-0370f1806546"}],"validation":{"with_extra_details":["Parameter not allowed"]}}
+HTTP 422
+-- GET next (Bearer invalid)
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"b8e05e20-ee5c-11f1-a766-d316fece41ee"}]}
+HTTP 404
+-- POST /stores/6 no token _method=PUT ranges 21-28
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"b938a6e0-ee5c-11f1-866f-f5aef535d81b"}]}
+HTTP 401
+-- extra 2026-12-02T14:29:13Z
+-- GET /stores/6 auth=''
+{"status":1,"data":{"id":6,"brand_instore_id":6,"business_name":"PostScan Mail","subdomain":"https:\/\/appbeta.postscanmail.com\/","website_link":"softxpertdev.com","logo_path":null,"support_email":"me814@softxpertdev.com","notification_email":"me@softxpertdev
+HTTP 200
+-- GET /stores/6/next-mailbox-number auth=''
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"bf9c6160-ee5c-11f1-b8ee-9be1e319259d"}]}
+HTTP 401
+-- GET /operators/actions/me auth=''
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"c02665d0-ee5c-11f1-ac3a-fd706bfe6cd2"}]}
+HTTP 401
+-- GET /stores/6 auth='Bearer invalid'
+{"status":1,"data":{"id":6,"brand_instore_id":6,"business_name":"PostScan Mail","subdomain":"https:\/\/appbeta.postscanmail.com\/","website_link":"softxpertdev.com","logo_path":null,"support_email":"me814@softxpertdev.com","notification_email":"me@softxpertdev
+HTTP 200
+-- GET /stores/6/next-mailbox-number auth='Bearer invalid'
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"c16d30a0-ee5c-11f1-9d67-ef5d2086cf30"}]}
+HTTP 404
+-- GET /operators/actions/me auth='Bearer invalid'
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"c1f75b10-ee5c-11f1-a9b1-4dfd3dc5f390"}]}
+HTTP 404

@@ -1,0 +1,27 @@
+---
+name: r94-s2-s3-beta-regression
+description: "R94 S2+S3 regression on Beta (started 2026-12-02) — scope/depth decisions, suite files, account and dashboard rules, no Zephyr cycle"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 1d32686e-07c2-4f97-8589-a98f0a0f4afe
+  modified: 2026-12-02T13:37:46.566Z
+---
+
+Tester decisions 2026-12-02 for the R94 S2 + R94 S3 regression on **Beta**:
+- **Scope:** only the tester's own Done stories (S2 12534, 12552, 12707, 12725, 12734; S3 12561, 12773, 12791). Mona's stories count only as changed areas. 12821 was In Progress, so it is excluded.
+- **Depth:** Smoke (49 core) + Defect Regression (14 Done sprint bugs incl. 12808/12809 by-design checks + 3 carried from R94 S1) + High = **213 cases**. The suite was approved as is, without adding the 12419 assign smoke.
+- **Destructive steps:** only on NEW accounts `qa.r94reg.*@softxpertdev.com`, created in Manager without billing.
+- **Renew Storage:** approved for this run, only accountId-scoped on the regression's own QA accounts. Never for all accounts.
+- **No Zephyr cycle:** results go only in the online run report.
+- **Files:** `releases/R94/R94 S3/00_Sprint-Reports/09_Regression/`, with R94-S2-S3_Regression-Suite_Beta.xlsx, R94-S2-S3_Selected-Cases_Beta.md, regression-catalog.json (merged with the R94 S1 catalog) and the suite input JSON. Builder: `tools/build_regression_r94s23.py`.
+
+**Why:** the tester answered the scope questions at the start of the run.
+**How to apply:** keep these rules when resuming the run on another device. Related: [[dev-dashboard-commands-need-approval]], [[no-team-accounts]], [[faster-execution]].
+
+**Run (2026-12-02):**
+- Run folder: `…/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41`. Specs: `test/regression-r94s23-beta/` (generator tools/build_r94reg_specs.js + r94reg_specs_def.js / def2.js).
+- Data: tools/r94reg_prep.js plus data/prep-plan.json and data/accounts.json. Accounts are created via the Manager API (tools/psm_mgr_api.js, POST /stores/{id}/accounts, PUT /users/{id} password), because beta signup returns 500.
+- Results: data/results.json. Builder: tools/build_regression_r94s23_beta.js, then tools/render_run_page.js (prepend <!DOCTYPE html>).
+- Online report: https://claude.ai/artifact/4KRqKpAkbokytysVpkyL4C (slug 1ade1b9a-c129-4ca1-a8ae-ce6f07ea9735).
+- Blocker B1: beta AI summaries fail with "Invalid Claude API key" (since 11-18), which blocks the PSM-12552 summary cases.

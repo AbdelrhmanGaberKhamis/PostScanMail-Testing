@@ -29,3 +29,4 @@
 - [Catch-all inbox](catchall-inbox.md) — all @softxpertdev.com test emails readable in Roundcube catch-all; creds .env CATCHALL_*
 - [PSM-12773 number rules](psm-12773-number-rules.md) — next-mailbox-number endpoint; released numbers first (even Random), closed reused after ~6 months, Manager release status 0+6 — all accepted (same on prestage)
 - [Prestage baseline rule](prestage-baseline-rule.md) — doubtful pre-existing behaviour: compare on prestage; same there = OK, not a bug
+- [R94 S2+S3 Beta regression](r94-s2-s3-beta-regression.md) — 213 cases (own Done stories, Smoke+DR+High), new qa.r94reg.* accounts, Renew Storage per-account OK, no Zephyr cycle

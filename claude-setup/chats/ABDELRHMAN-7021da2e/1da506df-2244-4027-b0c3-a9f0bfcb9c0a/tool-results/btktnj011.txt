@@ -1,0 +1,834 @@
+Chats exported: 4 file(s).
+From https://github.com/AbdelrhmanGaberKhamis/PostScanMail-Testing
+ * branch            main       -> FETCH_HEAD
+   e340091..7bd2f19  main       -> origin/main
+Merge made by the 'ort' strategy.
+ .../31e118ed-605e-477b-8afb-4811065cadf9.jsonl     | Bin 0 -> 3455551 bytes
+ .../subagents/agent-a213057f3adf50c86.jsonl        | Bin 0 -> 1437352 bytes
+ .../subagents/agent-a213057f3adf50c86.meta.json    | Bin 0 -> 286 bytes
+ .../subagents/agent-a3d5bb60572d166dd.jsonl        | Bin 0 -> 506208 bytes
+ .../subagents/agent-a3d5bb60572d166dd.meta.json    | Bin 0 -> 274 bytes
+ .../subagents/agent-a6698afe2656bbe24.jsonl        | Bin 0 -> 1060662 bytes
+ .../subagents/agent-a6698afe2656bbe24.meta.json    | Bin 0 -> 285 bytes
+ .../subagents/agent-a863b2ccc886dc05d.jsonl        | Bin 0 -> 768305 bytes
+ .../subagents/agent-a863b2ccc886dc05d.meta.json    | Bin 0 -> 289 bytes
+ .../subagents/agent-ae787933ff3159607.jsonl        | Bin 0 -> 916481 bytes
+ .../subagents/agent-ae787933ff3159607.meta.json    | Bin 0 -> 289 bytes
+ .../tool-results/bm395rjgr.txt                     | Bin 0 -> 38446 bytes
+ ...archJiraIssuesUsingJql-1796128987282-1fga4d.txt | Bin 0 -> 74787 bytes
+ .../8212de96-e43d-496e-947a-4f27f5add287.jsonl     | Bin 1062507 -> 2240020 bytes
+ .../82858a61-d880-4a9f-b7dc-5fd6d8af6c45.jsonl     | Bin 0 -> 4401736 bytes
+ .../subagents/agent-a3fc0b8a3d7a8a4e2.jsonl        | Bin 0 -> 464158 bytes
+ .../subagents/agent-a3fc0b8a3d7a8a4e2.meta.json    | Bin 0 -> 283 bytes
+ .../subagents/agent-a62f1ee7c4ad88764.jsonl        | Bin 0 -> 388262 bytes
+ .../subagents/agent-a62f1ee7c4ad88764.meta.json    | Bin 0 -> 288 bytes
+ .../subagents/agent-a6482c7211173297a.jsonl        | Bin 0 -> 418025 bytes
+ .../subagents/agent-a6482c7211173297a.meta.json    | Bin 0 -> 287 bytes
+ .../subagents/agent-a6ce0fa8b7e2109a9.jsonl        | Bin 0 -> 456065 bytes
+ .../subagents/agent-a6ce0fa8b7e2109a9.meta.json    | Bin 0 -> 287 bytes
+ .../subagents/agent-ada3cd7d6dc0ab7dc.jsonl        | Bin 0 -> 494241 bytes
+ .../subagents/agent-ada3cd7d6dc0ab7dc.meta.json    | Bin 0 -> 285 bytes
+ .../subagents/agent-ae1b3c89a27bc1fb1.jsonl        | Bin 0 -> 380273 bytes
+ .../subagents/agent-ae1b3c89a27bc1fb1.meta.json    | Bin 0 -> 281 bytes
+ .../94e3b5b1-65d8-47ec-93f4-6f9fed70c682.jsonl     | Bin 0 -> 5185771 bytes
+ .../subagents/agent-a39bd5ca957898f55.jsonl        | Bin 0 -> 770560 bytes
+ .../subagents/agent-a39bd5ca957898f55.meta.json    | Bin 0 -> 282 bytes
+ .../subagents/agent-aa79eea88f4d503cd.jsonl        | Bin 0 -> 575768 bytes
+ .../subagents/agent-aa79eea88f4d503cd.meta.json    | Bin 0 -> 296 bytes
+ .../subagents/agent-ab269a4c563eeef79.jsonl        | Bin 0 -> 269791 bytes
+ .../subagents/agent-ab269a4c563eeef79.meta.json    | Bin 0 -> 287 bytes
+ .../subagents/agent-ae022b7ae78567725.jsonl        | Bin 0 -> 877499 bytes
+ .../subagents/agent-ae022b7ae78567725.meta.json    | Bin 0 -> 294 bytes
+ .../bee1a249-c0d9-4d1a-b55a-7f4fc3ecd267.jsonl     | Bin 0 -> 30137993 bytes
+ claude-setup/memory/MEMORY.md                      |   2 +
+ claude-setup/memory/after-every-execution.md       |   8 +-
+ claude-setup/memory/postscanmail-beta-env-facts.md |   2 +
+ claude-setup/memory/prestage-baseline-rule.md      |  11 +
+ claude-setup/memory/psm-12773-number-rules.md      |  18 +
+ .../psm-12813-retest-100555.png"                   | Bin 0 -> 149467 bytes
+ .../psm-12813-retest-860544.png"                   | Bin 0 -> 147490 bytes
+ .../regress-2026-12-01.log"                        |  36 +
+ .../retest-2026-12-01.log"                         |  90 ++
+ ...-12561_Registered-Agent-Brand-Email_Zephyr.csv" |  18 +-
+ .../02_Test-Cases/PSM-12561_cases.json"            |  32 +-
+ .../execu_2026-12-01_15-54-42/.run-start"          |   1 +
+ .../logs/final-console.log"                        |   2 +
+ .../logs/login-console.log"                        |  47 +
+ .../logs/ra-expand-requests.log"                   |   1 +
+ .../logs/ra-list-response.log"                     |   1 +
+ .../logs/tc01-uas-response.log"                    |   1 +
+ .../logs/tc02-modal-text.log"                      |   6 +
+ .../logs/tc05-modal-store6.log"                    |   1 +
+ .../logs/tc11-reopen-1174.log"                     |   1 +
+ .../screenshots/accidental-toggle.png"             | Bin 0 -> 63063 bytes
+ .../screenshots/ra-expanded.png"                   | Bin 0 -> 72340 bytes
+ .../screenshots/ra-page.png"                       | Bin 0 -> 61853 bytes
+ .../screenshots/tc01-store1174-modal.png"          | Bin 0 -> 113811 bytes
+ .../screenshots/tc05-store6-modal.png"             | Bin 0 -> 115845 bytes
+ .../screenshots/tc11-copy-address.png"             | Bin 0 -> 113811 bytes
+ .../screenshots/tc11-reopen-1174.png"              | Bin 0 -> 113811 bytes
+ .../logs/console-all.log"                          |   5 +
+ .../s2-web-regression-155442-54e0/logs/db-ra.log"  |   2 +
+ .../logs/tc09-requests.log"                        |   6 +
+ .../logs/tc10-styles.log"                          |  16 +
+ .../logs/tc13-api-no-token.log"                    |   1 +
+ .../logs/tc13-console.log"                         |   5 +
+ .../logs/tc13-requests-cookies-cleared.log"        |  10 +
+ .../logs/tc13-requests.log"                        |  10 +
+ .../screenshots/tc09-modal-1174.png"               | Bin 0 -> 113811 bytes
+ .../screenshots/tc09-modal-probe.png"              | Bin 0 -> 70538 bytes
+ .../screenshots/tc10-modal-label-position.png"     | Bin 0 -> 113811 bytes
+ .../screenshots/tc13-after-token-removed.png"      | Bin 0 -> 113811 bytes
+ .../screenshots/tc13-cookies-cleared.png"          | Bin 0 -> 113811 bytes
+ .../screenshots/tc14-mobile-375.png"               | Bin 0 -> 36528 bytes
+ .../screenshots/tc14-tablet-768.png"               | Bin 0 -> 95717 bytes
+ .../logs/mgr-546789.yml"                           | 325 +++++++
+ .../logs/ra-546789.yml"                            | 137 +++
+ .../logs/tc03-console-unexpected.log"              |   0
+ .../logs/tc03-list-resp.log"                       |   1 +
+ .../logs/tc04-546789-owner-details-resp.log"       |   1 +
+ .../logs/tc04-console.log"                         |  54 ++
+ .../logs/tc04-db.log"                              |   6 +
+ .../logs/tc06a-requests.log"                       |   4 +
+ .../logs/tc06a-resp-fields.log"                    |   5 +
+ .../logs/tc12-resp-fields.log"                     |   4 +
+ .../screenshots/s3-ra-list-after-toggle.png"       | Bin 0 -> 59406 bytes
+ .../tc03a-abdelrhman-enterprise-ra-details.png"    | Bin 0 -> 113811 bytes
+ .../screenshots/tc04-546789-store8-ra-details.png" | Bin 0 -> 104915 bytes
+ .../tc06a-116963-store574-ra-details.png"          | Bin 0 -> 115522 bytes
+ .../tc12-546789-admin-subuser-ra-details.png"      | Bin 0 -> 106968 bytes
+ .../s4-api-155442-54e0/logs/summ.js"               |   5 +
+ .../s4-api-155442-54e0/logs/tc18-alias-scoped.log" |   1 +
+ .../logs/tc18-root-aliasfilter.log"                |   1 +
+ .../logs/tc18-root-flag1-20.log"                   |   1 +
+ .../s4-api-155442-54e0/logs/tc18-root-flag1.log"   |   1 +
+ .../logs/tc18-web-query-flag1.log"                 |   1 +
+ .../s4-api-155442-54e0/logs/tc19-flag0.log"        |   1 +
+ .../s4-api-155442-54e0/logs/tc19-root-flag0.log"   |   1 +
+ .../s4-api-155442-54e0/logs/tc19-root-noflag.log"  |   1 +
+ .../logs/tc19-web-query-noflag.log"                |   1 +
+ .../s4-api-155442-54e0/logs/tc20-5.log"            |   1 +
+ .../s4-api-155442-54e0/logs/tc20-abc.log"          |   1 +
+ .../s4-api-155442-54e0/logs/tc20-root-abc.log"     |   1 +
+ .../s4-api-155442-54e0/logs/tc20-true.log"         |   1 +
+ .../s4-api-155442-54e0/logs/tc21-401.log"          |   6 +
+ .../s4-api-155442-54e0/logs/tc21-control.log"      |   6 +
+ .../s4-api-155442-54e0/logs/tc22-db.log"           |   2 +
+ .../s4-api-155442-54e0/logs/web-request.log"       |   1 +
+ .../screenshots/s4-ra-page-request-capture.png"    | Bin 0 -> 73233 bytes
+ .../s5-brand-change-155442-54e0/logs/ra.yml"       | 159 ++++
+ .../s5-brand-change-155442-54e0/logs/snap.yml"     | 328 +++++++
+ .../logs/tc08-console.log"                         |  47 +
+ .../logs/tc08-step3-ra-response.json"              |   1 +
+ .../screenshots/s1-store6-edit.png"                | Bin 0 -> 93677 bytes
+ .../screenshots/s2-saved-new.png"                  | Bin 0 -> 93880 bytes
+ .../s3-store1174-details-after-change.png"         | Bin 0 -> 114087 bytes
+ .../s4-store6-details-after-change.png"            | Bin 0 -> 116101 bytes
+ .../screenshots/s5-restored.png"                   | Bin 0 -> 106390 bytes
+ .../s6-store1174-details-after-restore.png"        | Bin 0 -> 113811 bytes
+ .../execu_2026-12-01_15-54-42/bugs/bug-list.md"    |   5 +
+ .../execu_2026-12-01_15-54-42/report.md"           |  43 +
+ .../execu_2026-12-01_15-54-42/run-summary.json"    | 473 ++++++++++
+ .../execu_2026-12-01_15-54-42/zephyr-results.json" |  97 +++
+ .../story.md"                                      |   4 +-
+ .../01_Gap-Analysis/PSM-12773_Gap-Analysis.md"     |   5 +
+ .../prestage-baseline/logs/prestage-q2.log"        |  21 +
+ .../screenshots/mgr-add-1-store.png"               | Bin 0 -> 145544 bytes
+ .../screenshots/mgr-add-2-filled.png"              | Bin 0 -> 146683 bytes
+ .../screenshots/mgr-add-3-saved.png"               | Bin 0 -> 146773 bytes
+ .../screenshots/mgr-add-plan-open-Annual.png"      | Bin 0 -> 162467 bytes
+ .../ro-api-negative-172517-bfcf/logs/all.log"      |  21 +
+ .../ro-api-negative-172517-bfcf/logs/run.js"       |  29 +
+ .../ro-api-negative-172517-bfcf/logs/v.js"         |   8 +
+ .../ro-api-negative-172517-bfcf/logs/verify.log"   |   5 +
+ .../logs/TC12-alb-req.log"                         |   1 +
+ .../logs/TC12-console.log"                         |  44 +
+ .../logs/TC12-s6-next.log"                         |   1 +
+ .../logs/TC12-s6token-s920.log"                    |   1 +
+ .../logs/TC12-s920-next.log"                       |   1 +
+ .../logs/TC28-role-next.log"                       |   1 +
+ .../logs/TC29-noauth-api.log"                      |   2 +
+ .../logs/TC30-expired-api.log"                     |   2 +
+ .../screenshots/TC-12-albuquerque.png"             | Bin 0 -> 62024 bytes
+ .../screenshots/TC-12-anaheim.png"                 | Bin 0 -> 74621 bytes
+ .../screenshots/TC-28-operator-role.png"           | Bin 0 -> 74423 bytes
+ .../screenshots/TC-29-after-login.png"             | Bin 0 -> 74621 bytes
+ .../screenshots/TC-29-nosession.png"               | Bin 0 -> 30025 bytes
+ .../screenshots/TC-30-expired.png"                 | Bin 0 -> 30025 bytes
+ .../screenshots/TC-30-relogin.png"                 | Bin 0 -> 75043 bytes
+ .../screenshots/TC-36-tablet768.png"               | Bin 0 -> 63710 bytes
+ .../screenshots/TC-37-mobile-hidden.png"           | Bin 0 -> 33205 bytes
+ .../screenshots/TC-37-mobile-restored.png"         | Bin 0 -> 33815 bytes
+ .../screenshots/TC-37-mobile-shown.png"            | Bin 0 -> 38116 bytes
+ .../logs/Restore-store.log"                        |   1 +
+ .../logs/TC-31-db-126-133.log"                     |  14 +
+ .../logs/TC-31-db-nonzero.log"                     |  15 +
+ .../logs/TC-31-db.log"                             |  94 ++
+ .../logs/TC-31-next.log"                           |   1 +
+ .../logs/TC-31-released.log"                       |   1 +
+ .../logs/TC-32-a-next.log"                         |   1 +
+ .../logs/TC-32-b-next.log"                         |   1 +
+ .../logs/TC-32-c-next.log"                         |   1 +
+ .../logs/TC-32-db-high.log"                        |  20 +
+ .../logs/TC-33-calls.log"                          |   5 +
+ .../logs/TC-33-db-after.log"                       |   9 +
+ .../logs/TC-33-db-before.log"                      |  15 +
+ .../logs/console-final.log"                        |  44 +
+ .../logs/console-initial.log"                      |  44 +
+ .../screenshots/Restore-toast.png"                 | Bin 0 -> 52870 bytes
+ .../screenshots/Restore.png"                       | Bin 0 -> 62905 bytes
+ .../screenshots/TC-11-HASH.png"                    | Bin 0 -> 52870 bytes
+ .../screenshots/TC-11-PMB.png"                     | Bin 0 -> 52870 bytes
+ .../screenshots/TC-11-Suite.png"                   | Bin 0 -> 52870 bytes
+ .../screenshots/TC-11-Unit.png"                    | Bin 0 -> 52870 bytes
+ .../screenshots/TC-11.png"                         | Bin 0 -> 52870 bytes
+ .../screenshots/TC-19-a-toggle.png"                | Bin 0 -> 63376 bytes
+ .../screenshots/TC-19-b-toast.png"                 | Bin 0 -> 52870 bytes
+ .../screenshots/TC-19.png"                         | Bin 0 -> 48401 bytes
+ .../screenshots/TC-20-after-save.png"              | Bin 0 -> 49052 bytes
+ .../screenshots/TC-20-reload.png"                  | Bin 0 -> 63044 bytes
+ .../screenshots/TC-20.png"                         | Bin 0 -> 54138 bytes
+ .../screenshots/TC-21-after-save.png"              | Bin 0 -> 49052 bytes
+ .../screenshots/TC-21.png"                         | Bin 0 -> 67249 bytes
+ .../screenshots/TC-22-a-loaded.png"                | Bin 0 -> 62905 bytes
+ .../screenshots/TC-22-b-unchecked.png"             | Bin 0 -> 56683 bytes
+ .../screenshots/TC-22.png"                         | Bin 0 -> 56758 bytes
+ .../screenshots/TC-23.png"                         | Bin 0 -> 56683 bytes
+ .../screenshots/TC-24-a-saved-show.png"            | Bin 0 -> 48401 bytes
+ .../screenshots/TC-24-b-reload-show.png"           | Bin 0 -> 63044 bytes
+ .../screenshots/TC-24-c-save-hide.png"             | Bin 0 -> 52870 bytes
+ .../screenshots/TC-24.png"                         | Bin 0 -> 62905 bytes
+ .../screenshots/TC-25-toast.png"                   | Bin 0 -> 52956 bytes
+ .../screenshots/TC-25.png"                         | Bin 0 -> 48487 bytes
+ .../screenshots/TC-26.png"                         | Bin 0 -> 61610 bytes
+ .../screenshots/TC-32-a-toast.png"                 | Bin 0 -> 52890 bytes
+ .../screenshots/TC-32-a.png"                       | Bin 0 -> 48417 bytes
+ .../screenshots/TC-32-restored.png"                | Bin 0 -> 48401 bytes
+ .../screenshots/TC-32.png"                         | Bin 0 -> 48401 bytes
+ .../logs/Restore-api.log"                          |   1 +
+ .../logs/Restore-store.log"                        |   1 +
+ .../s6-range-matrix-172517-bfcf/logs/Restore.log"  |   0
+ .../logs/TC-01-api.log"                            |   1 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-01.log"    |   3 +
+ .../logs/TC-02a-api.log"                           |   1 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-02a.log"   |   3 +
+ .../logs/TC-02b-api.log"                           |   1 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-02b.log"   |   3 +
+ .../logs/TC-03-api.log"                            |   1 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-03.log"    |   3 +
+ .../logs/TC-04-api.log"                            |   1 +
+ .../logs/TC-04-order.log"                          |   3 +
+ .../logs/TC-04-ranges-db.log"                      |   3 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-04.log"    |   3 +
+ .../logs/TC-05-api.log"                            |   1 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-05.log"    |   3 +
+ .../logs/TC-06-manager.log"                        |   3 +
+ .../logs/TC-07-api.log"                            |   1 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-07.log"    |   3 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-10.log"    |   6 +
+ .../logs/TC-15-api.log"                            |   1 +
+ .../logs/TC-15-customers-after.log"                |   4 +
+ .../logs/TC-15-customers-before.log"               |   1 +
+ .../logs/TC-15-db-after.log"                       |   4 +
+ .../logs/TC-15-db-before.log"                      |   4 +
+ .../logs/TC-15-restore.log"                        |   3 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-15.log"    |   3 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-17a.log"   |   3 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-17b.log"   |   3 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-17c.log"   |   3 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-18a.log"   |   3 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-18b.log"   |   3 +
+ .../logs/TC-38-api.log"                            |   1 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-38-db.log" |   5 +
+ .../s6-range-matrix-172517-bfcf/logs/TC-38.log"    |   3 +
+ .../logs/console-errors.log"                       |  15 +
+ .../screenshots/Restore.png"                       | Bin 0 -> 74967 bytes
+ .../screenshots/TC-01.png"                         | Bin 0 -> 49677 bytes
+ .../screenshots/TC-02a.png"                        | Bin 0 -> 49677 bytes
+ .../screenshots/TC-02b.png"                        | Bin 0 -> 49677 bytes
+ .../screenshots/TC-03.png"                         | Bin 0 -> 49677 bytes
+ .../screenshots/TC-04-order.png"                   | Bin 0 -> 49643 bytes
+ .../screenshots/TC-04.png"                         | Bin 0 -> 49643 bytes
+ .../screenshots/TC-05.png"                         | Bin 0 -> 49643 bytes
+ .../screenshots/TC-06-manager-release-blocked.png" | Bin 0 -> 91092 bytes
+ .../screenshots/TC-07.png"                         | Bin 0 -> 74621 bytes
+ .../screenshots/TC-08-blocked.png"                 | Bin 0 -> 91092 bytes
+ .../screenshots/TC-10.png"                         | Bin 0 -> 74621 bytes
+ .../screenshots/TC-15-after-customers.png"         | Bin 0 -> 110898 bytes
+ .../screenshots/TC-15-before-customers.png"        | Bin 0 -> 110898 bytes
+ .../screenshots/TC-15-restore.png"                 | Bin 0 -> 49677 bytes
+ .../screenshots/TC-15.png"                         | Bin 0 -> 49677 bytes
+ .../screenshots/TC-17a.png"                        | Bin 0 -> 49677 bytes
+ .../screenshots/TC-17b.png"                        | Bin 0 -> 49677 bytes
+ .../screenshots/TC-17c.png"                        | Bin 0 -> 49677 bytes
+ .../screenshots/TC-18a.png"                        | Bin 0 -> 49677 bytes
+ .../screenshots/TC-18b.png"                        | Bin 0 -> 53113 bytes
+ .../screenshots/TC-18c-after-reload.png"           | Bin 0 -> 74621 bytes
+ .../screenshots/TC-38.png"                         | Bin 0 -> 49677 bytes
+ .../logs/chain920.log"                             |  18 +
+ .../logs/store920-chain.log"                       |  42 +
+ .../logs/tc06-08-27.log"                           |  56 ++
+ .../screenshots/late-mgr-add-1-store.png"          | Bin 0 -> 144842 bytes
+ .../screenshots/late-mgr-add-2-filled.png"         | Bin 0 -> 145979 bytes
+ .../screenshots/late-mgr-add-3-saved.png"          | Bin 0 -> 123193 bytes
+ .../screenshots/late-mgr-add-plan-open-Annual.png" | Bin 0 -> 161655 bytes
+ .../screenshots/mgr-add-1-store.png"               | Bin 0 -> 144748 bytes
+ .../screenshots/mgr-add-2-filled.png"              | Bin 0 -> 145839 bytes
+ .../screenshots/mgr-add-3-saved.png"               | Bin 0 -> 119898 bytes
+ .../screenshots/mgr-add-err.png"                   | Bin 0 -> 141390 bytes
+ .../screenshots/mgr-add-plan-open-Annual.png"      | Bin 0 -> 161508 bytes
+ .../screenshots/reg-QAAssign12773-1-details.png"   | Bin 0 -> 60534 bytes
+ .../screenshots/reg-QAAssign12773-2-billing.png"   | Bin 0 -> 62008 bytes
+ .../screenshots/reg-QAAssign12773-err.png"         | Bin 0 -> 62008 bytes
+ .../screenshots/reg-QAAssign12773b-1-details.png"  | Bin 0 -> 60657 bytes
+ .../screenshots/reg-QAAssign12773b-2-billing.png"  | Bin 0 -> 62130 bytes
+ .../screenshots/reg-QAAssign12773b-err.png"        | Bin 0 -> 62130 bytes
+ .../screenshots/restore-920-final.png"             | Bin 0 -> 80555 bytes
+ .../screenshots/restore-920.png"                   | Bin 0 -> 80555 bytes
+ .../screenshots/tc06-ui-after-release-17.png"      | Bin 0 -> 80439 bytes
+ .../tc08-retry-ui-range103-999-released24.png"     | Bin 0 -> 82836 bytes
+ .../screenshots/tc08-ui-range103-999.png"          | Bin 0 -> 82778 bytes
+ .../screenshots/tc09-1-ui-before-manual.png"       | Bin 0 -> 80496 bytes
+ .../screenshots/tc09-2-ui-after-manual.png"        | Bin 0 -> 80502 bytes
+ .../screenshots/tc13-1-before.png"                 | Bin 0 -> 80547 bytes
+ .../screenshots/tc13-1-ui-before-a1.png"           | Bin 0 -> 80547 bytes
+ .../screenshots/tc14-1-after-a1.png"               | Bin 0 -> 80549 bytes
+ .../screenshots/tc14-1-ui-after-a1.png"            | Bin 0 -> 80481 bytes
+ .../screenshots/tc14-2-ui-after-a2.png"            | Bin 0 -> 80533 bytes
+ .../screenshots/tc16-1-open-noreload.png"          | Bin 0 -> 80533 bytes
+ .../screenshots/tc16-1-open-reloaded.png"          | Bin 0 -> 80496 bytes
+ .../screenshots/tc16-1-open.png"                   | Bin 0 -> 80533 bytes
+ .../screenshots/tc27-1-ui-random.png"              | Bin 0 -> 81093 bytes
+ .../execu_2026-12-01_17-25-17/bugs/bug-list.md"    |  51 ++
+ .../execu_2026-12-01_17-25-17/bugs/reports/D76.md" |  33 +
+ .../execu_2026-12-01_17-25-17/report.md"           |  62 ++
+ .../execu_2026-12-01_17-25-17/run-summary.json"    | 965 +++++++++++++++++++++
+ .../execu_2026-12-01_17-25-17/zephyr-results.json" | 192 ++++
+ .../05_Bugs/bug-list.md"                           |  51 ++
+ .../story.md"                                      |   6 +-
+ .../03_RTM/PSM-12791_RTM.xlsx                      | Bin 10715 -> 10715 bytes
+ .../03_RTM/PSM-12791_rtm.json                      |  66 +-
+ .../api/logs/tc21_details.log                      |   1 +
+ .../api/logs/tc22_customer_token.log               |   1 +
+ .../api/logs/tc22_invalid_token.log                |   2 +
+ .../api/logs/tc22_invalid_token_other_endpoint.log |   2 +
+ .../api/logs/tc22_invalid_token_retry.log          |   1 +
+ .../api/logs/tc22_no_token.log                     |   2 +
+ .../execu_2026-12-01_14-45-33/api/logs/time.txt    |   1 +
+ .../auth-144533-0864/logs/tc18-console.log         |  42 +
+ .../logs/tc19-requests-loggedout.log               |   3 +
+ .../auth-144533-0864/logs/tc20-console.log         |  42 +
+ .../auth-144533-0864/logs/tc20-requests.log        |   5 +
+ .../screenshots/tc18-operator-role-details.png     | Bin 0 -> 46098 bytes
+ .../screenshots/tc19-admin-details.png             | Bin 0 -> 46840 bytes
+ .../screenshots/tc19-loggedout.png                 | Bin 0 -> 30025 bytes
+ .../auth-144533-0864/screenshots/tc19-relogin.png  | Bin 0 -> 77839 bytes
+ .../screenshots/tc20-other-store.png               | Bin 0 -> 110898 bytes
+ .../header-144533-0864/logs/tc03-console.log       |  35 +
+ .../header-144533-0864/logs/tc07-console.log       |   5 +
+ .../header-144533-0864/logs/tc07-requests.log      |   8 +
+ .../header-144533-0864/screenshots/tc01-header.png | Bin 0 -> 46840 bytes
+ .../screenshots/tc02-after-clicks.png              | Bin 0 -> 46840 bytes
+ .../screenshots/tc03-tab-Billing.png               | Bin 0 -> 39988 bytes
+ .../screenshots/tc03-tab-Notes.png                 | Bin 0 -> 33961 bytes
+ .../screenshots/tc03-tab-Profile.png               | Bin 0 -> 46840 bytes
+ .../screenshots/tc03-tab-Subscription.png          | Bin 0 -> 61992 bytes
+ .../screenshots/tc03-tab-Users.png                 | Bin 0 -> 35753 bytes
+ .../screenshots/tc06-header-layout.png             | Bin 0 -> 47228 bytes
+ .../screenshots/tc07-add-recipient.png             | Bin 0 -> 105731 bytes
+ .../header-144533-0864/screenshots/tc07-final.png  | Bin 0 -> 47118 bytes
+ .../screenshots/tc07-remote-login.png              | Bin 0 -> 44901 bytes
+ .../screenshots/tc07-remote-login2.png             | Bin 0 -> 64858 bytes
+ .../screenshots/tc04-invited-list.png              | Bin 0 -> 95723 bytes
+ .../screenshots/tc04-invited-row-click.png         | Bin 0 -> 43010 bytes
+ .../rerun-144533-0864/screenshots/tc13-bulk.png    | Bin 0 -> 53524 bytes
+ .../screenshots/tc13-bycustomer.png                | Bin 0 -> 55021 bytes
+ .../screenshots/tc14-after-print.png               | Bin 0 -> 56392 bytes
+ .../rerun-144533-0864/screenshots/tc14-toast.png   | Bin 0 -> 58025 bytes
+ .../rerun-144533-0864/screenshots/tc15-cleared.png | Bin 0 -> 55059 bytes
+ .../rerun-144533-0864/screenshots/tc15-empty.png   | Bin 0 -> 53524 bytes
+ .../rerun-144533-0864/screenshots/tc15-five.png    | Bin 0 -> 53624 bytes
+ .../responsive-144533-0864/logs/console-errors.log |  44 +
+ .../responsive-144533-0864/logs/probe.js           |   1 +
+ .../responsive-144533-0864/logs/scan.js            |   1 +
+ .../logs/tc10-albuquerque.log                      |   2 +
+ .../logs/tc11-after-reload.log                     |   2 +
+ .../responsive-144533-0864/logs/tc12-scan.log      |   2 +
+ .../screenshots/tc10-albuquerque-customer.png      | Bin 0 -> 49228 bytes
+ .../screenshots/tc10-usermenu.png                  | Bin 0 -> 78055 bytes
+ .../screenshots/tc11-after-reload.png              | Bin 0 -> 46840 bytes
+ .../screenshots/tc11-before-reload.png             | Bin 0 -> 46840 bytes
+ .../screenshots/tc16-1024x768.png                  | Bin 0 -> 47710 bytes
+ .../screenshots/tc16-768x1024.png                  | Bin 0 -> 59913 bytes
+ .../screenshots/tc17-375x667.png                   | Bin 0 -> 29211 bytes
+ .../statuses-144533-0864/logs/tc08-console.log     |  42 +
+ .../screenshots/tc04-active.png                    | Bin 0 -> 46840 bytes
+ .../screenshots/tc04-closed.png                    | Bin 0 -> 46247 bytes
+ .../screenshots/tc04-invited.png                   | Bin 0 -> 45196 bytes
+ .../screenshots/tc04-onboarding.png                | Bin 0 -> 44687 bytes
+ .../screenshots/tc04-status-filter.png             | Bin 0 -> 114337 bytes
+ .../screenshots/tc04-suspendedcand.png             | Bin 0 -> 45929 bytes
+ .../screenshots/tc04-transferredcand.png           | Bin 0 -> 95066 bytes
+ .../screenshots/tc05-business.png                  | Bin 0 -> 45539 bytes
+ .../screenshots/tc08-backfwd.png                   | Bin 0 -> 39988 bytes
+ .../screenshots/tc08-customers236217print.png      | Bin 0 -> 36605 bytes
+ .../screenshots/tc08-customers236217print1.png     | Bin 0 -> 46374 bytes
+ .../screenshots/tc08-direct.png                    | Bin 0 -> 46840 bytes
+ .../statuses-144533-0864/screenshots/tc08-f5.png   | Bin 0 -> 46840 bytes
+ .../screenshots/tc09-customers-row.png             | Bin 0 -> 99282 bytes
+ .../screenshots/tc09-mailrequestsall.png           | Bin 0 -> 77892 bytes
+ .../screenshots/tc09-mailuploadmail.png            | Bin 0 -> 48709 bytes
+ .../screenshots/tc09-reports.png                   | Bin 0 -> 57795 bytes
+ .../screenshots/tc09-settings.png                  | Bin 0 -> 57015 bytes
+ .../screenshots/tc09-uploadmail.png                | Bin 0 -> 36605 bytes
+ .../uploadmail-144533-0864/logs/tc13-console.log   |  44 +
+ .../s0-upload-mail-spec-url-notfound.png           | Bin 0 -> 36605 bytes
+ .../tc13-15-bulk-upload-no-label-section.png       | Bin 0 -> 49096 bytes
+ .../screenshots/tc13-bulk-upload.png               | Bin 0 -> 48709 bytes
+ .../screenshots/tc13-upload-by-customer-detail.png | Bin 0 -> 54604 bytes
+ .../screenshots/tc13-upload-by-customer.png        | Bin 0 -> 60494 bytes
+ .../screenshots/tc13-upload-customer-detail.png    | Bin 0 -> 54604 bytes
+ .../execu_2026-12-01_14-45-33/bugs/bug-list.md     |  10 +
+ .../execu_2026-12-01_14-45-33/report.md            |  41 +
+ .../execu_2026-12-01_14-45-33/run-summary.json     | 558 ++++++++++++
+ .../execu_2026-12-01_14-45-33/zephyr-results.json  | 112 +++
+ .../05_Bugs/bug-list.md                            |  10 +
+ .../story.md                                       |   6 +-
+ test/psm-12561/00-common.md                        |  26 +
+ test/psm-12561/01-web-brand-email.md               |  20 +
+ test/psm-12561/02-web-regression.md                |  17 +
+ test/psm-12561/03-remote-cross-brand.md            |  21 +
+ test/psm-12561/04-api.md                           |  20 +
+ test/psm-12561/05-brand-change.md                  |  12 +
+ test/psm-12773/00-common.md                        |  18 +
+ test/psm-12773/01-store6-range-matrix.md           |  51 ++
+ test/psm-12773/02-store1146-hide-random-api.md     |  44 +
+ test/psm-12773/03-readonly-ui-auth-responsive.md   |  23 +
+ test/psm-12773/04-api-negative.md                  |  19 +
+ test/psm-12791/00-common.md                        |  22 +
+ test/psm-12791/01-header-tabs-actions.md           |  20 +
+ test/psm-12791/02-statuses-urls-pages.md           |  17 +
+ test/psm-12791/03-store-cache-bundle-responsive.md |  20 +
+ test/psm-12791/04-upload-mail-regression.md        |  14 +
+ test/psm-12791/05-auth.md                          |  14 +
+ test/psm-12791/06-rerun-label-invited.md           |  18 +
+ tools/build_12561.js                               |  88 ++
+ tools/build_12773.js                               | 202 +++++
+ tools/build_12791.js                               | 118 +++
+ tools/psm12773_reg.js                              |  51 ++
+ tools/psm_mgr_add.js                               |   2 +
+ tools/render_run_page.js                           |   7 +-
+ zephyr/zephyr-log.json                             | 375 ++++++++
+ 416 files changed, 6319 insertions(+), 59 deletions(-)
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-a213057f3adf50c86.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-a213057f3adf50c86.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-a3d5bb60572d166dd.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-a3d5bb60572d166dd.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-a6698afe2656bbe24.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-a6698afe2656bbe24.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-a863b2ccc886dc05d.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-a863b2ccc886dc05d.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-ae787933ff3159607.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/subagents/agent-ae787933ff3159607.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/tool-results/bm395rjgr.txt
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/31e118ed-605e-477b-8afb-4811065cadf9/tool-results/mcp-atlassian-searchJiraIssuesUsingJql-1796128987282-1fga4d.txt
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-a3fc0b8a3d7a8a4e2.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-a3fc0b8a3d7a8a4e2.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-a62f1ee7c4ad88764.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-a62f1ee7c4ad88764.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-a6482c7211173297a.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-a6482c7211173297a.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-a6ce0fa8b7e2109a9.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-a6ce0fa8b7e2109a9.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-ada3cd7d6dc0ab7dc.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-ada3cd7d6dc0ab7dc.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-ae1b3c89a27bc1fb1.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/82858a61-d880-4a9f-b7dc-5fd6d8af6c45/subagents/agent-ae1b3c89a27bc1fb1.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682/subagents/agent-a39bd5ca957898f55.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682/subagents/agent-a39bd5ca957898f55.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682/subagents/agent-aa79eea88f4d503cd.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682/subagents/agent-aa79eea88f4d503cd.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682/subagents/agent-ab269a4c563eeef79.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682/subagents/agent-ab269a4c563eeef79.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682/subagents/agent-ae022b7ae78567725.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/94e3b5b1-65d8-47ec-93f4-6f9fed70c682/subagents/agent-ae022b7ae78567725.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-22e660d7/bee1a249-c0d9-4d1a-b55a-7f4fc3ecd267.jsonl
+ create mode 100644 claude-setup/memory/prestage-baseline-rule.md
+ create mode 100644 claude-setup/memory/psm-12773-number-rules.md
+ create mode 100644 "releases/R94/R94 S2/PSM-12734 - Mailbox \342\200\224 Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/04_Execution/execu_2026-12-01_bug-retest/psm-12813-retest-100555.png"
+ create mode 100644 "releases/R94/R94 S2/PSM-12734 - Mailbox \342\200\224 Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/04_Execution/execu_2026-12-01_bug-retest/psm-12813-retest-860544.png"
+ create mode 100644 "releases/R94/R94 S2/PSM-12734 - Mailbox \342\200\224 Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/04_Execution/execu_2026-12-01_bug-retest/regress-2026-12-01.log"
+ create mode 100644 "releases/R94/R94 S2/PSM-12734 - Mailbox \342\200\224 Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/04_Execution/execu_2026-12-01_bug-retest/retest-2026-12-01.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/.run-start"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/logs/final-console.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/logs/login-console.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/logs/ra-expand-requests.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/logs/ra-list-response.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/logs/tc01-uas-response.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/logs/tc02-modal-text.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/logs/tc05-modal-store6.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/logs/tc11-reopen-1174.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/screenshots/accidental-toggle.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/screenshots/ra-expanded.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/screenshots/ra-page.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/screenshots/tc01-store1174-modal.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/screenshots/tc05-store6-modal.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/screenshots/tc11-copy-address.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s1-web-brand-155442-54e0/screenshots/tc11-reopen-1174.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/logs/console-all.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/logs/db-ra.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/logs/tc09-requests.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/logs/tc10-styles.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/logs/tc13-api-no-token.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/logs/tc13-console.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/logs/tc13-requests-cookies-cleared.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/logs/tc13-requests.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/screenshots/tc09-modal-1174.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/screenshots/tc09-modal-probe.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/screenshots/tc10-modal-label-position.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/screenshots/tc13-after-token-removed.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/screenshots/tc13-cookies-cleared.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/screenshots/tc14-mobile-375.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s2-web-regression-155442-54e0/screenshots/tc14-tablet-768.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/mgr-546789.yml"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/ra-546789.yml"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/tc03-console-unexpected.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/tc03-list-resp.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/tc04-546789-owner-details-resp.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/tc04-console.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/tc04-db.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/tc06a-requests.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/tc06a-resp-fields.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/logs/tc12-resp-fields.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/screenshots/s3-ra-list-after-toggle.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/screenshots/tc03a-abdelrhman-enterprise-ra-details.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/screenshots/tc04-546789-store8-ra-details.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/screenshots/tc06a-116963-store574-ra-details.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s3-remote-cross-brand-155442-54e0/screenshots/tc12-546789-admin-subuser-ra-details.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/summ.js"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc18-alias-scoped.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc18-root-aliasfilter.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc18-root-flag1-20.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc18-root-flag1.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc18-web-query-flag1.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc19-flag0.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc19-root-flag0.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc19-root-noflag.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc19-web-query-noflag.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc20-5.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc20-abc.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc20-root-abc.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc20-true.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc21-401.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc21-control.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/tc22-db.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/logs/web-request.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s4-api-155442-54e0/screenshots/s4-ra-page-request-capture.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/logs/ra.yml"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/logs/snap.yml"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/logs/tc08-console.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/logs/tc08-step3-ra-response.json"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/screenshots/s1-store6-edit.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/screenshots/s2-saved-new.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/screenshots/s3-store1174-details-after-change.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/screenshots/s4-store6-details-after-change.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/screenshots/s5-restored.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/browser-sessions/s5-brand-change-155442-54e0/screenshots/s6-store1174-details-after-restore.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/bugs/bug-list.md"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/report.md"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/run-summary.json"
+ create mode 100644 "releases/R94/R94 S3/PSM-12561 - Registered Agent \342\200\223 Display Brand Support Email Instead of Store Email in Web Mailbox/04_Execution/execu_2026-12-01_15-54-42/zephyr-results.json"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/prestage-baseline/logs/prestage-q2.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/prestage-baseline/screenshots/mgr-add-1-store.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/prestage-baseline/screenshots/mgr-add-2-filled.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/prestage-baseline/screenshots/mgr-add-3-saved.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/prestage-baseline/screenshots/mgr-add-plan-open-Annual.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-api-negative-172517-bfcf/logs/all.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-api-negative-172517-bfcf/logs/run.js"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-api-negative-172517-bfcf/logs/v.js"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-api-negative-172517-bfcf/logs/verify.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/logs/TC12-alb-req.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/logs/TC12-console.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/logs/TC12-s6-next.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/logs/TC12-s6token-s920.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/logs/TC12-s920-next.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/logs/TC28-role-next.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/logs/TC29-noauth-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/logs/TC30-expired-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-12-albuquerque.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-12-anaheim.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-28-operator-role.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-29-after-login.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-29-nosession.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-30-expired.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-30-relogin.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-36-tablet768.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-37-mobile-hidden.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-37-mobile-restored.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/ro-ui-auth-responsive-172517-bfcf/screenshots/TC-37-mobile-shown.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/Restore-store.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-31-db-126-133.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-31-db-nonzero.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-31-db.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-31-next.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-31-released.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-32-a-next.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-32-b-next.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-32-c-next.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-32-db-high.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-33-calls.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-33-db-after.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/TC-33-db-before.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/console-final.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/logs/console-initial.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/Restore-toast.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/Restore.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-11-HASH.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-11-PMB.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-11-Suite.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-11-Unit.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-11.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-19-a-toggle.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-19-b-toast.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-19.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-20-after-save.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-20-reload.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-20.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-21-after-save.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-21.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-22-a-loaded.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-22-b-unchecked.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-22.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-23.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-24-a-saved-show.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-24-b-reload-show.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-24-c-save-hide.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-24.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-25-toast.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-25.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-26.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-32-a-toast.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-32-a.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-32-restored.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s1146-hide-random-api-172517-bfcf/screenshots/TC-32.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/Restore-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/Restore-store.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/Restore.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-01-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-01.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-02a-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-02a.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-02b-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-02b.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-03-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-03.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-04-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-04-order.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-04-ranges-db.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-04.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-05-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-05.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-06-manager.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-07-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-07.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-10.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-15-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-15-customers-after.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-15-customers-before.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-15-db-after.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-15-db-before.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-15-restore.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-15.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-17a.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-17b.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-17c.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-18a.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-18b.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-38-api.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-38-db.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/TC-38.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/logs/console-errors.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/Restore.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-01.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-02a.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-02b.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-03.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-04-order.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-04.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-05.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-06-manager-release-blocked.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-07.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-08-blocked.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-10.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-15-after-customers.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-15-before-customers.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-15-restore.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-15.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-17a.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-17b.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-17c.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-18a.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-18b.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-18c-after-reload.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s6-range-matrix-172517-bfcf/screenshots/TC-38.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/logs/chain920.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/logs/store920-chain.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/logs/tc06-08-27.log"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/late-mgr-add-1-store.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/late-mgr-add-2-filled.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/late-mgr-add-3-saved.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/late-mgr-add-plan-open-Annual.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/mgr-add-1-store.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/mgr-add-2-filled.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/mgr-add-3-saved.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/mgr-add-err.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/mgr-add-plan-open-Annual.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/reg-QAAssign12773-1-details.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/reg-QAAssign12773-2-billing.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/reg-QAAssign12773-err.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/reg-QAAssign12773b-1-details.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/reg-QAAssign12773b-2-billing.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/reg-QAAssign12773b-err.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/restore-920-final.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/restore-920.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc06-ui-after-release-17.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc08-retry-ui-range103-999-released24.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc08-ui-range103-999.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc09-1-ui-before-manual.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc09-2-ui-after-manual.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc13-1-before.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc13-1-ui-before-a1.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc14-1-after-a1.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc14-1-ui-after-a1.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc14-2-ui-after-a2.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc16-1-open-noreload.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc16-1-open-reloaded.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc16-1-open.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/browser-sessions/s920-signup-chain-172517-bfcf/screenshots/tc27-1-ui-random.png"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/bugs/bug-list.md"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/bugs/reports/D76.md"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/report.md"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/run-summary.json"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/04_Execution/execu_2026-12-01_17-25-17/zephyr-results.json"
+ create mode 100644 "releases/R94/R94 S3/PSM-12773 - Operator \342\200\224 Sequential Mailbox Number Display/05_Bugs/bug-list.md"
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/api/logs/tc21_details.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/api/logs/tc22_customer_token.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/api/logs/tc22_invalid_token.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/api/logs/tc22_invalid_token_other_endpoint.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/api/logs/tc22_invalid_token_retry.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/api/logs/tc22_no_token.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/api/logs/time.txt
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/logs/tc18-console.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/logs/tc19-requests-loggedout.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/logs/tc20-console.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/logs/tc20-requests.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/screenshots/tc18-operator-role-details.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/screenshots/tc19-admin-details.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/screenshots/tc19-loggedout.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/screenshots/tc19-relogin.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/auth-144533-0864/screenshots/tc20-other-store.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/logs/tc03-console.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/logs/tc07-console.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/logs/tc07-requests.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc01-header.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc02-after-clicks.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc03-tab-Billing.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc03-tab-Notes.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc03-tab-Profile.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc03-tab-Subscription.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc03-tab-Users.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc06-header-layout.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc07-add-recipient.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc07-final.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc07-remote-login.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/header-144533-0864/screenshots/tc07-remote-login2.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc04-invited-list.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc04-invited-row-click.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc13-bulk.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc13-bycustomer.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc14-after-print.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc14-toast.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc15-cleared.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc15-empty.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/rerun-144533-0864/screenshots/tc15-five.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/logs/console-errors.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/logs/probe.js
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/logs/scan.js
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/logs/tc10-albuquerque.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/logs/tc11-after-reload.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/logs/tc12-scan.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/screenshots/tc10-albuquerque-customer.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/screenshots/tc10-usermenu.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/screenshots/tc11-after-reload.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/screenshots/tc11-before-reload.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/screenshots/tc16-1024x768.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/screenshots/tc16-768x1024.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/responsive-144533-0864/screenshots/tc17-375x667.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/logs/tc08-console.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc04-active.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc04-closed.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc04-invited.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc04-onboarding.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc04-status-filter.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc04-suspendedcand.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc04-transferredcand.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc05-business.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc08-backfwd.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc08-customers236217print.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc08-customers236217print1.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc08-direct.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc08-f5.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc09-customers-row.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc09-mailrequestsall.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc09-mailuploadmail.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc09-reports.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc09-settings.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/statuses-144533-0864/screenshots/tc09-uploadmail.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/uploadmail-144533-0864/logs/tc13-console.log
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/uploadmail-144533-0864/screenshots/s0-upload-mail-spec-url-notfound.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/uploadmail-144533-0864/screenshots/tc13-15-bulk-upload-no-label-section.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/uploadmail-144533-0864/screenshots/tc13-bulk-upload.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/uploadmail-144533-0864/screenshots/tc13-upload-by-customer-detail.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/uploadmail-144533-0864/screenshots/tc13-upload-by-customer.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/browser-sessions/uploadmail-144533-0864/screenshots/tc13-upload-customer-detail.png
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/bugs/bug-list.md
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/report.md
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/run-summary.json
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/04_Execution/execu_2026-12-01_14-45-33/zephyr-results.json
+ create mode 100644 releases/R94/R94 S3/PSM-12791 - Operator - Disable Print Customer Label/05_Bugs/bug-list.md
+ create mode 100644 test/psm-12561/00-common.md
+ create mode 100644 test/psm-12561/01-web-brand-email.md
+ create mode 100644 test/psm-12561/02-web-regression.md
+ create mode 100644 test/psm-12561/03-remote-cross-brand.md
+ create mode 100644 test/psm-12561/04-api.md
+ create mode 100644 test/psm-12561/05-brand-change.md
+ create mode 100644 test/psm-12773/00-common.md
+ create mode 100644 test/psm-12773/01-store6-range-matrix.md
+ create mode 100644 test/psm-12773/02-store1146-hide-random-api.md
+ create mode 100644 test/psm-12773/03-readonly-ui-auth-responsive.md
+ create mode 100644 test/psm-12773/04-api-negative.md
+ create mode 100644 test/psm-12791/00-common.md
+ create mode 100644 test/psm-12791/01-header-tabs-actions.md
+ create mode 100644 test/psm-12791/02-statuses-urls-pages.md
+ create mode 100644 test/psm-12791/03-store-cache-bundle-responsive.md
+ create mode 100644 test/psm-12791/04-upload-mail-regression.md
+ create mode 100644 test/psm-12791/05-auth.md
+ create mode 100644 test/psm-12791/06-rerun-label-invited.md
+ create mode 100644 tools/build_12561.js
+ create mode 100644 tools/build_12773.js
+ create mode 100644 tools/build_12791.js
+ create mode 100644 tools/psm12773_reg.js
+Chats imported: 37 file(s).
+branch 'main' set up to track 'origin/main'.
+To https://github.com/AbdelrhmanGaberKhamis/PostScanMail-Testing.git
+   7bd2f19..80c91b7  main -> main
+Synced.
+80c91b7 Merge branch 'main' of https://github.com/AbdelrhmanGaberKhamis/PostScanMail-Testing
+c2c3d32 sync from ABDELRHMAN 2026-12-02 10:47
+7bd2f19 sync from ABDELRHMAN 2026-12-01 23:58
+2a320c2 Merge branch 'main' of https://github.com/AbdelrhmanGaberKhamis/PostScanMail-Testing
+090c6e4 sync from ABDELRHMAN 2026-12-01 14:39
+e340091 sync from ABDELRHMAN 2026-12-01 14:37

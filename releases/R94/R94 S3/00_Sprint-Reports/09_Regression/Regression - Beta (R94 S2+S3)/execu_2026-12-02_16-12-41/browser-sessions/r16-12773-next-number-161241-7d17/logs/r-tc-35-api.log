@@ -1,0 +1,13 @@
+R-TC-35 2026-12-02T14:29:27Z
+-- operator_admin GET /stores/920/next-mailbox-number
+403 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"c7e33da0-ee5c-11f1-bf05-33225ec3844a"}]}
+-- operator_admin GET /stores/1146/next-mailbox-number
+ERR fetch failed
+-- operator_admin GET /stores/920?with_extra_details=1
+403 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"d227e440-ee5c-11f1-ba95-07ad6c2f12c0"}]}
+-- operator_admin POST /stores/920 json _method PUT ranges 1-5 (must be rejected)
+403 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"d7a75a00-ee5c-11f1-86d1-f1d538ccb79b"}]}
+-- store 920 ranges (operator_albuquerque)
+200 {"status":1,"data":{"mailbox_number":489}}
+-- RETRY (attempt 1 'ERR fetch failed') 2026-12-02T14:30:05Z operator_admin GET /stores/1146/next-mailbox-number
+403 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"de324f40-ee5c-11f1-8635-9f8fdb104531"}]}

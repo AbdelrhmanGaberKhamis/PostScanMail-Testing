@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"Regression r18 PSM-12534 role demo","toolUseId":"toolu_01T8jmyqPNAkoq7JcdFJj8jq","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

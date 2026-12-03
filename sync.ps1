@@ -20,8 +20,10 @@ function Mirror($from, $to) {
   if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE): $from -> $to" }
 }
 function Export-Claude {   # this PC's Claude setup -> repo
-  Mirror $memLive (Join-Path $cs 'memory')
-  Mirror $sklLive (Join-Path $cs 'skills\qa-test-cycle')
+  # A PC that was never set up (no MEMORY.md / SKILL.md) must not mirror an empty folder over the shared copy.
+  if (Test-Path (Join-Path $memLive 'MEMORY.md')) { Mirror $memLive (Join-Path $cs 'memory') }
+  else { Write-Warning 'No local Claude memory yet: run .\sync.ps1 -FirstTime on this PC first.' }
+  if (Test-Path (Join-Path $sklLive 'SKILL.md')) { Mirror $sklLive (Join-Path $cs 'skills\qa-test-cycle') }
   if (Test-Path $setLive) { Copy-Item $setLive (Join-Path $cs 'settings.json') -Force }
 }
 function Import-Claude {   # repo -> this PC's Claude setup

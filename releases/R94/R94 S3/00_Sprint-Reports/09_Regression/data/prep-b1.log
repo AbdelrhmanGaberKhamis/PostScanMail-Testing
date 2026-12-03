@@ -1,0 +1,79 @@
+b1 create 200 {"status":1,"data":{"success":true,"token":null}}
+b1 password 200
+b1 342205 {"6":{"sub_id":472980,"instore":6,"site":101,"mailbox":"42","status":1,"alias_id":839906},"920":{"sub_id":472981,"instore":920,"site":1022,"mailbox":"489","status":1,"alias_id":839906}}
+DONE accounts
+820535 sections 2 status now: Accepted
+CALLS POST /api/v2/admins/actions/auth?_=1796222739526 200 {"username":"helmy","password":"1234"}
+PUT /api/v2/user-alias-store-subscriptions/544684?_=1796222766365 200 {"consent_form_status":"2"}
+store 6 need 85 fresh pending available 0
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796222814095 200
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796223005648 200
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796223197376 200
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796223391166 200
+upload 6 5 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796223581228 200
+store 8 need 3 fresh pending available 0
+upload 8 3 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/111/items/actions/upload?_=1796223662533 200
+store 920 need 29 fresh pending available 0
+upload 920 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/1022/items/actions/upload?_=1796223726148 200
+upload 920 9 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/1022/items/actions/upload?_=1796223937366 200
+store 1146 need 9 fresh pending available 0
+upload 1146 9 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/1248/items/actions/upload?_=1796224063281 200
+DONE upload
+a4 store 6 items 6189982:860590 6189983:860591 6189984:860592 6189985:860593 6189986:860594 6189987:860595 6189988:860596 6189989:860597
+a6 store 6 items 6189990:860598 6189991:860599 6189992:860600
+a7 store 6 items 6189993:860601 6189994:860602
+m1 store 6 items 6189995:860603 6189996:860604 6189997:860605
+c1 store 6 items 6189998:860606 6189999:860607 6190000:860608
+c2 store 6 items 6190001:860609 6190002:860610
+r1 store 6 items 6190003:860611 6190004:860612 6190005:860613
+p1 store 6 items 6190006:860614 6190007:860615 6190008:860616
+p2 store 6 items 6190009:860617 6190010:860618 6190011:860619
+p3 store 6 items 6190012:860620 6190013:860621 6190014:860622
+p4 store 6 items 6190015:860623 6190016:860624 6190017:860625
+q1 store 6 items 6190018:860626 6190019:860627 6190020:860628
+q2 store 6 items 6190021:860629 6190022:860630 6190023:860631
+q3 store 6 items 6190024:860632 6190025:860633 6190026:860634
+q4 store 6 items 6190027:860635 6190028:860636 6190029:860637
+q5 store 6 items 6190030:860638 6190031:860639 6190032:860640
+s1 store 6 items 6190033:860641 6190034:860642
+s2 store 6 items 6190035:860643 6190036:860644
+s3 store 6 items 6190037:860645 6190038:860646
+s4 store 6 items 6190039:860647 6190040:860648
+s5 store 6 items 6190041:860649 6190042:860650
+s6 store 6 items 6190043:860651 6190044:860652
+u1 store 6 items 6190045:860653 6190046:860654 6190047:860655
+u2 store 6 items 6190048:860656 6190049:860657
+v1 store 6 items 6190050:860658 6190051:860659 6190052:860660
+w1 store 6 items 6190053:860661 6190054:860662 6190055:860663
+w2 store 6 items 6190056:860664 6190057:860665 6190058:860666
+w3 store 6 items 6190059:860667 6190060:860668 6190061:860669
+x1 store 6 items 6190062:860670
+b1 store 6 items 6190097:860675 6190098:860676 6190099:860677 6190100:860678
+d1 store 8 items 6190063:133959 6190064:133960 6190065:133961
+m1 store 920 items 6190066:116980 6190067:116981 6190068:116982
+p1 store 920 items 6190069:116983
+p2 store 920 items 6190070:116984
+p3 store 920 items 6190071:116985
+p4 store 920 items 6190072:116986
+q1 store 920 items 6190073:116987
+q2 store 920 items 6190074:116988
+q3 store 920 items 6190075:116989
+q4 store 920 items 6190076:116990
+q5 store 920 items 6190077:116991
+s1 store 920 items 6190078:116992
+s2 store 920 items 6190079:116993
+s3 store 920 items 6190080:116994
+s4 store 920 items 6190081:116995
+s5 store 920 items 6190082:116996
+s6 store 920 items 6190083:116997
+u1 store 920 items 6190084:116998 6190085:116999
+u2 store 920 items 6190090:117000
+v1 store 920 items 6190091:117001 6190092:117002
+w1 store 920 items 6190093:117003
+w2 store 920 items 6190094:117004
+w3 store 920 items 6190095:117005
+x1 store 920 items 6190096:117006
+b1 store 920 items 6190191:117007 6190192:117008
+t1 store 1146 items 6189973:124534 6189974:124535 6189975:124536 6189976:124537 6189977:124538
+t2 store 1146 items 6189978:124539 6189979:124540 6189980:124541 6189981:124542
+DONE assign
