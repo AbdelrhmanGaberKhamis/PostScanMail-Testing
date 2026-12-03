@@ -1,0 +1,3 @@
+async page => { const p=page.context().pages()[0]; await p.goto('https://operatorbeta.postscanmail.com/reports/closed-accounts'); await p.waitForTimeout(8000);
+const s=p.getByRole('textbox',{name:'Search'}); await s.fill('R94A6'); await s.press('Enter'); await p.waitForTimeout(6000);
+await p.screenshot({path:'C:/Users/abdel/PostScanMail-Testing/releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/screenshots/r-tc-31c-closed-accounts-a6.png'}); return await p.evaluate(()=>document.body.innerText.split('New Items After Closing')[1]); }

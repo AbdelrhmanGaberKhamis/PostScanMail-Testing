@@ -626,13 +626,146 @@
    "end": "14:52:00",
    "shot": "",
    "note": "BLOCKED (B2) — no request-mode store on beta: Atlanta (no setting-70 row) closes DIRECTLY, same as in the PSM-12534 story run (11-12, AC-04 \"not testable on beta\") — no pending close request can exist"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-06",
+   "key": "PSM-T38277",
+   "status": "blocked",
+   "start": "14:48:00",
+   "end": "14:48:34",
+   "shot": "r-tc-06-blocked.png",
+   "note": "BLOCKED — precondition gone: ta1's automated shipment (item 859248, op 20814968) was \"Forward Canceled\" (status 18) since 2026-11-18, so nothing blocks the closure; the UI close on ta1 then succeeded (ta1 is now Closed — executor did not read the status first)"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-47",
+   "key": "PSM-T38319",
+   "status": "blocked",
+   "start": "14:48:40",
+   "end": "14:48:40",
+   "shot": "",
+   "note": "BLOCKED — precondition gone: ta1's automated shipment (item 859248, op 20814968) was \"Forward Canceled\" (status 18) since 2026-11-18, so nothing blocks the closure — 403 code 188 cannot be produced"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-09",
+   "key": "PSM-T38280",
+   "status": "blocked",
+   "start": "14:48:40",
+   "end": "14:48:40",
+   "shot": "",
+   "note": "BLOCKED — needs a rejected closure; ta1 was closed (see TC-06)"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-07",
+   "key": "PSM-T38278",
+   "status": "passed",
+   "start": "14:49:44",
+   "end": "14:51:32",
+   "shot": "r-tc-07-blocked.png",
+   "note": "a7: Scan op 20830730 locked (in progress) → UI Close Account did not close (account Active, sub 472926 = 1, items unchanged); API close → 403 code 85 \"Account has in-progress operations\" (uuid dd0e1fe0-ee5f-11f1-a35e-21aa4633a0e8)"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-41",
+   "key": "PSM-T38312",
+   "status": "warning",
+   "start": "14:52:00",
+   "end": "14:52:40",
+   "shot": "r-tc-41-expired.png",
+   "note": "QUESTION — removing auth_token from localStorage does not log the page out (token kept in memory); Close Account did not close a7 (still Active); reload → Operator Login. A truly expired token was not available"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-42",
+   "key": "PSM-T38313",
+   "status": "passed",
+   "start": "14:52:43",
+   "end": "14:53:27",
+   "shot": "r-tc-42-closed-accounts-deeplink.png",
+   "note": "No session: reload and deep link /reports/closed-accounts → Operator Login, no data"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-43",
+   "key": "PSM-T38314",
+   "status": "passed",
+   "start": "10:29:00",
+   "end": "10:30:00",
+   "shot": "r-tc-43-atlanta-search.png",
+   "note": "2026-12-03: Atlanta operator search for a7 (email, \"R94A7\") → \"No results matching your search.\"; API search empty"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-50",
+   "key": "PSM-T38322",
+   "status": "passed",
+   "start": "14:51:38",
+   "end": "14:51:38",
+   "shot": "",
+   "note": "No token → 401 code 32 (uuid e100d830-ee5f-11f1-aa25-4fb730c8e94e)"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-51",
+   "key": "PSM-T38323",
+   "status": "passed",
+   "start": "14:51:33",
+   "end": "14:51:33",
+   "shot": "",
+   "note": "Atlanta operator token on a7 close → 403 code 15 (uuid dd96fd90-ee5f-11f1-b140-51d1fb0937f1); a7 Active"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-52",
+   "key": "PSM-T38324",
+   "status": "passed",
+   "start": "14:51:34",
+   "end": "14:51:35",
+   "shot": "",
+   "note": "Customer token → close 403 code 15, recycle-account-items 403 code 15; nothing changed"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-53",
+   "key": "PSM-T38325",
+   "status": "passed",
+   "start": "14:51:36",
+   "end": "14:51:36",
+   "shot": "",
+   "note": "Close account 814095 with a7's sub 472926 → 404 code 9412 \"Account store subscription not found\"; a7 unchanged"
+  },
+  {
+   "session": "r02-12534-negatives-161241-7d17",
+   "story": "PSM-12534",
+   "id": "TC-54",
+   "key": "PSM-T38326",
+   "status": "passed",
+   "start": "14:51:37",
+   "end": "14:51:37",
+   "shot": "",
+   "note": "No account_store_subscription_ids → 422 code 19 \"…ids field is required.\""
   }
  ],
  "defects": [],
  "notes": [
   "PSM-12561: store 6 support email is now me814@softxpertdev.com (was me84@ on 12-01); UI and API follow the DB.",
   "PSM-12773: r16 released mailbox 5 at store 6 in Manager for TC-06 (deactivated sub 467298, test account of 2026-11-30); it was then taken by qa.r94reg.n1 (TC-13). Store 6 / 1146 settings restored to baseline. Invalid token → 404 code 12 (platform-wide, known).",
-  "PSM-12552 r13 left on abdelrhman@: 860671 discarded, 860672 shredded, 860673 \"Queued for Shipping\" (Forward dialog opened, not shipped), 860674 untouched; a Developer API key was created and revoked."
+  "PSM-12552 r13 left on abdelrhman@: 860671 discarded, 860672 shredded, 860673 \"Queued for Shipping\" (Forward dialog opened, not shipped), 860674 untouched; a Developer API key was created and revoked.",
+  "UNINTENDED CHANGE: r02 closed the old QA account qa.psm12534.a1@ (ta1, 814095, Anaheim 33885) — it was meant to be read-only, but its automated shipment had been cancelled on 2026-11-18, so the closure went through. Reopen in Manager only if the tester wants it."
  ],
  "blockers": [
   {
@@ -655,6 +788,10 @@
   {
    "id": "Q1 · PSM-12552 TC-10",
    "text": "Discard and Shred completions send no push and no email on beta, and beta has never had Discard/Shred push types (only Scan, New Mail, Rescan, Transfer, Forward, Pickup, AI Summary Ready, Account Suspension). Should TC-10 expect only the Forward/Pickup push? Ship was not completed (it buys a label)."
+  },
+  {
+   "id": "Q2 · PSM-12534 TC-41",
+   "text": "Removing auth_token from localStorage does not end the Operator session until reload (token kept in memory); the close was not applied. Accept as \"session expiry = token invalid on the server\" (not testable without a really expired token), or do you want it tested with a server-revoked token?"
   }
  ]
 }

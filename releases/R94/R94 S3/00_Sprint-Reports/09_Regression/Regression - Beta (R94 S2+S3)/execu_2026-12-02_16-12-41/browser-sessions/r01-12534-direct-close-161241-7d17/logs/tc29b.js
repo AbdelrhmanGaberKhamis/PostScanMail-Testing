@@ -1,0 +1,1 @@
+async page => { const o=[]; for(const p of page.context().pages().slice(1)){ o.push(await p.evaluate(()=>[document.body.innerText.match(/Status\n[^\n]*/)?.[0], document.body.innerText.match(/[^\n]*already[^\n]*/g)])); } return JSON.stringify(o); }

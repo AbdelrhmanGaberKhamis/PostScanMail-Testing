@@ -25,3 +25,10 @@ Tester decisions 2026-12-02 for the R94 S2 + R94 S3 regression on **Beta**:
 - Results: data/results.json. Builder: tools/build_regression_r94s23_beta.js, then tools/render_run_page.js (prepend <!DOCTYPE html>).
 - Online report: https://claude.ai/artifact/4KRqKpAkbokytysVpkyL4C (slug 1ade1b9a-c129-4ca1-a8ae-ce6f07ea9735).
 - Blocker B1: beta AI summaries fail with "Invalid Claude API key" (since 11-18), which blocks the PSM-12552 summary cases.
+
+**Stopped 2026-12-03 ~10:35 UTC (the tester said "stop here").**
+- Recorded: 43 pass, 0 fail, 24 blocked, 2 questions (data/results.json).
+- Killed mid-run with no results recorded: r01, r04, r18, r05, r06, r09. Their accounts are partly changed: m1/c1/c2 Discard was in progress, r1 had a Discard, p1–p3 were deactivated/closed, u1/u2 had covered items.
+- Never started: r07, r08, r10, r11, r17, r19, r20.
+- Open questions to raise: B1 (Claude key), B2 (no request-mode store), Q1 (12552 TC-10), Q2 (12534 TC-41). ta1 (qa.psm12534.a1@, 814095) was closed by mistake — offer a Manager reopen.
+- To resume: check each account's state and the session evidence first.
