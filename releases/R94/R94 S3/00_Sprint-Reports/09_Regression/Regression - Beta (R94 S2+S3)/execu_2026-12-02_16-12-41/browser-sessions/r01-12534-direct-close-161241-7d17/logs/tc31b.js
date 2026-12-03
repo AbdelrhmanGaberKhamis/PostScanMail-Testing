@@ -1,0 +1,4 @@
+async page => { const p=page.context().pages()[0]; const rs=[]; p.on('response', async r=>{ if(r.request().method()!=='GET' && r.url().includes('ml-api')) rs.push(r.request().method()+' '+r.url().replace(/.*api\/v2/,'')+' '+r.status()+' '+(await r.text().catch(()=>'')).slice(0,400)); });
+await p.getByRole('dialog').getByRole('button',{name:'Reopen Account'}).click(); await p.waitForTimeout(10000);
+const t=await p.evaluate(()=>document.body.innerText.match(/[^\n]*(reopen|Reopen|Active|Closed)[^\n]*/g).slice(0,8)); await p.screenshot({path:'C:/Users/abdel/PostScanMail-Testing/releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/screenshots/r-tc-31b-after-reopen.png'});
+return JSON.stringify({rs,t}); }

@@ -1,1 +1,1 @@
-{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"Regression r01 PSM-12534 close","toolUseId":"toolu_01AqG3La2Gf3V9tWwAwUmdgK","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"Regression r01 PSM-12534 close","toolUseId":"toolu_01AqG3La2Gf3V9tWwAwUmdgK","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5"}

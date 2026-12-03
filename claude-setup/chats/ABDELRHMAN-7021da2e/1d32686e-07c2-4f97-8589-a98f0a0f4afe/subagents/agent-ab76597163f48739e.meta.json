@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"Regression r06 PSM-12707 discard","toolUseId":"toolu_01M9BvTZthWYS5cAzbCyuA8p","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5"}

@@ -1,0 +1,3 @@
+async page => { const p=page.context().pages()[0]; await p.goto('https://managerbeta.postscanmail.com/dashboard/customers/820503/activity-log'); await p.waitForTimeout(9000);
+const a=await p.evaluate(()=>document.body.innerText.split('Account\nMail Items\nStatus History')[1]?.replace(/\n+/g,' | ').slice(0,800)||document.body.innerText.slice(-800));
+await p.screenshot({path:'C:/Users/abdel/PostScanMail-Testing/releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/screenshots/r-tc-30c-a6-activity-log.png'}); return a; }
