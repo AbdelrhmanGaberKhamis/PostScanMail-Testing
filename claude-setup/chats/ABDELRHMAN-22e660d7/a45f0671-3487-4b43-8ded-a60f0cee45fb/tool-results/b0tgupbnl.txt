@@ -1,0 +1,653 @@
+Chats exported: 3 file(s).
+From https://github.com/AbdelrhmanGaberKhamis/PostScanMail-Testing
+ * branch            main       -> FETCH_HEAD
+   7bd2f19..5e0beba  main       -> origin/main
+Merge made by the 'ort' strategy.
+ NEW-PC-SETUP.md                                    |  222 +
+ .../1d32686e-07c2-4f97-8589-a98f0a0f4afe.jsonl     |  Bin 0 -> 5508061 bytes
+ .../subagents/agent-a05748b58e0c4f383.jsonl        |  Bin 0 -> 255689 bytes
+ .../subagents/agent-a05748b58e0c4f383.meta.json    |  Bin 0 -> 292 bytes
+ .../subagents/agent-a0ce036dae46a1f70.jsonl        |  Bin 0 -> 543472 bytes
+ .../subagents/agent-a0ce036dae46a1f70.meta.json    |  Bin 0 -> 285 bytes
+ .../subagents/agent-a1d69dbc8e3ac63ba.jsonl        |  Bin 0 -> 1246799 bytes
+ .../subagents/agent-a1d69dbc8e3ac63ba.meta.json    |  Bin 0 -> 289 bytes
+ .../subagents/agent-a77c2f43fc3663436.jsonl        |  Bin 0 -> 725404 bytes
+ .../subagents/agent-a77c2f43fc3663436.meta.json    |  Bin 0 -> 292 bytes
+ .../subagents/agent-a79fdec61c1276560.jsonl        |  Bin 0 -> 370024 bytes
+ .../subagents/agent-a79fdec61c1276560.meta.json    |  Bin 0 -> 288 bytes
+ .../subagents/agent-a7eee7243de550239.jsonl        |  Bin 0 -> 2710786 bytes
+ .../subagents/agent-a7eee7243de550239.meta.json    |  Bin 0 -> 288 bytes
+ .../subagents/agent-a8e469b0f5b0041de.jsonl        |  Bin 0 -> 292661 bytes
+ .../subagents/agent-a8e469b0f5b0041de.meta.json    |  Bin 0 -> 293 bytes
+ .../subagents/agent-ab8084c8ce14d3be3.jsonl        |  Bin 0 -> 2346610 bytes
+ .../subagents/agent-ab8084c8ce14d3be3.meta.json    |  Bin 0 -> 288 bytes
+ .../subagents/agent-ac3033dbc116154cc.jsonl        |  Bin 0 -> 576913 bytes
+ .../subagents/agent-ac3033dbc116154cc.meta.json    |  Bin 0 -> 290 bytes
+ .../subagents/agent-ad4d1d08edb699fdf.jsonl        |  Bin 0 -> 876747 bytes
+ .../subagents/agent-ad4d1d08edb699fdf.meta.json    |  Bin 0 -> 290 bytes
+ .../subagents/agent-aee24c5d1f27d3c20.jsonl        |  Bin 0 -> 565563 bytes
+ .../subagents/agent-aee24c5d1f27d3c20.meta.json    |  Bin 0 -> 287 bytes
+ .../subagents/agent-af4813e25d68ca6c9.jsonl        |  Bin 0 -> 575952 bytes
+ .../subagents/agent-af4813e25d68ca6c9.meta.json    |  Bin 0 -> 288 bytes
+ .../tool-results/b1j9kok71.txt                     |  Bin 0 -> 51858 bytes
+ .../tool-results/bkh1kam63.txt                     |  Bin 0 -> 35675 bytes
+ ...archJiraIssuesUsingJql-1796218014577-h4o98a.txt |  Bin 0 -> 186230 bytes
+ .../1da506df-2244-4027-b0c3-a9f0bfcb9c0a.jsonl     |  Bin 0 -> 1520946 bytes
+ .../tool-results/btktnj011.txt                     |  Bin 0 -> 111401 bytes
+ .../31e118ed-605e-477b-8afb-4811065cadf9.jsonl     |  Bin 1657600 -> 3456863 bytes
+ .../58079ce6-09d9-46bc-83b8-93858fe33f66.jsonl     |  Bin 1871747 -> 1873608 bytes
+ .../82858a61-d880-4a9f-b7dc-5fd6d8af6c45.jsonl     |  Bin 2680065 -> 4403708 bytes
+ .../94e3b5b1-65d8-47ec-93f4-6f9fed70c682.jsonl     |  Bin 1783390 -> 5186645 bytes
+ .../b934d41a-48ca-45d5-914b-0ec22d5e5a60.jsonl     |  Bin 473312 -> 475540 bytes
+ .../bee1a249-c0d9-4d1a-b55a-7f4fc3ecd267.jsonl     |  Bin 29618117 -> 32637813 bytes
+ claude-setup/memory/MEMORY.md                      |    1 +
+ claude-setup/memory/psm-12734-update-rule.md       |    2 +
+ claude-setup/memory/r94-s2-s3-beta-regression.md   |   27 +
+ .../execu_2026-12-01_bug-retest/consol-2-menu.png" |  Bin 0 -> 120423 bytes
+ .../consol-forward-selected.png"                   |  Bin 0 -> 170916 bytes
+ .../consolidate-2026-12-02.log"                    |   12 +
+ .../R94-S2-S3_Regression-Suite_Beta.xlsx           |  Bin 0 -> 64849 bytes
+ .../09_Regression/R94-S2-S3_Selected-Cases_Beta.md |  304 +
+ .../09_Regression/R94-S2-S3_suite-input.json       | 8554 ++++++++++++++++++
+ .../execu_2026-12-02_16-12-41/.run-start           |    1 +
+ .../logs/after-860590.log                          |    1 +
+ .../logs/after-860591.log                          |    1 +
+ .../logs/after-860592.log                          |    1 +
+ .../logs/after-860593.log                          |    1 +
+ .../logs/after-860594.log                          |    1 +
+ .../logs/after-860595.log                          |    1 +
+ .../logs/after-860596.log                          |    1 +
+ .../logs/after-860597.log                          |    1 +
+ .../logs/baseline-860590.log                       |    1 +
+ .../logs/baseline-860591.log                       |    1 +
+ .../logs/baseline-860592.log                       |    1 +
+ .../logs/baseline-860593.log                       |    1 +
+ .../logs/baseline-860594.log                       |    1 +
+ .../logs/baseline-860595.log                       |    1 +
+ .../logs/baseline-860596.log                       |    1 +
+ .../logs/baseline-860597.log                       |    1 +
+ .../logs/baseline-860598.log                       |    1 +
+ .../logs/baseline-860599.log                       |    1 +
+ .../logs/baseline-860600.log                       |    1 +
+ .../logs/closed-accounts-api-1.log                 |    1 +
+ .../logs/db-a4-after-close.log                     |   15 +
+ .../screenshots/r-tc-01a-close-dialog.png          |  Bin 0 -> 94385 bytes
+ .../screenshots/r-tc-01b-after-close.png           |  Bin 0 -> 41974 bytes
+ .../screenshots/r-tc-01c-profile-closed.png        |  Bin 0 -> 41832 bytes
+ .../screenshots/r-tc-08a-closed-before.png         |  Bin 0 -> 43170 bytes
+ .../screenshots/r-tc-08b-closed-accounts-after.png |  Bin 0 -> 45531 bytes
+ .../logs/baseline-859245.log                       |    1 +
+ .../logs/baseline-859248.log                       |    1 +
+ .../logs/baseline-859253.log                       |    1 +
+ .../logs/baseline-860601.log                       |    1 +
+ .../logs/r-tc-07-api-close.log                     |    1 +
+ .../logs/r-tc-07-lock.log                          |    1 +
+ .../logs/r-tc-50-noauth.log                        |    2 +
+ .../logs/r-tc-51-atl.log                           |    1 +
+ .../logs/r-tc-52-cust-close.log                    |    1 +
+ .../logs/r-tc-52-cust-recycle.log                  |    1 +
+ .../logs/r-tc-53-foreign-sub.log                   |    1 +
+ .../logs/r-tc-54-noids.log                         |    1 +
+ .../screenshots/r-tc-06-blocked.png                |  Bin 0 -> 45209 bytes
+ .../screenshots/r-tc-07-blocked.png                |  Bin 0 -> 44193 bytes
+ .../screenshots/r-tc-41-expired.png                |  Bin 0 -> 44193 bytes
+ .../r-tc-42-closed-accounts-deeplink.png           |  Bin 0 -> 30715 bytes
+ .../screenshots/r-tc-42-logged-out-reload.png      |  Bin 0 -> 30715 bytes
+ .../logs/after-124534.log                          |    1 +
+ .../logs/after-124535.log                          |    1 +
+ .../logs/after-124536.log                          |    1 +
+ .../logs/after-124537.log                          |    1 +
+ .../logs/after-124538.log                          |    1 +
+ .../logs/base-124534.log                           |    1 +
+ .../logs/base-124535.log                           |    1 +
+ .../logs/base-124536.log                           |    1 +
+ .../logs/base-124537.log                           |    1 +
+ .../logs/base-124538.log                           |    1 +
+ .../logs/base-124539.log                           |    1 +
+ .../logs/base-124540.log                           |    1 +
+ .../logs/base-124541.log                           |    1 +
+ .../logs/base-124542.log                           |    1 +
+ .../logs/r-tc-46-close.log                         |    1 +
+ .../logs/t2after-124539.log                        |    1 +
+ .../logs/t2after-124540.log                        |    1 +
+ .../logs/t2after-124541.log                        |    1 +
+ .../screenshots/r-tc-12-dialog.png                 |  Bin 0 -> 92847 bytes
+ .../screenshots/r-tc-12-sent.png                   |  Bin 0 -> 41196 bytes
+ .../logs/r-tc-05-api-10043.log                     |    3 +
+ .../screenshots/bulk-1-home.png                    |  Bin 0 -> 94833 bytes
+ .../screenshots/bulk-1796222931761-0.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222931769-1.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222931771-2.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222939133-0.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222939137-1.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222939140-2.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-2-upload.png                  |  Bin 0 -> 54108 bytes
+ .../screenshots/bulk-2b-dd.png                     |  Bin 0 -> 61059 bytes
+ .../screenshots/bulk-3-files.png                   |  Bin 0 -> 79291 bytes
+ .../screenshots/bulk-4-after.png                   |  Bin 0 -> 54106 bytes
+ .../screenshots/r-tc-01-p1-deactivated.png         |  Bin 0 -> 63222 bytes
+ .../screenshots/r-tc-05-closed-10043.png           |  Bin 0 -> 49591 bytes
+ .../screenshots/r-tc-05-closed-3813.png            |  Bin 0 -> 42969 bytes
+ .../screenshots/tmp-addr.png                       |  Bin 0 -> 72556 bytes
+ .../logs/inbox-console.log                         |    7 +
+ .../screenshots/bulk-1-home.png                    |  Bin 0 -> 94886 bytes
+ .../screenshots/bulk-1796222968371-0.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222968373-1.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222968375-2.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222975646-0.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222975648-1.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-1796222975649-2.png           |  Bin 0 -> 552851 bytes
+ .../screenshots/bulk-2-upload.png                  |  Bin 0 -> 54106 bytes
+ .../screenshots/bulk-2b-dd.png                     |  Bin 0 -> 61058 bytes
+ .../screenshots/bulk-3-files.png                   |  Bin 0 -> 79007 bytes
+ .../screenshots/bulk-4-after.png                   |  Bin 0 -> 53859 bytes
+ .../screenshots/r-tc-01-inbox.png                  |  Bin 0 -> 91253 bytes
+ .../screenshots/r-tc-02-info.png                   |  Bin 0 -> 89091 bytes
+ .../screenshots/r-tc-08-details.png                |  Bin 0 -> 267373 bytes
+ .../screenshots/setup-addresses.png                |  Bin 0 -> 72737 bytes
+ .../screenshots/setup-deactivate-dialog.png        |  Bin 0 -> 103651 bytes
+ .../screenshots/setup-manage.png                   |  Bin 0 -> 23016 bytes
+ .../logs/console-errors.log                        |    7 +
+ .../logs/setup-open-scan.log                       |    1 +
+ .../logs/tc05-resummarize-6153711.log              |    1 +
+ .../logs/tc05-time.log                             |    1 +
+ .../logs/tc25-item-6184232.log                     |    1 +
+ .../logs/tc25-request-6184232.log                  |    1 +
+ .../logs/tc25-time.log                             |    1 +
+ .../logs/tc27-cross-account.log                    |    1 +
+ .../logs/tc27-time.log                             |    1 +
+ .../logs/tc28-401.log                              |    4 +
+ .../r12-12552-owner-api-161241-7d17/logs/tc28.js   |   12 +
+ .../screenshots/r-tc-02-menu.png                   |  Bin 0 -> 134038 bytes
+ .../r-tc-04-ai-summary-failed-859972.png           |  Bin 0 -> 86194 bytes
+ .../screenshots/r-tc-05-resummarize-857836.png     |  Bin 0 -> 89693 bytes
+ .../logs/r10-discard-shred-req.log                 |    4 +
+ .../logs/r26-api.log                               |   10 +
+ .../screenshots/r06-1-automations.png              |  Bin 0 -> 74831 bytes
+ .../screenshots/r06-2-openscan-requested.png       |  Bin 0 -> 309288 bytes
+ .../screenshots/r06-3-operator-upload.png          |  Bin 0 -> 225826 bytes
+ .../screenshots/r06-4-queued-events.png            |  Bin 0 -> 114485 bytes
+ .../screenshots/r06-5-ai-log.png                   |  Bin 0 -> 85922 bytes
+ .../screenshots/r08-email-log.png                  |  Bin 0 -> 59412 bytes
+ .../screenshots/r09-email-log.png                  |  Bin 0 -> 60555 bytes
+ .../screenshots/r09-inbox-new-item.png             |  Bin 0 -> 125300 bytes
+ .../screenshots/r09-queued-events.png              |  Bin 0 -> 117198 bytes
+ .../screenshots/r10-email-log.png                  |  Bin 0 -> 60555 bytes
+ .../screenshots/r10-forward-dialog.png             |  Bin 0 -> 130779 bytes
+ .../screenshots/r10-forward-step2.png              |  Bin 0 -> 117584 bytes
+ .../screenshots/r10-forward-step3.png              |  Bin 0 -> 145898 bytes
+ .../screenshots/r10-operator-discard.png           |  Bin 0 -> 85031 bytes
+ .../screenshots/r10-operator-shred.png             |  Bin 0 -> 53750 bytes
+ .../screenshots/r10-queued-events.png              |  Bin 0 -> 111655 bytes
+ .../screenshots/r16-automation-triggers.png        |  Bin 0 -> 93809 bytes
+ .../screenshots/r26-queued-events.png              |  Bin 0 -> 114523 bytes
+ .../logs/r-tc-18-api.log                           |    1 +
+ .../screenshots/r-tc-01-1174-details.png           |  Bin 0 -> 117334 bytes
+ .../screenshots/r-tc-03-04-store8-details.png      |  Bin 0 -> 107358 bytes
+ .../logs/r14-console.log                           |   46 +
+ .../screenshots/r01-header.png                     |  Bin 0 -> 46144 bytes
+ .../screenshots/r02-after-clicks.png               |  Bin 0 -> 73488 bytes
+ .../screenshots/r04-invited-noha.png               |  Bin 0 -> 42035 bytes
+ .../screenshots/r13-upload-mail.png                |  Bin 0 -> 50841 bytes
+ .../screenshots/r14-print-click.png                |  Bin 0 -> 50919 bytes
+ .../screenshots/r159797-details.png                |  Bin 0 -> 45522 bytes
+ .../screenshots/r160892-details.png                |  Bin 0 -> 44223 bytes
+ .../screenshots/r236217-details.png                |  Bin 0 -> 46144 bytes
+ .../logs/baseline-store1146.log                    |    1 +
+ .../logs/baseline-store6.log                       |    1 +
+ .../logs/r-tc-15-after.log                         |    7 +
+ .../logs/r-tc-15-before.log                        |    7 +
+ .../logs/r-tc-29-console.log                       |   30 +
+ .../logs/r-tc-31-api-next.log                      |    1 +
+ .../logs/r-tc-34-api.log                           |   32 +
+ .../logs/r-tc-35-api.log                           |   13 +
+ .../logs/session-console-final.log                 |   44 +
+ .../screenshots/r-tc-01-range20-50.png             |  Bin 0 -> 45427 bytes
+ .../screenshots/r-tc-02a-range40-60.png            |  Bin 0 -> 45427 bytes
+ .../screenshots/r-tc-02b-range54-58.png            |  Bin 0 -> 45427 bytes
+ .../screenshots/r-tc-03-range60-70.png             |  Bin 0 -> 45427 bytes
+ .../screenshots/r-tc-04-ranges70-80_60-65.png      |  Bin 0 -> 45414 bytes
+ .../screenshots/r-tc-05-ranges1-41_55-60.png       |  Bin 0 -> 45414 bytes
+ .../r-tc-06a-range1-2-before-release.png           |  Bin 0 -> 45427 bytes
+ .../screenshots/r-tc-06b-after-release-reload.png  |  Bin 0 -> 72014 bytes
+ .../screenshots/r-tc-07-baseline-pmb42.png         |  Bin 0 -> 72014 bytes
+ .../r-tc-08a-range42-50-with-5-released.png        |  Bin 0 -> 45427 bytes
+ .../r-tc-08b-range1-2-with-5-released.png          |  Bin 0 -> 45427 bytes
+ .../screenshots/r-tc-15-range100-200.png           |  Bin 0 -> 45427 bytes
+ .../r-tc-19a-after-toggle-sequential.png           |  Bin 0 -> 72789 bytes
+ .../screenshots/r-tc-19b-seq-saved-range1-2.png    |  Bin 0 -> 45427 bytes
+ .../screenshots/r-tc-22a-hidden-on-load.png        |  Bin 0 -> 60204 bytes
+ .../r-tc-22b-unchecked-shows-number.png            |  Bin 0 -> 61092 bytes
+ .../screenshots/r-tc-22c-rechecked-hidden.png      |  Bin 0 -> 60936 bytes
+ .../screenshots/r-tc-25a-random-saved.png          |  Bin 0 -> 48825 bytes
+ .../screenshots/r-tc-25b-random-after-reloads.png  |  Bin 0 -> 59449 bytes
+ .../screenshots/r-tc-25c-1146-restored.png         |  Bin 0 -> 48782 bytes
+ .../screenshots/r-tc-29-nosession.png              |  Bin 0 -> 30715 bytes
+ .../logs/base-133959.log                           |    1 +
+ .../logs/base-133960.log                           |    1 +
+ .../logs/base-133961.log                           |    1 +
+ .../logs/base-860611.log                           |    1 +
+ .../logs/base-860612.log                           |    1 +
+ .../logs/base-860613.log                           |    1 +
+ .../execu_2026-12-02_16-12-41/bugs/bug-list.md     |    6 +
+ .../execu_2026-12-02_16-12-41/report.md            |   29 +
+ .../execu_2026-12-02_16-12-41/run-summary.json     | 3633 ++++++++
+ .../09_Regression/data/accounts.json               | 1922 +++++
+ .../09_Regression/data/prep-1583.log               |   59 +
+ .../09_Regression/data/prep-b1.log                 |   79 +
+ .../09_Regression/data/prep-items.log              |   78 +
+ .../09_Regression/data/prep-items2.log             |   71 +
+ .../09_Regression/data/prep-plan.json              |  593 ++
+ .../09_Regression/data/prep-upload.log             |    3 +
+ .../09_Regression/data/results.json                |  660 ++
+ .../09_Regression/data/shots/bulk-1-home.png       |  Bin 0 -> 18193 bytes
+ .../data/shots/bulk-1796220939449-0.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939470-1.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939471-2.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939473-3.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939475-4.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939476-5.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939478-6.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939480-7.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939482-8.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939485-9.png            |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939488-10.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939492-11.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939495-12.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939497-13.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939502-14.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939504-15.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939507-16.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939509-17.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939511-18.png           |  Bin 0 -> 552851 bytes
+ .../data/shots/bulk-1796220939512-19.png           |  Bin 0 -> 552851 bytes
+ .../09_Regression/data/shots/bulk-2-upload.png     |  Bin 0 -> 40528 bytes
+ .../09_Regression/data/shots/bulk-2b-dd.png        |  Bin 0 -> 47304 bytes
+ .../09_Regression/data/shots/bulk-3-files.png      |  Bin 0 -> 99674 bytes
+ .../09_Regression/data/shots/bulk-4-after.png      |  Bin 0 -> 48175 bytes
+ .../09_Regression/data/shots/bulk-err.png          |  Bin 0 -> 54209 bytes
+ .../09_Regression/data/shots/mgr-0-login.png       |  Bin 0 -> 177726 bytes
+ .../09_Regression/data/shots/mgr-1583-820502.png   |  Bin 0 -> 130801 bytes
+ .../09_Regression/data/shots/mgr-1583-820503.png   |  Bin 0 -> 131426 bytes
+ .../09_Regression/data/shots/mgr-1583-820504.png   |  Bin 0 -> 131012 bytes
+ .../09_Regression/data/shots/mgr-1583-820505.png   |  Bin 0 -> 130220 bytes
+ .../09_Regression/data/shots/mgr-1583-820506.png   |  Bin 0 -> 130674 bytes
+ .../09_Regression/data/shots/mgr-1583-820507.png   |  Bin 0 -> 133604 bytes
+ .../09_Regression/data/shots/mgr-1583-820508.png   |  Bin 0 -> 130945 bytes
+ .../09_Regression/data/shots/mgr-1583-820509.png   |  Bin 0 -> 131532 bytes
+ .../09_Regression/data/shots/mgr-1583-820510.png   |  Bin 0 -> 130647 bytes
+ .../09_Regression/data/shots/mgr-1583-820511.png   |  Bin 0 -> 131005 bytes
+ .../09_Regression/data/shots/mgr-1583-820512.png   |  Bin 0 -> 133479 bytes
+ .../09_Regression/data/shots/mgr-1583-820513.png   |  Bin 0 -> 134028 bytes
+ .../09_Regression/data/shots/mgr-1583-820514.png   |  Bin 0 -> 134309 bytes
+ .../09_Regression/data/shots/mgr-1583-820515.png   |  Bin 0 -> 133803 bytes
+ .../09_Regression/data/shots/mgr-1583-820516.png   |  Bin 0 -> 134100 bytes
+ .../09_Regression/data/shots/mgr-1583-820517.png   |  Bin 0 -> 134961 bytes
+ .../09_Regression/data/shots/mgr-1583-820518.png   |  Bin 0 -> 135144 bytes
+ .../09_Regression/data/shots/mgr-1583-820519.png   |  Bin 0 -> 134157 bytes
+ .../09_Regression/data/shots/mgr-1583-820520.png   |  Bin 0 -> 134596 bytes
+ .../09_Regression/data/shots/mgr-1583-820521.png   |  Bin 0 -> 134103 bytes
+ .../09_Regression/data/shots/mgr-1583-820522.png   |  Bin 0 -> 134976 bytes
+ .../09_Regression/data/shots/mgr-1583-820523.png   |  Bin 0 -> 134961 bytes
+ .../09_Regression/data/shots/mgr-1583-820524.png   |  Bin 0 -> 134407 bytes
+ .../09_Regression/data/shots/mgr-1583-820525.png   |  Bin 0 -> 134826 bytes
+ .../09_Regression/data/shots/mgr-1583-820526.png   |  Bin 0 -> 134843 bytes
+ .../09_Regression/data/shots/mgr-1583-820527.png   |  Bin 0 -> 133668 bytes
+ .../09_Regression/data/shots/mgr-1583-820528.png   |  Bin 0 -> 134141 bytes
+ .../09_Regression/data/shots/mgr-1583-820529.png   |  Bin 0 -> 133702 bytes
+ .../09_Regression/data/shots/mgr-1583-820530.png   |  Bin 0 -> 134456 bytes
+ .../09_Regression/data/shots/mgr-1583-820531.png   |  Bin 0 -> 135154 bytes
+ .../09_Regression/data/shots/mgr-1583-820532.png   |  Bin 0 -> 135213 bytes
+ .../09_Regression/data/shots/mgr-1583-820533.png   |  Bin 0 -> 133955 bytes
+ .../09_Regression/data/shots/mgr-1583-820535.png   |  Bin 0 -> 133953 bytes
+ .../09_Regression/regression-catalog.json          | 9048 ++++++++++++++++++++
+ sync.ps1                                           |    6 +-
+ .../r01-12534-direct-close.md                      |  155 +
+ test/regression-r94s23-beta/r02-12534-negatives.md |  125 +
+ .../r03-12534-request-mode.md                      |  133 +
+ .../r04-12534-multistore-discard.md                |  142 +
+ .../r05-12707-rows-counts.md                       |  259 +
+ test/regression-r94s23-beta/r06-12707-discard.md   |  221 +
+ test/regression-r94s23-beta/r07-12725-storage-a.md |   53 +
+ test/regression-r94s23-beta/r08-12725-storage-b.md |   50 +
+ .../regression-r94s23-beta/r09-12734-single-ops.md |  184 +
+ test/regression-r94s23-beta/r10-12734-api-dr.md    |  125 +
+ .../r11-12734-automation-close.md                  |  186 +
+ test/regression-r94s23-beta/r12-12552-owner-api.md |  340 +
+ .../r13-12552-rules-notifs.md                      |  285 +
+ test/regression-r94s23-beta/r14-12561-ra-email.md  |  146 +
+ .../r15-12791-print-label.md                       |  132 +
+ .../r16-12773-next-number.md                       |  210 +
+ test/regression-r94s23-beta/r17-operator-dr.md     |   34 +
+ test/regression-r94s23-beta/r18-12534-role-demo.md |  109 +
+ test/regression-r94s23-beta/r19-12707-lifecycle.md |  174 +
+ tools/build_r94reg_specs.js                        |   46 +
+ tools/build_regression_r94s23.py                   |  192 +
+ tools/build_regression_r94s23_beta.js              |   57 +
+ tools/psm_bulk_upload.js                           |   67 +-
+ tools/psm_mgr_api.js                               |   31 +
+ tools/r94reg_prep.js                               |  122 +
+ tools/r94reg_specs_def.js                          |   33 +
+ tools/r94reg_specs_def2.js                         |  121 +
+ 326 files changed, 29320 insertions(+), 32 deletions(-)
+ create mode 100644 NEW-PC-SETUP.md
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a05748b58e0c4f383.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a05748b58e0c4f383.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a0ce036dae46a1f70.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a0ce036dae46a1f70.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a1d69dbc8e3ac63ba.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a1d69dbc8e3ac63ba.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a77c2f43fc3663436.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a77c2f43fc3663436.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a79fdec61c1276560.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a79fdec61c1276560.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a7eee7243de550239.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a7eee7243de550239.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a8e469b0f5b0041de.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-a8e469b0f5b0041de.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-ab8084c8ce14d3be3.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-ab8084c8ce14d3be3.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-ac3033dbc116154cc.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-ac3033dbc116154cc.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-ad4d1d08edb699fdf.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-ad4d1d08edb699fdf.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-aee24c5d1f27d3c20.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-aee24c5d1f27d3c20.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-af4813e25d68ca6c9.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/subagents/agent-af4813e25d68ca6c9.meta.json
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/tool-results/b1j9kok71.txt
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/tool-results/bkh1kam63.txt
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1d32686e-07c2-4f97-8589-a98f0a0f4afe/tool-results/mcp-atlassian-searchJiraIssuesUsingJql-1796218014577-h4o98a.txt
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1da506df-2244-4027-b0c3-a9f0bfcb9c0a.jsonl
+ create mode 100644 claude-setup/chats/ABDELRHMAN-7021da2e/1da506df-2244-4027-b0c3-a9f0bfcb9c0a/tool-results/btktnj011.txt
+ create mode 100644 claude-setup/memory/r94-s2-s3-beta-regression.md
+ create mode 100644 "releases/R94/R94 S2/PSM-12734 - Mailbox \342\200\224 Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/04_Execution/execu_2026-12-01_bug-retest/consol-2-menu.png"
+ create mode 100644 "releases/R94/R94 S2/PSM-12734 - Mailbox \342\200\224 Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/04_Execution/execu_2026-12-01_bug-retest/consol-forward-selected.png"
+ create mode 100644 "releases/R94/R94 S2/PSM-12734 - Mailbox \342\200\224 Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/04_Execution/execu_2026-12-01_bug-retest/consolidate-2026-12-02.log"
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/R94-S2-S3_Regression-Suite_Beta.xlsx
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/R94-S2-S3_Selected-Cases_Beta.md
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/R94-S2-S3_suite-input.json
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/.run-start
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/after-860590.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/after-860591.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/after-860592.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/after-860593.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/after-860594.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/after-860595.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/after-860596.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/after-860597.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860590.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860591.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860592.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860593.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860594.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860595.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860596.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860597.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860598.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860599.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/baseline-860600.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/closed-accounts-api-1.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/logs/db-a4-after-close.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/screenshots/r-tc-01a-close-dialog.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/screenshots/r-tc-01b-after-close.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/screenshots/r-tc-01c-profile-closed.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/screenshots/r-tc-08a-closed-before.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r01-12534-direct-close-161241-7d17/screenshots/r-tc-08b-closed-accounts-after.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/baseline-859245.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/baseline-859248.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/baseline-859253.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/baseline-860601.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/r-tc-07-api-close.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/r-tc-07-lock.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/r-tc-50-noauth.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/r-tc-51-atl.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/r-tc-52-cust-close.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/r-tc-52-cust-recycle.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/r-tc-53-foreign-sub.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/logs/r-tc-54-noids.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-06-blocked.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-07-blocked.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-41-expired.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-42-closed-accounts-deeplink.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-42-logged-out-reload.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/after-124534.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/after-124535.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/after-124536.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/after-124537.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/after-124538.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124534.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124535.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124536.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124537.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124538.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124539.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124540.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124541.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/base-124542.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/r-tc-46-close.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/t2after-124539.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/t2after-124540.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/logs/t2after-124541.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/screenshots/r-tc-12-dialog.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r03-12534-request-mode-161241-7d17/screenshots/r-tc-12-sent.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/logs/r-tc-05-api-10043.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-1-home.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-1796222931761-0.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-1796222931769-1.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-1796222931771-2.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-1796222939133-0.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-1796222939137-1.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-1796222939140-2.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-2-upload.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-2b-dd.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-3-files.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/bulk-4-after.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/r-tc-01-p1-deactivated.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/r-tc-05-closed-10043.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/r-tc-05-closed-3813.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r05-12707-rows-counts-161241-7d17/screenshots/tmp-addr.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/logs/inbox-console.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-1-home.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-1796222968371-0.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-1796222968373-1.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-1796222968375-2.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-1796222975646-0.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-1796222975648-1.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-1796222975649-2.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-2-upload.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-2b-dd.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-3-files.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/bulk-4-after.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/r-tc-01-inbox.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/r-tc-02-info.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/r-tc-08-details.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/setup-addresses.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/setup-deactivate-dialog.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r09-12734-ui-161241-7d17/screenshots/setup-manage.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/console-errors.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/setup-open-scan.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc05-resummarize-6153711.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc05-time.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc25-item-6184232.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc25-request-6184232.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc25-time.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc27-cross-account.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc27-time.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc28-401.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/logs/tc28.js
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/screenshots/r-tc-02-menu.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/screenshots/r-tc-04-ai-summary-failed-859972.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r12-12552-owner-api-161241-7d17/screenshots/r-tc-05-resummarize-857836.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/logs/r10-discard-shred-req.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/logs/r26-api.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r06-1-automations.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r06-2-openscan-requested.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r06-3-operator-upload.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r06-4-queued-events.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r06-5-ai-log.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r08-email-log.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r09-email-log.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r09-inbox-new-item.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r09-queued-events.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r10-email-log.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r10-forward-dialog.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r10-forward-step2.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r10-forward-step3.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r10-operator-discard.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r10-operator-shred.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r10-queued-events.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r16-automation-triggers.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r13-12552-rules-notifs-161241-7d17/screenshots/r26-queued-events.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r14-12561-ra-email-161241-7d17/logs/r-tc-18-api.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r14-12561-ra-email-161241-7d17/screenshots/r-tc-01-1174-details.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r14-12561-ra-email-161241-7d17/screenshots/r-tc-03-04-store8-details.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/logs/r14-console.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/screenshots/r01-header.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/screenshots/r02-after-clicks.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/screenshots/r04-invited-noha.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/screenshots/r13-upload-mail.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/screenshots/r14-print-click.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/screenshots/r159797-details.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/screenshots/r160892-details.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r15-12791-print-label-161241-7d17/screenshots/r236217-details.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/baseline-store1146.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/baseline-store6.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/r-tc-15-after.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/r-tc-15-before.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/r-tc-29-console.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/r-tc-31-api-next.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/r-tc-34-api.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/r-tc-35-api.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/logs/session-console-final.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-01-range20-50.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-02a-range40-60.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-02b-range54-58.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-03-range60-70.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-04-ranges70-80_60-65.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-05-ranges1-41_55-60.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-06a-range1-2-before-release.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-06b-after-release-reload.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-07-baseline-pmb42.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-08a-range42-50-with-5-released.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-08b-range1-2-with-5-released.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-15-range100-200.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-19a-after-toggle-sequential.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-19b-seq-saved-range1-2.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-22a-hidden-on-load.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-22b-unchecked-shows-number.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-22c-rechecked-hidden.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-25a-random-saved.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-25b-random-after-reloads.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-25c-1146-restored.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r16-12773-next-number-161241-7d17/screenshots/r-tc-29-nosession.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r18-12534-role-demo-161241-7d17/logs/base-133959.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r18-12534-role-demo-161241-7d17/logs/base-133960.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r18-12534-role-demo-161241-7d17/logs/base-133961.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r18-12534-role-demo-161241-7d17/logs/base-860611.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r18-12534-role-demo-161241-7d17/logs/base-860612.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/browser-sessions/r18-12534-role-demo-161241-7d17/logs/base-860613.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/bugs/bug-list.md
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/report.md
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41/run-summary.json
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/accounts.json
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/prep-1583.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/prep-b1.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/prep-items.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/prep-items2.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/prep-plan.json
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/prep-upload.log
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/results.json
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1-home.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939449-0.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939470-1.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939471-2.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939473-3.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939475-4.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939476-5.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939478-6.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939480-7.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939482-8.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939485-9.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939488-10.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939492-11.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939495-12.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939497-13.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939502-14.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939504-15.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939507-16.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939509-17.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939511-18.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-1796220939512-19.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-2-upload.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-2b-dd.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-3-files.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-4-after.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/bulk-err.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-0-login.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820502.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820503.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820504.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820505.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820506.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820507.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820508.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820509.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820510.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820511.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820512.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820513.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820514.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820515.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820516.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820517.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820518.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820519.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820520.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820521.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820522.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820523.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820524.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820525.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820526.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820527.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820528.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820529.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820530.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820531.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820532.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820533.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/data/shots/mgr-1583-820535.png
+ create mode 100644 releases/R94/R94 S3/00_Sprint-Reports/09_Regression/regression-catalog.json
+ create mode 100644 test/regression-r94s23-beta/r01-12534-direct-close.md
+ create mode 100644 test/regression-r94s23-beta/r02-12534-negatives.md
+ create mode 100644 test/regression-r94s23-beta/r03-12534-request-mode.md
+ create mode 100644 test/regression-r94s23-beta/r04-12534-multistore-discard.md
+ create mode 100644 test/regression-r94s23-beta/r05-12707-rows-counts.md
+ create mode 100644 test/regression-r94s23-beta/r06-12707-discard.md
+ create mode 100644 test/regression-r94s23-beta/r07-12725-storage-a.md
+ create mode 100644 test/regression-r94s23-beta/r08-12725-storage-b.md
+ create mode 100644 test/regression-r94s23-beta/r09-12734-single-ops.md
+ create mode 100644 test/regression-r94s23-beta/r10-12734-api-dr.md
+ create mode 100644 test/regression-r94s23-beta/r11-12734-automation-close.md
+ create mode 100644 test/regression-r94s23-beta/r12-12552-owner-api.md
+ create mode 100644 test/regression-r94s23-beta/r13-12552-rules-notifs.md
+ create mode 100644 test/regression-r94s23-beta/r14-12561-ra-email.md
+ create mode 100644 test/regression-r94s23-beta/r15-12791-print-label.md
+ create mode 100644 test/regression-r94s23-beta/r16-12773-next-number.md
+ create mode 100644 test/regression-r94s23-beta/r17-operator-dr.md
+ create mode 100644 test/regression-r94s23-beta/r18-12534-role-demo.md
+ create mode 100644 test/regression-r94s23-beta/r19-12707-lifecycle.md
+ create mode 100644 tools/build_r94reg_specs.js
+ create mode 100644 tools/build_regression_r94s23.py
+ create mode 100644 tools/build_regression_r94s23_beta.js
+ create mode 100644 tools/psm_mgr_api.js
+ create mode 100644 tools/r94reg_prep.js
+ create mode 100644 tools/r94reg_specs_def.js
+ create mode 100644 tools/r94reg_specs_def2.js
+Chats imported: 35 file(s).
+branch 'main' set up to track 'origin/main'.
+To https://github.com/AbdelrhmanGaberKhamis/PostScanMail-Testing.git
+   5e0beba..effa1ec  main -> main
+Synced.
