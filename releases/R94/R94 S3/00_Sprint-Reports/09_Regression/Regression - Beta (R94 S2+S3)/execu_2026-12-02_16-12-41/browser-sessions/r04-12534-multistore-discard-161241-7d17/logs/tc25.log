@@ -1,0 +1,5 @@
+860603: http 200 op 10 st 9 canc null ops 27/56,14/60 acct 0 sub 5
+860604: http 200 op 10 st 12 canc null ops 27/56,14/60,10/12 acct 0 sub 5
+860605: http 200 op 10 st 12 canc null ops 27/56,14/60,10/12 acct 0 sub 5
+860609: http 200 op 10 st 12 canc null ops 27/56,14/60,10/12 acct 0 sub 0
+860610: http 200 op 10 st 12 canc null ops 27/56,14/60,10/12 acct 0 sub 0
