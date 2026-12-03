@@ -20,11 +20,18 @@ const B = 'https://ml-api-beta.maillabs.com/api/v2';
     await p.getByText('Upload New Mail').filter({ visible: true }).first().click({ force: true }); console.log('AT', p.url()); await p.waitForTimeout(5000); await shot('2-upload');
     console.log('UPLOAD', (await p.locator('body').innerText()).replace(/s+/g, ' ').slice(0, 700));
     if (process.env.RECON) return;
-    await p.mouse.click(345, 275); await p.waitForTimeout(1500); await shot('2b-dd');
-    await p.getByText(/^\s*Envelope\s*$/).filter({ visible: true }).first().click(); await p.waitForTimeout(2000);
+    { const dd = p.getByText(/Select Item Type/).filter({ visible: true }).first(); if (await dd.count()) await dd.click(); else await p.mouse.click(345, 275); } await p.waitForTimeout(1500); await shot('2b-dd');
+    const typeRe = new RegExp('^\\s*' + (process.env.UPLOAD_TYPE || 'Envelope') + '\\s*$');
+    console.log('TYPES', (await p.locator('.dropdown-menu, [role=listbox], ul').filter({ visible: true }).allInnerTexts()).join(' | ').replace(/\s+/g, ' ').slice(0, 300));
+    await p.getByText(typeRe).filter({ visible: true }).first().click(); await p.waitForTimeout(2000);
+    if (/Large Envelope|Package/.test(process.env.UPLOAD_TYPE || '')) { // measurements are required for these types
+      const after = (l) => p.locator(`xpath=//*[normalize-space(text())="${l}"]/following::input[1]`).first();
+      await p.locator('xpath=//*[normalize-space(text())="Weight"]/following::input[2]').first().fill('200');
+      await after('Length (cm)').fill('30'); await after('Height (cm)').fill('25'); await p.waitForTimeout(800);
+    }
     await p.locator('input[type=file]').first().setInputFiles(files); await p.waitForTimeout(4000); await shot('3-files');
     await p.getByRole('button', { name: /^\s*Upload\s*$/ }).filter({ visible: true }).last().click();
-    await p.waitForTimeout(20000); await shot('4-after');
+    await p.waitForTimeout(Math.max(30000, 8000 * Number(count))); await shot('4-after');
   } catch (e) { console.log('ERR', e.message.split('\n')[0]); await shot('err'); }
   finally { console.log('POSTS', posts.join(' | ')); await b.close(); for (const f of files) fs.rmSync(f, { force: true }); }
 })();

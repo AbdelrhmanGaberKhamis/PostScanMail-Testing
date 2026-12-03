@@ -1,0 +1,78 @@
+store 6 need 81 fresh pending available 0
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796221198737 200
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796221389939 200
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796221580858 200
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796221771757 200
+upload 6 1 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796221962302 200
+store 8 need 3 fresh pending available 0
+upload 8 3 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/111/items/actions/upload?_=1796222024383 200
+store 920 need 27 fresh pending available 0
+upload 920 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/1022/items/actions/upload?_=1796222086289 200
+upload 920 7 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/1022/items/actions/upload?_=1796222276383 200
+store 1146 need 9 fresh pending available 9
+DONE upload
+a4 store 6 items 6189982:860590 6189983:860591 6189984:860592 6189985:860593 6189986:860594 6189987:860595 6189988:860596 6189989:860597
+a6 store 6 items 
+a7 store 6 items 
+m1 store 6 items 
+c1 store 6 items 
+c2 store 6 items 
+r1 store 6 items 
+p1 store 6 items 
+p2 store 6 items 
+p3 store 6 items 
+p4 store 6 items 
+q1 store 6 items 
+q2 store 6 items 
+q3 store 6 items 
+q4 store 6 items 
+q5 store 6 items 
+s1 store 6 items 
+s2 store 6 items 
+s3 store 6 items 
+s4 store 6 items 
+s5 store 6 items 
+s6 store 6 items 
+u1 store 6 items 
+u2 store 6 items 
+v1 store 6 items 
+w1 store 6 items 
+w2 store 6 items 
+w3 store 6 items 
+x1 store 6 items 
+d1 store 8 items 
+m1 store 920 items 
+p1 store 920 items 
+p2 store 920 items 
+p3 store 920 items 
+p4 store 920 items 
+q1 store 920 items 
+q2 store 920 items 
+q3 store 920 items 
+q4 store 920 items 
+q5 store 920 items 
+s1 store 920 items 
+s2 store 920 items 
+s3 store 920 items 
+s4 store 920 items 
+s5 store 920 items 
+s6 store 920 items 
+u1 store 920 items 
+u2 store 920 items 
+v1 store 920 items 
+w1 store 920 items 
+w2 store 920 items 
+w3 store 920 items 
+x1 store 920 items 
+t1 store 1146 items 6189973:124534 6189974:124535 6189975:124536 6189976:124537 6189977:124538
+t2 store 1146 items 6189978:124539 6189979:124540 6189980:124541 6189981:124542
+DONE assign
+a4 scan 860590 200 ok
+a4 shred 860591 200 ok
+a4 discard 860592 200 ok
+t1 scan 124534 403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"29ec2920-ee5e-11f1-bec5-412fa20ed867"}]}
+t1 shred 124535 403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"2a2fe110-ee5e-11f1-aa59-6dd149cb80f4"}]}
+t1 discard 124536 403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"2a99fd60-ee5e-11f1-b0af-37f53ab51e41"}]}
+t2 scan 124539 403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"2ece7c20-ee5e-11f1-a09c-ab4473a8b286"}]}
+t2 discard 124540 403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"2f8081d0-ee5e-11f1-8160-6bddcdc7cd49"}]}
+DONE requests

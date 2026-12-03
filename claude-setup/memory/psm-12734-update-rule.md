@@ -12,3 +12,5 @@ Tester update 2026-11-26 for PSM-12734: on a deactivated or closed store subscri
 **Account 377 (2026-11-26, tester):** Operator closing the only store subscription of an old multi-user account deletes its sub-users and moves their items to the main recipient — NOT a bug (expected). Do not report it again.
 
 **PSM-12834 (2026-11-30)** = Rescan API on covered item → 400 9426 (beta) vs 403 code 15 (prestage); found by the tester in Postman; Low, assignee + Caused By Nada Rabea; tester's 2 Postman screenshots attached. Sprint R94 S2 (11172) is CLOSED — file new bugs in the active sprint (R94 S3 = 11180; check board 322 /sprint?state=active).
+
+**Consolidation testing (tester 2026-12-02):** consolidation needs 2+ items of a consolidatable type (e.g. Large Envelope / Package), not envelopes. Upload them with `UPLOAD_TYPE="Large Envelope" node tools/psm_bulk_upload.js …` (one file per upload; the tool fills weight 200 g, 30×25 cm). In the Mailbox UI, ticking 2+ items shows "Forward Selected" (= queue for consolidation). Retest 2026-12-01/02: PSM-12810, 12813–12819, 12834 all fixed on beta (422 code 9499); PSM-12817 re-checked with 2 Large Envelopes 100558/100559.

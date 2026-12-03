@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"Regression r04 PSM-12534 multistore","toolUseId":"toolu_01UQPBYoQi1iF2Kn7qhAJBJx","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

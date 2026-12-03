@@ -1,0 +1,3 @@
+store 6 need 81 fresh pending available 0
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200
+upload 6 20 POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200

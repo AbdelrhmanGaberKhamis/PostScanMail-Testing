@@ -1,0 +1,1 @@
+422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"e0829bc0-ee5f-11f1-9d63-55bd2436c4b6"}],"validation":{"account_store_subscription_ids":["The account store subscription ids field is required."]}}

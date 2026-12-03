@@ -1,0 +1,12 @@
+2026-12-02T12:12:21.702Z  PSM-12817 Consolidate – 2 covered Large Envelopes (100558, 100559)
+PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/mark-for-consolidation
+Body: {"ids":[6186461,6186462]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"9fdd5500-ee49-11f1-84ef-1d237dd56706"}]}
+
+2026-12-02T12:12:21.927Z  PSM-12817 Consolidate – 2 covered Large Envelopes + covered envelope 100555
+PATCH https://ml-api-beta.maillabs.com/api/v2/items/actions/mark-for-consolidation
+Body: {"ids":[6186461,6186462,6186404]}
+HTTP 422 Unprocessable Content
+{"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"a02f3320-ee49-11f1-a2a5-195fd07e407f"}]}
+
