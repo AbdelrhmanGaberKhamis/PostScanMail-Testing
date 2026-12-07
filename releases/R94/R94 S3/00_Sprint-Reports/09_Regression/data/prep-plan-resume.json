@@ -1,0 +1,242 @@
+{
+ "accounts": [
+  {
+   "key": "a4",
+   "executor": "E01",
+   "email": "qa.r94reg.a4b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94A4B",
+   "phone": "2025557100",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 8
+   },
+   "requests": {
+    "6": {
+     "0": "scan",
+     "1": "shred",
+     "2": "discard"
+    }
+   }
+  },
+  {
+   "key": "a6",
+   "executor": "E01",
+   "email": "qa.r94reg.a6b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94A6B",
+   "phone": "2025557101",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 3
+   },
+   "requests": {
+    "6": {
+     "0": "scan",
+     "1": "discard"
+    }
+   }
+  },
+  {
+   "key": "m1",
+   "executor": "E04",
+   "email": "qa.r94reg.m1b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94M1B",
+   "phone": "2025557102",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 3
+   },
+   "requests": {
+    "6": {
+     "0": "discard"
+    },
+    "920": {
+     "0": "scan"
+    }
+   }
+  },
+  {
+   "key": "c1",
+   "executor": "E04",
+   "email": "qa.r94reg.c1b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94C1B",
+   "phone": "2025557103",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 3
+   },
+   "requests": {
+    "6": {
+     "0": "scan"
+    }
+   }
+  },
+  {
+   "key": "c2",
+   "executor": "E04",
+   "email": "qa.r94reg.c2b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94C2B",
+   "phone": "2025557104",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 2
+   },
+   "requests": {}
+  },
+  {
+   "key": "r1",
+   "executor": "E04",
+   "email": "qa.r94reg.r1b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94R1B",
+   "phone": "2025557105",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 3
+   },
+   "requests": {
+    "6": {
+     "0": "scan",
+     "1": "discard"
+    }
+   }
+  },
+  {
+   "key": "p1",
+   "executor": "E05",
+   "email": "qa.r94reg.p1b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94P1B",
+   "phone": "2025557106",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "p2",
+   "executor": "E05",
+   "email": "qa.r94reg.p2b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94P2B",
+   "phone": "2025557107",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "p3",
+   "executor": "E05",
+   "email": "qa.r94reg.p3b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94P3B",
+   "phone": "2025557108",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "u1",
+   "executor": "E09",
+   "email": "qa.r94reg.u1b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94U1B",
+   "phone": "2025557109",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 2
+   },
+   "requests": {}
+  },
+  {
+   "key": "q1",
+   "executor": "E06",
+   "email": "qa.r94reg.q1b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94Q1B",
+   "phone": "2025557110",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "q2",
+   "executor": "E06",
+   "email": "qa.r94reg.q2b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94Q2B",
+   "phone": "2025557111",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "q3",
+   "executor": "E06",
+   "email": "qa.r94reg.q3b@softxpertdev.com",
+   "first": "QA",
+   "last": "R94Q3B",
+   "phone": "2025557112",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  }
+ ]
+}

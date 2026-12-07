@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2/accounts/833669/account-store-subscriptions/actions/close?_=1796297534487
+Auth: OP_ABQ
+Sent: 2026-12-03T11:32:14.487Z
+Body: {"account_store_subscription_ids":[484718],"close_account_store_subscription_reason":"QA R94 regression TC-59 setup"}
+
+HTTP_STATUS:200
+Elapsed: 1055 ms
+
+{"status":1,"data":{"success":true,"mailbox_numbers":["526"]}}

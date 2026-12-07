@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 1d32686e-07c2-4f97-8589-a98f0a0f4afe
-  modified: 2026-12-02T13:37:46.566Z
+  modified: 2026-12-03T12:06:52.837Z
 ---
 
 Tester decisions 2026-12-02 for the R94 S2 + R94 S3 regression on **Beta**:
@@ -32,3 +32,10 @@ Tester decisions 2026-12-02 for the R94 S2 + R94 S3 regression on **Beta**:
 - Never started: r07, r08, r10, r11, r17, r19, r20.
 - Open questions to raise: B1 (Claude key), B2 (no request-mode store), Q1 (12552 TC-10), Q2 (12534 TC-41). ta1 (qa.psm12534.a1@, 814095) was closed by mistake — offer a Manager reopen.
 - To resume: check each account's state and the session evidence first.
+
+**Resumed 2026-12-03 (PC "Lenovo"), tester decisions:**
+- Stopped sessions r01/r04/r05/r06/r09/r18: reuse the accounts that are still clean and create fresh qa.r94reg.* accounts only where the state is dirty. The old session folders (…-161241-7d17) ARE synced, under the run's browser-sessions/. Fresh accounts are qa.r94reg.<key>b@ (accounts 833658–833670); the old records are kept in accounts.json as <key>_old. New sessions end in -131935-c5d7.
+- Run everything left in parallel: the stopped six plus r07, r08, r10, r11, r17, r19 and r20 (r20 spec generated first).
+- Q2 (12534 TC-41) → accepted as Pass (session expiry = token invalid on the server).
+- 12-03 ~14:00 Cairo: r01, r04, r06 and r09 are done and recorded (tools/r94reg_record.js <rows.json>). r05, r07, r08, r10, r11 and r18 were running when the 5-hour usage limit hit (it resets 17:20 Cairo); r07 was stopped early. Not started: r17, r19, r20. Open end-of-run items: Q1, Q4 (code 9501 vs 9499), Q5 (silent 200 on trashed before-items), B3 (TC-28 needs a Suspended account, i.e. a Renew Subscriptions OK).
+- Q1 (12552 TC-10, no Discard/Shred push or email on beta) → the tester wants a report with reproduce steps to investigate it themselves; it is not a bug and not a pass yet.

@@ -1,0 +1,2 @@
+## 2026-12-06T20:49:55Z POST /items/actions/open {"ids":[6197821]}
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"97364080-f1b6-11f1-9baf-ef2bac5d8570"}]}

@@ -1,0 +1,2 @@
+## 2026-12-06T20:49:59Z PATCH /items/actions/mark-for-consolidation {"ids":[6197821,6197822]}
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"99611280-f1b6-11f1-afac-45096c1b1b24"}]}

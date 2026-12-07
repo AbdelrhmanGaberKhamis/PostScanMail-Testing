@@ -1,0 +1,40 @@
+﻿a4 create 200 {"status":1,"data":{"success":true,"token":null}}
+a4 password 200
+a4 143025 {"6":{"sub_id":484700,"instore":6,"site":101,"mailbox":"43","status":1,"alias_id":844533}}
+a6 create 200 {"status":1,"data":{"success":true,"token":null}}
+a6 password 200
+a6 850175 {"6":{"sub_id":484701,"instore":6,"site":101,"mailbox":"44","status":1,"alias_id":844534}}
+m1 create 200 {"status":1,"data":{"success":true,"token":null}}
+m1 password 200
+m1 360928 {"6":{"sub_id":484702,"instore":6,"site":101,"mailbox":"45","status":1,"alias_id":844535},"920":{"sub_id":484703,"instore":920,"site":1022,"mailbox":"451","status":1,"alias_id":844535}}
+c1 create 200 {"status":1,"data":{"success":true,"token":null}}
+c1 password 200
+c1 812688 {"6":{"sub_id":484704,"instore":6,"site":101,"mailbox":"46","status":1,"alias_id":844536}}
+c2 create 200 {"status":1,"data":{"success":true,"token":null}}
+c2 password 200
+c2 142016 {"6":{"sub_id":484705,"instore":6,"site":101,"mailbox":"47","status":1,"alias_id":844537}}
+r1 create 200 {"status":1,"data":{"success":true,"token":null}}
+r1 password 200
+r1 237091 {"6":{"sub_id":484706,"instore":6,"site":101,"mailbox":"48","status":1,"alias_id":844538}}
+p1 create 200 {"status":1,"data":{"success":true,"token":null}}
+p1 password 200
+p1 238286 {"6":{"sub_id":484707,"instore":6,"site":101,"mailbox":"49","status":1,"alias_id":844539},"920":{"sub_id":484708,"instore":920,"site":1022,"mailbox":"454","status":1,"alias_id":844539}}
+p2 create 200 {"status":1,"data":{"success":true,"token":null}}
+p2 password 200
+p2 325913 {"6":{"sub_id":484709,"instore":6,"site":101,"mailbox":"50","status":1,"alias_id":844540},"920":{"sub_id":484710,"instore":920,"site":1022,"mailbox":"511","status":1,"alias_id":844540}}
+p3 create 200 {"status":1,"data":{"success":true,"token":null}}
+p3 password 200
+p3 132310 {"6":{"sub_id":484711,"instore":6,"site":101,"mailbox":"51","status":1,"alias_id":844541},"920":{"sub_id":484712,"instore":920,"site":1022,"mailbox":"512","status":1,"alias_id":844541}}
+u1 create 200 {"status":1,"data":{"success":true,"token":null}}
+u1 password 200
+u1 103151 {"6":{"sub_id":484713,"instore":6,"site":101,"mailbox":"52","status":1,"alias_id":844542},"920":{"sub_id":484714,"instore":920,"site":1022,"mailbox":"513","status":1,"alias_id":844542}}
+q1 create 200 {"status":1,"data":{"success":true,"token":null}}
+q1 password 200
+q1 534659 {"6":{"sub_id":484715,"instore":6,"site":101,"mailbox":"53","status":1,"alias_id":844543},"920":{"sub_id":484716,"instore":920,"site":1022,"mailbox":"520","status":1,"alias_id":844543}}
+q2 create 200 {"status":1,"data":{"success":true,"token":null}}
+q2 password 200
+q2 458138 {"6":{"sub_id":484717,"instore":6,"site":101,"mailbox":"54","status":1,"alias_id":844544},"920":{"sub_id":484718,"instore":920,"site":1022,"mailbox":"526","status":1,"alias_id":844544}}
+q3 create 200 {"status":1,"data":{"success":true,"token":null}}
+q3 password 200
+q3 190694 {"6":{"sub_id":484719,"instore":6,"site":101,"mailbox":"55","status":1,"alias_id":844545},"920":{"sub_id":484720,"instore":920,"site":1022,"mailbox":"543","status":1,"alias_id":844545}}
+DONE accounts

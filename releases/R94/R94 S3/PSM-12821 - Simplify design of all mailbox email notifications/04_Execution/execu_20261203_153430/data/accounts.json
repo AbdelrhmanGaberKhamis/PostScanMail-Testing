@@ -1,0 +1,88 @@
+{
+ "accounts": {
+  "owner": {
+   "key": "owner",
+   "executor": "E1",
+   "email": "qa12821.owner@softxpertdev.com",
+   "name": "QA R12821Owner",
+   "account_id": 833672,
+   "account_number": "169456",
+   "user_id": 830997,
+   "subs": {
+    "6": {
+     "sub_id": 484723,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "57",
+     "status": 1,
+     "alias_id": 844547
+    }
+   }
+  },
+  "addr": {
+   "key": "addr",
+   "executor": "E2",
+   "email": "qa12821.addr@softxpertdev.com",
+   "name": "QA R12821Addr",
+   "account_id": 833673,
+   "account_number": "286984",
+   "user_id": 830998,
+   "subs": {
+    "6": {
+     "sub_id": 484724,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "58",
+     "status": 1,
+     "alias_id": 844548
+    },
+    "1146": {
+     "sub_id": 484725,
+     "instore": 1146,
+     "site": 1248,
+     "mailbox": "155",
+     "status": 1,
+     "alias_id": 844548
+    }
+   }
+  },
+  "xfer": {
+   "key": "xfer",
+   "executor": "E3",
+   "email": "qa12821.xfer@softxpertdev.com",
+   "name": "QA R12821Xfer",
+   "account_id": 833674,
+   "account_number": "962650",
+   "user_id": 830999,
+   "subs": {
+    "6": {
+     "sub_id": 484726,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "59",
+     "status": 1,
+     "alias_id": 844549
+    }
+   }
+  },
+  "bill": {
+   "key": "bill",
+   "executor": "E4",
+   "email": "qa12821.bill@softxpertdev.com",
+   "name": "QA R12821Bill",
+   "account_id": 833675,
+   "account_number": "142162",
+   "user_id": 831000,
+   "subs": {
+    "6": {
+     "sub_id": 484727,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "60",
+     "status": 1,
+     "alias_id": 844550
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:14Z POST /items/actions/ship {"destination_id":1,"is_insured":0,"method_id":106,"ddc":0,"insurance":0,"is_documents_only":0,"ids":[6197821]}
+404 {"status":0,"errors":[{"code":23,"msg":"Shipment destination not found","uuid":"a218b3b0-f1b6-11f1-90fb-8daf2914f31e"}]}

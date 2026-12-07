@@ -1,0 +1,1 @@
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"315c7be0-ef11-11f1-a01f-ab95106d7a73"}]}

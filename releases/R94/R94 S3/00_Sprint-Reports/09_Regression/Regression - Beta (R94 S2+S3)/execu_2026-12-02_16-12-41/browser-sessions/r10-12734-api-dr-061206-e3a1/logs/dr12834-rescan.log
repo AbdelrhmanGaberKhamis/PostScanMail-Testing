@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:01Z POST /items/actions/rescan {"rescan_items":[{"id":6197821,"rescan_type":1,"comment":"qa"}]}
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"9a643940-f1b6-11f1-addb-3d08cea1f333"}]}

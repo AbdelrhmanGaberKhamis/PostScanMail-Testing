@@ -1,0 +1,8 @@
+== PATCH /items/actions/mark
+200 {"status":1,"data":{"successfullItemsCount":1}}
+== PATCH /items/actions/unmark
+200 {"status":1,"data":{"successfullItemsCount":1}}
+== POST /items/actions/move?user_folder_id=628390&ids%5B%5D=6197800
+200 {"status":1,"data":[6197800]}
+== POST /items/actions/move?user_folder_id=628386&ids%5B%5D=6197800
+200 {"status":1,"data":[6197800]}

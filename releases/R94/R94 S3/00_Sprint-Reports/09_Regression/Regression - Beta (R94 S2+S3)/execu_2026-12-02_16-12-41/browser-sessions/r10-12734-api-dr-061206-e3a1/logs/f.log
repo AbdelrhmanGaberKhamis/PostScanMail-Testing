@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:42Z GET /items/folders
+404 {"status":0,"errors":[{"code":88,"msg":"Route not found","uuid":"b2f6faf0-f1b6-11f1-877e-491a72005982"}]}

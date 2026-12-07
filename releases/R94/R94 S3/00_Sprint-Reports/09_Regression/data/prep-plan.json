@@ -3,10 +3,10 @@
   {
    "key": "a4",
    "executor": "E01",
-   "email": "qa.r94reg.a4@softxpertdev.com",
+   "email": "qa.r94reg.a4b@softxpertdev.com",
    "first": "QA",
-   "last": "R94A4",
-   "phone": "2025557000",
+   "last": "R94A4B",
+   "phone": "2025557100",
    "stores": [
     6
    ],
@@ -19,15 +19,16 @@
      "1": "shred",
      "2": "discard"
     }
-   }
+   },
+   "replaces": "qa.r94reg.a4@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "a6",
    "executor": "E01",
-   "email": "qa.r94reg.a6@softxpertdev.com",
+   "email": "qa.r94reg.a6b@softxpertdev.com",
    "first": "QA",
-   "last": "R94A6",
-   "phone": "2025557001",
+   "last": "R94A6B",
+   "phone": "2025557101",
    "stores": [
     6
    ],
@@ -39,7 +40,8 @@
      "0": "scan",
      "1": "discard"
     }
-   }
+   },
+   "replaces": "qa.r94reg.a6@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "a7",
@@ -104,10 +106,10 @@
   {
    "key": "m1",
    "executor": "E04",
-   "email": "qa.r94reg.m1@softxpertdev.com",
+   "email": "qa.r94reg.m1b@softxpertdev.com",
    "first": "QA",
-   "last": "R94M1",
-   "phone": "2025557005",
+   "last": "R94M1B",
+   "phone": "2025557102",
    "stores": [
     6,
     920
@@ -123,15 +125,16 @@
     "920": {
      "0": "scan"
     }
-   }
+   },
+   "replaces": "qa.r94reg.m1@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "c1",
    "executor": "E04",
-   "email": "qa.r94reg.c1@softxpertdev.com",
+   "email": "qa.r94reg.c1b@softxpertdev.com",
    "first": "QA",
-   "last": "R94C1",
-   "phone": "2025557006",
+   "last": "R94C1B",
+   "phone": "2025557103",
    "stores": [
     6
    ],
@@ -142,30 +145,32 @@
     "6": {
      "0": "scan"
     }
-   }
+   },
+   "replaces": "qa.r94reg.c1@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "c2",
    "executor": "E04",
-   "email": "qa.r94reg.c2@softxpertdev.com",
+   "email": "qa.r94reg.c2b@softxpertdev.com",
    "first": "QA",
-   "last": "R94C2",
-   "phone": "2025557007",
+   "last": "R94C2B",
+   "phone": "2025557104",
    "stores": [
     6
    ],
    "items": {
     "6": 2
    },
-   "requests": {}
+   "requests": {},
+   "replaces": "qa.r94reg.c2@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "r1",
    "executor": "E04",
-   "email": "qa.r94reg.r1@softxpertdev.com",
+   "email": "qa.r94reg.r1b@softxpertdev.com",
    "first": "QA",
-   "last": "R94R1",
-   "phone": "2025557008",
+   "last": "R94R1B",
+   "phone": "2025557105",
    "stores": [
     6
    ],
@@ -177,7 +182,8 @@
      "0": "scan",
      "1": "discard"
     }
-   }
+   },
+   "replaces": "qa.r94reg.r1@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "d1",
@@ -201,10 +207,10 @@
   {
    "key": "p1",
    "executor": "E05",
-   "email": "qa.r94reg.p1@softxpertdev.com",
+   "email": "qa.r94reg.p1b@softxpertdev.com",
    "first": "QA",
-   "last": "R94P1",
-   "phone": "2025557010",
+   "last": "R94P1B",
+   "phone": "2025557106",
    "stores": [
     6,
     920
@@ -213,15 +219,16 @@
     "6": 3,
     "920": 1
    },
-   "requests": {}
+   "requests": {},
+   "replaces": "qa.r94reg.p1@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "p2",
    "executor": "E05",
-   "email": "qa.r94reg.p2@softxpertdev.com",
+   "email": "qa.r94reg.p2b@softxpertdev.com",
    "first": "QA",
-   "last": "R94P2",
-   "phone": "2025557011",
+   "last": "R94P2B",
+   "phone": "2025557107",
    "stores": [
     6,
     920
@@ -230,15 +237,16 @@
     "6": 3,
     "920": 1
    },
-   "requests": {}
+   "requests": {},
+   "replaces": "qa.r94reg.p2@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "p3",
    "executor": "E05",
-   "email": "qa.r94reg.p3@softxpertdev.com",
+   "email": "qa.r94reg.p3b@softxpertdev.com",
    "first": "QA",
-   "last": "R94P3",
-   "phone": "2025557012",
+   "last": "R94P3B",
+   "phone": "2025557108",
    "stores": [
     6,
     920
@@ -247,7 +255,8 @@
     "6": 3,
     "920": 1
    },
-   "requests": {}
+   "requests": {},
+   "replaces": "qa.r94reg.p3@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "p4",
@@ -269,10 +278,10 @@
   {
    "key": "q1",
    "executor": "E06",
-   "email": "qa.r94reg.q1@softxpertdev.com",
+   "email": "qa.r94reg.q1b@softxpertdev.com",
    "first": "QA",
-   "last": "R94Q1",
-   "phone": "2025557014",
+   "last": "R94Q1B",
+   "phone": "2025557110",
    "stores": [
     6,
     920
@@ -281,15 +290,16 @@
     "6": 3,
     "920": 1
    },
-   "requests": {}
+   "requests": {},
+   "replaces": "qa.r94reg.q1@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "q2",
    "executor": "E06",
-   "email": "qa.r94reg.q2@softxpertdev.com",
+   "email": "qa.r94reg.q2b@softxpertdev.com",
    "first": "QA",
-   "last": "R94Q2",
-   "phone": "2025557015",
+   "last": "R94Q2B",
+   "phone": "2025557111",
    "stores": [
     6,
     920
@@ -298,15 +308,16 @@
     "6": 3,
     "920": 1
    },
-   "requests": {}
+   "requests": {},
+   "replaces": "qa.r94reg.q2@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "q3",
    "executor": "E06",
-   "email": "qa.r94reg.q3@softxpertdev.com",
+   "email": "qa.r94reg.q3b@softxpertdev.com",
    "first": "QA",
-   "last": "R94Q3",
-   "phone": "2025557016",
+   "last": "R94Q3B",
+   "phone": "2025557112",
    "stores": [
     6,
     920
@@ -315,7 +326,8 @@
     "6": 3,
     "920": 1
    },
-   "requests": {}
+   "requests": {},
+   "replaces": "qa.r94reg.q3@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "q4",
@@ -456,10 +468,10 @@
   {
    "key": "u1",
    "executor": "E09",
-   "email": "qa.r94reg.u1@softxpertdev.com",
+   "email": "qa.r94reg.u1b@softxpertdev.com",
    "first": "QA",
-   "last": "R94U1",
-   "phone": "2025557025",
+   "last": "R94U1B",
+   "phone": "2025557109",
    "stores": [
     6,
     920
@@ -468,7 +480,8 @@
     "6": 3,
     "920": 2
    },
-   "requests": {}
+   "requests": {},
+   "replaces": "qa.r94reg.u1@ (dirty after the stopped 12-02/03 run)"
   },
   {
    "key": "u2",

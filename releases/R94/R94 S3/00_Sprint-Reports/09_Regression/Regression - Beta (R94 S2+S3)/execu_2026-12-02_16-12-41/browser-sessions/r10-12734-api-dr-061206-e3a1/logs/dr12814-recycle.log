@@ -1,0 +1,2 @@
+## 2026-12-06T20:49:57Z POST /items/actions/recycle {"ids":[6197821],"ddc":0}
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"984a3b80-f1b6-11f1-9413-6d8b5ea99329"}]}

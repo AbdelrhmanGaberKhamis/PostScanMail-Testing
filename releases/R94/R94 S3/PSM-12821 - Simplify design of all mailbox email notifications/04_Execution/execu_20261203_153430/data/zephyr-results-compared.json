@@ -1,0 +1,117 @@
+[
+ {
+  "key": "PSM-T38975",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 549386, Thu, 03 Dec 2026 17:05:52 +0000."
+ },
+ {
+  "key": "PSM-T38976",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 549420, Thu, 03 Dec 2026 17:40:07 +0000. Triggered via Manager > Customers > Support > Transfer Account (store 6 -> 68)."
+ },
+ {
+  "key": "PSM-T38979",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID null, null. ShipDesk is OUT of PSM-12821 scope (tester 2026-12-03): expected = unchanged. Beta email (UID 549422) has the same plain body as the last old copy (gamma UID 539006). Note: beta activation link points to reset-password-stage.postscanmail.com (Invalid Link)."
+ },
+ {
+  "key": "PSM-T38980",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 548598, Wed, 02 Dec 2026 20:30:43 +0000."
+ },
+ {
+  "key": "PSM-T38981",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 549405, Thu, 03 Dec 2026 17:16:36 +0000. Open PO question on the title \"Password Changed\" vs subject (PSM-12821 comment 61518)."
+ },
+ {
+  "key": "PSM-T38982",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: no force/admin reset-password action exists in Manager (Customers > customer > Support/Profile/Billing/Subscription), Operator or Mailbox; Manager only lets you type a new password (sends \"Password change\")."
+ },
+ {
+  "key": "PSM-T38986",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 548647, Wed, 02 Dec 2026 22:24:42 +0000."
+ },
+ {
+  "key": "PSM-T38989",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 549170, Thu, 03 Dec 2026 11:57:46 +0000. Minor PO question: title repeats the first sentence (comment 61518)."
+ },
+ {
+  "key": "PSM-T38990",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 549196, Thu, 03 Dec 2026 11:59:23 +0000."
+ },
+ {
+  "key": "PSM-T38992",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 549101, Thu, 03 Dec 2026 11:22:33 +0000."
+ },
+ {
+  "key": "PSM-T38998",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 549160, Thu, 03 Dec 2026 11:58:01 +0000."
+ },
+ {
+  "key": "PSM-T38999",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 548745, Thu, 03 Dec 2026 01:32:19 +0000."
+ },
+ {
+  "key": "PSM-T39001",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 548614, Wed, 02 Dec 2026 21:49:54 +0000. Missing Mail Sender row is pre-existing (KB)."
+ },
+ {
+  "key": "PSM-T39002",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 548628, Wed, 02 Dec 2026 22:12:34 +0000."
+ },
+ {
+  "key": "PSM-T39003",
+  "status": "Fail",
+  "comment": "PSM-12865: two divider lines with an empty gap above the footer. New email UID 548616, Wed, 02 Dec 2026 22:14:31 +0000. Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked."
+ },
+ {
+  "key": "PSM-T39004",
+  "status": "Fail",
+  "comment": "PSM-12865: two divider lines with an empty gap above the footer. New email UID 548587, Wed, 02 Dec 2026 19:48:14 +0000. Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked."
+ },
+ {
+  "key": "PSM-T39005",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 548615, Wed, 02 Dec 2026 22:12:58 +0000. Operation-specific subject/title kept (Undo Discard)."
+ },
+ {
+  "key": "PSM-T39006",
+  "status": "Fail",
+  "comment": "PSM-12865: two divider lines with an empty gap above the footer. New email UID 548668, Thu, 03 Dec 2026 00:23:39 +0000. Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked."
+ },
+ {
+  "key": "PSM-T39007",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 549156, Thu, 03 Dec 2026 11:43:57 +0000. PDF attachment kept. Open PO question: title is fixed \"Item Content\" instead of the user subject (comment 61518)."
+ },
+ {
+  "key": "PSM-T39008",
+  "status": "Fail",
+  "comment": "PSM-12865: two divider lines with an empty gap above the footer (after the address block). New email UID 549133, Thu, 03 Dec 2026 11:17:14 +0000. Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked."
+ },
+ {
+  "key": "PSM-T39009",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03, compared with the last real old-design email and the story email.html: subject, title, wording, layout (no blue header, white card on #f3f4f6, no gray fill, no new buttons) checked. New email UID 548691, Thu, 03 Dec 2026 01:10:39 +0000."
+ },
+ {
+  "key": "PSM-T39031",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03: all 19 compared new-design emails use the same outer frame (#f3f4f6), white card (#ffffff), card width and spacing."
+ },
+ {
+  "key": "PSM-T39032",
+  "status": "Pass",
+  "comment": "Beta 2026-12-03: none of the 19 compared emails adds an icon, banner or button compared with the old template (Password Reset button existed before)."
+ }
+]

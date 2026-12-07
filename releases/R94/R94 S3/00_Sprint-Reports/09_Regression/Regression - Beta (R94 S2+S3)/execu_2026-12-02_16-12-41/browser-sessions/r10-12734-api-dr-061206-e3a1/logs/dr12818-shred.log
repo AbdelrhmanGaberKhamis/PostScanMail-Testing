@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:00Z POST /items/actions/shred {"ids":[6197821],"ddc":0}
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"99cb5a50-f1b6-11f1-b56d-cf510fd13c65"}]}

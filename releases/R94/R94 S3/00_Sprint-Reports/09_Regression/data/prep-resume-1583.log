@@ -1,0 +1,27 @@
+﻿833658 sections 1 status now: Accepted
+833659 sections 1 status now: Accepted
+833660 sections 2 status now: Accepted
+833661 sections 1 status now: Accepted
+833662 sections 1 status now: Accepted
+833663 sections 1 status now: Accepted
+833664 sections 2 status now: Accepted
+833665 sections 2 status now: Accepted
+833666 sections 2 status now: Accepted
+833667 sections 2 status now: Accepted
+833668 sections 2 status now: Accepted
+833669 sections 2 status now: Accepted
+833670 sections 2 status now: Accepted
+CALLS POST /api/v2/admins/actions/auth?_=1796296310649 200 {"username":"helmy","password":"1234"}
+PUT /api/v2/user-alias-store-subscriptions/549184?_=1796296332936 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549185?_=1796296356285 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549187?_=1796296383675 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549188?_=1796296406981 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549189?_=1796296430279 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549190?_=1796296453579 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549192?_=1796296480919 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549194?_=1796296508269 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549196?_=1796296535625 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549198?_=1796296563026 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549200?_=1796296590365 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549202?_=1796296617714 200 {"consent_form_status":"2"}
+PUT /api/v2/user-alias-store-subscriptions/549204?_=1796296645065 200 {"consent_form_status":"2"}

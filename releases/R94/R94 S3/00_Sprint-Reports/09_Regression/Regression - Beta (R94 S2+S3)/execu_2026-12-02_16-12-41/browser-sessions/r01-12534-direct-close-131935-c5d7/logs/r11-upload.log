@@ -1,0 +1,31 @@
+BUTTONS anaheim admin | Local Pickup | Load More
+AT https://operatorbeta.postscanmail.com/mail/upload-mail
+UPLOAD 342
+ShipDe k
+Operator
+anaheim admin
+Po tScan Mail
+Mail
+Cu tomer 
+Report 
+Setting 
+Reque t 
+4639
+Upload New Mail
+A ign Mail
+98
+Returned
+0
+Mail Management
+Quality Control
+837
+Shipping powered by ShipDe k
+Upload New Mail
+Bulk Upload
+Upload By Cu tomer
+1. Choo e Mail Type
+Select Item Type
+2. Upload Photo
+Upload
+TYPES Mail Customers Reports Settings | Requests 4639 Upload New Mail Assign Mail 98 Returned 0 Mail Management Quality Control 837 Shipping powered by ShipDesk | Bulk Upload Upload By Customer | Select Item Type Envelope Large Envelope Government Mail Service of Process Package Postcard Magazine / Catalo
+POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796297722376 200

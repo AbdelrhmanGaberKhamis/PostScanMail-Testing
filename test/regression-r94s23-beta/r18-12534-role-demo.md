@@ -22,7 +22,7 @@ env: beta
 - R-TC-62 (PSM-T38334) — [Operator][API] check that the system should return 200 for a close with a pending manual shipment and the shipment request should be canceled
 
 ## DATA (fresh accounts created 2026-12-02 for this regression; Active, 1583 accepted at Anaheim; password = defaults.password)
-- **r1** = qa.r94reg.r1@softxpertdev.com — "QA R94R1", account 820510 (#333448), user 814676. Anaheim mbx 18 (sub 472933, site 101, alias 839881). Items (item id/barcode): ANA: 6190003/860611 [scan pending], 6190004/860612 [discard pending], 6190005/860613
+- **r1** = qa.r94reg.r1b@softxpertdev.com — "QA R94R1B", account 833663 (#237091), user 830988. Anaheim mbx 48 (sub 484706, site 101, alias 844538). Items (item id/barcode): ANA: 6197764/860794 [scan pending], 6197765/860795 [discard pending], 6197766/860796
 - **d1** = qa.r94reg.d1@softxpertdev.com — "QA R94D1", account 820511 (#860578), user 814677. DEMO mbx 4029 (sub 472934, site 111, alias 839882). Items (item id/barcode): DEMO: 6190063/133959, 6190064/133960 [discard pending], 6190065/133961
 - r1 = the "ta3" (Operator role operator_role = qa.psm12419.op@ closes, then discards from Closed Accounts).
 - d1 = the "tad" at DEMO (instore 8, site 111, manual shipping labels). Operator operator_demo = abdelrahman.gaber@softxpertdev.com (if its login fails with the default password → TC-61/62 BLOCKED, do not reset anything). Before TC-61 the customer d1 must create a MANUAL shipment (Forward) request for item #0 in the Mailbox (DEMO brand, log in at the DEMO mailbox URL if appbeta rejects the brand; d1 has no payment card — if the Forward needs payment or cannot be submitted, TC-61/62 are BLOCKED with the exact message).

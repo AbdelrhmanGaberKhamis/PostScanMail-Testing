@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"description":"Trigger 4 emails for PSM-12865","toolUseId":"toolu_01SQC5P5KZFyMUaiY9knLsGd","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5"}

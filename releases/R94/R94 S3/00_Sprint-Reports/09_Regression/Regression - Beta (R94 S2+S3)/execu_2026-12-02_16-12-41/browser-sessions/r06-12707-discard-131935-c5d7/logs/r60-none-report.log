@@ -1,0 +1,8 @@
+GET https://ml-api-beta.maillabs.com/api/v2/service-sites/101/account-store-subscriptions?page=1&filter_full_name_or_mailbox_number=53&_=1796297549805
+Auth: none
+Sent: 2026-12-03T11:32:29.805Z
+
+HTTP_STATUS:401
+Elapsed: 1563 ms
+
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"32ac6870-ef0d-11f1-967f-0bd0822d702d"}]}

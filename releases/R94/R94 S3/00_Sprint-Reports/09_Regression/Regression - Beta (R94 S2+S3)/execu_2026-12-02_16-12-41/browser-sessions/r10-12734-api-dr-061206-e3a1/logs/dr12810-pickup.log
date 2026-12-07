@@ -1,0 +1,2 @@
+## 2026-12-06T20:49:56Z POST /items/actions/pickup {"ids":[6197821]}
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"97af1300-f1b6-11f1-be16-270dbf962e5a"}]}

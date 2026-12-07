@@ -35,8 +35,8 @@ env: beta
 - R-TC-31 (PSM-T38302) — [Manager][Functional] check that reopening an operator-closed account should return the items with only their Discard requests still pending and remove the account from Closed Accounts
 
 ## DATA (fresh accounts created 2026-12-02 for this regression; Active, 1583 accepted at Anaheim; password = defaults.password)
-- **a4** = qa.r94reg.a4@softxpertdev.com — "QA R94A4", account 820502 (#135449), user 814668. Anaheim mbx 12 (sub 472924, site 101, alias 839873). Items (item id/barcode): ANA: 6189982/860590 [scan pending], 6189983/860591 [shred pending], 6189984/860592 [discard pending], 6189985/860593, 6189986/860594, 6189987/860595, 6189988/860596, 6189989/860597
-- **a6** = qa.r94reg.a6@softxpertdev.com — "QA R94A6", account 820503 (#478453), user 814669. Anaheim mbx 13 (sub 472925, site 101, alias 839874). Items (item id/barcode): ANA: 6189990/860598 [scan pending], 6189991/860599 [discard pending], 6189992/860600
+- **a4** = qa.r94reg.a4b@softxpertdev.com — "QA R94A4B", account 833658 (#143025), user 830983. Anaheim mbx 43 (sub 484700, site 101, alias 844533). Items (item id/barcode): ANA: 6197745/860775 [scan pending], 6197746/860776 [shred pending], 6197747/860777 [discard pending], 6197748/860778, 6197749/860779, 6197750/860780, 6197751/860781, 6197752/860782
+- **a6** = qa.r94reg.a6b@softxpertdev.com — "QA R94A6B", account 833659 (#850175), user 830984. Anaheim mbx 44 (sub 484701, site 101, alias 844534). Items (item id/barcode): ANA: 6197753/860783 [scan pending], 6197754/860784 [discard pending], 6197755/860785
 - a4 = the "ta4" of the reference (main closure; its item #0 Scan, #1 Shred, #2 Discard pending; others none). a6 = the "ta6" (TC-30 double-click close, then TC-31 Manager reopen).
 - TC-49 second account: the pre-release closed account 814090 (sub 467217) — API close attempt only (read-only).
 - TC-11: after the closure assign ONE new item to a4 through Upload By Customer.

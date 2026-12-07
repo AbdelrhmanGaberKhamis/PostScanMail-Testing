@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:15Z GET /users/814695/shipment-destinations?page=1
+200 {"status":1,"data":[{"id":110430,"address1":"100 Congress Ave","address2":null,"country_code":"US","title":null,"fname":"QA","lname":"","company":null,"city":"Austin","state":"TX","zip_code":"78701","telephone":"2025550177","alias":null,"cell":null,"zip_code_ext":null,"email":null,"recipient_identification_type":null,"recipient_identification_value":null,"is_po_box_address":0,"is_deleted":null,"country":{"country_code":"US","country_name":"United States","phone_code":"+1"}}]}

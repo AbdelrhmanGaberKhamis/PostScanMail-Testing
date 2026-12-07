@@ -1,0 +1,7 @@
+UTC 2026-12-03T11:38:40Z
+== POST /items/actions/open item 6197800 (after)
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"0f7ce900-ef0e-11f1-b611-db16eb89c581"}]}
+== POST /items/actions/shred item 6197800 (after)
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"0febf490-ef0e-11f1-ac2c-d54d2810034b"}]}
+== POST /items/actions/recycle item 6197800 (after)
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"106a1510-ef0e-11f1-9409-cbb5ba325969"}]}

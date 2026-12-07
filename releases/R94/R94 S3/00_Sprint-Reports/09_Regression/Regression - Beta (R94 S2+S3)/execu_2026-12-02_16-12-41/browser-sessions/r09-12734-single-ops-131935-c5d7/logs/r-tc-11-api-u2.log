@@ -1,0 +1,11 @@
+UTC 2026-12-03T11:55:45Z u2 after-item 6197819
+== open
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"7220fcc0-ef10-11f1-bdd1-479f200f51b8"}]}
+== shred
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"727f1ff0-ef10-11f1-a14f-f3a43bada429"}]}
+== recycle
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"72fad9e0-ef10-11f1-84ae-637675a9dbb1"}]}
+== mark
+200 {"status":1,"data":{"successfullItemsCount":1}}
+== unmark
+200 {"status":1,"data":{"successfullItemsCount":1}}

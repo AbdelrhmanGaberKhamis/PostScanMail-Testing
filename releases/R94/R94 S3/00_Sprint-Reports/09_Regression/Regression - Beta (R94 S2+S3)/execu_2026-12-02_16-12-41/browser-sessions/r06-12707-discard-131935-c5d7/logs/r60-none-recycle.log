@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items?_=1796297551429
+Auth: none
+Sent: 2026-12-03T11:32:31.429Z
+Body: {"account_ids":[833670]}
+
+HTTP_STATUS:401
+Elapsed: 896 ms
+
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"333f3d80-ef0d-11f1-be14-756a464fce9e"}]}
