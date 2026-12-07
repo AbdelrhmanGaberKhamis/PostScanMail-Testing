@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:46Z POST /users/814695/folders {"folder_name":"QA12734"}
+200 {"status":1,"data":{"user_id":814695,"is_visible":true,"folder_name":"QA12734","is_custom":true,"id":633782}}

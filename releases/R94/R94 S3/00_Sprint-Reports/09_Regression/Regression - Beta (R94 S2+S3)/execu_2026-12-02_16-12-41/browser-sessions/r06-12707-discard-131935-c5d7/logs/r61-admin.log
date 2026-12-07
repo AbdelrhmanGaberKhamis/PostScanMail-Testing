@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items?_=1796298305817
+Auth: OP_ANA
+Sent: 2026-12-03T11:45:05.817Z
+Body: {"account_ids":[833668]}
+
+HTTP_STATUS:200
+Elapsed: 1732 ms
+
+{"status":1,"data":true}

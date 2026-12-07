@@ -1,0 +1,531 @@
+{
+  "issues": [
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136601",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136601",
+      "key": "PSM-12863",
+      "fields": {
+        "summary": "Code Review - Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10505",
+          "id": "10505",
+          "description": "The sub-task of the issue",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+          "name": "Sub-task",
+          "subtask": true,
+          "avatarId": 10316,
+          "hierarchyLevel": -1
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3A98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "accountId": "712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "avatarUrls": {
+            "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/48",
+            "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/24",
+            "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/16",
+            "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/32"
+          },
+          "displayName": "nader.hany",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/10835",
+          "description": "This was auto-generated by Jira Service Management during workflow import",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/status_generic.gif",
+          "name": "Done",
+          "id": "10835",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "green",
+            "name": "Done"
+          }
+        }
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136260",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136260",
+      "key": "PSM-12837",
+      "fields": {
+        "summary": "Bug Closing - Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10505",
+          "id": "10505",
+          "description": "The sub-task of the issue",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+          "name": "Sub-task",
+          "subtask": true,
+          "avatarId": 10316,
+          "hierarchyLevel": -1
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3Ad1c2c0f0-dfb3-441a-be9c-3e000685b9e6",
+          "accountId": "712020:d1c2c0f0-dfb3-441a-be9c-3e000685b9e6",
+          "emailAddress": "abdelrahman.gaber@softxpert.com",
+          "avatarUrls": {
+            "48x48": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "24x24": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "16x16": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "32x32": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png"
+          },
+          "displayName": "Abdelrhman Gaber",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/10834",
+          "description": "This was auto-generated by Jira Service Management during workflow import",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/status_generic.gif",
+          "name": "To Do",
+          "id": "10834",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/2",
+            "id": 2,
+            "key": "new",
+            "colorName": "blue-gray",
+            "name": "To Do"
+          }
+        }
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136259",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136259",
+      "key": "PSM-12836",
+      "fields": {
+        "summary": "Execution - Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10505",
+          "id": "10505",
+          "description": "The sub-task of the issue",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+          "name": "Sub-task",
+          "subtask": true,
+          "avatarId": 10316,
+          "hierarchyLevel": -1
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3Ad1c2c0f0-dfb3-441a-be9c-3e000685b9e6",
+          "accountId": "712020:d1c2c0f0-dfb3-441a-be9c-3e000685b9e6",
+          "emailAddress": "abdelrahman.gaber@softxpert.com",
+          "avatarUrls": {
+            "48x48": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "24x24": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "16x16": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "32x32": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png"
+          },
+          "displayName": "Abdelrhman Gaber",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/3",
+          "description": "This work item is being actively worked on at the moment by the assignee.",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        }
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136258",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136258",
+      "key": "PSM-12835",
+      "fields": {
+        "summary": "Writing - Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10505",
+          "id": "10505",
+          "description": "The sub-task of the issue",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+          "name": "Sub-task",
+          "subtask": true,
+          "avatarId": 10316,
+          "hierarchyLevel": -1
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3Ad1c2c0f0-dfb3-441a-be9c-3e000685b9e6",
+          "accountId": "712020:d1c2c0f0-dfb3-441a-be9c-3e000685b9e6",
+          "emailAddress": "abdelrahman.gaber@softxpert.com",
+          "avatarUrls": {
+            "48x48": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "24x24": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "16x16": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "32x32": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png"
+          },
+          "displayName": "Abdelrhman Gaber",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/10835",
+          "description": "This was auto-generated by Jira Service Management during workflow import",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/status_generic.gif",
+          "name": "Done",
+          "id": "10835",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "green",
+            "name": "Done"
+          }
+        }
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136227",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136227",
+      "key": "PSM-12827",
+      "fields": {
+        "summary": "Bug Fixing - Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10505",
+          "id": "10505",
+          "description": "The sub-task of the issue",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+          "name": "Sub-task",
+          "subtask": true,
+          "avatarId": 10316,
+          "hierarchyLevel": -1
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3A98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "accountId": "712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "avatarUrls": {
+            "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/48",
+            "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/24",
+            "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/16",
+            "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/32"
+          },
+          "displayName": "nader.hany",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/10834",
+          "description": "This was auto-generated by Jira Service Management during workflow import",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/status_generic.gif",
+          "name": "To Do",
+          "id": "10834",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/2",
+            "id": 2,
+            "key": "new",
+            "colorName": "blue-gray",
+            "name": "To Do"
+          }
+        }
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136226",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136226",
+      "key": "PSM-12826",
+      "fields": {
+        "summary": "Code Refine - Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10505",
+          "id": "10505",
+          "description": "The sub-task of the issue",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+          "name": "Sub-task",
+          "subtask": true,
+          "avatarId": 10316,
+          "hierarchyLevel": -1
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3A98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "accountId": "712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "avatarUrls": {
+            "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/48",
+            "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/24",
+            "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/16",
+            "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/32"
+          },
+          "displayName": "nader.hany",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/10835",
+          "description": "This was auto-generated by Jira Service Management during workflow import",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/status_generic.gif",
+          "name": "Done",
+          "id": "10835",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "green",
+            "name": "Done"
+          }
+        }
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136225",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136225",
+      "key": "PSM-12825",
+      "fields": {
+        "summary": "Development - Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10505",
+          "id": "10505",
+          "description": "The sub-task of the issue",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+          "name": "Sub-task",
+          "subtask": true,
+          "avatarId": 10316,
+          "hierarchyLevel": -1
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3A98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "accountId": "712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "avatarUrls": {
+            "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/48",
+            "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/24",
+            "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/16",
+            "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/32"
+          },
+          "displayName": "nader.hany",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/10835",
+          "description": "This was auto-generated by Jira Service Management during workflow import",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/status_generic.gif",
+          "name": "Done",
+          "id": "10835",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "green",
+            "name": "Done"
+          }
+        }
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136224",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136224",
+      "key": "PSM-12824",
+      "fields": {
+        "summary": "Tech Docs - Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10505",
+          "id": "10505",
+          "description": "The sub-task of the issue",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+          "name": "Sub-task",
+          "subtask": true,
+          "avatarId": 10316,
+          "hierarchyLevel": -1
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3A98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "accountId": "712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c",
+          "avatarUrls": {
+            "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/48",
+            "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/24",
+            "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/16",
+            "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:98fc19f7-c7cf-41c3-8a1c-51e850363d6c/5a6abdf4-e106-44ac-95fc-e84f4994ecac/32"
+          },
+          "displayName": "nader.hany",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/10835",
+          "description": "This was auto-generated by Jira Service Management during workflow import",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/status_generic.gif",
+          "name": "Done",
+          "id": "10835",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "green",
+            "name": "Done"
+          }
+        }
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "136052",
+      "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issue/136052",
+      "key": "PSM-12821",
+      "fields": {
+        "summary": "Simplify design of all mailbox email notifications",
+        "issuetype": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/issuetype/10021",
+          "id": "10021",
+          "description": "Stories track functionality or features expressed as user goals.",
+          "iconUrl": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/2/universal_avatar/view/type/issuetype/avatar/10315?size=medium",
+          "name": "Story",
+          "subtask": false,
+          "avatarId": 10315,
+          "hierarchyLevel": 0
+        },
+        "customfield_10020": [
+          {
+            "id": 11180,
+            "name": "R94 S3",
+            "state": "active",
+            "boardId": 322,
+            "goal": "SPRINT GOAL\n\nHelp customers find and use information in their scanned mail securely, while improving mail follow-up, storage-fee flexibility for invited customers, and the accuracy of customer-support and Operator information.\n\nSPRINT SCOPE\n\n1. Search Mail and Scanned Content\nEnable customers to search by Sender Name, Mail ID, scanned content, or a combination through one search box. Support Exact Match and Partial Match, highlighted text excerpts, and multiple matches without duplicating mail items.\n\nCover Inbox, All Mail Items, Scan Archive, and My Folders while respecting address filters, document permissions, eligibility limits, and Developer Dashboard controls.\nReference: PSM-12652.\n\n2. Open the Matching Document Page\nAllow customers to select a content-search match and open the corresponding PDF directly on its matching page.\n\nWhen no specific match is selected, open the first matching PDF and its earliest matching page. Retain the existing PDF viewer without introducing in-viewer text search or highlighting.\nReference: PSM-12661.\n\n3. Make Historical Scanned Content Searchable\nProcess eligible previously scanned documents with retained digital content, including mail that has been physically discarded, shipped, or picked up.\n\nHandle reopened accounts, replaced or deleted documents, processing failures, retries, and performance controls. Assess processing capacity before defining historical processing batches and timing.\nReference: PSM-12670.\n\n4. Download Searchable PDFs\nProvide a separate Download Searchable PDF option when a successfully processed version exists, allowing customers to search, select, and copy text using a compatible PDF reader.\n\nSupport new, rescanned, and historical content. Preserve original downloads, Manager downloads, Open & Scan email attachments, and existing bulk-download behavior. Keep available searchable PDFs downloadable when OCR processing is disabled.\nReference: PSM-12679.\n\n5. Protect Scanned Content and OCR Privacy\nProtect scanned documents, searchable PDFs, extracted text, and search indexes throughout processing, storage, search, viewing, and downloading.\n\nApply authorized access, encryption, document replacement, retention, and deletion rules. Keep OCR processing within approved PSM-controlled infrastructure and prevent sensitive content from reaching external services or unauthorized logs.\n\nEnforce the specified HIPAA restrictions on Manager access paths while retaining authorized customer access.\nReference: PSM-12688.\n\n6. Configure Storage Fees for Invited Customers\nAllow each store to choose whether future bulk-invited customers pay standard mail and package storage fees.\n\nPreserve the policy applied when each customer was invited, support Manager overrides for individual customer-plan-store subscriptions, and avoid retroactive fee changes. Keep other fees and other store subscriptions unaffected.\nReference: PSM-12570.\n\n7. Improve Mail Follow-Up\nAllow users to mark one or multiple mail items as unread, apply the existing unread appearance, and update unread counts.\n\nThe story identifies Mailbox Web and mobile applications as affected areas.\nReference: PSM-12782.\n\n8. Correct Registered Agent Contact Information\nDisplay the associated brand’s support email instead of the store’s contact email in Web Mailbox Registered Agent details, preserving the remaining information and functionality.\nReference: PSM-12561.\n\n9. Improve Operator Address Display and Remove Customer-Label Printing\nDisplay the next available mailbox number for Sequential address settings when mailbox numbers are visible, without changing number-assignment logic or Random behavior.\n\nRemove the customer-label printer icon and prevent access to the Print Customer Label dialog and printing action.\nReferences: PSM-12773, PSM-12791.\n\n10. Supporting Delivery Activities\nComplete the applicable technical documentation, development, code refinement, reviews, test preparation, test execution, defect fixing, and defect closure recorded under the sprint’s implementation tickets.",
+            "startDate": "2026-11-29T10:21:56.320Z",
+            "endDate": "2026-12-07T23:00:00.000Z"
+          }
+        ],
+        "assignee": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/user?accountId=712020%3Ad1c2c0f0-dfb3-441a-be9c-3e000685b9e6",
+          "accountId": "712020:d1c2c0f0-dfb3-441a-be9c-3e000685b9e6",
+          "emailAddress": "abdelrahman.gaber@softxpert.com",
+          "avatarUrls": {
+            "48x48": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "24x24": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "16x16": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png",
+            "32x32": "https://secure.gravatar.com/avatar/90e3adc715d054dfd17449eeb8c358f5?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAG-3.png"
+          },
+          "displayName": "Abdelrhman Gaber",
+          "active": true,
+          "timeZone": "Africa/Lagos",
+          "accountType": "atlassian"
+        },
+        "status": {
+          "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/status/11652",
+          "description": "(Migrated on 6 Oct 2026 11:42 UTC)",
+          "iconUrl": "https://softxpert.atlassian.net/images/icons/statuses/generic.png",
+          "name": "In Testing",
+          "id": "11652",
+          "statusCategory": {
+            "self": "https://api.atlassian.com/ex/jira/af78784f-0793-49a4-8d69-43b05b6c3287/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        }
+      }
+    }
+  ],
+  "isLast": true
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "key": "PSM-T38978",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: sent only by Dev Dashboard command Follow Up Registration Mail (runs for all accounts). Whole catch-all searched (old and new mails): no copy of this email type exists."
+ },
+ {
+  "key": "PSM-T38987",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: sent only by Dev Dashboard command Notify Suspended Accounts Before Automatic Closing. Whole catch-all searched (old and new mails): no copy of this email type exists."
+ },
+ {
+  "key": "PSM-T38988",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: sent only by Dev Dashboard command Notify Suspended Accounts Before Automatic Closing. Whole catch-all searched (old and new mails): no copy of this email type exists."
+ },
+ {
+  "key": "PSM-T38991",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: grace-period email is disabled in code. Whole catch-all searched (old and new mails): no copy of this email type exists."
+ },
+ {
+  "key": "PSM-T38993",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: no UI path and no Dev Dashboard command sends it. Whole catch-all searched (old and new mails): no copy of this email type exists."
+ },
+ {
+  "key": "PSM-T39000",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: AI summary fails on beta (Invalid Claude API key), email never sent. Whole catch-all searched (old and new mails): no copy of this email type exists."
+ },
+ {
+  "key": "PSM-T39040",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: AI summary fails on beta (Invalid Claude API key), email never sent. Whole catch-all searched (old and new mails): no copy of this email type exists."
+ },
+ {
+  "key": "PSM-T39011",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: sent only by Dev Dashboard command Remind Users to Complete their 1583 Process. Whole catch-all searched (old and new mails): no copy of this email type exists."
+ },
+ {
+  "key": "PSM-T39029",
+  "status": "Blocked",
+  "comment": "Blocked on beta 2026-12-03: sent only by Dev Dashboard command Send Trustpilot Invitations. Whole catch-all searched (old and new mails): no copy of this email type exists."
+ }
+]

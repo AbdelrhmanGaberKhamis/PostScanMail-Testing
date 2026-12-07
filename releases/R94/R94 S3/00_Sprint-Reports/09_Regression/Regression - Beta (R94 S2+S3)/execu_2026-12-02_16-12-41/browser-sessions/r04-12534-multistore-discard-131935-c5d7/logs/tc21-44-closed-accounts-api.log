@@ -1,0 +1,27 @@
+== anaheim-admin@softxpertdev.com 101 45
+200
+rows 5
+{"id":833660,"num":"360928","mbx":484702,"items":2,"keys":"account_number=360928 account_status=0 account_type=0 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=2 new_items_after_closing_count=0 latest_account_store_subscription=[object Object]"}
+{"id":627062,"num":"119125","mbx":288736,"items":18,"keys":"account_number=119125 account_status=0 account_type=0 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=18 new_items_after_closing_count=18 latest_account_store_subscription=[object Object]"}
+{"id":575510,"num":"372241","mbx":235326,"items":1,"keys":"account_number=372241 account_status=0 account_type=1 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=1 new_items_after_closing_count=1 latest_account_store_subscription=[object Object]"}
+{"id":204153,"num":"306999","mbx":123767,"items":60,"keys":"account_number=306999 account_status=0 account_type=0 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=60 new_items_after_closing_count=0 latest_account_store_subscription=[object Object]"}
+{"id":152248,"num":"73890","mbx":90712,"items":1,"keys":"account_number=73890 account_status=0 account_type=0 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=1 new_items_after_closing_count=0 latest_account_store_subscription=[object Object]"}
+== albuquerque-admin@softxpertdev.com 1022 451
+200
+rows 1
+{"id":833660,"num":"360928","mbx":484703,"items":3,"keys":"account_number=360928 account_status=0 account_type=0 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=3 new_items_after_closing_count=0 latest_account_store_subscription=[object Object]"}
+== atlanta-admin@softxpertdev.com 1248 R94M1B
+200
+rows 0
+== atlanta-admin@softxpertdev.com 1248 45
+200
+rows 3
+{"id":511565,"num":"155708","mbx":143369,"items":1,"keys":"account_number=155708 account_status=0 account_type=1 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=1 new_items_after_closing_count=0 latest_account_store_subscription=[object Object]"}
+{"id":227931,"num":"161512","mbx":130583,"items":3,"keys":"account_number=161512 account_status=0 account_type=1 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=3 new_items_after_closing_count=0 latest_account_store_subscription=[object Object]"}
+{"id":514718,"num":"944941","mbx":145416,"items":1,"keys":"account_number=944941 account_status=0 account_type=1 receiving_notice_mail_failure_count=0 is_delete_account_info=0 is_retail_account=0 items_count=1 new_items_after_closing_count=0 latest_account_store_subscription=[object Object]"}
+== atlanta-admin@softxpertdev.com 1248 451
+200
+rows 0
+== atlanta-admin@softxpertdev.com 1248 360928
+200
+rows 0

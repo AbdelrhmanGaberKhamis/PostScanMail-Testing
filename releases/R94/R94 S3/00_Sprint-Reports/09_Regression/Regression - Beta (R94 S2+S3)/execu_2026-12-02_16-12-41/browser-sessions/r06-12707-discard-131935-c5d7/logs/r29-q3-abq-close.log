@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2/accounts/833670/account-store-subscriptions/actions/close?_=1796298579236
+Auth: OP_ABQ
+Sent: 2026-12-03T11:49:39.236Z
+Body: {"account_store_subscription_ids":[484720],"close_account_store_subscription_reason":"QA R94 regression q3 close whole account"}
+
+HTTP_STATUS:200
+Elapsed: 8324 ms
+
+{"status":1,"data":{"success":true,"mailbox_numbers":["543"]}}

@@ -1,0 +1,6 @@
+{"accounts":[
+ {"key":"owner","executor":"E1","email":"qa12821.owner@softxpertdev.com","first":"QA","last":"R12821Owner","phone":"2025550181","stores":[6]},
+ {"key":"addr","executor":"E2","email":"qa12821.addr@softxpertdev.com","first":"QA","last":"R12821Addr","phone":"2025550182","stores":[6,1146]},
+ {"key":"xfer","executor":"E3","email":"qa12821.xfer@softxpertdev.com","first":"QA","last":"R12821Xfer","phone":"2025550183","stores":[6]},
+ {"key":"bill","executor":"E4","email":"qa12821.bill@softxpertdev.com","first":"QA","last":"R12821Bill","phone":"2025550184","stores":[6]}
+]}

@@ -1,0 +1,5 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=r01-12534-direct-close-131935-c5d7 requests --filter reopen|close|accounts/833659
+### Result
+1. [GET] https://ml-api-beta.maillabs.com/api/v2/accounts/833659/account-store-subscriptions/all-account-store-subscriptions?with_closed_account_store_subscriptions=1&is_allowed_for_reopen=1&_=1796298387971 => [200] 
+2. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/833659/actions/reopen-account?_=1796298403019

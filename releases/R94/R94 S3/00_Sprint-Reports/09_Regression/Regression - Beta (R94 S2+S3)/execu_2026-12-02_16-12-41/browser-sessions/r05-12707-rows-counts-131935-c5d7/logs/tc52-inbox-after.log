@@ -1,0 +1,190 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=r11-12734-automation-close-131935-c5d7 snapshot
+### Page
+- Page URL: https://appbeta.postscanmail.com/mail/inbox
+- Page Title: Inbox - PostScan Mail
+- Console: 2 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e6]:
+    - banner [ref=f9e8]:
+      - generic [ref=f9e9]:
+        - generic [ref=f9e10]:
+          - button "Previous banner" [ref=f9e11] [cursor=pointer]:
+            - generic [ref=f9e12]: 
+          - generic [ref=f9e13]: 1/3
+          - button "Next banner" [ref=f9e14] [cursor=pointer]:
+            - generic [ref=f9e15]: 
+        - banner [ref=f9e18]:
+          - generic [ref=f9e20]:
+            - text: Annual plans are now available!
+            - link "Click here" [ref=f9e21] [cursor=pointer]:
+              - /url: /settings/plan-overview
+            - text: to upgrade and get two months free.
+        - button "Close banner" [ref=f9e22] [cursor=pointer]:
+          - generic [ref=f9e23]: 
+    - banner [ref=f9e25]:
+      - text: 
+      - link [ref=f9e26] [cursor=pointer]:
+        - /url: /mail/inbox
+      - generic [ref=f9e28]:
+        - generic: 
+        - textbox "Search by Sender Name or Mail ID" [ref=f9e29]:
+          - /placeholder: "Search by Sender Name or Mail ID "
+        - generic [ref=f9e30] [cursor=pointer]: 
+      - generic: 
+      - generic "QA R94W1" [ref=f9e34] [cursor=pointer]
+      - text: 
+    - generic [ref=f9e35]:
+      - list [ref=f9e41]:
+        - listitem [ref=f9e42]:
+          - link "Inbox 2" [ref=f9e43] [cursor=pointer]:
+            - /url: /mail/inbox
+            - generic [ref=f9e44]: Inbox
+            - generic [ref=f9e45]: "2"
+        - listitem [ref=f9e46]:
+          - generic [ref=f9e47] [cursor=pointer]:
+            - generic [ref=f9e48]: My Folders
+            - generic [ref=f9e49]: 
+          - list:
+            - listitem:
+              - link "Manage Folders":
+                - /url: /settings/manage-folders
+        - listitem [ref=f9e50]:
+          - link "Scan Archive" [ref=f9e51] [cursor=pointer]:
+            - /url: /mail/scan-archive
+        - listitem [ref=f9e53]:
+          - generic [ref=f9e54] [cursor=pointer]:
+            - generic [ref=f9e55]: Outgoing Mail
+            - generic [ref=f9e56]: 
+          - list:
+            - listitem:
+              - link "Pending Consolidations 0":
+                - /url: /mail/pending-consolidations
+                - generic: Pending Consolidations
+                - generic: "0"
+            - listitem:
+              - link "Ready to Ship 0":
+                - /url: /mail/ready-to-ship
+                - generic: Ready to Ship
+                - generic: "0"
+            - listitem:
+              - link "Shipped Items 0":
+                - /url: /mail/shipped-items
+                - generic: Shipped Items
+                - generic: "0"
+            - listitem:
+              - link "Picked Up 0":
+                - /url: /mail/picked-up
+                - generic: Picked Up
+                - generic: "0"
+        - listitem [ref=f9e57]:
+          - link "All Mail Items" [ref=f9e58] [cursor=pointer]:
+            - /url: /mail/all
+        - listitem [ref=f9e60]:
+          - generic [ref=f9e61] [cursor=pointer]:
+            - generic [ref=f9e62]: Quick Filters
+            - generic [ref=f9e63]: 
+          - list:
+            - listitem:
+              - link "Unread":
+                - /url: /mail/unread
+            - listitem:
+              - link "Favorites":
+                - /url: /mail/favorites
+            - listitem:
+              - link "Scan Complete":
+                - /url: /mail/scan-complete
+            - listitem:
+              - link "Near Storage Limit":
+                - /url: /mail/near-storage-limit
+            - listitem:
+              - link "Accruing Storage":
+                - /url: /mail/accuring-storage
+            - listitem:
+              - link "Pickup Pending":
+                - /url: /mail/pickup-pending
+            - listitem:
+              - link "Transferred":
+                - /url: /mail/transferred
+        - listitem [ref=f9e64]:
+          - link "Trash 3" [ref=f9e65] [cursor=pointer]:
+            - /url: /mail/trash
+            - generic [ref=f9e66]: Trash
+            - generic [ref=f9e67]: "3"
+        - listitem [ref=f9e68]:
+          - listitem [ref=f9e70]:
+            - generic [ref=f9e71]:
+              - paragraph [ref=f9e72]: "Here is your mailing address:"
+              - generic [ref=f9e73] [cursor=pointer]
+            - generic [ref=f9e74]:
+              - generic [ref=f9e76]:
+                - generic [ref=f9e77]:
+                  - paragraph [ref=f9e78]: 102 Gold Ave SW PMB 472
+                  - paragraph [ref=f9e79]: Albuquerque, NM 87102
+                - button "Copy" [ref=f9e80] [cursor=pointer]:
+                  - img "Copy"
+              - button "SETTINGS" [ref=f9e82] [cursor=pointer]
+        - listitem [ref=f9e83]:
+          - generic [ref=f9e84] [cursor=pointer]:
+            - img "Mobile App"
+            - generic [ref=f9e85]: Get the Mobile App
+      - generic [ref=f9e95]:
+        - generic [ref=f9e100]:
+          - generic [ref=f9e101]:
+            - generic "Select All" [ref=f9e102] [cursor=pointer]
+            - generic [ref=f9e105]:
+              - generic: Enable automatic scanning for all new incoming mail.
+              - generic [ref=f9e106] [cursor=pointer]: Enable Auto Scan
+          - generic [ref=f9e107]:
+            - generic [ref=f9e108] [cursor=pointer]:
+              - generic: Filter by Address 
+              - text: 
+            - generic [ref=f9e109] [cursor=pointer]:
+              - generic: Sort by 
+              - text: 
+            - generic [ref=f9e110]:
+              - generic "Horizontal View" [ref=f9e111]
+              - generic "Vertical View" [ref=f9e112] [cursor=pointer]
+        - generic [ref=f9e116]:
+          - generic [ref=f9e120] [cursor=pointer]:
+            - generic "Not Selected" [ref=f9e121]
+            - generic "Mark as Favorite" [ref=f9e123]:
+              - generic [ref=f9e124]: 
+              - generic [ref=f9e125]: 
+            - generic "Envelope" [ref=f9e127]
+            - generic "Unread" [ref=f9e128]
+            - generic "Sender not detected" [ref=f9e129]: Envelope
+            - generic "12/03/2026" [ref=f9e130]
+            - generic "860820" [ref=f9e133]
+            - generic "Inbox" [ref=f9e134]
+            - generic "Anaheim, CA" [ref=f9e135]:
+              - generic [ref=f9e136]: Anaheim,
+              - generic [ref=f9e137]: CA
+          - generic [ref=f9e141] [cursor=pointer]:
+            - generic "Not Selected" [ref=f9e142]
+            - generic "Mark as Favorite" [ref=f9e144]:
+              - generic [ref=f9e145]: 
+              - generic [ref=f9e146]: 
+            - generic "Envelope" [ref=f9e148]
+            - generic "Unread" [ref=f9e149]
+            - generic "Sender not detected" [ref=f9e150]: Envelope
+            - generic "12/02/2026" [ref=f9e151]
+            - generic "117003" [ref=f9e154]
+            - generic "Inbox" [ref=f9e155]
+            - generic "Albuquerque, NM" [ref=f9e156]:
+              - generic [ref=f9e157]: Albuquerque,
+              - generic [ref=f9e158]: NM
+          - navigation [ref=f9e161]:
+            - generic [ref=f9e162]: 1 - 2 of 2
+            - generic [ref=f9e163]:
+              - generic [ref=f9e164]: 
+              - generic [ref=f9e166]: 
+              - generic [ref=f9e168]: "1"
+              - generic [ref=f9e169]: 
+              - generic [ref=f9e171]: 
+  - generic:  
+```
+### Events
+- New console entries: .playwright-cli\console-2026-12-03T11-35-43-292Z.log#L1-L2

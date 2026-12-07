@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:23Z POST /items/actions/ship {"destination_id":110430,"is_insured":0,"method_id":106,"ddc":0,"insurance":0,"is_documents_only":0,"ids":[6197821]}
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"a74ed080-f1b6-11f1-87e8-09f7d6f06ba9"}]}

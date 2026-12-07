@@ -1,0 +1,27 @@
+BUTTONS 
+AT https://operatorbeta.postscanmail.com/mail/upload-mail
+UPLOAD ShipDe k
+Operator
+anaheim admin
+Po tScan Mail
+Mail
+Cu tomer 
+Report 
+Setting 
+Reque t 
+Upload New Mail
+A ign Mail
+Returned
+Mail Management
+Quality Control
+0
+Shipping powered by ShipDe k
+Upload New Mail
+Bulk Upload
+Upload By Cu tomer
+1. Choo e Mail Type
+Select Item Type
+2. Upload Photo
+Upload
+TYPES Mail Customers Reports Settings | Requests Upload New Mail Assign Mail Returned Mail Management Quality Control 0 Shipping powered by ShipDesk | Bulk Upload Upload By Customer | Select Item Type Envelope Large Envelope Government Mail Service of Process Package Postcard Magazine / Catalog
+POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200

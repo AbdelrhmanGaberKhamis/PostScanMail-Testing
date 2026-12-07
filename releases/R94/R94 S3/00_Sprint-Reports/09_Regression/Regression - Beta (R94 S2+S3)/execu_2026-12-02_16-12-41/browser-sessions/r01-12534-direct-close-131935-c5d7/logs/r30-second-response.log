@@ -1,0 +1,2 @@
+npm notice run playwright-cli -s=r01-12534-direct-close-131935-c5d7 response-body 2
+{"status":0,"errors":[{"code":2,"msg":"Account closed","uuid":"02d3f260-ef0f-11f1-b026-17ae107e70de"}],"validation":[],"extra_data":{"mailbox_numbers":[]}}

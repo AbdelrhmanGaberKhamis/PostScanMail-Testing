@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:53Z POST /items/actions/move?user_folder_id=626526&ids[]=6197822&ids[]=6197821 {}
+200 {"status":1,"data":[6197821,6197822]}

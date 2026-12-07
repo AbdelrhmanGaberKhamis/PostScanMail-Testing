@@ -28,9 +28,9 @@ env: beta
 - R-TC-25 (PSM-T38296) — [Operator][Functional] check that "Discard Selected" should discard the eligible items of every selected closed account
 
 ## DATA (fresh accounts created 2026-12-02 for this regression; Active, 1583 accepted at Anaheim; password = defaults.password)
-- **m1** = qa.r94reg.m1@softxpertdev.com — "QA R94M1", account 820507 (#239335), user 814673. Anaheim mbx 15 (sub 472929, site 101, alias 839878); Albuquerque mbx 341 (sub 472930, site 1022, alias 839878). Items (item id/barcode): ANA: 6189995/860603 [discard pending], 6189996/860604, 6189997/860605 · ABQ: 6190066/116980 [scan pending], 6190067/116981, 6190068/116982
-- **c1** = qa.r94reg.c1@softxpertdev.com — "QA R94C1", account 820508 (#200031), user 814674. Anaheim mbx 16 (sub 472931, site 101, alias 839879). Items (item id/barcode): ANA: 6189998/860606 [scan pending], 6189999/860607, 6190000/860608
-- **c2** = qa.r94reg.c2@softxpertdev.com — "QA R94C2", account 820509 (#150458), user 814675. Anaheim mbx 17 (sub 472932, site 101, alias 839880). Items (item id/barcode): ANA: 6190001/860609, 6190002/860610
+- **m1** = qa.r94reg.m1b@softxpertdev.com — "QA R94M1B", account 833660 (#360928), user 830985. Anaheim mbx 45 (sub 484702, site 101, alias 844535); Albuquerque mbx 451 (sub 484703, site 1022, alias 844535). Items (item id/barcode): ANA: 6197756/860786 [discard pending], 6197757/860787, 6197758/860788 · ABQ: 6197788/117036 [scan pending], 6197789/117037, 6197790/117038
+- **c1** = qa.r94reg.c1b@softxpertdev.com — "QA R94C1B", account 833661 (#812688), user 830986. Anaheim mbx 46 (sub 484704, site 101, alias 844536). Items (item id/barcode): ANA: 6197759/860789 [scan pending], 6197760/860790, 6197761/860791
+- **c2** = qa.r94reg.c2b@softxpertdev.com — "QA R94C2B", account 833662 (#142016), user 830987. Anaheim mbx 47 (sub 484705, site 101, alias 844537). Items (item id/barcode): ANA: 6197762/860792, 6197763/860793
 - m1 = the "tam" (Anaheim + Albuquerque). c1 / c2 = the closed-account pair for TC-22/23/25/26: first CLOSE both directly (operator_admin → Close Account), then: TC-26 cancel the Discard on c1, TC-22 Discard c1 (only c1's items change), TC-23 c2 untouched by it, TC-25 Discard Selected with c2 + m1's Anaheim row.
 ## How to build states on your accounts (all approved for YOUR DATA accounts only)
 - Customer requests: `node tools/psm_op.js user:<email> POST /items/actions/open '{"ids":[<itemId>]}'` (Scan), `/items/actions/shred '{"ids":[..],"ddc":0}'`, `/items/actions/recycle '{"ids":[..],"ddc":0}'` (Discard).

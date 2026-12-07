@@ -8645,5 +8645,153 @@
         "status": "Pass"
       }
     ]
+  },
+  {
+    "at": "2026-12-03T17:21:02.958Z",
+    "action": "results",
+    "cycle": "PSM-R12",
+    "results": []
+  },
+  {
+    "at": "2026-12-03T17:21:24.909Z",
+    "action": "results",
+    "cycle": "PSM-R12",
+    "results": [
+      {
+        "key": "PSM-T38978",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38987",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38988",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38991",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38993",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T39000",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T39040",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T39011",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T39029",
+        "status": "Blocked"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-03T18:22:31.695Z",
+    "action": "results",
+    "cycle": "PSM-R12",
+    "results": [
+      {
+        "key": "PSM-T38975",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38976",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38979",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38980",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38981",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38982",
+        "status": "Blocked"
+      },
+      {
+        "key": "PSM-T38986",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38989",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38990",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38992",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38998",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T38999",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T39001",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T39002",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T39003",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T39004",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T39005",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T39006",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T39007",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T39008",
+        "status": "Fail"
+      },
+      {
+        "key": "PSM-T39009",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T39031",
+        "status": "Pass"
+      },
+      {
+        "key": "PSM-T39032",
+        "status": "Pass"
+      }
+    ]
   }
 ]

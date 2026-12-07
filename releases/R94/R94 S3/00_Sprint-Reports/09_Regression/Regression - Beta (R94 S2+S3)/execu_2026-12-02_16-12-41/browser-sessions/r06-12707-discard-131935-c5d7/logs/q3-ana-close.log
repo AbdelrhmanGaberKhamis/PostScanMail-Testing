@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2/accounts/833670/account-store-subscriptions/actions/close?_=1796298167161
+Auth: OP_ANA
+Sent: 2026-12-03T11:42:47.161Z
+Body: {"account_store_subscription_ids":[484719],"close_account_store_subscription_reason":"QA R94 regression q3 setup"}
+
+HTTP_STATUS:200
+Elapsed: 47200 ms
+
+{"status":1,"data":{"success":true,"mailbox_numbers":["55"]}}

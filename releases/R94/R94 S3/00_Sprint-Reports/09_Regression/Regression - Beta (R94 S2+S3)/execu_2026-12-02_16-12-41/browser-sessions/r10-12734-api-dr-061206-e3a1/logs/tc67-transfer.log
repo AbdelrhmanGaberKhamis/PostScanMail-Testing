@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:02Z POST /items/actions/transfer {"ids":[6197821],"to_user_id":814695,"comment":"qa"}
+403 {"status":0,"errors":[{"code":48,"msg":"Action not permitted","uuid":"9ac9d3e0-f1b6-11f1-97fc-0df41748b301"}]}

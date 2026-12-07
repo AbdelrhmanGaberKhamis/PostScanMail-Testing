@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:28Z POST /items/6197822/actions/download {}
+400 {"status":0,"errors":[{"code":181,"msg":"Item not scanned","uuid":"aa4184a0-f1b6-11f1-bc5c-5be5a4a6ad36"}]}

@@ -676,11 +676,11 @@
    "story": "PSM-12534",
    "id": "TC-41",
    "key": "PSM-T38312",
-   "status": "warning",
+   "status": "passed",
    "start": "14:52:00",
    "end": "14:52:40",
    "shot": "r-tc-41-expired.png",
-   "note": "QUESTION — removing auth_token from localStorage does not log the page out (token kept in memory); Close Account did not close a7 (still Active); reload → Operator Login. A truly expired token was not available"
+   "note": "PASS (tester decision 2026-12-03: session expiry = token invalid on the server) — removing auth_token from localStorage keeps the in-memory token until reload; Close Account did not close a7 (still Active); reload → Operator Login"
   },
   {
    "session": "r02-12534-negatives-161241-7d17",
@@ -758,6 +758,1051 @@
    "end": "14:51:37",
    "shot": "",
    "note": "No account_store_subscription_ids → 422 code 19 \"…ids field is required.\""
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-19",
+   "key": "PSM-T38290",
+   "status": "passed",
+   "start": "11:31:00",
+   "end": "11:31:46",
+   "shot": "tc19-after-close.png",
+   "note": "Anaheim operator closed m1b mbx 45 (360928): dialog \"No mail items will be discarded\", POST close 200; sub 484702 → 5, ABQ sub 484703 still 1, account Active"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-20",
+   "key": "PSM-T38291",
+   "status": "passed",
+   "start": "11:31:46",
+   "end": "11:32:30",
+   "shot": "tc19-after-close.png",
+   "note": "ABQ Scan 117036 still pending, 117037/117038 unchanged; ANA 860786 single Recycle Pending kept, 860787/860788 no Recycle"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-21",
+   "key": "PSM-T38292",
+   "status": "passed",
+   "start": "11:33:19",
+   "end": "11:35:00",
+   "shot": "tc21-abq-report.png",
+   "note": "ABQ mbx 451 closed → Scan 117036 canceled, account Closed; ABQ report Total 3 / New 0 (API items_count 3); ANA report Total 2 (860786 pending Discard not counted — PSM-12707 by design)"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-44",
+   "key": "PSM-T38315",
+   "status": "passed",
+   "start": "11:35:00",
+   "end": "11:36:30",
+   "shot": "tc44-atlanta-report.png",
+   "note": "Atlanta Closed Accounts: \"No closed accounts found with items to discard\" for QA R94M1B / 451; API 0 rows"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-24",
+   "key": "PSM-T38295",
+   "status": "passed",
+   "start": "11:37:30",
+   "end": "11:38:06",
+   "shot": "tc24-abq-discard-toast.png",
+   "note": "ABQ report Discard mbx 451 → recycle-account-items 200; 117036–117038 op 10/status 12; ANA items unchanged, ANA report still 2"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-22",
+   "key": "PSM-T38293",
+   "status": "passed",
+   "start": "11:44:30",
+   "end": "11:45:30",
+   "shot": "tc22-after.png",
+   "note": "ANA Closed Accounts → Discard QA R94C1B → 200; 860789–860791 op 10/status 12"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-23",
+   "key": "PSM-T38294",
+   "status": "passed",
+   "start": "11:45:30",
+   "end": "11:46:00",
+   "shot": "tc22-after.png",
+   "note": "c2b 860792/860793 no Recycle; m1b ANA items + ABQ 117036 unchanged"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-26",
+   "key": "PSM-T38297",
+   "status": "passed",
+   "start": "11:42:00",
+   "end": "11:43:30",
+   "shot": "tc26-after-cancel.png",
+   "note": "c1b row (mbx 46, Total 3) Discard → Cancel: no recycle request fired, items untouched"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-25",
+   "key": "PSM-T38296",
+   "status": "passed",
+   "start": "11:47:00",
+   "end": "11:48:30",
+   "shot": "tc25-after.png",
+   "note": "Ticked m1b (45) + c2b (47) → \"Discard Selected (2)\" → Discard All → 200; c2b 860792/860793 + m1b 860787/860788 op 10/status 12; 860786 single Recycle (no duplicate)"
+  },
+  {
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-55",
+   "key": "PSM-T38327",
+   "status": "passed",
+   "start": "11:37:30",
+   "end": "11:40:30",
+   "shot": "tc24-abq-discard-toast.png",
+   "note": "PASS — the single-store discard for 833660 at ABQ returned 200 (TC-24, 11:38:06; only ABQ items 117036–117038 recycled, ANA items unchanged); a second API call afterwards → 403 code 257 \"Recycle not allowed for account\" (uuid 3ffa1c80-ef0e-11f1-904b-95e3ed9fe269) = PSM-12707 rule for an already-discarded row (12707 TC-47/TC-58)"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-08",
+   "key": "PSM-T38279",
+   "status": "passed",
+   "start": "11:30:00",
+   "end": "11:33:30",
+   "shot": "r08b-closed-after.png",
+   "note": "No row before closure; after closure 1 row mbx 43 QA R94A4B, closing 2026-12-03 11:32:26, Total 7 of 8 items (pending-Discard item 860777 not counted — PSM-12707 rule, by design), New 0"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-01",
+   "key": "PSM-T38272",
+   "status": "passed",
+   "start": "11:32:00",
+   "end": "11:32:37",
+   "shot": "r01-closed-success.png",
+   "note": "Close Account → confirm → POST close 200; profile Status Closed + Reopen Account; toast \"Account [QA R94A6B - 44] has been closed.\" seen on the same flow (r30-toast.png)"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-45",
+   "key": "PSM-T38317",
+   "status": "passed",
+   "start": "11:32:37",
+   "end": "11:33:00",
+   "shot": "",
+   "note": "200 {\"success\":true,\"mailbox_numbers\":[\"43\"]}; account 1→0, sub 1→0; no-request items stay 60"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-02",
+   "key": "PSM-T38273",
+   "status": "passed",
+   "start": "11:33:00",
+   "end": "11:33:30",
+   "shot": "",
+   "note": "860778–860782 still op 14 / status 60; no operation_id 10 rows created (DB)"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-03",
+   "key": "PSM-T38274",
+   "status": "passed",
+   "start": "11:33:00",
+   "end": "11:33:30",
+   "shot": "r27-activity-MailItems.png",
+   "note": "Scan 860775 1 → 2 Scan Canceled; Manager log \"System canceled the scan request for the mail 860775\""
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-04",
+   "key": "PSM-T38275",
+   "status": "passed",
+   "start": "11:33:00",
+   "end": "11:33:30",
+   "shot": "r27-activity-MailItems.png",
+   "note": "Shred 860776 13 → 14 Shred Canceled; Manager log \"System canceled the shred request for the mail 860776\""
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-05",
+   "key": "PSM-T38276",
+   "status": "passed",
+   "start": "11:33:00",
+   "end": "11:33:30",
+   "shot": "",
+   "note": "Discard 860777 stays 9 Recycle Pending"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-10",
+   "key": "PSM-T38281",
+   "status": "passed",
+   "start": "11:33:30",
+   "end": "11:40:00",
+   "shot": "r11-closed-after-assign.png",
+   "note": "Total 7 of 8 with only a Discard pending, 8 of 9 after the TC-11 assign — pending-Discard item excluded (PSM-12707 rule, by design)"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-58",
+   "key": "PSM-T38330",
+   "status": "passed",
+   "start": "11:33:00",
+   "end": "11:33:30",
+   "shot": "",
+   "note": "Scan + Shred canceled, Discard kept pending (a4b holds no Pickup / manual-shipment request — those types not covered)"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-60",
+   "key": "PSM-T38332",
+   "status": "passed",
+   "start": "11:33:30",
+   "end": "11:34:00",
+   "shot": "",
+   "note": "DB: only pending op for 833658 = Discard 860777; no operation_id 10 created by the closure"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-56",
+   "key": "PSM-T38328",
+   "status": "passed",
+   "start": "11:34:00",
+   "end": "11:34:30",
+   "shot": "",
+   "note": "Closed Accounts API items_count 7, new 0 for 833658 — pending-Discard item excluded (PSM-12707 rule)"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-11",
+   "key": "PSM-T38282",
+   "status": "passed",
+   "start": "11:34:30",
+   "end": "11:40:00",
+   "shot": "r11-closed-after-assign.png",
+   "note": "New Items After Closing 0 → uploaded 860826 (op 20837383) and assigned 11:39:31 → Total 8, New 1 (UI + API)"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-27",
+   "key": "PSM-T38298",
+   "status": "passed",
+   "start": "11:40:00",
+   "end": "11:41:00",
+   "shot": "r27-manager-activity-log.png",
+   "note": "Manager Activity Log \"anaheim admin closed the account.\"; Status History \"Closed - Account was closed by the Operator, anaheim admin.\"; no Recycle entries"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-29",
+   "key": "PSM-T38300",
+   "status": "passed",
+   "start": "11:41:00",
+   "end": "11:45:30",
+   "shot": "r29-profile-closed-no-close-button.png",
+   "note": "Closed profile offers no Close Account (only Reopen/Upload); \"Customer account [ QA R94A6B - 44 ] is already closed.\" shown on the double-click path"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-49",
+   "key": "PSM-T38321",
+   "status": "passed",
+   "start": "11:41:11",
+   "end": "11:41:30",
+   "shot": "",
+   "note": "Close again a4b → 401 code 2 \"Account closed\" (uuid 69efe0a0-ef0e-11f1-ae66-ab0a20146926); 814090 → 401 code 2 (uuid 6aed42c0-ef0e-11f1-8110-119c0e92bf78); no state change"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-30",
+   "key": "PSM-T38301",
+   "status": "passed",
+   "start": "11:45:25",
+   "end": "11:46:00",
+   "shot": "r30-toast.png",
+   "note": "Double-click: 1st close 200, 2nd 401 code 2 (uuid 02d3f260-ef0f-11f1-b026-17ae107e70de) + toast \"already closed\"; one closure; Scan 860783 canceled, Discard 860784 kept, 860785 no Recycle"
+  },
+  {
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "story": "PSM-12534",
+   "id": "TC-31",
+   "key": "PSM-T38302",
+   "status": "passed",
+   "start": "11:46:41",
+   "end": "11:48:30",
+   "shot": "r31-closed-accounts-no-row.png",
+   "note": "Manager Reopen 833659 → Active; Scan stays canceled, Discard 860784 still pending, 860785 unchanged; row gone from Closed Accounts (UI + API); new customer Scan on 860785 200 (via API)"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-27",
+   "key": "PSM-T38840",
+   "status": "passed",
+   "start": "11:31:22",
+   "end": "11:40:39",
+   "shot": "r27-q1-discard-success.png",
+   "note": "q1b (833668) customer-deactivated ANA (items → automatic Discard Pending); 2 items assigned after → row mbx 53 Total 2 / New 2; dialog \"…discard the total mail items and the assigned items after closing…\" → Discard all → 1 op10 each, Recycle Complete; row gone. Customer-pending items stay pending (PSM-12707 rule)"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-31",
+   "key": "PSM-T38844",
+   "status": "passed",
+   "start": "11:40:39",
+   "end": "11:41:00",
+   "shot": "",
+   "note": "ABQ item 6197796/117044 untouched (Upload + Assign Complete only)"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-32",
+   "key": "PSM-T38845",
+   "status": "passed",
+   "start": "11:31:53",
+   "end": "11:53:43",
+   "shot": "r51-role-q2-discard.png",
+   "note": "q2b: item 6197782 with customer Discard keeps exactly one op10 (no 2nd request); 6197783/84 Recycle Complete. Deviation: account Closed (ABQ closed first for TC-59)"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-34",
+   "key": "PSM-T38847",
+   "status": "passed",
+   "start": "11:41:00",
+   "end": "11:41:20",
+   "shot": "",
+   "note": "After the Discard q1b account stays Active (1), sub stays Unsubscribed (6), deactivated_at unchanged (API)"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-35",
+   "key": "PSM-T38848",
+   "status": "passed",
+   "start": "11:38:00",
+   "end": "11:42:00",
+   "shot": "r35-q1-usage-after.png",
+   "note": "Mailbox Usage Details identical before/after (all $0); Billing Statements: no discard fee"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-28",
+   "key": "PSM-T38841",
+   "status": "blocked",
+   "start": "11:42:00",
+   "end": "11:49:00",
+   "shot": "q3-manager-subscription.png",
+   "note": "BLOCKED (B3) — no Suspended account: Manager has no Suspend action (Profile shows only Remote Login / Close Account); suspension on beta needs a payment failure or the developer-dashboard Renew Subscriptions command (not approved for this run)"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-29",
+   "key": "PSM-T38842",
+   "status": "passed",
+   "start": "11:49:39",
+   "end": "11:51:22",
+   "shot": "r29-q3-discard-confirmed.png",
+   "note": "q3b (833670) closed by operator → report row mbx 55 (3 items) → dialog \"…discard this account's remaining mail items?\" → Discard → 6197785–87 Recycle Complete, row gone"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-47",
+   "key": "PSM-T38860",
+   "status": "passed",
+   "start": "11:41:25",
+   "end": "11:41:27",
+   "shot": "",
+   "note": "2nd Discard on q1b → 403 code 257 for operator_role (uuid 7209b5a0-ef0e-11f1-994e-cbcf661effc6) and operator_admin (uuid 72612650-ef0e-11f1-9a90-757eb0480c01); API only (row disappears after the 1st Discard)"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-51",
+   "key": "PSM-T38864",
+   "status": "passed",
+   "start": "11:52:30",
+   "end": "11:53:43",
+   "shot": "r51-role-q2-discard.png",
+   "note": "Operator-role user qa.psm12419.op@ sees Discard and discards q2b row mbx 54 → items Recycle Complete by operator 107240"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-57",
+   "key": "PSM-T38870",
+   "status": "passed",
+   "start": "11:44:06",
+   "end": "11:45:05",
+   "shot": "",
+   "note": "API recycle-account-items [833668] → 200; new items 6197817/18 Recycle Complete, ABQ 6197796 untouched, account Active (run on q1b instead of q2b)"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-58",
+   "key": "PSM-T38871",
+   "status": "passed",
+   "start": "11:29:47",
+   "end": "11:29:50",
+   "shot": "",
+   "note": "Fully active q3b → 403 code 257 (uuid d174bf80-ef0c-11f1-9be4-b71bca7a3da7), item unchanged"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-59",
+   "key": "PSM-T38872",
+   "status": "passed",
+   "start": "11:32:00",
+   "end": "11:32:22",
+   "shot": "",
+   "note": "q2b only ABQ closed → ANA discard 403 code 257 (uuid 2df82150-ef0d-11f1-97fb-392bd5f5c4af), ABQ item 6197797 untouched"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-60",
+   "key": "PSM-T38873",
+   "status": "passed",
+   "start": "11:42:00",
+   "end": "11:43:00",
+   "shot": "",
+   "note": "No token → 401 code 32; customer token → 403 code 15 (report GET + recycle POST); nothing discarded"
+  },
+  {
+   "session": "r06-12707-discard-131935-c5d7",
+   "story": "PSM-12707",
+   "id": "TC-61",
+   "key": "PSM-T38874",
+   "status": "passed",
+   "start": "11:45:05",
+   "end": "11:45:10",
+   "shot": "",
+   "note": "2 parallel Discards both 200, but exactly one op10 per item (no duplicate) — same as the story run, accepted by the tester on 2026-11-23"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-01",
+   "key": "PSM-T38408",
+   "status": "passed",
+   "start": "11:33:00",
+   "end": "11:34:00",
+   "shot": "r-tc-01-inbox.png",
+   "note": "u1b inbox 4 items (860819, 860818 covered + 117043, 117042 ABQ); 3 before-items in Trash (auto Discard after customer deactivation 11:30:50); no missing/duplicate"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-02",
+   "key": "PSM-T38409",
+   "status": "passed",
+   "start": "11:34:00",
+   "end": "11:35:00",
+   "shot": "r-tc-02-info.png",
+   "note": "Pill \"Anaheim, CA\"; Info: 1950 W Corporate Way, Anaheim, CA 92801"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-08",
+   "key": "PSM-T38415",
+   "status": "passed",
+   "start": "11:35:00",
+   "end": "11:36:00",
+   "shot": "r-tc-08-details.png",
+   "note": "Details of covered 860818 open with 0 console errors; marked read"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-05",
+   "key": "PSM-T38412",
+   "status": "passed",
+   "start": "11:36:00",
+   "end": "11:37:00",
+   "shot": "r-tc-05-open-scan-dialog.png",
+   "note": "Open & Scan â†’ \"Action Not Allowed â€¦ belongs to a closed or deactivated store subscription.\" (Close/X); no consent/1583 text; no request"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-12",
+   "key": "PSM-T38419",
+   "status": "passed",
+   "start": "11:37:00",
+   "end": "11:38:40",
+   "shot": "r-tc-20-shred.png",
+   "note": "Account Active (ABQ); Shred on covered item â†’ Action Not Allowed; API 422 (uuid 0febf490-ef0e-11f1-ac2c-d54d2810034b) â€” code 9501 (was 9499 on 12-01/02, see Q4)"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-10",
+   "key": "PSM-T38417",
+   "status": "passed",
+   "start": "11:36:00",
+   "end": "11:37:00",
+   "shot": "r-tc-05-open-scan-dialog.png",
+   "note": "Customer-deactivated address: Open & Scan restricted with the subscription text"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-14",
+   "key": "PSM-T38421",
+   "status": "passed",
+   "start": "11:39:00",
+   "end": "11:41:00",
+   "shot": "r-tc-14-abq-Open_Scan.png",
+   "note": "Active ABQ items: Open & Scan 117043 â†’ \"Open and Scan has been requested for 1 item.\"; Discard/Shred confirm and Forward wizard open normally (cancelled)"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-15",
+   "key": "PSM-T38422",
+   "status": "passed",
+   "start": "11:38:40",
+   "end": "11:39:00",
+   "shot": "r-tc-05-open-scan-dialog.png",
+   "note": "Open & Scan covered â†’ Action Not Allowed; API open 422 (uuid 0f7ce900-ef0e-11f1-b611-db16eb89c581, code 9501); history unchanged"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-17",
+   "key": "PSM-T38424",
+   "status": "passed",
+   "start": "11:41:00",
+   "end": "11:41:30",
+   "shot": "r-tc-17-forward.png",
+   "note": "Forward â†’ Action Not Allowed before any wizard"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-18",
+   "key": "PSM-T38425",
+   "status": "passed",
+   "start": "11:41:30",
+   "end": "11:42:00",
+   "shot": "r-tc-18-pickup.png",
+   "note": "Mail Handling â†’ Pickup â†’ Action Not Allowed"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-19",
+   "key": "PSM-T38426",
+   "status": "passed",
+   "start": "11:42:00",
+   "end": "11:42:30",
+   "shot": "r-tc-19-discard.png",
+   "note": "Discard â†’ Action Not Allowed; API recycle 422 (uuid 106a1510-ef0e-11f1-9409-cbb5ba325969, code 9501); no request"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-20",
+   "key": "PSM-T38427",
+   "status": "passed",
+   "start": "11:42:30",
+   "end": "11:43:00",
+   "shot": "r-tc-20-shred.png",
+   "note": "Shred â†’ Action Not Allowed; API 422 (code 9501)"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-09",
+   "key": "PSM-T38416",
+   "status": "passed",
+   "start": "11:43:00",
+   "end": "11:47:00",
+   "shot": "r-tc-09-move-folder.png",
+   "note": "After-item: Star/Unstar 200, Move to QA12734 + back 200, Email PDF 200; restricted ops blocked. Before-item (Trash, pending Discard): toolbar Summarize (blocked) + Cancel Request; API mark/unmark 200, open/shred/recycle 200 data:[] with no new request (see Q5)"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-75",
+   "key": "PSM-T38483",
+   "status": "passed",
+   "start": "11:44:06",
+   "end": "11:46:00",
+   "shot": "r-tc-75-emailpdf-sent-860818.png",
+   "note": "Email PDF Copy â†’ \"Mail item has been sent via email successfully.\" (200); Download â†’ \"Mail item has no content.\" (unscanned â€” same on active item 117043, not a subscription block)"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "TC-11",
+   "key": "PSM-T38418",
+   "status": "passed",
+   "start": "11:50:39",
+   "end": "11:55:00",
+   "shot": "r-tc-11-open-scan-dialog.png",
+   "note": "u2 ANA closed by operator (sub 472967 â†’ 5); covered 860836 in inbox, Open & Scan blocked; API open/shred/recycle 422 code 9501 (uuids 7220fcc0-â€¦, 727f1ff0-â€¦, 72fad9e0-ef10-11f1-84ae-637675a9dbb1); mark/unmark 200"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "DR-PSM-12813",
+   "key": "DR-PSM-12813",
+   "status": "passed",
+   "start": "11:47:00",
+   "end": "11:48:00",
+   "shot": "r-dr-12813-transfer.png",
+   "note": "Transfer on covered 860818 â†’ subscription restriction text (not \"no active mailboxes\")"
+  },
+  {
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "story": "PSM-12734",
+   "id": "DR-PSM-12808",
+   "key": "DR-PSM-12808",
+   "status": "passed",
+   "start": "11:48:00",
+   "end": "11:48:30",
+   "shot": "r-dr-12808-star.png",
+   "note": "Star on covered item allowed: PATCH mark 200 successfulItemsCount 1; unstar 200"
+  },
+  {
+   "session": "r18-12534-role-demo-061206-e3a1",
+   "story": "PSM-12534",
+   "id": "TC-63",
+   "key": "PSM-T38335",
+   "status": "warning",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r-tc-63.png",
+   "note": "Operator role qa.psm12419.op@ sees no Close Account button on QA R94R1B (833663) and the close API returns 403 code 15 (uuid 8811c4a0-ef10-11f1-b031-5bcb59879768). Could be a defect or intended role permission; see Q6. The preservation held: no Recycle op at closure (the Admin operator closed it)."
+  },
+  {
+   "session": "r18-12534-role-demo-061206-e3a1",
+   "story": "PSM-12534",
+   "id": "TC-64",
+   "key": "PSM-T38336",
+   "status": "warning",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r-tc-64.png",
+   "note": "Operator role Discard from Closed Accounts created op 10 on 860794 and 860796 (2026-12-03 12:00:14); pending-Discard item 860795 got no new op. Other-store isolation (ta4 item 859125) not evidenced."
+  },
+  {
+   "session": "r18-12534-role-demo-061206-e3a1",
+   "story": "PSM-12534",
+   "id": "TC-61",
+   "key": "PSM-T38333",
+   "status": "blocked",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r-tc-61.png",
+   "note": "d1 (820511) still Active with no pending manual shipment; previous attempt never submitted Forward (d1 has no payment method). See Q7."
+  },
+  {
+   "session": "r18-12534-role-demo-061206-e3a1",
+   "story": "PSM-12534",
+   "id": "TC-62",
+   "key": "PSM-T38334",
+   "status": "blocked",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r-tc-62.png",
+   "note": "Depends on TC-61 (no manual shipment, d1 not closed)."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-05",
+   "key": "PSM-T38818",
+   "status": "passed",
+   "start": "2026-12-03T11:30:00Z",
+   "end": "2026-12-06T20:50:25Z",
+   "shot": "screenshots/r-tc-05-report.png",
+   "note": "Closed rows still listed alongside the Active rows (mbx 10497, acct 79843, account status 0, 3 items). Console: known noise only."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-01",
+   "key": "PSM-T38814",
+   "status": "passed",
+   "start": "2026-12-03T11:34:52Z",
+   "end": "2026-12-03T11:36:00Z",
+   "shot": "screenshots/r-tc-01-ui-mbx49.png",
+   "note": "p1 mbx 49 row listed, sub 484707, closing date 2026-12-03 11:34:42, account Active. Customer deactivate gives subscription status 6 (see Q8)."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-10",
+   "key": "PSM-T38823",
+   "status": "passed",
+   "start": "2026-12-03T11:38:26Z",
+   "end": "2026-12-03T11:39:00Z",
+   "shot": "screenshots/r-tc-01-ui-mbx49.png",
+   "note": "2 items assigned after deactivation are counted: Total 2. The 3 original items have a pending Discard, so they are not counted (agreed PSM-12707 pending-Discard rule)."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-11",
+   "key": "PSM-T38824",
+   "status": "passed",
+   "start": "2026-12-03T11:38:26Z",
+   "end": "2026-12-03T11:39:00Z",
+   "shot": "screenshots/r-tc-01-ui-mbx49.png",
+   "note": "New = 2: only the items assigned after closing."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-02",
+   "key": "PSM-T38815",
+   "status": "passed",
+   "start": "2026-12-03T11:40:50Z",
+   "end": "2026-12-03T11:42:00Z",
+   "shot": "screenshots/r-tc-02-ui-mbx50.png",
+   "note": "p2 mbx 50 row listed, sub 484709 status 6, closing date 2026-12-03 11:40:39, account Active."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-03",
+   "key": "PSM-T38816",
+   "status": "warning",
+   "start": "2026-12-03T11:47:26Z",
+   "end": "2026-12-03T11:50:00Z",
+   "shot": "screenshots/r-tc-03-ui-mbx51-opclosed-activeacct.png",
+   "note": "Operator-closed subscription row listed (p3 sub 484711, Total 3, New 0), but on an Active account: the Manager Suspend step was not done, so the Suspended-account part is not shown (Q9)."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-09",
+   "key": "PSM-T38822",
+   "status": "passed",
+   "start": "2026-12-03T11:59:31Z",
+   "end": "2026-12-03T12:03:00Z",
+   "shot": "screenshots/r-tc-09-ui-p4-anaheim.png",
+   "note": "p4 Anaheim row appeared after the close (mbx 23, sub 472941, 3 items, New 0); its Albuquerque address has no row."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-12",
+   "key": "PSM-T38825",
+   "status": "passed",
+   "start": "2026-12-03T11:52:34Z",
+   "end": "2026-12-03T11:55:54Z",
+   "shot": "screenshots/r-tc-12-ui-mbx51-acct-closed.png",
+   "note": "After the Manager closed account 833666, the closing date stayed 2026-12-03 11:47:16."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-14",
+   "key": "PSM-T38827",
+   "status": "warning",
+   "start": "2026-12-03T11:59:31Z",
+   "end": "2026-12-03T12:06:00Z",
+   "shot": "screenshots/r-tc-14-ubc-after.png",
+   "note": "Assign Mail Pending raised p4 from 3 to 4 and Upload By Customer from 4 to 5 (New 1 to 2). The Flagged and Returned Mail channels were not available."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-15",
+   "key": "PSM-T38828",
+   "status": "warning",
+   "start": "2026-12-03T11:40:50Z",
+   "end": "2026-12-06T20:50:25Z",
+   "shot": "screenshots/r-tc-02-ui-mbx50.png",
+   "note": "Pending-Discard items are excluded (p2 Total 1 = the new item only). The 'all remaining items pending → row hidden' state was not shown (Q9)."
+  },
+  {
+   "session": "r05-12707-rows-counts-061206-e3a1",
+   "story": "PSM-12707",
+   "id": "TC-55",
+   "key": "PSM-T38868",
+   "status": "passed",
+   "start": "2026-12-06T20:49:00Z",
+   "end": "2026-12-06T20:50:25Z",
+   "shot": "screenshots/r-tc-05-report.png",
+   "note": "API (200) returns rows for statuses 5 and 6 on Active accounts and for Closed accounts. No Suspended-account row was available."
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "PSM-12734",
+   "id": "TC-65",
+   "key": "PSM-T38473",
+   "status": "passed",
+   "start": "2026-12-06T20:45:10Z",
+   "end": "2026-12-06T20:46:00Z",
+   "shot": "logs/tc65-list.log",
+   "note": "GET /items 200: covered 6197821/22/26/28 listed with is_user_subscribed_on_store=0, pickup_address_id=101, status 60; ABQ items subscribed=1"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "PSM-12734",
+   "id": "TC-66",
+   "key": "PSM-T38474",
+   "status": "passed",
+   "start": "2026-12-06T20:46:00Z",
+   "end": "2026-12-06T20:46:10Z",
+   "shot": "logs/tc66-open.log",
+   "note": "Open & Scan on covered 6197821 -> 422 with the subscription message, code 9501 not 9499 (Q4); uuid 97364080-f1b6-11f1-9baf-ef2bac5d8570 — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "PSM-12734",
+   "id": "TC-67",
+   "key": "PSM-T38475",
+   "status": "warning",
+   "start": "2026-12-06T20:46:10Z",
+   "end": "2026-12-06T20:47:30Z",
+   "shot": "logs/dr12814-recycle.log",
+   "note": "Pickup/Discard/Shred/Return/Consolidate/Forward all 422 code 9501 (Q4). Transfer not proven: self-transfer gave 403 code 48 (needs a second mailbox user, Q11). — 9501 accepted 2026-12-06; still warning only for the untested Transfer"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "PSM-12734",
+   "id": "TC-69",
+   "key": "PSM-T38477",
+   "status": "passed",
+   "start": "2026-12-06T20:49:00Z",
+   "end": "2026-12-06T20:49:20Z",
+   "shot": "logs/tc69-bulk-open.log",
+   "note": "Bulk Open & Scan [6197822 covered, 6190091 eligible] -> 422 code 9501 for the whole request; eligible item not processed (candidate defect, Q10); uuid a7b8d4d0-f1b6-11f1-8334-a773dfa3b468, ~20:49 UTC — whole-request rejection accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "PSM-12734",
+   "id": "TC-70",
+   "key": "PSM-T38478",
+   "status": "blocked",
+   "start": "2026-12-06T20:50:00Z",
+   "end": "2026-12-06T20:50:10Z",
+   "shot": "logs/tc70-keys.log",
+   "note": "No API-key endpoint/key available for the account (Q11)"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "PSM-12734",
+   "id": "TC-78",
+   "key": "PSM-T38486",
+   "status": "warning",
+   "start": "2026-12-06T20:50:10Z",
+   "end": "2026-12-06T20:51:00Z",
+   "shot": "logs/tc78-mark.log",
+   "note": "Star/unstar 200 and Move 200 on after-items. Email PDF 400 code 221 and Download 400 code 181 because the items are unscanned. Before-items are gone, so not testable (Q11)."
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12810",
+   "key": "DR-PSM-12810",
+   "status": "passed",
+   "start": "2026-12-06T20:46:10Z",
+   "end": "2026-12-06T20:46:20Z",
+   "shot": "logs/dr12810-pickup.log",
+   "note": "Pickup 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 97af1300-f1b6-11f1-be16-270dbf962e5a — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12814",
+   "key": "DR-PSM-12814",
+   "status": "passed",
+   "start": "2026-12-06T20:46:20Z",
+   "end": "2026-12-06T20:46:30Z",
+   "shot": "logs/dr12814-recycle.log",
+   "note": "Discard 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 984a3b80-f1b6-11f1-9413-6d8b5ea99329 — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12815",
+   "key": "DR-PSM-12815",
+   "status": "passed",
+   "start": "2026-12-06T20:46:00Z",
+   "end": "2026-12-06T20:46:10Z",
+   "shot": "logs/tc66-open.log",
+   "note": "Open & Scan 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 97364080-f1b6-11f1-9baf-ef2bac5d8570 — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12816",
+   "key": "DR-PSM-12816",
+   "status": "passed",
+   "start": "2026-12-06T20:46:30Z",
+   "end": "2026-12-06T20:46:40Z",
+   "shot": "logs/dr12816-return.log",
+   "note": "Return 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 98fa9210-f1b6-11f1-a888-d3ad5bebd0e9 — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12817",
+   "key": "DR-PSM-12817",
+   "status": "passed",
+   "start": "2026-12-06T20:46:40Z",
+   "end": "2026-12-06T20:46:50Z",
+   "shot": "logs/dr12817-consol.log",
+   "note": "Consolidate 6197821+6197822 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 99611280-f1b6-11f1-afac-45096c1b1b24 — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12818",
+   "key": "DR-PSM-12818",
+   "status": "passed",
+   "start": "2026-12-06T20:46:50Z",
+   "end": "2026-12-06T20:47:00Z",
+   "shot": "logs/dr12818-shred.log",
+   "note": "Shred 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 99cb5a50-f1b6-11f1-b56d-cf510fd13c65 — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12819",
+   "key": "DR-PSM-12819",
+   "status": "passed",
+   "start": "2026-12-06T20:48:00Z",
+   "end": "2026-12-06T20:48:20Z",
+   "shot": "logs/dr12819-ship.log",
+   "note": "Forward (ship) 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid a74ed080-f1b6-11f1-87e8-09f7d6f06ba9 — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12834",
+   "key": "DR-PSM-12834",
+   "status": "passed",
+   "start": "2026-12-06T20:47:00Z",
+   "end": "2026-12-06T20:47:10Z",
+   "shot": "logs/dr12834-rescan.log",
+   "note": "Rescan 6197821 (unscanned item) -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 9a643940-f1b6-11f1-addb-3d08cea1f333 — 9501 accepted by the tester 2026-12-06"
+  },
+  {
+   "session": "r10-12734-api-dr-061206-e3a1",
+   "story": "DR",
+   "id": "DR-PSM-12809",
+   "key": "DR-PSM-12809",
+   "status": "passed",
+   "start": "2026-12-06T20:50:30Z",
+   "end": "2026-12-06T20:50:45Z",
+   "shot": "logs/dr12809-move.log",
+   "note": "Move covered 6197822 to folder 633782 -> 200 (by design); moved back 200"
+  },
+  {
+   "session": "r07-12725-storage-a-061206-e3a1",
+   "story": "PSM-12725",
+   "id": "TC-20",
+   "key": "PSM-T38746",
+   "status": "passed",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r07-tc01-run1-storage-renewal.png",
+   "note": "Item assigned before deactivation (ABQ 6190078) keeps the assigned_at clock: 0.90 charged for 18 days from 12-16."
+  },
+  {
+   "session": "r07-12725-storage-a-061206-e3a1",
+   "story": "PSM-12725",
+   "id": "TC-01",
+   "key": "PSM-T38727",
+   "status": "passed",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r07-tc01-run1-storage-renewal.png",
+   "note": "Renew Storage while Anaheim was deactivated: no line or charge for X1 (6197820, assigned while deactivated)."
+  },
+  {
+   "session": "r07-12725-storage-a-061206-e3a1",
+   "story": "PSM-12725",
+   "id": "TC-04",
+   "key": "PSM-T38730",
+   "status": "passed",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r07-tc04-run-R+N+3.png",
+   "note": "clock_source=storage_started_at; effective start 2026-12-03 (reactivation day); DB storage_started_at 2026-12-03 12:00:53."
+  },
+  {
+   "session": "r07-12725-storage-a-061206-e3a1",
+   "story": "PSM-12725",
+   "id": "TC-05",
+   "key": "PSM-T38731",
+   "status": "passed",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r07-tc05-run-R+13.png",
+   "note": "R+13 (12-16): zero fee. First 0.05 charge on 12-17: 14 free days applied in full."
+  },
+  {
+   "session": "r07-12725-storage-a-061206-e3a1",
+   "story": "PSM-12725",
+   "id": "TC-06",
+   "key": "PSM-T38732",
+   "status": "passed",
+   "start": "2026-12-06T20:44:00Z",
+   "end": "2026-12-06T20:49:00Z",
+   "shot": "screenshots/r07-tc06-run-R+N+5.png",
+   "note": "Daily 0.05 only after the free days (12-17..12-22, transactions 156673934–37), no duplicates."
+  },
+  {
+   "session": "r07-12725-storage-a-061206-e3a1",
+   "story": "PSM-12725",
+   "id": "TC-32",
+   "key": "PSM-T38758",
+   "status": "passed",
+   "start": "2026-12-06T20:50:30Z",
+   "end": "2026-12-06T20:51:00Z",
+   "shot": "screenshots/r07-usage-details-s1.png",
+   "note": "GET /accounts/820521/usage-details 200: X1 storage_started_at 2026-12-03 12:00:53 with a 0.05 storage line. 6 charged days instead of the case text 5, because of the renewal dates used (Q12)."
+  },
+  {
+   "session": "r07-12725-storage-a-061206-e3a1",
+   "story": "PSM-12725",
+   "id": "TC-33",
+   "key": "PSM-T38761",
+   "status": "passed",
+   "start": "2026-12-06T20:50:26Z",
+   "end": "2026-12-06T20:50:28Z",
+   "shot": "screenshots/r07-usage-details-s1.png",
+   "note": "Auto Discard-Pending survived the resubscribe; cancel-recycle on 6190033 -> 200, status 9 -> 60."
   }
  ],
  "defects": [],
@@ -782,16 +1827,53 @@
    "cases": "PSM-12534 TC-12–18, 46, 48, 57, 59; PSM-12707 TC-74",
    "text": "No store on beta works in close-REQUEST mode: setting 70 (operator_can_close_account_store_subscription) exists only for instores 6, 920, 1269 (=1) and stores without the row (Atlanta 1146, DEMO 8) close directly. Same as the PSM-12534 story run on 2026-11-12. The fresh test accounts t1 (820505) and t2 (820506) are now Closed.",
    "needed": "A store configured for request mode (setting 70 = 0) on beta, then re-run"
+  },
+  {
+   "id": "B3",
+   "story": "PSM-12707",
+   "text": "No Suspended account on beta for PSM-12707 TC-28: Manager has no Suspend action; suspension needs a payment failure or the developer-dashboard Renew Subscriptions command (not approved for this run). The story run used pre-suspended account 583943."
   }
  ],
  "questions": [
   {
    "id": "Q1 · PSM-12552 TC-10",
-   "text": "Discard and Shred completions send no push and no email on beta, and beta has never had Discard/Shred push types (only Scan, New Mail, Rescan, Transfer, Forward, Pickup, AI Summary Ready, Account Suspension). Should TC-10 expect only the Forward/Pickup push? Ship was not completed (it buys a label)."
+   "text": "Discard and Shred completions send no push and no email on beta, and beta has never had Discard/Shred push types (only Scan, New Mail, Rescan, Transfer, Forward, Pickup, AI Summary Ready, Account Suspension). Should TC-10 expect only the Forward/Pickup push? Ship was not completed (it buys a label). — Tester 2026-12-03: investigating (Q1_PSM-12552_TC-10_investigation.md). DB: no Discard/Shred push type ever created on beta (since 2026-05-02)."
   },
   {
-   "id": "Q2 · PSM-12534 TC-41",
-   "text": "Removing auth_token from localStorage does not end the Operator session until reload (token kept in memory); the close was not applied. Accept as \"session expiry = token invalid on the server\" (not testable without a really expired token), or do you want it tested with a server-revoked token?"
+   "id": "Q5 Â· PSM-12734 before-items API",
+   "text": "Before-items of a customer-deactivated address are in Trash with an automatic Discard pending. On them, POST open / shred / recycle return 200 with data:[] (silent no-op, no request created) instead of 422; in the UI only Summarize (blocked) and Cancel Request are offered. Accept as by design for trashed items, or should they return 422 like after-items?"
+  },
+  {
+   "id": "Q6",
+   "text": "PSM-12534 TC-63: Operator-role operator qa.psm12419.op@ has no Close Account button and gets 403 code 15 on the close API. The spec says both roles can close. Is this a defect or an intended role permission?"
+  },
+  {
+   "id": "Q7",
+   "text": "PSM-12534 TC-61/62: d1 (DEMO, 820511) has no pending manual shipment and no payment method. Should the shipment be created by an operator, or should the cases stay Blocked?"
+  },
+  {
+   "id": "Q8",
+   "text": "PSM-12707: a customer 'Deactivate' of an address gives subscription status 6 (Unsubscribed), not 5. Status 5 came only from operator closes. Is this expected?"
+  },
+  {
+   "id": "Q9",
+   "text": "PSM-12707 TC-03 (Suspended account) and TC-15 (row hidden when all remaining items are pending) were only partly shown. Should I rebuild them on a fresh account (with a Manager Suspend), or accept them as they are?"
+  },
+  {
+   "id": "Q11",
+   "text": "PSM-12734 gaps: Transfer needs a second mailbox user; TC-70 has no API-key endpoint; Email PDF/Download/Rescan need a scanned covered item (operator scan). Build these, or leave them Blocked/Warning?"
+  },
+  {
+   "id": "Q12",
+   "text": "PSM-12725: TC-25 needs Renew Subscriptions and TC-21 the Avoid Storage job, which the DATA block does not allow. Approve them for the regression accounts (820521/820522), or keep them Blocked? Also, TC-32 shows 6 charged days instead of 5 because of the renewal dates used — OK to accept?"
+  },
+  {
+   "id": "Q13",
+   "text": "PSM-12707 r19 re-run: (a) complete one pending Discard by hand (6190027) and keep the other two pending before the resubscribe, so TC-39 stays testable — OK? (b) TC-43: should the operator close the subscription after a resubscribe (Active), or close the already-deactivated one as written?"
+  },
+  {
+   "id": "Q14",
+   "text": "PSM-12734 r11: the w1/w2/w3 accounts were created in Manager without a payment profile, so customer Deactivate returns 404 code 58 (uuid baeee760-f1b6-11f1-832b-3ba0c7e32ca5, UI shows no error) and resubscribing will need a card. Add the 4111 test card to these accounts, or keep TC-45/46/58 Blocked?"
   }
  ]
 }

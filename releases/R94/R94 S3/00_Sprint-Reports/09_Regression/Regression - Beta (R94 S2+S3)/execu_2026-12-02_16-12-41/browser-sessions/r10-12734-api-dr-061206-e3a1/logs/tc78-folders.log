@@ -1,0 +1,2 @@
+## 2026-12-06T20:50:26Z GET /user-folders
+404 {"status":0,"errors":[{"code":88,"msg":"Route not found","uuid":"a984b1b0-f1b6-11f1-a926-3d54049663c7"}]}

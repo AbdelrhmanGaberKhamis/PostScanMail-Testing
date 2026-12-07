@@ -1,0 +1,9 @@
+200
+rows undefined
+200 {"status":1,"data":{"current_page":1,"data":[],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/1248\/accounts?page=1","from":null,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/1248\/accounts?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/ap
+200
+rows undefined
+200 {"status":1,"data":{"current_page":1,"data":[{"id":511565,"account_number":"155708","account_status":0,"business_name":"Wild kingz llc","account_type":1,"zoho_id":"000000000000000000","update_zoho":null,"closed_at":"2025-11-28 04:41:55","total_revenue":73.9,"created_at":"2025-01-28 16:23:06","activation_date":"2025-01-28 16:23:10","receiving_notice_mail_failure_count":0,"deleted_at":null,"allo
+200
+rows undefined
+200 {"status":1,"data":{"current_page":1,"data":[],"first_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/1248\/accounts?page=1","from":null,"last_page":1,"last_page_url":"https:\/\/ml-api-beta.maillabs.com\/api\/v2\/service-sites\/1248\/accounts?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"https:\/\/ml-api-beta.maillabs.com\/ap

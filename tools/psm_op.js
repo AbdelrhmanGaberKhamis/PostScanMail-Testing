@@ -2,9 +2,9 @@
 // node tools/psm_op.js <operatorEmail> <METHOD> <path> [jsonBody]      (operator token)
 // node tools/psm_op.js user:<customerEmail> <METHOD> <path> [jsonBody]  (customer token)
 const fs = require('fs'); const path = require('path');
-const B = 'https://ml-api-beta.maillabs.com/api/v2';
+const B = process.env.PSM_API || 'https://ml-api-beta.maillabs.com/api/v2';
 const [who, method, p, body] = process.argv.slice(2);
-const cache = path.join(process.env.TEMP || '.', 'psm_tok_' + who.replace(/[^a-z0-9.]/gi, '_'));
+const cache = path.join(process.env.TEMP || '.', 'psm_tok_' + (process.env.PSM_API ? B.replace(/[^a-z0-9]/gi, '').slice(8, 30) + '_' : '') + who.replace(/[^a-z0-9.]/gi, '_'));
 async function login() {
   const isUser = who.startsWith('user:'); const id = who.replace(/^user:/, '');
   const r = await fetch(B + (isUser ? '/users/actions/auth' : '/operators/actions/auth'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(isUser ? { username: id, password: '12345678', rememberMe: true, brand_id: Number(process.env.BRAND || 6), recaptcha_token: null } : { email: id, password: '12345678', rememberMe: true }) });

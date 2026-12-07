@@ -1,0 +1,15 @@
+UTC 2026-12-03T11:47:28Z BEFORE item 6197777 (860807, Recycle Pending, trashed)
+== mark
+200 {"status":1,"data":{"successfullItemsCount":1}}
+== unmark
+200 {"status":1,"data":{"successfullItemsCount":1}}
+== move to QA12734
+200 {"status":1,"data":[]}
+== move back to Inbox folder
+200 {"status":1,"data":[]}
+== open
+200 {"status":1,"data":[]}
+== shred
+200 {"status":1,"data":[]}
+== recycle
+200 {"status":1,"data":[]}

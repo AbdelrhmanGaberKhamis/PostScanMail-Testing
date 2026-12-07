@@ -1,0 +1,4 @@
+R94P1B account_id=833664 mailbox_number="49" id=484707 subscription_status=6 deactivated_at="2026-12-03 11:34:42" items_count=2 new_items_after_closing_count=2 account_status=1
+R94P2B account_id=833665 mailbox_number="50" id=484709 subscription_status=6 deactivated_at="2026-12-03 11:40:39" items_count=1 new_items_after_closing_count=1 account_status=1
+R94P3B account_id=833666 mailbox_number="51" id=484711 subscription_status=5 deactivated_at="2026-12-03 11:47:16" items_count=3 new_items_after_closing_count=0 account_status=1
+R94P4 account_id=820515 mailbox_number="23" id=472941 subscription_status=5 deactivated_at="2026-12-03 11:59:20" items_count=5 new_items_after_closing_count=2 account_status=1

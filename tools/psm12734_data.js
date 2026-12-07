@@ -2,7 +2,7 @@
 // node tools/psm12734_data.js find  <operatorEmail> <site> <mailbox>      → account/user/alias + pending ops at the site
 // node tools/psm12734_data.js assign <operatorEmail> <opId> <userId> <aliasId>  → lock + complete-assign one pending item
 // node tools/psm12734_data.js subs  <customerEmail>                          → store subscriptions + items of the customer
-const B = 'https://ml-api-beta.maillabs.com/api/v2';
+const B = process.env.PSM_API || 'https://ml-api-beta.maillabs.com/api/v2';
 const [cmd, ...a] = process.argv.slice(2);
 const j = async (r) => { const t = await r.text(); try { return { status: r.status, body: JSON.parse(t) }; } catch { return { status: r.status, body: t.slice(0, 300) }; } };
 const opToken = async (email) => { const r = await j(await fetch(`${B}/operators/actions/auth`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, password: '12345678', rememberMe: false }) })); return typeof r.body.data === 'string' ? r.body.data : r.body.data?.token; };

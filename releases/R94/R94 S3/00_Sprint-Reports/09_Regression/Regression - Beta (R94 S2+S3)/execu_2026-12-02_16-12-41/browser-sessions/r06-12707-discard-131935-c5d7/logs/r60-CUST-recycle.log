@@ -1,0 +1,9 @@
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items?_=1796297552933
+Auth: CUST
+Sent: 2026-12-03T11:32:32.933Z
+Body: {"account_ids":[833670]}
+
+HTTP_STATUS:403
+Elapsed: 535 ms
+
+{"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"33e868f0-ef0d-11f1-b5ca-a969d53a820c"}]}

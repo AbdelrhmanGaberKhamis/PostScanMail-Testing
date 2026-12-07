@@ -1,0 +1,5 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=r01-12534-direct-close-131935-c5d7 requests --filter actions/close
+### Result
+1. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/833659/account-store-subscriptions/actions/close?_=1796298326657 => [200] 
+2. [POST] https://ml-api-beta.maillabs.com/api/v2/accounts/833659/account-store-subscriptions/actions/close?_=1796298326662 => [401] 
