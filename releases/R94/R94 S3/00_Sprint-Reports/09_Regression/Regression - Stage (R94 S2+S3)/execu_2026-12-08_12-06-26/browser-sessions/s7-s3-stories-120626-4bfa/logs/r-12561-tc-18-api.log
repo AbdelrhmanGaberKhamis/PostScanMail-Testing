@@ -1,0 +1,9 @@
+2026-12-08T10:47:07Z
+== GET /user-alias-store-subscriptions?with_store=1&with_brand_store=1 (customer token qa.r94stg.ai1, page 1)
+store 6 brand_instore_id 6 store.support_email=me@softxpertdev.com brand_store=support_email=me@softxpertdev.com
+store 6 brand_instore_id 6 store.support_email=me@softxpertdev.com brand_store=support_email=me@softxpertdev.com
+store 6 brand_instore_id 6 store.support_email=me@softxpertdev.com brand_store=support_email=me@softxpertdev.com
+== GET /user-alias-store-subscriptions?with_store=1& (customer token qa.r94stg.ai1, page 1)
+store 6 brand_instore_id 6 store.support_email=me@softxpertdev.com brand_store=ABSENT
+store 6 brand_instore_id 6 store.support_email=me@softxpertdev.com brand_store=ABSENT
+store 6 brand_instore_id 6 store.support_email=me@softxpertdev.com brand_store=ABSENT

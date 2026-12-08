@@ -1,0 +1,159 @@
+{
+ "accounts": [
+  {
+   "key": "a4",
+   "executor": "S1",
+   "email": "qa.r94stg.a4@softxpertdev.com",
+   "first": "QA",
+   "last": "R94SA4",
+   "phone": "2025559000",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 6
+   },
+   "requests": {
+    "6": {
+     "0": "scan",
+     "1": "shred",
+     "2": "discard"
+    }
+   }
+  },
+  {
+   "key": "t1",
+   "executor": "S1",
+   "email": "qa.r94stg.t1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94ST1",
+   "phone": "2025559001",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 3
+   },
+   "requests": {
+    "6": {
+     "0": "scan"
+    }
+   }
+  },
+  {
+   "key": "k1",
+   "executor": "S2",
+   "email": "qa.r94stg.k1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94SK1",
+   "phone": "2025559002",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "k2",
+   "executor": "S2",
+   "email": "qa.r94stg.k2@softxpertdev.com",
+   "first": "QA",
+   "last": "R94SK2",
+   "phone": "2025559003",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 2,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "k3",
+   "executor": "S2",
+   "email": "qa.r94stg.k3@softxpertdev.com",
+   "first": "QA",
+   "last": "R94SK3",
+   "phone": "2025559004",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 2
+   },
+   "requests": {}
+  },
+  {
+   "key": "s1",
+   "executor": "S3",
+   "email": "qa.r94stg.s1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94SS1",
+   "phone": "2025559005",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 2,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "u1",
+   "executor": "S4",
+   "email": "qa.r94stg.u1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94SU1",
+   "phone": "2025559006",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 2
+   },
+   "requests": {}
+  },
+  {
+   "key": "w3",
+   "executor": "S4",
+   "email": "qa.r94stg.w3@softxpertdev.com",
+   "first": "QA",
+   "last": "R94SW3",
+   "phone": "2025559007",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 2,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "ai1",
+   "executor": "S5",
+   "email": "qa.r94stg.ai1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94SAI1",
+   "phone": "2025559008",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 4
+   },
+   "requests": {}
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 // Prestage Manager: Store <id> → Edit → Operators → expand operator <opId> → password 12345678 → Save.
 // node mgr_setpw.js <storeId> <opId> [<opId> ...]
 const { chromium } = require('playwright');
-const M = 'https://manager-prestage.postscanmail.com';
+const M = process.env.MGR_URL || 'https://manager-prestage.postscanmail.com';
 const out = process.env.SHOTS || process.env.TEMP;
 const [store, ...ops] = process.argv.slice(2);
 (async () => {

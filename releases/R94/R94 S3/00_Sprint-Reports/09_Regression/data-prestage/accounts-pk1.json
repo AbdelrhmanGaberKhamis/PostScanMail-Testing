@@ -1,0 +1,28 @@
+{
+ "accounts": {
+  "pk1": {
+   "key": "pk1",
+   "executor": "PK",
+   "email": "qa.r94pre.pk1@softxpertdev.com",
+   "name": "QA R94PPK1",
+   "account_id": 610118,
+   "account_number": "338345",
+   "user_id": 587671,
+   "subs": {
+    "6": {
+     "sub_id": 273459,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "17267",
+     "status": 1,
+     "alias_id": 781083
+    }
+   },
+   "items": {
+    "6": []
+   }
+  }
+ },
+ "pending": {},
+ "used": []
+}

@@ -1,0 +1,241 @@
+{
+  "title": "PSM-12716 smoke — Beta",
+  "date": "2026-12-08",
+  "run": {
+    "environment": "Beta",
+    "mode": "Smoke (API + DB + UI)",
+    "targetUrl": "https://appbeta.postscanmail.com · https://operatorbeta.postscanmail.com",
+    "history": [
+      {
+        "dir": "execu_2026-12-08_11-28-46"
+      }
+    ],
+    "story": {
+      "key": "PSM-12716",
+      "title": "Received-Mail Fees for mail assigned after store subscription closing or deactivation",
+      "pageTitle": "PSM-12716 smoke run — Beta",
+      "warningLabel": "Question",
+      "lede": "Smoke run on Beta, 2026-12-08 11:28–11:30 UTC. Six fresh items were assigned through the Operator API (lock + complete-assign) to our QA accounts with closed, deactivated or active store subscriptions. Fees were read from account_transaction (read-only DB).",
+      "verdictNotes": [
+        "<b>Core rule works:</b> every item assigned after a store subscription closed or was deactivated got a $0.50 received-mail fee at the store plan's additional rate, even with the whole allowance unused. An item at an active store of the same account stayed at $0.00.",
+        "<b>Collection:</b> Active and Closed accounts record the fee without charging it. The renewal collects it with 10% tax, a Discard Completed item keeps its fee, and reopening keeps the fee without charging.",
+        "<b>Suspended accounts:</b> the fee is recorded and carried to the upcoming billing statement, paid at the next renewal (by design, tester 2026-12-08). No bugs; draft D79 withdrawn."
+      ],
+      "areaRules": [
+        [
+          "SM-0[1-5]",
+          "Fee calculation"
+        ],
+        [
+          "SM-0[6-8]|SM-1[0-2]",
+          "Collection and account status"
+        ],
+        [
+          "SM-09",
+          "Customer view"
+        ]
+      ],
+      "areaOrder": [
+        "Fee calculation",
+        "Collection and account status",
+        "Customer view"
+      ],
+      "questions": [],
+      "bugLede": "No bugs. Draft D79 (Suspended-account fee not in outstanding fees) was withdrawn: by design, the fee goes to the upcoming billing statement."
+    }
+  },
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "blocked": 0,
+    "warning": 0,
+    "naDescoped": 0
+  },
+  "testCases": [
+    {
+      "id": "SM-01",
+      "name": "SM-01 [Mailbox][API] check that the system should charge the additional received-mail rate for mail assigned after an Operator deactivates a store subscription of an Active account",
+      "status": "passed",
+      "spec": "SM-01",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "qa.r94reg.p3@ (account 820514, Anaheim mailbox 22, subscription 472939 Deactivated 2026-12-03 10:42 UTC, plan 9371: 360 included, $0.50 after limit, allowance unused). Assigned item 6186421 (op 20827560) at 11:28:48 UTC → account_transaction 156783478 \"Completed Assign Mail item 6186421\", Receive Mail Piece, price $0.50, instore 6. The unused allowance was ignored, as the AC requires."
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "SM-02",
+      "name": "SM-02 [Mailbox][API] check that the system should charge the additional received-mail rate for mail assigned after the Customer unsubscribes the address",
+      "status": "passed",
+      "spec": "SM-02",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "qa.r94reg.p1@ (820512, Anaheim mailbox 19, subscription 472935 Unsubscribed 2026-12-02 14:48 UTC). Item 6186423 (op 20827562) at 11:28:53 → transaction 156783479, $0.50, instore 6. Earlier items after closing (6190117/18/19, 6197741) carry $0.50 each too."
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "SM-03",
+      "name": "SM-03 [Mailbox][API] check that the system should keep using the active store's own allowance for mail at another store of the same account",
+      "status": "passed",
+      "spec": "SM-03",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "Control: same account 820514, Albuquerque subscription Active (mailbox 354). Item 6185945 (op 20823476) at 11:28:56 → transaction 156783480, $0.00, instore 920. The closed Anaheim subscription's rate did not leak into the active store."
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "SM-04",
+      "name": "SM-04 [Mailbox][API] check that the system should record the received-mail fee without collecting it for a Closed account",
+      "status": "passed",
+      "spec": "SM-04",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "qa.r94reg.c1@ (820508, account Closed, Anaheim mailbox 16 closed 2026-12-03 10:32 UTC). Item 6186424 (op 20827563) at 11:28:57 → transaction 156783481, $0.50, instore 6. No charge/card transaction followed; account_status stays 0 (Closed)."
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "SM-05",
+      "name": "SM-05 [Mailbox][API] check that the system should record the fee at the second closed store of a Closed multi-store account",
+      "status": "passed",
+      "spec": "SM-05",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "qa.r94reg.m1@ (820507, Closed; Albuquerque mailbox 341 closed, plan 16361 $0.50 after limit). Item 6185946 (op 20823477) at 11:29:00 → transaction 156783482, $0.50, instore 920. No collection."
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "SM-06",
+      "name": "SM-06 [Mailbox][API] check that the system should not collect the fee immediately or suspend an Active account",
+      "status": "passed",
+      "spec": "SM-06",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "After SM-01/SM-02 there is no \"Account Charge\" / \"charged card\" transaction for 820514 or 820512, account_status stays 1 (Active), Billing Statements show Balance Due $0.00. Collection is due with the next renewal (01/02/2027 for 820512)."
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "SM-07",
+      "name": "SM-07 [Operator][API] check that the system should keep the received-mail fee after the item is Discarded from the Closed Accounts report",
+      "status": "passed",
+      "spec": "SM-07",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "qa.psm12734.close@ (814126, Closed). Item 6186425 assigned 11:29:48 → transaction 156783483 $0.50. Operator anaheim-admin@ POST /operations/actions/recycle-account-items {\"account_ids\":[814126]} at 11:30:05 → 200; item status 12 (Recycle Complete). The $0.50 fee is still there and no refund/reversal transaction was created."
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "SM-08",
+      "name": "SM-08 [Mailbox][API] check that the system should apply the existing sales-tax rule when these fees are collected",
+      "status": "passed",
+      "spec": "SM-08",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "SM-11 renewal of 820512 (11:56:40 UTC): store-6 line = $2.50 after-closing received-mail fees + $0.25 Service Tax (transaction 156783563), collected in statement 3137591. Same 10% as the 2026-11-25 settlements (814127 $1.00 + $0.10, 814092 $2.00 + $0.20). Receive Mail Piece (revenue category 4) is a taxed category for store 6."
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "SM-09",
+      "name": "SM-09 [Mailbox][UI] check that user should see the Usage Details page without errors while after-closing fees are pending",
+      "status": "passed",
+      "spec": "SM-09",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "qa.r94reg.p1@ → Settings → Billing & Subscription → Usage Details loads (\"Mail items received 1 – $0\", active subscriptions only). After-closing fees ($2.50) are not listed before renewal: confirmed by design by the tester (2026-12-08)."
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "screenshots/SM-09-usage-details.png",
+          "caption": "SM-09-usage-details.png"
+        }
+      ]
+    },
+    {
+      "id": "SM-10",
+      "name": "SM-10 [Mailbox][API] check that the system should record the fee for a Suspended account and carry it to the upcoming billing statement",
+      "status": "passed",
+      "spec": "SM-10",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "820512 (Suspended since the 11:56:40 renewal, outstanding $110.37, Anaheim mailbox 19 unsubscribed): item 6190103 assigned 11:59:45 → fee transaction 156783566 $0.50. Outstanding fees stayed -110.37 and the reactivation (12:03:17) charged statement 3137591 for $110.37 only; the $0.50 stays on the upcoming billing statement and is paid at the next renewal: confirmed by design by the tester (2026-12-08). Same on Suspended account 583943 (fee 156783543, outstanding stays -40). Draft D79 withdrawn."
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "screenshots/SM-10-reactivated-paid.png",
+          "caption": "SM-10-reactivated-paid.png"
+        }
+      ]
+    },
+    {
+      "id": "SM-11",
+      "name": "SM-11 [Mailbox][API] check that the system should collect the recorded fees with the next monthly renewal of an Active account",
+      "status": "passed",
+      "spec": "SM-11",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "Developer Dashboard → Renew Subscriptions, accountId 820512 only, date 2027-01-02 14:05 (approved). 11:56:40: the renewal billed the unsubscribed Anaheim store $2.50 (5 after-closing items) + $0.25 tax = $2.75 together with the Albuquerque plan ($107.62) in statement 3137591 ($110.37). The account had no card (created in Manager without billing), so the charge failed and the account went Suspended; after the test card was added the $110.37 was paid (12:03:17) and the account is Active again."
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "screenshots/SM-11-renew-command.png",
+          "caption": "SM-11-renew-command.png"
+        }
+      ]
+    },
+    {
+      "id": "SM-12",
+      "name": "SM-12 [Manager][API] check that the system should keep the fees and not charge immediately when a Closed account is reopened",
+      "status": "passed",
+      "spec": "SM-12",
+      "startedAt": "2026-12-08T11:28:46Z",
+      "endedAt": "2026-12-08T11:30:07Z",
+      "steps": [
+        {
+          "note": "Manager reopen (approved): POST /accounts/820508/actions/reopen-account → 200 at 11:55:07. Account Active, Anaheim mailbox 16 Active, new plan row (next renewal 2027-01-02). The $0.50 fee (156783481) is still recorded and no charge or tax transaction was created by the reopen."
+        }
+      ],
+      "screenshots": []
+    }
+  ],
+  "defects": []
+}

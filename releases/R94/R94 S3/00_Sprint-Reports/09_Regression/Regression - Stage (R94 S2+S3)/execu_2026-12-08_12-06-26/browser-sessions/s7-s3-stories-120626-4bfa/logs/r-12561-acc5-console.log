@@ -1,0 +1,12 @@
+### Result
+Total messages: 34 (Errors: 19, Warnings: 1)
+Returning 19 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-stage.maillabs.com/api/v2/stores/6/actions/logo?is_colored=1&_=1796726851863:0
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ml-api-stage.maillabs.com/api/v2/stores/6/actions/favicon?_=1796726851864:0
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-stage.maillabs.com/api/v2/accounts/5/account-store-subscriptions/all-account-store-subscriptions?with_active_subscriptions=1&with_store=1&_=1796726856466:0
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-stage.maillabs.com/api/v2/accounts/5/account-store-subscriptions/all-account-store-subscriptions?with_active_subscriptions=1&with_store=1&_=1796726856469:0
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-stage.maillabs.com/api/v2/accounts/5/account-store-subscriptions/bundled-plan-subscriptions-count?account_id=5&_=1796726856730:0
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-stage.maillabs.com/api/v2/accounts/5/account-store-subscriptions/all-account-store-subscriptions?with_active_subscriptions=1&with_store=1&_=1796726879362:0
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-stage.maillabs.com/api/v2/accounts/5/account-store-subscriptions/all-account-store-subscriptions?with_active_subscriptions=1&with_store=1&_=1796726879364:0
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-stage.maillabs.com/api/v2/accounts/5/account-store-subscriptions/all-account-store-subscriptions?with_active_subscriptions=1&with_store=1&_=1796726879366:0
