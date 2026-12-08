@@ -1,0 +1,2241 @@
+Viewing current Mongo cluster
+Current Mongo Old Mongo
+
+
+
+From Date
+To Date
+Account Id
+Success Status
+Uuid
+
+
+
+ Clear
+Delete All Logs
+
+
+Time	Uuid	AccountId	Success Status	Message
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b	610074	1	
+
+Storage renewal job has finished !
+
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b	610074	1	
+
+storage clock_source=assigned_at effective_storage_start=2026-12-07 00:00:00 assigned_at=2026-12-07 10:03:58 last_renewal_date=2026-12-07 10:03:58 item_mail_id=6471118
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-31 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+calculate storge for account 610074 items with ids( 6482989 )!
+
+account_transaction records saved with ids: 164268870 !
+
+account_transaction_item_mail records were saved successfully !
+
+calculate storge updated item_mail with ids( 6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118 ) for (17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17) days!
+
+Items storage fees for accountId: 610074 is zero!
+
+Job has finished dealing with account id: 610074
+
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b	610074		
+
+Start working on account Id : 610074 ...
+
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b			
+
+Storage Renewal starts getting unrenewed items before 2027-01-06T22:00 . . . 
+
+2026-09-30 01:24:30 PM	43aecc00-bcd2-11f1-bb83-136e4179af69	602172	1	
+
+Storage renewal job has finished !
+
+2026-09-30 01:24:30 PM	43aecc00-bcd2-11f1-bb83-136e4179af69			
+
+Storage Renewal starts getting unrenewed items before 2026-10-14T16:24 . . . 
+
+2026-09-30 01:24:30 PM	43aecc00-bcd2-11f1-bb83-136e4179af69	602172		
+
+Start working on account Id : 602172 ...
+
+2026-09-30 01:24:30 PM	43aecc00-bcd2-11f1-bb83-136e4179af69	602172	1	
+
+getStoredItemPrice found planId: 9716, for barcode: 860200, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860200, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860235, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860235, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860236, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860236, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860237, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860237, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860238, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860238, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860239, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860239, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860240, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860240, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860241, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860241, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860242, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860242, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860243, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860243, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860244, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860244, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860245, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860245, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860246, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860246, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860247, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860247, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860248, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860248, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860249, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860249, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860250, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860250, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860251, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860251, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860252, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860252, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860253, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860253, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860254, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860254, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860255, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860255, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860256, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860256, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860257, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860257, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860258, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860258, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860259, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860259, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860260, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860260, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860261, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860261, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860262, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860262, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860263, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860263, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860264, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860264, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860265, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860265, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860266, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860266, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860267, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860267, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860268, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860268, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860269, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860269, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860270, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860270, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860271, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860271, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860272, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860272, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860273, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860273, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860274, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860274, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860275, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860275, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860276, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860276, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860277, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860277, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860278, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860278, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860279, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860279, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860280, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860280, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860281, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860281, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860282, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860282, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860283, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860283, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860284, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860284, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860285, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860285, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860286, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860286, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860287, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860287, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860288, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860288, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860289, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860289, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860290, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860290, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860291, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860291, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860292, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860292, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860293, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860293, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860294, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860294, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860295, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860295, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860296, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860296, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860297, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860297, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860298, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860298, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860299, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860299, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860300, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860300, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860301, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860301, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860302, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860302, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860303, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860303, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860304, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860304, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860305, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860305, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860306, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860306, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860307, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860307, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860308, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860308, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860309, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860309, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860310, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860310, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860311, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860311, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860312, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860312, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860313, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860313, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860314, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860314, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860315, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860315, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860316, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860316, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860317, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860317, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860318, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860318, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860319, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860319, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860320, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860320, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860321, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860321, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860322, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860322, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860323, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860323, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860324, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860324, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860325, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860325, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860326, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860326, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860327, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860327, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860328, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860328, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860329, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860329, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860330, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860330, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860331, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860331, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860332, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860332, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860333, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860333, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+calculate storge for account 602172 items with ids( 6122790,6122825,6122826,6122827,6122828,6122829,6122830,6122831,6122832,6122833,6122834,6122835,6122836,6122837,6122838,6122839,6122840,6122841,6122842,6122843,6122844,6122845,6122846,6122847,6122848,6122849,6122850,6122851,6122852,6122853,6122854,6122855,6122856,6122857,6122858,6122859,6122860,6122861,6122862,6122863,6122864,6122865,6122866,6122867,6122868,6122869,6122870,6122871,6122872,6122873,6122874,6122875,6122876,6122877,6122878,6122879,6122880,6122881,6122882,6122883,6122884,6122885,6122886,6122887,6122888,6122889,6122890,6122891,6122892,6122893,6122894,6122895,6122896,6122897,6122898,6122899,6122900,6122901,6122902,6122903,6122904,6122905,6122906,6122907,6122908,6122909,6122910,6122911,6122912,6122913,6122914,6122915,6122916,6122917,6122918,6122919,6122920,6122921,6122922,6122923 )!
+
+account_transaction records saved with ids: 157681473 !
+
+account_transaction_item_mail records were saved successfully !
+
+calculate storge updated item_mail with ids( 6110919,6110919,6110954,6110954,6110955,6110955,6110956,6110956,6110957,6110957,6110958,6110958,6110959,6110959,6110960,6110960,6110961,6110961,6110962,6110962,6110963,6110963,6110964,6110964,6110965,6110965,6110966,6110966,6110967,6110967,6110968,6110968,6110969,6110969,6110970,6110970,6110971,6110971,6110972,6110972,6110973,6110973,6110974,6110974,6110975,6110975,6110976,6110976,6110977,6110977,6110978,6110978,6110979,6110979,6110980,6110980,6110981,6110981,6110982,6110982,6110983,6110983,6110984,6110984,6110985,6110985,6110986,6110986,6110987,6110987,6110988,6110988,6110989,6110989,6110990,6110990,6110991,6110991,6110992,6110992,6110993,6110993,6110994,6110994,6110995,6110995,6110996,6110996,6110997,6110997,6110998,6110998,6110999,6110999,6111000,6111000,6111001,6111001,6111002,6111002,6111003,6111003,6111004,6111004,6111005,6111005,6111006,6111006,6111007,6111007,6111008,6111008,6111009,6111009,6111010,6111010,6111011,6111011,6111012,6111012,6111013,6111013,6111014,6111014,6111015,6111015,6111016,6111016,6111017,6111017,6111018,6111018,6111019,6111019,6111020,6111020,6111021,6111021,6111022,6111022,6111023,6111023,6111024,6111024,6111025,6111025,6111026,6111026,6111027,6111027,6111028,6111028,6111029,6111029,6111030,6111030,6111031,6111031,6111032,6111032,6111033,6111033,6111034,6111034,6111035,6111035,6111036,6111036,6111037,6111037,6111038,6111038,6111039,6111039,6111040,6111040,6111041,6111041,6111042,6111042,6111043,6111043,6111044,6111044,6111045,6111045,6111046,6111046,6111047,6111047,6111048,6111048,6111049,6111049,6111050,6111050,6111051,6111051,6111052,6111052 ) for (2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2) days!
+
+getStoredItemPrice found planId: 9716, for barcode: 860334, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860334, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860335, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860335, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860336, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860336, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860337, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860337, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860338, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860338, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860339, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860339, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860340, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860340, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860341, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860341, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860342, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860342, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860343, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860343, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860344, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860344, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860345, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860345, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860346, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860346, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860347, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860347, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860348, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860348, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860349, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860349, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860350, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860350, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860351, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860351, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860352, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860352, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860353, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860353, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860354, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860354, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860355, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860355, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860356, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860356, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860357, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860357, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860358, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860358, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860359, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860359, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860462, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860464, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860465, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860466, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860467, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860468, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 860469, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+calculate storge for account 602172 items with ids( 6122924,6122925,6122926,6122927,6122928,6122929,6122930,6122931,6122932,6122933,6122934,6122935,6122936,6122937,6122938,6122939,6122940,6122941,6122942,6122943,6122944,6122945,6122946,6122948,6122949,6122950,6123067,6123068,6123069,6123070,6123071,6123072,6123073 )!
+
+account_transaction records saved with ids: 157681474 !
+
+account_transaction_item_mail records were saved successfully !
+
+calculate storge updated item_mail with ids( 6111053,6111053,6111054,6111054,6111055,6111055,6111056,6111056,6111057,6111057,6111058,6111058,6111059,6111059,6111060,6111060,6111061,6111061,6111062,6111062,6111063,6111063,6111064,6111064,6111065,6111065,6111066,6111066,6111067,6111067,6111068,6111068,6111069,6111069,6111070,6111070,6111071,6111071,6111072,6111072,6111073,6111073,6111074,6111074,6111075,6111075,6111077,6111077,6111078,6111078,6111079,6111079,6111196,6111197,6111198,6111199,6111200,6111201,6111202 ) for (2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1) days!
+
+Job has finished dealing with account id: 602172
+
+2026-09-08 02:24:33 PM	02954bb0-ab91-11f1-a616-77cdabe27a43	598810	1	
+
+Storage renewal job has finished !
+
+2026-09-08 02:24:33 PM	02954bb0-ab91-11f1-a616-77cdabe27a43	598810	1	
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-09-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-07 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-08 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-09 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-10 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-11 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-12 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-15 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-16 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-17 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-18 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-19 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-20 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-10-31 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-07 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-08 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-09 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-10 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-11 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-12 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-15 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-16 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-17 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-18 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-19 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-20 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-11-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-07 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-08 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-09 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-10 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-11 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-12 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-15 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-16 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-17 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-18 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-19 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-20 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2026-12-31 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2027-01-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2027-01-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2027-01-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2027-01-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2027-01-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2027-01-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2027-01-07 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854403, on date: 2027-01-08 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-09 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-10 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-11 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-12 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-15 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-16 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-17 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-18 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-19 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-20 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-11-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-07 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-08 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-09 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-10 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-11 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-12 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-15 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-16 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-17 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-18 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-19 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-20 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2026-12-31 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2027-01-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2027-01-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2027-01-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2027-01-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2027-01-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2027-01-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2027-01-07 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854472, on date: 2027-01-08 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-09 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-10 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-11 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-12 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-15 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-16 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-17 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-18 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-19 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-20 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-11-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-07 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-08 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-09 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-10 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-11 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-12 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-13 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-14 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-15 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-16 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-17 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-18 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-19 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-20 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2026-12-31 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2027-01-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2027-01-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2027-01-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2027-01-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2027-01-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2027-01-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2027-01-07 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 9716, for barcode: 854473, on date: 2027-01-08 23:59:59 !
+
+storage cost is: 0.05 $
+
+calculate storge for account 598810 items with ids( 6000792,6001024,6001025 )!
+
+account_transaction records saved with ids: 154981826 !
+
+account_transaction_item_mail records were saved successfully !
+
+calculate storge updated item_mail with ids( 5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5988921,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989153,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154,5989154 ) for (109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,109,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61) days!
+
+Job has finished dealing with account id: 598810
+
+
+‹
+1
+2
+›
+	Dashboard
+	Management
+	Documentation Consumers
+	Logs
+		Exceptions
+		Payment
+		Shipment
+		Cancelled Pending Automated Shipment Refund
+		Update Automatic Pending Shipment
+		Track Shipment
+		Request
+		Admin Request
+		Operator Request
+		User Request
+		Shipper Request
+		Api Request
+		Storage
+		Zoho
+		Notarize
+		Landed cost
+		Persona
+		Identity Verification Actions
+		Persona Webhook
+		File Processor
+		Currency Conversion
+		Command
+		Remote File Download
+		Email
+		Files (Fallback)
+		Webhook
+		Events
+		Queued Events
+		reCAPTCHA
+		Shipment Webhook
+		Automation Trigger
+		Account API Webhook
+		Helpscout Webhook
+		Trustpilot Webhook Monitor
+		Braintree Webhook
+		State Request
+		AI
+		Smarty Streets
+	Jobs
+		Subscriptions Renewal
+		Trustpilot Invitations
+		Unsummarized Account billing statements
+		Deactivate Payment Links
+		Retry Charging Billing Statement
+		Storage Renewal
+		Avoid Storage
+		Automatic User Defined Rule Logs
+		Email Verification
+		Store Billing Statements Payment
+		Notify Delayed Pending Operations
+	Commands
+		Auto Approve ID Documents
+		AI Global Settings
+		Archive MongoDB
+		Authenticate Shipment Keys
+		Automatic User Defined Rule
+		Block Address
+		Cancel Pending Pickup Automatically
+		Check Online Notary Documents
+		Create Shipment Trackers
+		Create Store Monthly Statistics
+		Create Store Payment Profile
+		Create Store Revenue
+		Create Webhook Subscription
+		Credit Card Expiration Alert
+		Custom Down Command
+		Deactivate Payment Links
+		Delete Account Activity Logs
+		Delete Images For Closed Accounts
+		Delete Item Activity Logs
+		Delete Old Notifications History
+		Delete Pending Online Notary Documents
+		Delete Suspicious Data
+		Flag Pending Assignments
+		Follow Up Registration Mail
+		Init Crm Tokens
+		Local Pickup By Date
+		Manage Fraud Account
+		Manager 2FA Support
+		Migrate Old Store Monthly Statistics
+		Notify Operators With Delayed Pending Operations Command
+		Notify Operators With Pending Operations Command
+		Notify Suspended Accounts Before Automatic Closing
+		Optimize Crm Command
+		Pay Store Billing Statement
+		Queue Size
+		Remind Users to Complete their 1583 Process
+		Remove Old Account Transactions
+		Reopen Account
+		Renew Storage
+		Renew Subscriptions
+		Retry Charge Billing Statements
+		Retry Customer Transfer Webhooks
+		Send Store Revenue Emails
+		Send Trustpilot Invitations
+		Monitor Trustpilot Help Scout Webhook
+		Set Admins Fingerprint Command
+		Summarize Account Billing Statements
+		Summarize Unsummarized Account Billing Statements
+		Sync Crm
+		Toggle Recaptcha
+		Upload Item Carrier Images
+		Toggle Trustpilot Email Mode
+		Unlock Mail Operations
+		Verify Emails
+		Verify/Un-verify Emails
+		whitelist Account
+	Reports
+		Payment Reports
+	Logout

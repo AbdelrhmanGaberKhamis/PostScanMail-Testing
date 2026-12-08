@@ -1,0 +1,267 @@
+Viewing current Mongo cluster
+Current Mongo Old Mongo
+
+
+
+From Date
+To Date
+Account Id
+Success Status
+Uuid
+
+
+
+ Clear
+Delete All Logs
+
+
+Time	Uuid	AccountId	Success Status	Message
+2026-12-07 12:32:38 PM	494b8520-f23a-11f1-a7bd-a32d462a7e52	610074	1	
+
+storage clock_source=assigned_at effective_storage_start=2026-12-07 00:00:00 assigned_at=2026-12-07 10:03:46 last_renewal_date=2026-12-07 10:20:59 item_mail_id=6471099
+
+storage clock_source=assigned_at effective_storage_start=2026-12-07 00:00:00 assigned_at=2026-12-07 10:03:47 last_renewal_date=2026-12-07 10:20:59 item_mail_id=6471100
+
+storage clock_source=storage_started_at effective_storage_start=2026-12-07 00:00:00 assigned_at=2026-12-07 10:23:29 last_renewal_date=2026-12-07 10:23:29 item_mail_id=6471191
+
+calculate storge for account 610074 items with ids( 6482970,6482971,6483062 )!
+
+Items storage fees for accountId: 610074 is zero!
+
+Job has finished dealing with account id: 610074
+
+2026-12-07 12:32:38 PM	494b8520-f23a-11f1-a7bd-a32d462a7e52	610074		
+
+Start working on account Id : 610074 ...
+
+2026-12-07 12:32:38 PM	494b8520-f23a-11f1-a7bd-a32d462a7e52			
+
+Storage Renewal starts getting unrenewed items before 2026-12-20T22:00 . . . 
+
+2026-12-07 12:32:38 PM	494b8520-f23a-11f1-a7bd-a32d462a7e52	610074	1	
+
+Storage renewal job has finished !
+
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b	610074	1	
+
+Storage renewal job has finished !
+
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b	610074	1	
+
+storage clock_source=assigned_at effective_storage_start=2026-12-07 00:00:00 assigned_at=2026-12-07 10:03:58 last_renewal_date=2026-12-07 10:03:58 item_mail_id=6471118
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-31 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+calculate storge for account 610074 items with ids( 6482989 )!
+
+account_transaction records saved with ids: 164268870 !
+
+account_transaction_item_mail records were saved successfully !
+
+calculate storge updated item_mail with ids( 6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118 ) for (17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17) days!
+
+Items storage fees for accountId: 610074 is zero!
+
+Job has finished dealing with account id: 610074
+
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b	610074		
+
+Start working on account Id : 610074 ...
+
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b			
+
+Storage Renewal starts getting unrenewed items before 2027-01-06T22:00 . . . 
+
+2026-09-30 01:24:30 PM	43aecc00-bcd2-11f1-bb83-136e4179af69	602172	1	
+
+Storage renewal job has finished !
+
+2026-09-30 01:24:30 PM	43aecc00-bcd2-11f1-bb83-136e4179af69			
+
+Storage Renewal starts getting unrenewed items before 2026-10-14T16:24 . . . 
+
+
+‹
+1
+2
+›
+	Dashboard
+	Management
+	Documentation Consumers
+	Logs
+		Exceptions
+		Payment
+		Shipment
+		Cancelled Pending Automated Shipment Refund
+		Update Automatic Pending Shipment
+		Track Shipment
+		Request
+		Admin Request
+		Operator Request
+		User Request
+		Shipper Request
+		Api Request
+		Storage
+		Zoho
+		Notarize
+		Landed cost
+		Persona
+		Identity Verification Actions
+		Persona Webhook
+		File Processor
+		Currency Conversion
+		Command
+		Remote File Download
+		Email
+		Files (Fallback)
+		Webhook
+		Events
+		Queued Events
+		reCAPTCHA
+		Shipment Webhook
+		Automation Trigger
+		Account API Webhook
+		Helpscout Webhook
+		Trustpilot Webhook Monitor
+		Braintree Webhook
+		State Request
+		AI
+		Smarty Streets
+	Jobs
+		Subscriptions Renewal
+		Trustpilot Invitations
+		Unsummarized Account billing statements
+		Deactivate Payment Links
+		Retry Charging Billing Statement
+		Storage Renewal
+		Avoid Storage
+		Automatic User Defined Rule Logs
+		Email Verification
+		Store Billing Statements Payment
+		Notify Delayed Pending Operations
+	Commands
+		Auto Approve ID Documents
+		AI Global Settings
+		Archive MongoDB
+		Authenticate Shipment Keys
+		Automatic User Defined Rule
+		Block Address
+		Cancel Pending Pickup Automatically
+		Check Online Notary Documents
+		Create Shipment Trackers
+		Create Store Monthly Statistics
+		Create Store Payment Profile
+		Create Store Revenue
+		Create Webhook Subscription
+		Credit Card Expiration Alert
+		Custom Down Command
+		Deactivate Payment Links
+		Delete Account Activity Logs
+		Delete Images For Closed Accounts
+		Delete Item Activity Logs
+		Delete Old Notifications History
+		Delete Pending Online Notary Documents
+		Delete Suspicious Data
+		Flag Pending Assignments
+		Follow Up Registration Mail
+		Init Crm Tokens
+		Local Pickup By Date
+		Manage Fraud Account
+		Manager 2FA Support
+		Migrate Old Store Monthly Statistics
+		Notify Operators With Delayed Pending Operations Command
+		Notify Operators With Pending Operations Command
+		Notify Suspended Accounts Before Automatic Closing
+		Optimize Crm Command
+		Pay Store Billing Statement
+		Queue Size
+		Remind Users to Complete their 1583 Process
+		Remove Old Account Transactions
+		Reopen Account
+		Renew Storage
+		Renew Subscriptions
+		Retry Charge Billing Statements
+		Retry Customer Transfer Webhooks
+		Send Store Revenue Emails
+		Send Trustpilot Invitations
+		Monitor Trustpilot Help Scout Webhook
+		Set Admins Fingerprint Command
+		Summarize Account Billing Statements
+		Summarize Unsummarized Account Billing Statements
+		Sync Crm
+		Toggle Recaptcha
+		Upload Item Carrier Images
+		Toggle Trustpilot Email Mode
+		Unlock Mail Operations
+		Verify Emails
+		Verify/Un-verify Emails
+		whitelist Account
+	Reports
+		Payment Reports
+	Logout

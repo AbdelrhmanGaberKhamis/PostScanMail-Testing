@@ -1,0 +1,105 @@
+Viewing current Mongo cluster
+Current Mongo Old Mongo
+
+
+
+From Date
+To Date
+Account Id
+Success Status
+Uuid
+
+
+
+ Clear
+Delete All Logs
+
+
+Time	Uuid	AccountId	Success Status	Message
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b	610074	1	
+
+Storage renewal job has finished !
+
+2026-12-07 10:24:14 AM	59647610-f228-11f1-9e90-53579b93119b	610074	1	
+
+storage clock_source=assigned_at effective_storage_start=2026-12-07 00:00:00 assigned_at=2026-12-07 10:03:58 last_renewal_date=2026-12-07 10:03:58 item_mail_id=6471118
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-21 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-22 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-23 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-24 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-25 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-26 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-27 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-28 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-29 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-30 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2026-12-31 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-01 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-02 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-03 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-04 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-05 23:59:59 !
+
+storage cost is: 0.05 $
+
+getStoredItemPrice found planId: 16361, for barcode: 118352, on date: 2027-01-06 23:59:59 !
+
+storage cost is: 0.05 $
+
+calculate storge for account 610074 items with ids( 6482989 )!
+
+account_transaction records saved with ids: 164268870 !
+
+account_transaction_item_mail records were saved successfully !
+
+calculate storge updated item_mail with ids( 6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118,6471118 ) for (17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17) days!
+
+Items storage fees for accountId: 610074 is zero!
+
+Job has finished dealing with account id: 610074

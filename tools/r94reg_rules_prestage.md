@@ -1,0 +1,18 @@
+# ENVIRONMENT = PRESTAGE (this overrides every beta URL and host below)
+- **URLs:**
+  - Operator: https://operator-prestage.postscanmail.com/
+  - Mailbox: https://app-prestage.postscanmail.com/login
+  - Manager: https://manager-prestage.postscanmail.com/ (helmy / 1234)
+  - API: https://ml-api-prestage.maillabs.com/api/v2
+  - Developer dashboard: https://ml-api-prestage.maillabs.com/developer-dashboard (admin / 1234)
+- **API helpers:** every call needs the prestage host.
+  - Prefix tools/psm_op.js and tools/psm12734_data.js calls with `PSM_API=https://ml-api-prestage.maillabs.com/api/v2`.
+  - tools/psm_bulk_upload.js also needs `OP_URL=https://operator-prestage.postscanmail.com/` and `PW_CHANNEL=chrome`.
+  - Do not use the integration/psm catalogs: they point at beta.
+- **Read-only DB:** `MSYS_NO_PATHCONV=1 node tools/pma_pre.js "SELECT …"` (SELECT only).
+  - Prestage data is OBFUSCATED (names "Mini Me", many setting values "Zoho"). Never report obfuscated values as defects.
+- **Accounts:** prestage was re-seeded. Only these are prepared, all with password 12345678:
+  - the qa.r94pre.* accounts in your DATA block;
+  - the store operators: anaheim-admin@, denize@ (Operator role at Anaheim), albuquerque-admin@, atlanta-admin@, and abdelrahman.gaber@ (DEMO).
+  - The beta accounts named in the references (qa.psm*, qa.r94reg.*, abdelrhman@, tj@) do NOT exist here.
+- **Release check:** this is Smoke + Defect Regression. If prestage behaves differently from beta for a reason you can prove is data or config (not code), record it as BLOCKED or QUESTION with the evidence.

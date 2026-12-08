@@ -1,0 +1,30 @@
+## pickup-12810 2026-12-07T12:35:04Z /items/actions/pickup {"comment":"","type":"0","appointment_date":"2026-12-08 10:00:00","is_new_pickup_requested_from_view":1,"time_zone":"America/Denver","ids":[6483055]} 
+403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"a1396230-f23a-11f1-85eb-fb8a9ffd1c12"}]}
+## discard-12814 2026-12-07T12:35:05Z /items/actions/recycle {"ids":[6483055],"ddc":0} 
+403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"a27f3200-f23a-11f1-b166-a14a17b95592"}]}
+## open-12815 2026-12-07T12:35:09Z /items/actions/open {"ids":[6483055]} 
+403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"a44a7740-f23a-11f1-861f-1746ec13882a"}]}
+## return-12816 2026-12-07T12:35:10Z /items/actions/return {"ids":[6483055],"comment":"qa"} 
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"a538ef90-f23a-11f1-be48-412703de00d1"}]}
+## shred-12818 2026-12-07T12:35:11Z /items/actions/shred {"ids":[6483055],"ddc":0} 
+403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"a66ae2c0-f23a-11f1-b6b2-515eb2ca03b5"}]}
+## rescan-12834 2026-12-07T12:35:13Z /items/actions/rescan {"rescan_items":[{"id":6483055,"rescan_type":1,"comment":"qa"}]} 
+403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"a70b1b90-f23a-11f1-824e-cbb14a85ef7c"}]}
+## consol-mark-12817 2026-12-07T12:35:15Z /items/actions/mark-for-consolidation {"ids":[6483063,6483066]} 
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"a7d51180-f23a-11f1-941a-63a2d61291eb"}]}
+## transfer 2026-12-07T12:35:16Z /items/actions/transfer {"ids":[6483055],"to_user_id":587631,"comment":"qa"} 
+403 {"status":0,"errors":[{"code":48,"msg":"Action not permitted","uuid":"a8762e50-f23a-11f1-8fff-f7b69a3c3605"}]}
+## dest 2026-12-07T12:35:37Z /users/587631/shipment-destinations {"first_name":"QA","last_name":"Dest","shipment_destination_phone":"2025558009","address_line1":"1600 Pennsylvania Ave NW","city":"Washington","state_id":9,"zip_code":"20500","country_id":1} 
+422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"b5113040-f23a-11f1-a958-e7aabc59b0c8"}],"validation":{"address1":["The address1 field is required."],"country_code":["The country code field is required."]}}
+## ship-12819 2026-12-07T12:35:56Z /items/actions/ship {"destination_id":99310,"is_insured":0,"method_id":106,"ddc":0,"insurance":0,"is_documents_only":0,"ids":[6483055]} 
+403 {"status":0,"errors":[{"code":123,"msg":"Consent form is required","uuid":"c0a3e420-f23a-11f1-bf9a-c90c4b4682f4"}]}
+## mk-for-consol-ship 2026-12-07T12:35:57Z /items/actions/mark-for-consolidation {"ids":[6483056]} 
+422 {"status":0,"errors":[{"code":9501,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"c120e1a0-f23a-11f1-8c44-b110e7a3cf78"}]}
+## folder-create 2026-12-07T12:35:58Z /users/587631/folders {"folder_name":"QA12734"} 
+200 {"status":1,"data":{"user_id":587631,"is_visible":true,"folder_name":"QA12734","is_custom":true,"id":610537}}
+## move-12809 2026-12-07T12:36:05Z /items/actions/move?user_folder_id=610537&ids[]=6483055  
+200 {"status":1,"data":[6483055]}
+## move-body 2026-12-07T12:36:07Z /items/actions/move {"ids":[6483055],"user_folder_id":610537} 
+200 {"status":1,"data":[]}
+## move-back 2026-12-07T12:36:08Z /items/actions/move {"ids":[6483055],"user_folder_id":610527} 
+200 {"status":1,"data":[6483055]}

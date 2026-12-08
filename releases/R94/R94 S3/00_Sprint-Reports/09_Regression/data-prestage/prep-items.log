@@ -1,0 +1,32 @@
+store 6 need 35 fresh pending available 2
+upload 6 20 POSTS POST https://ml-api-prestage.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796637412311 200
+upload 6 13 POSTS POST https://ml-api-prestage.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796637602153 200
+store 920 need 9 fresh pending available 0
+upload 920 9 POSTS POST https://ml-api-prestage.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/1022/items/actions/upload?_=1796637738629 200
+DONE upload
+a4 store 6 items 6482952:876474 6482953:876475 6482954:876476 6482955:876477 6482956:876478 6482957:876479
+t1 store 6 items 6482958:876480 6482959:876481 6482960:876482 6482961:876483
+k1 store 6 items 6482962:876484 6482963:876485 6482964:876486
+k2 store 6 items 6482965:876487 6482966:876488 6482967:876489
+k3 store 6 items 6482968:876490 6482969:876491
+s1 store 6 items 6482970:876492 6482971:876493
+s3 store 6 items 6482972:876494 6482973:876495
+u1 store 6 items 6482974:876496 6482975:876497 6482976:876498
+w3 store 6 items 6482977:876499 6482978:876500
+v1 store 6 items 6482979:876501 6482980:876502 6482981:876503
+ai1 store 6 items 6482982:876504 6482983:876505 6482984:876506 6482985:876507
+x1 store 6 items 6482986:876508
+k1 store 920 items 6482987:118350
+k2 store 920 items 6482988:118351
+s1 store 920 items 6482989:118352
+u1 store 920 items 6482990:118353 6482991:118354
+w3 store 920 items 6482992:118355
+v1 store 920 items 6482993:118356 6482994:118357
+x1 store 920 items 6482995:118358
+DONE assign
+a4 scan 876474 200 ok
+a4 shred 876475 200 ok
+a4 discard 876476 200 ok
+t1 scan 876480 200 ok
+t1 discard 876481 200 ok
+DONE requests

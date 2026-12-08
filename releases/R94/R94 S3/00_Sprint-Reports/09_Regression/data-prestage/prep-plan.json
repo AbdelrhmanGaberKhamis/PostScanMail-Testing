@@ -1,0 +1,224 @@
+{
+ "accounts": [
+  {
+   "key": "a4",
+   "executor": "P1",
+   "email": "qa.r94pre.a4@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PA4",
+   "phone": "2025558000",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 6
+   },
+   "requests": {
+    "6": {
+     "0": "scan",
+     "1": "shred",
+     "2": "discard"
+    }
+   }
+  },
+  {
+   "key": "t1",
+   "executor": "P1",
+   "email": "qa.r94pre.t1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PT1",
+   "phone": "2025558001",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 4
+   },
+   "requests": {
+    "6": {
+     "0": "scan",
+     "1": "discard"
+    }
+   }
+  },
+  {
+   "key": "k1",
+   "executor": "P2",
+   "email": "qa.r94pre.k1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PK1",
+   "phone": "2025558002",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "k2",
+   "executor": "P2",
+   "email": "qa.r94pre.k2@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PK2",
+   "phone": "2025558003",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "k3",
+   "executor": "P2",
+   "email": "qa.r94pre.k3@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PK3",
+   "phone": "2025558004",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 2
+   },
+   "requests": {}
+  },
+  {
+   "key": "s1",
+   "executor": "P3",
+   "email": "qa.r94pre.s1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PS1",
+   "phone": "2025558005",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 2,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "s3",
+   "executor": "P3",
+   "email": "qa.r94pre.s3@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PS3",
+   "phone": "2025558006",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 2
+   },
+   "requests": {}
+  },
+  {
+   "key": "u1",
+   "executor": "P4",
+   "email": "qa.r94pre.u1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PU1",
+   "phone": "2025558007",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 2
+   },
+   "requests": {}
+  },
+  {
+   "key": "w3",
+   "executor": "P4",
+   "email": "qa.r94pre.w3@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PW3",
+   "phone": "2025558008",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 2,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "v1",
+   "executor": "P5",
+   "email": "qa.r94pre.v1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PV1",
+   "phone": "2025558009",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 3,
+    "920": 2
+   },
+   "requests": {}
+  },
+  {
+   "key": "ai1",
+   "executor": "P6",
+   "email": "qa.r94pre.ai1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PAI1",
+   "phone": "2025558010",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 4
+   },
+   "requests": {}
+  },
+  {
+   "key": "x1",
+   "executor": "P8",
+   "email": "qa.r94pre.x1@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PX1",
+   "phone": "2025558011",
+   "stores": [
+    6,
+    920
+   ],
+   "items": {
+    "6": 1,
+    "920": 1
+   },
+   "requests": {}
+  },
+  {
+   "key": "c9",
+   "executor": "P8",
+   "email": "qa.r94pre.c9@softxpertdev.com",
+   "first": "QA",
+   "last": "R94PC9",
+   "phone": "2025558020",
+   "stores": [
+    6
+   ],
+   "items": {
+    "6": 1
+   },
+   "requests": {}
+  }
+ ]
+}

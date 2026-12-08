@@ -1,0 +1,695 @@
+{
+ "accounts": {
+  "a4": {
+   "key": "a4",
+   "executor": "P1",
+   "email": "qa.r94pre.a4@softxpertdev.com",
+   "name": "QA R94PA4",
+   "account_id": 610068,
+   "account_number": "339809",
+   "user_id": 587621,
+   "subs": {
+    "6": {
+     "sub_id": 273403,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "10911",
+     "status": 1,
+     "alias_id": 780995
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195127,
+      "item_id": 6482952,
+      "barcode": "876474"
+     },
+     {
+      "op": 22195128,
+      "item_id": 6482953,
+      "barcode": "876475"
+     },
+     {
+      "op": 22195149,
+      "item_id": 6482954,
+      "barcode": "876476"
+     },
+     {
+      "op": 22195150,
+      "item_id": 6482955,
+      "barcode": "876477"
+     },
+     {
+      "op": 22195151,
+      "item_id": 6482956,
+      "barcode": "876478"
+     },
+     {
+      "op": 22195152,
+      "item_id": 6482957,
+      "barcode": "876479"
+     }
+    ]
+   },
+   "requests": {
+    "6:0": {
+     "kind": "scan",
+     "item_id": 6482952,
+     "barcode": "876474",
+     "status": 200,
+     "msg": "ok"
+    },
+    "6:1": {
+     "kind": "shred",
+     "item_id": 6482953,
+     "barcode": "876475",
+     "status": 200,
+     "msg": "ok"
+    },
+    "6:2": {
+     "kind": "discard",
+     "item_id": 6482954,
+     "barcode": "876476",
+     "status": 200,
+     "msg": "ok"
+    }
+   }
+  },
+  "t1": {
+   "key": "t1",
+   "executor": "P1",
+   "email": "qa.r94pre.t1@softxpertdev.com",
+   "name": "QA R94PT1",
+   "account_id": 610070,
+   "account_number": "366071",
+   "user_id": 587623,
+   "subs": {
+    "6": {
+     "sub_id": 273406,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "29617",
+     "status": 1,
+     "alias_id": 780998
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195153,
+      "item_id": 6482958,
+      "barcode": "876480"
+     },
+     {
+      "op": 22195154,
+      "item_id": 6482959,
+      "barcode": "876481"
+     },
+     {
+      "op": 22195155,
+      "item_id": 6482960,
+      "barcode": "876482"
+     },
+     {
+      "op": 22195156,
+      "item_id": 6482961,
+      "barcode": "876483"
+     }
+    ]
+   },
+   "requests": {
+    "6:0": {
+     "kind": "scan",
+     "item_id": 6482958,
+     "barcode": "876480",
+     "status": 200,
+     "msg": "ok"
+    },
+    "6:1": {
+     "kind": "discard",
+     "item_id": 6482959,
+     "barcode": "876481",
+     "status": 200,
+     "msg": "ok"
+    }
+   }
+  },
+  "k1": {
+   "key": "k1",
+   "executor": "P2",
+   "email": "qa.r94pre.k1@softxpertdev.com",
+   "name": "QA R94PK1",
+   "account_id": 610071,
+   "account_number": "492154",
+   "user_id": 587624,
+   "subs": {
+    "6": {
+     "sub_id": 273407,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "10471",
+     "status": 1,
+     "alias_id": 780999
+    },
+    "920": {
+     "sub_id": 273408,
+     "instore": 920,
+     "site": 1022,
+     "mailbox": "564",
+     "status": 1,
+     "alias_id": 780999
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195157,
+      "item_id": 6482962,
+      "barcode": "876484"
+     },
+     {
+      "op": 22195158,
+      "item_id": 6482963,
+      "barcode": "876485"
+     },
+     {
+      "op": 22195159,
+      "item_id": 6482964,
+      "barcode": "876486"
+     }
+    ],
+    "920": [
+     {
+      "op": 22195204,
+      "item_id": 6482987,
+      "barcode": "118350"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "k2": {
+   "key": "k2",
+   "executor": "P2",
+   "email": "qa.r94pre.k2@softxpertdev.com",
+   "name": "QA R94PK2",
+   "account_id": 610072,
+   "account_number": "110958",
+   "user_id": 587625,
+   "subs": {
+    "6": {
+     "sub_id": 273409,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "31216",
+     "status": 1,
+     "alias_id": 781000
+    },
+    "920": {
+     "sub_id": 273410,
+     "instore": 920,
+     "site": 1022,
+     "mailbox": "777",
+     "status": 1,
+     "alias_id": 781000
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195160,
+      "item_id": 6482965,
+      "barcode": "876487"
+     },
+     {
+      "op": 22195161,
+      "item_id": 6482966,
+      "barcode": "876488"
+     },
+     {
+      "op": 22195162,
+      "item_id": 6482967,
+      "barcode": "876489"
+     }
+    ],
+    "920": [
+     {
+      "op": 22195205,
+      "item_id": 6482988,
+      "barcode": "118351"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "k3": {
+   "key": "k3",
+   "executor": "P2",
+   "email": "qa.r94pre.k3@softxpertdev.com",
+   "name": "QA R94PK3",
+   "account_id": 610073,
+   "account_number": "269219",
+   "user_id": 587626,
+   "subs": {
+    "6": {
+     "sub_id": 273411,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "16695",
+     "status": 1,
+     "alias_id": 781001
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195163,
+      "item_id": 6482968,
+      "barcode": "876490"
+     },
+     {
+      "op": 22195164,
+      "item_id": 6482969,
+      "barcode": "876491"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "s1": {
+   "key": "s1",
+   "executor": "P3",
+   "email": "qa.r94pre.s1@softxpertdev.com",
+   "name": "QA R94PS1",
+   "account_id": 610074,
+   "account_number": "129361",
+   "user_id": 587627,
+   "subs": {
+    "6": {
+     "sub_id": 273412,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "15768",
+     "status": 1,
+     "alias_id": 781002
+    },
+    "920": {
+     "sub_id": 273413,
+     "instore": 920,
+     "site": 1022,
+     "mailbox": "826",
+     "status": 1,
+     "alias_id": 781002
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195165,
+      "item_id": 6482970,
+      "barcode": "876492"
+     },
+     {
+      "op": 22195166,
+      "item_id": 6482971,
+      "barcode": "876493"
+     }
+    ],
+    "920": [
+     {
+      "op": 22195206,
+      "item_id": 6482989,
+      "barcode": "118352"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "s3": {
+   "key": "s3",
+   "executor": "P3",
+   "email": "qa.r94pre.s3@softxpertdev.com",
+   "name": "QA R94PS3",
+   "account_id": 610075,
+   "account_number": "316534",
+   "user_id": 587628,
+   "subs": {
+    "6": {
+     "sub_id": 273414,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "21117",
+     "status": 1,
+     "alias_id": 781003
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195167,
+      "item_id": 6482972,
+      "barcode": "876494"
+     },
+     {
+      "op": 22195168,
+      "item_id": 6482973,
+      "barcode": "876495"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "u1": {
+   "key": "u1",
+   "executor": "P4",
+   "email": "qa.r94pre.u1@softxpertdev.com",
+   "name": "QA R94PU1",
+   "account_id": 610076,
+   "account_number": "428598",
+   "user_id": 587629,
+   "subs": {
+    "6": {
+     "sub_id": 273415,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "14072",
+     "status": 1,
+     "alias_id": 781004
+    },
+    "920": {
+     "sub_id": 273416,
+     "instore": 920,
+     "site": 1022,
+     "mailbox": "895",
+     "status": 1,
+     "alias_id": 781004
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195182,
+      "item_id": 6482974,
+      "barcode": "876496"
+     },
+     {
+      "op": 22195183,
+      "item_id": 6482975,
+      "barcode": "876497"
+     },
+     {
+      "op": 22195184,
+      "item_id": 6482976,
+      "barcode": "876498"
+     }
+    ],
+    "920": [
+     {
+      "op": 22195207,
+      "item_id": 6482990,
+      "barcode": "118353"
+     },
+     {
+      "op": 22195208,
+      "item_id": 6482991,
+      "barcode": "118354"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "w3": {
+   "key": "w3",
+   "executor": "P4",
+   "email": "qa.r94pre.w3@softxpertdev.com",
+   "name": "QA R94PW3",
+   "account_id": 610077,
+   "account_number": "148229",
+   "user_id": 587630,
+   "subs": {
+    "6": {
+     "sub_id": 273417,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "38428",
+     "status": 1,
+     "alias_id": 781005
+    },
+    "920": {
+     "sub_id": 273418,
+     "instore": 920,
+     "site": 1022,
+     "mailbox": "945",
+     "status": 1,
+     "alias_id": 781005
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195185,
+      "item_id": 6482977,
+      "barcode": "876499"
+     },
+     {
+      "op": 22195186,
+      "item_id": 6482978,
+      "barcode": "876500"
+     }
+    ],
+    "920": [
+     {
+      "op": 22195209,
+      "item_id": 6482992,
+      "barcode": "118355"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "v1": {
+   "key": "v1",
+   "executor": "P5",
+   "email": "qa.r94pre.v1@softxpertdev.com",
+   "name": "QA R94PV1",
+   "account_id": 610078,
+   "account_number": "176208",
+   "user_id": 587631,
+   "subs": {
+    "6": {
+     "sub_id": 273419,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "33463",
+     "status": 1,
+     "alias_id": 781006
+    },
+    "920": {
+     "sub_id": 273420,
+     "instore": 920,
+     "site": 1022,
+     "mailbox": "946",
+     "status": 1,
+     "alias_id": 781006
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195187,
+      "item_id": 6482979,
+      "barcode": "876501"
+     },
+     {
+      "op": 22195188,
+      "item_id": 6482980,
+      "barcode": "876502"
+     },
+     {
+      "op": 22195189,
+      "item_id": 6482981,
+      "barcode": "876503"
+     }
+    ],
+    "920": [
+     {
+      "op": 22195210,
+      "item_id": 6482993,
+      "barcode": "118356"
+     },
+     {
+      "op": 22195211,
+      "item_id": 6482994,
+      "barcode": "118357"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "ai1": {
+   "key": "ai1",
+   "executor": "P6",
+   "email": "qa.r94pre.ai1@softxpertdev.com",
+   "name": "QA R94PAI1",
+   "account_id": 610079,
+   "account_number": "100722",
+   "user_id": 587632,
+   "subs": {
+    "6": {
+     "sub_id": 273421,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "28809",
+     "status": 1,
+     "alias_id": 781007
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195190,
+      "item_id": 6482982,
+      "barcode": "876504"
+     },
+     {
+      "op": 22195191,
+      "item_id": 6482983,
+      "barcode": "876505"
+     },
+     {
+      "op": 22195192,
+      "item_id": 6482984,
+      "barcode": "876506"
+     },
+     {
+      "op": 22195193,
+      "item_id": 6482985,
+      "barcode": "876507"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "x1": {
+   "key": "x1",
+   "executor": "P8",
+   "email": "qa.r94pre.x1@softxpertdev.com",
+   "name": "QA R94PX1",
+   "account_id": 610080,
+   "account_number": "239588",
+   "user_id": 587633,
+   "subs": {
+    "6": {
+     "sub_id": 273422,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "26532",
+     "status": 1,
+     "alias_id": 781008
+    },
+    "920": {
+     "sub_id": 273423,
+     "instore": 920,
+     "site": 1022,
+     "mailbox": "963",
+     "status": 1,
+     "alias_id": 781008
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195194,
+      "item_id": 6482986,
+      "barcode": "876508"
+     }
+    ],
+    "920": [
+     {
+      "op": 22195212,
+      "item_id": 6482995,
+      "barcode": "118358"
+     }
+    ]
+   },
+   "requests": {}
+  },
+  "c9": {
+   "key": "c9",
+   "executor": "P8",
+   "email": "qa.r94pre.c9@softxpertdev.com",
+   "name": "QA R94PC9",
+   "account_id": 610083,
+   "account_number": "111230",
+   "user_id": 587636,
+   "subs": {
+    "6": {
+     "sub_id": 273427,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "12626",
+     "status": 1,
+     "alias_id": 781011
+    }
+   },
+   "items": {
+    "6": [
+     {
+      "op": 22195247,
+      "item_id": 6483000,
+      "barcode": "876513"
+     }
+    ]
+   }
+  }
+ },
+ "pending": {},
+ "used": [
+  22195127,
+  22195128,
+  22195149,
+  22195150,
+  22195151,
+  22195152,
+  22195153,
+  22195154,
+  22195155,
+  22195156,
+  22195157,
+  22195158,
+  22195159,
+  22195160,
+  22195161,
+  22195162,
+  22195163,
+  22195164,
+  22195165,
+  22195166,
+  22195167,
+  22195168,
+  22195182,
+  22195183,
+  22195184,
+  22195185,
+  22195186,
+  22195187,
+  22195188,
+  22195189,
+  22195190,
+  22195191,
+  22195192,
+  22195193,
+  22195194,
+  22195204,
+  22195205,
+  22195206,
+  22195207,
+  22195208,
+  22195209,
+  22195210,
+  22195211,
+  22195212,
+  22195247
+ ]
+}

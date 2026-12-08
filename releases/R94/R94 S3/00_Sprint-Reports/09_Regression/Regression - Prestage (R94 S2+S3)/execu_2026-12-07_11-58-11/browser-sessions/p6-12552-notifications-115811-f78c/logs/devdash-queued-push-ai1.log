@@ -1,0 +1,6 @@
+### Result
+"Time\tEvent Name\tEvent Message\tIssuer\n2026-12-07 12:35:33 PM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #49d84d0b2f\n2026-12-07 10:26:19 AM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #bbbaa525e5\n2026-12-07 10:25:11 AM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #90319b79a0\n2026-12-07 10:03:55 AM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #2dd807e2ff\n2026-12-07 10:03:54 AM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #3a25857b1a\n2026-12-07 10:03:54 AM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #5c16aa9a56\n2026-12-07 10:03:53 AM\tApp\\Events\\PushNotificationEvent\tEvent dispatched\t█ Request #67511514b1\n"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'table\').innerText.slice(0,3500))');
+```
