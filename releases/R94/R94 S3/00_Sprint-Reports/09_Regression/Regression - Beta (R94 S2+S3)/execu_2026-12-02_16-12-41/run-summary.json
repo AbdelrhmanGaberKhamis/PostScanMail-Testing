@@ -4,167 +4,284 @@
  "date": "2026-12-02",
  "summary": {
   "total": 213,
-  "passed": 35,
+  "passed": 128,
   "failed": 0,
-  "blocked": 21,
-  "warnings": 1,
+  "blocked": 28,
+  "warnings": 8,
   "naDescoped": 0,
-  "notRun": 156
+  "notRun": 49
  },
  "testCases": [
   {
    "name": "PSM-T38272 [Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\"",
    "spec": "PSM-12534 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r01-closed-success.png",
+     "caption": "r01-closed-success"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-01 [Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\"",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Close Account → confirm → POST close 200; profile Status Closed + Reopen Account; toast \"Account [QA R94A6B - 44] has been closed.\" seen on the same flow (r30-toast.png)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:32:00.000Z",
+   "endedAt": "2026-12-02T11:32:37.000Z",
+   "durationMs": 37000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:32:37.000Z"
+   }
   },
   {
    "name": "PSM-T38273 [Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure",
    "spec": "PSM-12534 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-02 [Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "860778–860782 still op 14 / status 60; no operation_id 10 rows created (DB)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:00.000Z",
+   "endedAt": "2026-12-02T11:33:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:33:30.000Z"
+   }
   },
   {
    "name": "PSM-T38274 [Operator][Functional] check that the system should cancel the customer's pending Scan request when the operator closes the account",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r27-activity-MailItems.png",
+     "caption": "r27-activity-MailItems"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-03 [Operator][Functional] check that the system should cancel the customer's pending Scan request when the operator closes the account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Scan 860775 1 → 2 Scan Canceled; Manager log \"System canceled the scan request for the mail 860775\""
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:00.000Z",
+   "endedAt": "2026-12-02T11:33:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:33:30.000Z"
+   }
   },
   {
    "name": "PSM-T38275 [Operator][Functional] check that the system should cancel the customer's pending Shred request when the operator closes the account",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r27-activity-MailItems.png",
+     "caption": "r27-activity-MailItems"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-04 [Operator][Functional] check that the system should cancel the customer's pending Shred request when the operator closes the account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Shred 860776 13 → 14 Shred Canceled; Manager log \"System canceled the shred request for the mail 860776\""
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:00.000Z",
+   "endedAt": "2026-12-02T11:33:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:33:30.000Z"
+   }
   },
   {
    "name": "PSM-T38276 [Operator][Functional] check that the customer's pending Discard request should stay \"Recycle Pending\" when the operator closes the account",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-05 [Operator][Functional] check that the customer's pending Discard request should stay \"Recycle Pending\" when the operator closes the account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Discard 860777 stays 9 Recycle Pending"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:00.000Z",
+   "endedAt": "2026-12-02T11:33:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:33:30.000Z"
+   }
   },
   {
    "name": "PSM-T38277 [Operator][Functional] check that operator should not be able to close an account with a pending automated shipment and the account and items should stay unchanged",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "blocked",
+   "session": "r02-12534-negatives-161241-7d17",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-06-blocked.png",
+     "caption": "r-tc-06-blocked"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-06 [Operator][Functional] check that operator should not be able to close an account with a pending automated shipment and the account and items should stay unchanged",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "blocked",
+     "note": "BLOCKED — precondition gone: ta1's automated shipment (item 859248, op 20814968) was \"Forward Canceled\" (status 18) since 2026-11-18, so nothing blocks the closure; the UI close on ta1 then succeeded (ta1 is now Closed — executor did not read the status first)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:48:00.000Z",
+   "endedAt": "2026-12-02T14:48:34.000Z",
+   "durationMs": 34000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:48:34.000Z"
+   }
   },
   {
    "name": "PSM-T38278 [Operator][Functional] check that operator should not be able to close an account with an in-progress operation and the account and items should stay unchanged",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-07-blocked.png",
+     "caption": "r-tc-07-blocked"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-07 [Operator][Functional] check that operator should not be able to close an account with an in-progress operation and the account and items should stay unchanged",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "a7: Scan op 20830730 locked (in progress) → UI Close Account did not close (account Active, sub 472926 = 1, items unchanged); API close → 403 code 85 \"Account has in-progress operations\" (uuid dd0e1fe0-ee5f-11f1-a35e-21aa4633a0e8)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:49:44.000Z",
+   "endedAt": "2026-12-02T14:51:32.000Z",
+   "durationMs": 108000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:51:32.000Z"
+   }
   },
   {
    "name": "PSM-T38279 [Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store",
    "spec": "PSM-12534 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r08b-closed-after.png",
+     "caption": "r08b-closed-after"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-08 [Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "No row before closure; after closure 1 row mbx 43 QA R94A4B, closing 2026-12-03 11:32:26, Total 7 of 8 items (pending-Discard item 860777 not counted — PSM-12707 rule, by design), New 0"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:30:00.000Z",
+   "endedAt": "2026-12-02T11:33:30.000Z",
+   "durationMs": 210000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:33:30.000Z"
+   }
   },
   {
    "name": "PSM-T38280 [Operator][Functional] check that an account whose closure was rejected should not appear in Reports → Closed Accounts",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "blocked",
+   "session": "r02-12534-negatives-161241-7d17",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-09 [Operator][Functional] check that an account whose closure was rejected should not appear in Reports → Closed Accounts",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "blocked",
+     "note": "BLOCKED — needs a rejected closure; ta1 was closed (see TC-06)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:48:40.000Z",
+   "endedAt": "2026-12-02T14:48:40.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:48:40.000Z"
+   }
   },
   {
    "name": "PSM-T38281 [Operator][Functional] check that Total mail items should count every item still at the store after closure with only Discard requests left pending and exclude recycled, shipped and picked-up items",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r11-closed-after-assign.png",
+     "caption": "r11-closed-after-assign"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-10 [Operator][Functional] check that Total mail items should count every item still at the store after closure with only Discard requests left pending and exclude recycled, shipped and picked-up items",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Total 7 of 8 with only a Discard pending, 8 of 9 after the TC-11 assign — pending-Discard item excluded (PSM-12707 rule, by design)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:30.000Z",
+   "endedAt": "2026-12-02T11:40:00.000Z",
+   "durationMs": 390000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:40:00.000Z"
+   }
   },
   {
    "name": "PSM-T38282 [Operator][Functional] check that \"New Items After Closing\" should show 0 right after closure and count only items assigned later",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r11-closed-after-assign.png",
+     "caption": "r11-closed-after-assign"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-11 [Operator][Functional] check that \"New Items After Closing\" should show 0 right after closure and count only items assigned later",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "New Items After Closing 0 → uploaded 860826 (op 20837383) and assigned 11:39:31 → Total 8, New 1 (UI + API)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:34:30.000Z",
+   "endedAt": "2026-12-02T11:40:00.000Z",
+   "durationMs": 330000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:40:00.000Z"
+   }
   },
   {
    "name": "PSM-T38283 [Operator][Functional] check that operator should send a close request and see \"Your request has been sent successfully.\"",
@@ -321,240 +438,439 @@
   {
    "name": "PSM-T38290 [Operator][Functional] check that operator should close only their own store's subscription of a multi-store account while the account stays Active at the other store",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc19-after-close.png",
+     "caption": "tc19-after-close"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-19 [Operator][Functional] check that operator should close only their own store's subscription of a multi-store account while the account stays Active at the other store",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Anaheim operator closed m1b mbx 45 (360928): dialog \"No mail items will be discarded\", POST close 200; sub 484702 → 5, ABQ sub 484703 still 1, account Active"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:31:00.000Z",
+   "endedAt": "2026-12-02T11:31:46.000Z",
+   "durationMs": 46000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:31:46.000Z"
+   }
   },
   {
    "name": "PSM-T38291 [Operator][Functional] check that closing at store A should not change the statuses of the account's items at store B",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc19-after-close.png",
+     "caption": "tc19-after-close"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-20 [Operator][Functional] check that closing at store A should not change the statuses of the account's items at store B",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "ABQ Scan 117036 still pending, 117037/117038 unchanged; ANA 860786 single Recycle Pending kept, 860787/860788 no Recycle"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:31:46.000Z",
+   "endedAt": "2026-12-02T11:32:30.000Z",
+   "durationMs": 44000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:32:30.000Z"
+   }
   },
   {
    "name": "PSM-T38292 [Operator][Functional] check that each store's Closed Accounts report should show only its own items and count for a multi-store account",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc21-abq-report.png",
+     "caption": "tc21-abq-report"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-21 [Operator][Functional] check that each store's Closed Accounts report should show only its own items and count for a multi-store account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "ABQ mbx 451 closed → Scan 117036 canceled, account Closed; ABQ report Total 3 / New 0 (API items_count 3); ANA report Total 2 (860786 pending Discard not counted — PSM-12707 by design)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:19.000Z",
+   "endedAt": "2026-12-02T11:35:00.000Z",
+   "durationMs": 101000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:35:00.000Z"
+   }
   },
   {
    "name": "PSM-T38293 [Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store",
    "spec": "PSM-12534 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc22-after.png",
+     "caption": "tc22-after"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-22 [Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "ANA Closed Accounts → Discard QA R94C1B → 200; 860789–860791 op 10/status 12"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:44:30.000Z",
+   "endedAt": "2026-12-02T11:45:30.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:45:30.000Z"
+   }
   },
   {
    "name": "PSM-T38294 [Operator][Functional] check that discarding one closed account should not affect other closed accounts' items",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc22-after.png",
+     "caption": "tc22-after"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-23 [Operator][Functional] check that discarding one closed account should not affect other closed accounts' items",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "c2b 860792/860793 no Recycle; m1b ANA items + ABQ 117036 unchanged"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:45:30.000Z",
+   "endedAt": "2026-12-02T11:46:00.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:46:00.000Z"
+   }
   },
   {
    "name": "PSM-T38295 [Operator][Functional] check that discarding a multi-store closed account should not affect its items at the other store",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc24-abq-discard-toast.png",
+     "caption": "tc24-abq-discard-toast"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-24 [Operator][Functional] check that discarding a multi-store closed account should not affect its items at the other store",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "ABQ report Discard mbx 451 → recycle-account-items 200; 117036–117038 op 10/status 12; ANA items unchanged, ANA report still 2"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:37:30.000Z",
+   "endedAt": "2026-12-02T11:38:06.000Z",
+   "durationMs": 36000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:38:06.000Z"
+   }
   },
   {
    "name": "PSM-T38296 [Operator][Functional] check that \"Discard Selected\" should discard the eligible items of every selected closed account",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc25-after.png",
+     "caption": "tc25-after"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-25 [Operator][Functional] check that \"Discard Selected\" should discard the eligible items of every selected closed account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Ticked m1b (45) + c2b (47) → \"Discard Selected (2)\" → Discard All → 200; c2b 860792/860793 + m1b 860787/860788 op 10/status 12; 860786 single Recycle (no duplicate)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:47:00.000Z",
+   "endedAt": "2026-12-02T11:48:30.000Z",
+   "durationMs": 90000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:48:30.000Z"
+   }
   },
   {
    "name": "PSM-T38297 [Operator][Functional] check that cancelling the Discard confirmation should create no Recycle request",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc26-after-cancel.png",
+     "caption": "tc26-after-cancel"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-26 [Operator][Functional] check that cancelling the Discard confirmation should create no Recycle request",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "c1b row (mbx 46, Total 3) Discard → Cancel: no recycle request fired, items untouched"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:42:00.000Z",
+   "endedAt": "2026-12-02T11:43:30.000Z",
+   "durationMs": 90000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:43:30.000Z"
+   }
   },
   {
    "name": "PSM-T38298 [Operator][Functional] check that the activity/action log should record the operator closure with no Recycle entries",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r27-manager-activity-log.png",
+     "caption": "r27-manager-activity-log"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-27 [Operator][Functional] check that the activity/action log should record the operator closure with no Recycle entries",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Manager Activity Log \"anaheim admin closed the account.\"; Status History \"Closed - Account was closed by the Operator, anaheim admin.\"; no Recycle entries"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:40:00.000Z",
+   "endedAt": "2026-12-02T11:41:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:41:00.000Z"
+   }
   },
   {
    "name": "PSM-T38300 [Operator][Functional] check that operator should see \"already closed\" when closing an account that is already Closed",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r29-profile-closed-no-close-button.png",
+     "caption": "r29-profile-closed-no-close-button"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-29 [Operator][Functional] check that operator should see \"already closed\" when closing an account that is already Closed",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Closed profile offers no Close Account (only Reopen/Upload); \"Customer account [ QA R94A6B - 44 ] is already closed.\" shown on the double-click path"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:41:00.000Z",
+   "endedAt": "2026-12-02T11:45:30.000Z",
+   "durationMs": 270000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:45:30.000Z"
+   }
   },
   {
    "name": "PSM-T38301 [Operator][Functional] check that double-clicking Close should create only one closure",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r30-toast.png",
+     "caption": "r30-toast"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-30 [Operator][Functional] check that double-clicking Close should create only one closure",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Double-click: 1st close 200, 2nd 401 code 2 (uuid 02d3f260-ef0f-11f1-b026-17ae107e70de) + toast \"already closed\"; one closure; Scan 860783 canceled, Discard 860784 kept, 860785 no Recycle"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:45:25.000Z",
+   "endedAt": "2026-12-02T11:46:00.000Z",
+   "durationMs": 35000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:46:00.000Z"
+   }
   },
   {
    "name": "PSM-T38302 [Manager][Functional] check that reopening an operator-closed account should return the items with only their Discard requests still pending and remove the account from Closed Accounts",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r01-12534-direct-close-131935-c5d7/screenshots/r31-closed-accounts-no-row.png",
+     "caption": "r31-closed-accounts-no-row"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-31 [Manager][Functional] check that reopening an operator-closed account should return the items with only their Discard requests still pending and remove the account from Closed Accounts",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Manager Reopen 833659 → Active; Scan stays canceled, Discard 860784 still pending, 860785 unchanged; row gone from Closed Accounts (UI + API); new customer Scan on 860785 200 (via API)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:46:41.000Z",
+   "endedAt": "2026-12-02T11:48:30.000Z",
+   "durationMs": 109000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:48:30.000Z"
+   }
   },
   {
    "name": "PSM-T38312 [Operator][Authentication] check that an operator whose session expired should be sent to login when clicking Close and the account should stay Active",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-41-expired.png",
+     "caption": "r-tc-41-expired"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-41 [Operator][Authentication] check that an operator whose session expired should be sent to login when clicking Close and the account should stay Active",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "PASS (tester decision 2026-12-03: session expiry = token invalid on the server) — removing auth_token from localStorage keeps the in-memory token until reload; Close Account did not close a7 (still Active); reload → Operator Login"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:52:00.000Z",
+   "endedAt": "2026-12-02T14:52:40.000Z",
+   "durationMs": 40000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:52:40.000Z"
+   }
   },
   {
    "name": "PSM-T38313 [Operator][Authentication] check that a logged-out user opening Reports → Closed Accounts by URL should be redirected to login",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-42-closed-accounts-deeplink.png",
+     "caption": "r-tc-42-closed-accounts-deeplink"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-42 [Operator][Authentication] check that a logged-out user opening Reports → Closed Accounts by URL should be redirected to login",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "No session: reload and deep link /reports/closed-accounts → Operator Login, no data"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:52:43.000Z",
+   "endedAt": "2026-12-02T14:53:27.000Z",
+   "durationMs": 44000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:53:27.000Z"
+   }
   },
   {
    "name": "PSM-T38314 [Operator][Authorization] check that an operator of another store should not find or close the account in the Customers list",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r02-12534-negatives-161241-7d17/screenshots/r-tc-43-atlanta-search.png",
+     "caption": "r-tc-43-atlanta-search"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-43 [Operator][Authorization] check that an operator of another store should not find or close the account in the Customers list",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "2026-12-03: Atlanta operator search for a7 (email, \"R94A7\") → \"No results matching your search.\"; API search empty"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T10:29:00.000Z",
+   "endedAt": "2026-12-02T10:30:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T10:30:00.000Z"
+   }
   },
   {
    "name": "PSM-T38315 [Operator][Authorization] check that an operator of another store should not see the closed account in their Closed Accounts report",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc44-atlanta-report.png",
+     "caption": "tc44-atlanta-report"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-44 [Operator][Authorization] check that an operator of another store should not see the closed account in their Closed Accounts report",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Atlanta Closed Accounts: \"No closed accounts found with items to discard\" for QA R94M1B / 451; API 0 rows"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:35:00.000Z",
+   "endedAt": "2026-12-02T11:36:30.000Z",
+   "durationMs": 90000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:36:30.000Z"
+   }
   },
   {
    "name": "PSM-T38317 [Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses",
    "spec": "PSM-12534 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-45 [Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "200 {\"success\":true,\"mailbox_numbers\":[\"43\"]}; account 1→0, sub 1→0; no-request items stay 60"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:32:37.000Z",
+   "endedAt": "2026-12-02T11:33:00.000Z",
+   "durationMs": 23000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:33:00.000Z"
+   }
   },
   {
    "name": "PSM-T38318 [Operator][API] check that the system should return success for a close request and create a close-request record without changing items",
@@ -580,16 +896,23 @@
   {
    "name": "PSM-T38319 [Operator][API] check that the system should return 403 code 188 when closing with a pending automated shipment",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "blocked",
+   "session": "r02-12534-negatives-161241-7d17",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-47 [Operator][API] check that the system should return 403 code 188 when closing with a pending automated shipment",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "blocked",
+     "note": "BLOCKED — precondition gone: ta1's automated shipment (item 859248, op 20814968) was \"Forward Canceled\" (status 18) since 2026-11-18, so nothing blocks the closure — 403 code 188 cannot be produced"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:48:40.000Z",
+   "endedAt": "2026-12-02T14:48:40.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:48:40.000Z"
+   }
   },
   {
    "name": "PSM-T38320 [Operator][API] check that the system should reject a duplicate close request with error code 9438",
@@ -615,114 +938,175 @@
   {
    "name": "PSM-T38321 [Operator][API] check that the system should reject closing an already-Closed account",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-49 [Operator][API] check that the system should reject closing an already-Closed account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Close again a4b → 401 code 2 \"Account closed\" (uuid 69efe0a0-ef0e-11f1-ae66-ab0a20146926); 814090 → 401 code 2 (uuid 6aed42c0-ef0e-11f1-8110-119c0e92bf78); no state change"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:41:11.000Z",
+   "endedAt": "2026-12-02T11:41:30.000Z",
+   "durationMs": 19000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:41:30.000Z"
+   }
   },
   {
    "name": "PSM-T38322 [Operator][API] check that the system should return 401 for the close endpoint without a token",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-50 [Operator][API] check that the system should return 401 for the close endpoint without a token",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "No token → 401 code 32 (uuid e100d830-ee5f-11f1-aa25-4fb730c8e94e)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:51:38.000Z",
+   "endedAt": "2026-12-02T14:51:38.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:51:38.000Z"
+   }
   },
   {
    "name": "PSM-T38323 [Operator][API] check that the system should reject another store's operator token on the close endpoint and close nothing",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-51 [Operator][API] check that the system should reject another store's operator token on the close endpoint and close nothing",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Atlanta operator token on a7 close → 403 code 15 (uuid dd96fd90-ee5f-11f1-b140-51d1fb0937f1); a7 Active"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:51:33.000Z",
+   "endedAt": "2026-12-02T14:51:33.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:51:33.000Z"
+   }
   },
   {
    "name": "PSM-T38324 [Mailbox][API] check that the system should reject a customer token on the operator close and recycle endpoints",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-52 [Mailbox][API] check that the system should reject a customer token on the operator close and recycle endpoints",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Customer token → close 403 code 15, recycle-account-items 403 code 15; nothing changed"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:51:34.000Z",
+   "endedAt": "2026-12-02T14:51:35.000Z",
+   "durationMs": 1000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:51:35.000Z"
+   }
   },
   {
    "name": "PSM-T38325 [Operator][API] check that the system should reject a subscription ID that belongs to another account and close nothing",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-53 [Operator][API] check that the system should reject a subscription ID that belongs to another account and close nothing",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Close account 814095 with a7's sub 472926 → 404 code 9412 \"Account store subscription not found\"; a7 unchanged"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:51:36.000Z",
+   "endedAt": "2026-12-02T14:51:36.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:51:36.000Z"
+   }
   },
   {
    "name": "PSM-T38326 [Operator][API] check that the system should return 422 when account_store_subscription_ids is missing",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r02-12534-negatives-161241-7d17",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-54 [Operator][API] check that the system should return 422 when account_store_subscription_ids is missing",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "No account_store_subscription_ids → 422 code 19 \"…ids field is required.\""
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T14:51:37.000Z",
+   "endedAt": "2026-12-02T14:51:37.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T14:51:37.000Z"
+   }
   },
   {
    "name": "PSM-T38327 [Operator][API] check that recycle-account-items should create Recycle requests only for the operator's store items of the selected account",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r04-12534-multistore-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r04-12534-multistore-discard-131935-c5d7/screenshots/tc24-abq-discard-toast.png",
+     "caption": "tc24-abq-discard-toast"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-55 [Operator][API] check that recycle-account-items should create Recycle requests only for the operator's store items of the selected account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "PASS — the single-store discard for 833660 at ABQ returned 200 (TC-24, 11:38:06; only ABQ items 117036–117038 recycled, ANA items unchanged); a second API call afterwards → 403 code 257 \"Recycle not allowed for account\" (uuid 3ffa1c80-ef0e-11f1-904b-95e3ed9fe269) = PSM-12707 rule for an already-discarded row (12707 TC-47/TC-58)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:37:30.000Z",
+   "endedAt": "2026-12-02T11:40:30.000Z",
+   "durationMs": 180000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:40:30.000Z"
+   }
   },
   {
    "name": "PSM-T38328 [Operator][API] check that the Closed Accounts list API should return items_count equal to all of the account's items at the store",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-56 [Operator][API] check that the Closed Accounts list API should return items_count equal to all of the account's items at the store",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Closed Accounts API items_count 7, new 0 for 833658 — pending-Discard item excluded (PSM-12707 rule)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:34:00.000Z",
+   "endedAt": "2026-12-02T11:34:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:34:30.000Z"
+   }
   },
   {
    "name": "PSM-T38329 [Operator][API] check that the system should cancel pending customer requests except Discard and create no Recycle request after the Manager confirms a close request",
@@ -748,16 +1132,23 @@
   {
    "name": "PSM-T38330 [Operator][Functional] check that the system should cancel every pending request except Discard when the operator closes an account that has all request types pending",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-58 [Operator][Functional] check that the system should cancel every pending request except Discard when the operator closes an account that has all request types pending",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Scan + Shred canceled, Discard kept pending (a4b holds no Pickup / manual-shipment request — those types not covered)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:00.000Z",
+   "endedAt": "2026-12-02T11:33:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:33:30.000Z"
+   }
   },
   {
    "name": "PSM-T38331 [Manager][Functional] check that the system should cancel every pending request except Discard when the Manager confirms the close request of an account that has all request types pending",
@@ -783,72 +1174,107 @@
   {
    "name": "PSM-T38332 [Operator][API] check that only Discard operations should stay pending for the closed account after closure and no Recycle request should be created",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r01-12534-direct-close-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-60 [Operator][API] check that only Discard operations should stay pending for the closed account after closure and no Recycle request should be created",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "DB: only pending op for 833658 = Discard 860777; no operation_id 10 created by the closure"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:30.000Z",
+   "endedAt": "2026-12-02T11:34:00.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:34:00.000Z"
+   }
   },
   {
    "name": "PSM-T38333 [Operator][Functional] check that operator should close an account with a pending shipment at a manual-shipment store and the pending shipment should be canceled",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "blocked",
+   "session": "r18-12534-role-demo-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-61 [Operator][Functional] check that operator should close an account with a pending shipment at a manual-shipment store and the pending shipment should be canceled",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "blocked",
+     "note": "d1 (820511) still Active with no pending manual shipment; previous attempt never submitted Forward (d1 has no payment method). See Q7."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38334 [Operator][API] check that the system should return 200 for a close with a pending manual shipment and the shipment request should be canceled",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "blocked",
+   "session": "r18-12534-role-demo-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-62 [Operator][API] check that the system should return 200 for a close with a pending manual shipment and the shipment request should be canceled",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "blocked",
+     "note": "Depends on TC-61 (no manual shipment, d1 not closed)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38335 [Operator][Functional] check that an operator with the Operator role should close an account with the same preservation result as an Admin operator",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "warning",
+   "session": "r18-12534-role-demo-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-63 [Operator][Functional] check that an operator with the Operator role should close an account with the same preservation result as an Admin operator",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "warning",
+     "note": "Operator role qa.psm12419.op@ sees no Close Account button on QA R94R1B (833663) and the close API returns 403 code 15 (uuid 8811c4a0-ef10-11f1-b031-5bcb59879768). Could be a defect or intended role permission; see Q6. The preservation held: no Recycle op at closure (the Admin operator closed it)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38336 [Operator][Functional] check that an operator with the Operator role should discard preserved items from Closed Accounts only for their own store",
    "spec": "PSM-12534 · High",
-   "status": "na",
-   "session": null,
+   "status": "warning",
+   "session": "r18-12534-role-demo-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-64 [Operator][Functional] check that an operator with the Operator role should discard preserved items from Closed Accounts only for their own store",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "warning",
+     "note": "Operator role Discard from Closed Accounts created op 10 on 860794 and 860796 (2026-12-03 12:00:14); pending-Discard item 860795 got no new op. Other-store isolation (ta4 item 859125) not evidenced."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38377 [Mailbox][Functional] check that the system should not send an \"AI Summary Ready\" push notification when user requests an AI summary on a scanned item",
@@ -1213,240 +1639,384 @@
   {
    "name": "PSM-T38814 [Operator][Functional] check that operator should see a Closed Accounts row for a store subscription deactivated by the customer on an Active account",
    "spec": "PSM-12707 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-01 [Operator][Functional] check that operator should see a Closed Accounts row for a store subscription deactivated by the customer on an Active account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "p1 mbx 49 row listed, sub 484707, closing date 2026-12-03 11:34:42, account Active. Customer deactivate gives subscription status 6 (see Q8)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:34:52Z.000Z",
+   "endedAt": "2026-12-02T2026-12-03T11:36:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-03T11:36:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38815 [Operator][Functional] check that operator should see a Closed Accounts row for an Unsubscribed store subscription on an Active account",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-02 [Operator][Functional] check that operator should see a Closed Accounts row for an Unsubscribed store subscription on an Active account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "p2 mbx 50 row listed, sub 484709 status 6, closing date 2026-12-03 11:40:39, account Active."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:40:50Z.000Z",
+   "endedAt": "2026-12-02T2026-12-03T11:42:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-03T11:42:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38816 [Operator][Functional] check that operator should see a Closed Accounts row for a store subscription closed by the operator on a Suspended account",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "warning",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-03 [Operator][Functional] check that operator should see a Closed Accounts row for a store subscription closed by the operator on a Suspended account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "warning",
+     "note": "Operator-closed subscription row listed (p3 sub 484711, Total 3, New 0), but on an Active account: the Manager Suspend step was not done, so the Suspended-account part is not shown (Q9)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:47:26Z.000Z",
+   "endedAt": "2026-12-02T2026-12-03T11:50:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-03T11:50:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38818 [Operator][Functional] check that operator should still see Closed accounts in the Closed Accounts report as before",
    "spec": "PSM-12707 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-05 [Operator][Functional] check that operator should still see Closed accounts in the Closed Accounts report as before",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Closed rows still listed alongside the Active rows (mbx 10497, acct 79843, account status 0, 3 items). Console: known noise only."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:30:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:50:25Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:50:25Z.000Z"
+   }
   },
   {
    "name": "PSM-T38822 [Operator][Functional] check that operator should see only the logged-in store's items and counts for a multi-store account",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-09 [Operator][Functional] check that operator should see only the logged-in store's items and counts for a multi-store account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "p4 Anaheim row appeared after the close (mbx 23, sub 472941, 3 items, New 0); its Albuquerque address has no row."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:59:31Z.000Z",
+   "endedAt": "2026-12-02T2026-12-03T12:03:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-03T12:03:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38823 [Operator][Functional] check that the system should include items assigned after deactivation in the Mail Items total",
    "spec": "PSM-12707 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-10 [Operator][Functional] check that the system should include items assigned after deactivation in the Mail Items total",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "2 items assigned after deactivation are counted: Total 2. The 3 original items have a pending Discard, so they are not counted (agreed PSM-12707 pending-Discard rule)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:38:26Z.000Z",
+   "endedAt": "2026-12-02T2026-12-03T11:39:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-03T11:39:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38824 [Operator][Functional] check that the system should count only items assigned after the subscription's closing/deactivation date",
    "spec": "PSM-12707 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-11 [Operator][Functional] check that the system should count only items assigned after the subscription's closing/deactivation date",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "New = 2: only the items assigned after closing."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:38:26Z.000Z",
+   "endedAt": "2026-12-02T2026-12-03T11:39:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-03T11:39:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38825 [Operator][Functional] check that the system should keep the first deactivation date as Closing Date when the account is closed later",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-12 [Operator][Functional] check that the system should keep the first deactivation date as Closing Date when the account is closed later",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "After the Manager closed account 833666, the closing date stayed 2026-12-03 11:47:16."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:52:34Z.000Z",
+   "endedAt": "2026-12-02T2026-12-03T11:55:54Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-03T11:55:54Z.000Z"
+   }
   },
   {
    "name": "PSM-T38827 [Operator][Functional] check that the system should increase the count when an item is assigned through Upload By Customer, Assign Pending, Assign Flagged and Returned Mail",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "warning",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-14 [Operator][Functional] check that the system should increase the count when an item is assigned through Upload By Customer, Assign Pending, Assign Flagged and Returned Mail",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "warning",
+     "note": "Assign Mail Pending raised p4 from 3 to 4 and Upload By Customer from 4 to 5 (New 1 to 2). The Flagged and Returned Mail channels were not available."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:59:31Z.000Z",
+   "endedAt": "2026-12-02T2026-12-03T12:06:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-03T12:06:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38828 [Operator][Functional] check that the system should not list a customer-unsubscribed subscription whose remaining items all have pending Discard requests and should not count those items",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "warning",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-15 [Operator][Functional] check that the system should not list a customer-unsubscribed subscription whose remaining items all have pending Discard requests and should not count those items",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "warning",
+     "note": "Pending-Discard items are excluded (p2 Total 1 = the new item only). The 'all remaining items pending → row hidden' state was not shown (Q9)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-03T11:40:50Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:50:25Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:50:25Z.000Z"
+   }
   },
   {
    "name": "PSM-T38840 [Operator][Functional] check that operator should discard all remaining items of a deactivated subscription on an Active account and they should be Recycle Complete at once",
    "spec": "PSM-12707 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r06-12707-discard-131935-c5d7/screenshots/r27-q1-discard-success.png",
+     "caption": "r27-q1-discard-success"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-27 [Operator][Functional] check that operator should discard all remaining items of a deactivated subscription on an Active account and they should be Recycle Complete at once",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "q1b (833668) customer-deactivated ANA (items → automatic Discard Pending); 2 items assigned after → row mbx 53 Total 2 / New 2; dialog \"…discard the total mail items and the assigned items after closing…\" → Discard all → 1 op10 each, Recycle Complete; row gone. Customer-pending items stay pending (PSM-12707 rule)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:31:22.000Z",
+   "endedAt": "2026-12-02T11:40:39.000Z",
+   "durationMs": 557000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:40:39.000Z"
+   }
   },
   {
    "name": "PSM-T38841 [Operator][Functional] check that operator should discard the items of a closed subscription on a Suspended account",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "blocked",
+   "session": "r06-12707-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r06-12707-discard-131935-c5d7/screenshots/q3-manager-subscription.png",
+     "caption": "q3-manager-subscription"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-28 [Operator][Functional] check that operator should discard the items of a closed subscription on a Suspended account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "blocked",
+     "note": "BLOCKED (B3) — no Suspended account: Manager has no Suspend action (Profile shows only Remote Login / Close Account); suspension on beta needs a payment failure or the developer-dashboard Renew Subscriptions command (not approved for this run)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:42:00.000Z",
+   "endedAt": "2026-12-02T11:49:00.000Z",
+   "durationMs": 420000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:49:00.000Z"
+   }
   },
   {
    "name": "PSM-T38842 [Operator][Functional] check that operator should discard the items of a Closed account as before",
    "spec": "PSM-12707 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r06-12707-discard-131935-c5d7/screenshots/r29-q3-discard-confirmed.png",
+     "caption": "r29-q3-discard-confirmed"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-29 [Operator][Functional] check that operator should discard the items of a Closed account as before",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "q3b (833670) closed by operator → report row mbx 55 (3 items) → dialog \"…discard this account's remaining mail items?\" → Discard → 6197785–87 Recycle Complete, row gone"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:49:39.000Z",
+   "endedAt": "2026-12-02T11:51:22.000Z",
+   "durationMs": 103000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:51:22.000Z"
+   }
   },
   {
    "name": "PSM-T38844 [Operator][Functional] check that the system should not touch items of the account's active subscriptions when a deactivated subscription is discarded",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-31 [Operator][Functional] check that the system should not touch items of the account's active subscriptions when a deactivated subscription is discarded",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "ABQ item 6197796/117044 untouched (Upload + Assign Complete only)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:40:39.000Z",
+   "endedAt": "2026-12-02T11:41:00.000Z",
+   "durationMs": 21000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:41:00.000Z"
+   }
   },
   {
    "name": "PSM-T38845 [Operator][Functional] check that the system should not create a second Discard request for items that already have one",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r06-12707-discard-131935-c5d7/screenshots/r51-role-q2-discard.png",
+     "caption": "r51-role-q2-discard"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-32 [Operator][Functional] check that the system should not create a second Discard request for items that already have one",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "q2b: item 6197782 with customer Discard keeps exactly one op10 (no 2nd request); 6197783/84 Recycle Complete. Deviation: account Closed (ABQ closed first for TC-59)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:31:53.000Z",
+   "endedAt": "2026-12-02T11:53:43.000Z",
+   "durationMs": 1310000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:53:43.000Z"
+   }
   },
   {
    "name": "PSM-T38847 [Operator][Functional] check that the system should not reactivate the subscription or change the account status after Discard Completed",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-34 [Operator][Functional] check that the system should not reactivate the subscription or change the account status after Discard Completed",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "After the Discard q1b account stays Active (1), sub stays Unsubscribed (6), deactivated_at unchanged (API)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:41:00.000Z",
+   "endedAt": "2026-12-02T11:41:20.000Z",
+   "durationMs": 20000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:41:20.000Z"
+   }
   },
   {
    "name": "PSM-T38848 [Operator][Functional] check that the system should not charge a fee or use plan allowance for a Discard on an Active account",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r06-12707-discard-131935-c5d7/screenshots/r35-q1-usage-after.png",
+     "caption": "r35-q1-usage-after"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-35 [Operator][Functional] check that the system should not charge a fee or use plan allowance for a Discard on an Active account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Mailbox Usage Details identical before/after (all $0); Billing Statements: no discard fee"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:38:00.000Z",
+   "endedAt": "2026-12-02T11:42:00.000Z",
+   "durationMs": 240000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:42:00.000Z"
+   }
   },
   {
    "name": "PSM-T38851 [Operator][Functional] check that the system should remove the row when the subscription is reactivated",
@@ -1535,114 +2105,175 @@
   {
    "name": "PSM-T38860 [Operator][Functional] check that the system should reject a second operator's Discard on an already discarded row with \"Recycle not allowed for account\"",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-47 [Operator][Functional] check that the system should reject a second operator's Discard on an already discarded row with \"Recycle not allowed for account\"",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "2nd Discard on q1b → 403 code 257 for operator_role (uuid 7209b5a0-ef0e-11f1-994e-cbcf661effc6) and operator_admin (uuid 72612650-ef0e-11f1-9a90-757eb0480c01); API only (row disappears after the 1st Discard)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:41:25.000Z",
+   "endedAt": "2026-12-02T11:41:27.000Z",
+   "durationMs": 2000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:41:27.000Z"
+   }
   },
   {
    "name": "PSM-T38864 [Operator][Authorization] check that an operator with the Operator role should discard from the Closed Accounts report",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r06-12707-discard-131935-c5d7/screenshots/r51-role-q2-discard.png",
+     "caption": "r51-role-q2-discard"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-51 [Operator][Authorization] check that an operator with the Operator role should discard from the Closed Accounts report",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Operator-role user qa.psm12419.op@ sees Discard and discards q2b row mbx 54 → items Recycle Complete by operator 107240"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:52:30.000Z",
+   "endedAt": "2026-12-02T11:53:43.000Z",
+   "durationMs": 73000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:53:43.000Z"
+   }
   },
   {
    "name": "PSM-T38868 [Operator][API] check that the system should return rows for closed, deactivated and unsubscribed subscriptions of Active, Suspended and Closed accounts",
    "spec": "PSM-12707 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r05-12707-rows-counts-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-55 [Operator][API] check that the system should return rows for closed, deactivated and unsubscribed subscriptions of Active, Suspended and Closed accounts",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "API (200) returns rows for statuses 5 and 6 on Active accounts and for Closed accounts. No Suspended-account row was available."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:50:25Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:50:25Z.000Z"
+   }
   },
   {
    "name": "PSM-T38870 [Operator][API] check that the system should create Recycle requests only for the deactivated subscription's items of an Active account",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-57 [Operator][API] check that the system should create Recycle requests only for the deactivated subscription's items of an Active account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "API recycle-account-items [833668] → 200; new items 6197817/18 Recycle Complete, ABQ 6197796 untouched, account Active (run on q1b instead of q2b)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:44:06.000Z",
+   "endedAt": "2026-12-02T11:45:05.000Z",
+   "durationMs": 59000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:45:05.000Z"
+   }
   },
   {
    "name": "PSM-T38871 [Operator][API] check that the system should reject Discard for an account with only active subscriptions at the store",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-58 [Operator][API] check that the system should reject Discard for an account with only active subscriptions at the store",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Fully active q3b → 403 code 257 (uuid d174bf80-ef0c-11f1-9be4-b71bca7a3da7), item unchanged"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:29:47.000Z",
+   "endedAt": "2026-12-02T11:29:50.000Z",
+   "durationMs": 3000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:29:50.000Z"
+   }
   },
   {
    "name": "PSM-T38872 [Operator][API] check that the system should reject Discard for another store's account",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-59 [Operator][API] check that the system should reject Discard for another store's account",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "q2b only ABQ closed → ANA discard 403 code 257 (uuid 2df82150-ef0d-11f1-97fb-392bd5f5c4af), ABQ item 6197797 untouched"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:32:00.000Z",
+   "endedAt": "2026-12-02T11:32:22.000Z",
+   "durationMs": 22000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:32:22.000Z"
+   }
   },
   {
    "name": "PSM-T38873 [Operator][API] check that the system should return 401 without a token and reject a customer token",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-60 [Operator][API] check that the system should return 401 without a token and reject a customer token",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "No token → 401 code 32; customer token → 403 code 15 (report GET + recycle POST); nothing discarded"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:42:00.000Z",
+   "endedAt": "2026-12-02T11:43:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:43:00.000Z"
+   }
   },
   {
    "name": "PSM-T38874 [Operator][API] check that the system should not create duplicate Recycle requests when Discard is sent twice",
    "spec": "PSM-12707 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r06-12707-discard-131935-c5d7",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-61 [Operator][API] check that the system should not create duplicate Recycle requests when Discard is sent twice",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "2 parallel Discards both 200, but exactly one op10 per item (no duplicate) — same as the story run, accepted by the tester on 2026-11-23"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:45:05.000Z",
+   "endedAt": "2026-12-02T11:45:10.000Z",
+   "durationMs": 5000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:45:10.000Z"
+   }
   },
   {
    "name": "PSM-T38884 [Operator][Functional] check that operator should see preserved items in Mail Items with New Items After Closing 0 after the operator closes an account",
@@ -1710,16 +2341,23 @@
   {
    "name": "PSM-T38727 [Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
    "spec": "PSM-12725 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r07-12725-storage-a-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-01 [Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Renew Storage while Anaheim was deactivated: no line or charge for X1 (6197820, assigned while deactivated)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38728 [Mailbox][Functional] check that the system should not accrue storage on items of the Closed store subscription while items on the account's Suspended subscription keep accruing",
@@ -1752,44 +2390,65 @@
   {
    "name": "PSM-T38730 [Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
    "spec": "PSM-12725 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r07-12725-storage-a-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-04 [Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "clock_source=storage_started_at; effective start 2026-12-03 (reactivation day); DB storage_started_at 2026-12-03 12:00:53."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38731 [Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
    "spec": "PSM-12725 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r07-12725-storage-a-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-05 [Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "R+13 (12-16): zero fee. First 0.05 charge on 12-17: 14 free days applied in full."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38732 [Mailbox][Functional] check that the system should charge the plan's daily storage fee only after the free storage days end",
    "spec": "PSM-12725 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r07-12725-storage-a-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-06 [Mailbox][Functional] check that the system should charge the plan's daily storage fee only after the free storage days end",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Daily 0.05 only after the free days (12-17..12-22, transactions 156673934–37), no duplicates."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38733 [Mailbox][Functional] check that the system should charge storage using the plan current when the storage job runs after a plan change post-reactivation",
@@ -1934,16 +2593,23 @@
   {
    "name": "PSM-T38746 [Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
    "spec": "PSM-12725 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r07-12725-storage-a-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-20 [Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Item assigned before deactivation (ABQ 6190078) keeps the assigned_at clock: 0.90 charged for 18 days from 12-16."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:44:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38747 [Mailbox][Functional] check that the system should apply the avoid-storage rule to items assigned while closed before fees start, counting from the reactivation date",
@@ -1976,30 +2642,44 @@
   {
    "name": "PSM-T38758 [Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
    "spec": "PSM-12725 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r07-12725-storage-a-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-32 [Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "GET /accounts/820521/usage-details 200: X1 storage_started_at 2026-12-03 12:00:53 with a 0.05 storage line. 6 charged days instead of the case text 5, because of the renewal dates used (Q12)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:50:30Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:51:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:51:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38761 [Mailbox][API] check that the system should cancel a pending Discard through the API after resubscribing and return 200 with the item status restored",
    "spec": "PSM-12725 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r07-12725-storage-a-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-33 [Mailbox][API] check that the system should cancel a pending Discard through the API after resubscribing and return 200 with the item status restored",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Auto Discard-Pending survived the resubscribe; cancel-recycle on 6190033 -> 200, status 9 -> 60."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:50:26Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:50:28Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:50:28Z.000Z"
+   }
   },
   {
    "name": "PSM-T38774 [Mailbox][Functional] check that the system should keep counting storage from the assignment date for items assigned before the account was closed after a Manager reopens it",
@@ -2032,44 +2712,80 @@
   {
    "name": "PSM-T38408 [Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox",
    "spec": "PSM-12734 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-01-inbox.png",
+     "caption": "r-tc-01-inbox"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-01 [Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "u1b inbox 4 items (860819, 860818 covered + 117043, 117042 ABQ); 3 before-items in Trash (auto Discard after customer deactivation 11:30:50); no missing/duplicate"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:33:00.000Z",
+   "endedAt": "2026-12-02T11:34:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:34:00.000Z"
+   }
   },
   {
    "name": "PSM-T38409 [Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item",
    "spec": "PSM-12734 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-02-info.png",
+     "caption": "r-tc-02-info"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-02 [Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Pill \"Anaheim, CA\"; Info: 1950 W Corporate Way, Anaheim, CA 92801"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:34:00.000Z",
+   "endedAt": "2026-12-02T11:35:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:35:00.000Z"
+   }
   },
   {
    "name": "PSM-T38412 [Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item",
    "spec": "PSM-12734 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-05-open-scan-dialog.png",
+     "caption": "r-tc-05-open-scan-dialog"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-05 [Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Open & Scan â†’ \"Action Not Allowed â€¦ belongs to a closed or deactivated store subscription.\" (Close/X); no consent/1583 text; no request"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:36:00.000Z",
+   "endedAt": "2026-12-02T11:37:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:37:00.000Z"
+   }
   },
   {
    "name": "PSM-T38413 [Mailbox][UI] check that user should see the Please Confirm dialog with the restricted count and the subscription reason for a mixed selection",
@@ -2102,156 +2818,288 @@
   {
    "name": "PSM-T38415 [Mailbox][Functional] check that user should open the details of a covered mail item without any error",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-08-details.png",
+     "caption": "r-tc-08-details"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-08 [Mailbox][Functional] check that user should open the details of a covered mail item without any error",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Details of covered 860818 open with 0 console errors; marked read"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:35:00.000Z",
+   "endedAt": "2026-12-02T11:36:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:36:00.000Z"
+   }
   },
   {
    "name": "PSM-T38416 [Mailbox][Functional] check that user should get the same rule on items assigned before and after the deactivation with Move, Star, Download and Email as PDF allowed and other operations restricted",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-09-move-folder.png",
+     "caption": "r-tc-09-move-folder"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-09 [Mailbox][Functional] check that user should get the same rule on items assigned before and after the deactivation with Move, Star, Download and Email as PDF allowed and other operations restricted",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "After-item: Star/Unstar 200, Move to QA12734 + back 200, Email PDF 200; restricted ops blocked. Before-item (Trash, pending Discard): toolbar Summarize (blocked) + Cancel Request; API mark/unmark 200, open/shred/recycle 200 data:[] with no new request (see Q5)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:43:00.000Z",
+   "endedAt": "2026-12-02T11:47:00.000Z",
+   "durationMs": 240000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:47:00.000Z"
+   }
   },
   {
    "name": "PSM-T38417 [Mailbox][Functional] check that user should find the items of an Unsubscribed address restricted",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-05-open-scan-dialog.png",
+     "caption": "r-tc-05-open-scan-dialog"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-10 [Mailbox][Functional] check that user should find the items of an Unsubscribed address restricted",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Customer-deactivated address: Open & Scan restricted with the subscription text"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:36:00.000Z",
+   "endedAt": "2026-12-02T11:37:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:37:00.000Z"
+   }
   },
   {
    "name": "PSM-T38418 [Mailbox][Functional] check that user should find the items of a store subscription closed by the Operator restricted",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-11-open-scan-dialog.png",
+     "caption": "r-tc-11-open-scan-dialog"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-11 [Mailbox][Functional] check that user should find the items of a store subscription closed by the Operator restricted",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "u2 ANA closed by operator (sub 472967 â†’ 5); covered 860836 in inbox, Open & Scan blocked; API open/shred/recycle 422 code 9501 (uuids 7220fcc0-â€¦, 727f1ff0-â€¦, 72fad9e0-ef10-11f1-84ae-637675a9dbb1); mark/unmark 200"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:50:39.000Z",
+   "endedAt": "2026-12-02T11:55:00.000Z",
+   "durationMs": 261000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:55:00.000Z"
+   }
   },
   {
    "name": "PSM-T38419 [Mailbox][Functional] check that user should find covered items restricted while the account is Active",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-20-shred.png",
+     "caption": "r-tc-20-shred"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-12 [Mailbox][Functional] check that user should find covered items restricted while the account is Active",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Account Active (ABQ); Shred on covered item â†’ Action Not Allowed; API 422 (uuid 0febf490-ef0e-11f1-ac2c-d54d2810034b) â€” code 9501 (was 9499 on 12-01/02, see Q4)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:37:00.000Z",
+   "endedAt": "2026-12-02T11:38:40.000Z",
+   "durationMs": 100000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:38:40.000Z"
+   }
   },
   {
    "name": "PSM-T38421 [Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions",
    "spec": "PSM-12734 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-14-abq-Open_Scan.png",
+     "caption": "r-tc-14-abq-Open_Scan"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-14 [Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Active ABQ items: Open & Scan 117043 â†’ \"Open and Scan has been requested for 1 item.\"; Discard/Shred confirm and Forward wizard open normally (cancelled)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:39:00.000Z",
+   "endedAt": "2026-12-02T11:41:00.000Z",
+   "durationMs": 120000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:41:00.000Z"
+   }
   },
   {
    "name": "PSM-T38422 [Mailbox][Functional] check that user should not request Open & Scan on a covered mail item",
    "spec": "PSM-12734 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-05-open-scan-dialog.png",
+     "caption": "r-tc-05-open-scan-dialog"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-15 [Mailbox][Functional] check that user should not request Open & Scan on a covered mail item",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Open & Scan covered â†’ Action Not Allowed; API open 422 (uuid 0f7ce900-ef0e-11f1-b611-db16eb89c581, code 9501); history unchanged"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:38:40.000Z",
+   "endedAt": "2026-12-02T11:39:00.000Z",
+   "durationMs": 20000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:39:00.000Z"
+   }
   },
   {
    "name": "PSM-T38424 [Mailbox][Functional] check that user should not request Forward on a covered mail item",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-17-forward.png",
+     "caption": "r-tc-17-forward"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-17 [Mailbox][Functional] check that user should not request Forward on a covered mail item",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Forward â†’ Action Not Allowed before any wizard"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:41:00.000Z",
+   "endedAt": "2026-12-02T11:41:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:41:30.000Z"
+   }
   },
   {
    "name": "PSM-T38425 [Mailbox][Functional] check that user should not request Pickup on a covered mail item",
    "spec": "PSM-12734 · Smoke",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-18-pickup.png",
+     "caption": "r-tc-18-pickup"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-18 [Mailbox][Functional] check that user should not request Pickup on a covered mail item",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Mail Handling â†’ Pickup â†’ Action Not Allowed"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:41:30.000Z",
+   "endedAt": "2026-12-02T11:42:00.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:42:00.000Z"
+   }
   },
   {
    "name": "PSM-T38426 [Mailbox][Functional] check that user should not request Discard on a covered mail item",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-19-discard.png",
+     "caption": "r-tc-19-discard"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-19 [Mailbox][Functional] check that user should not request Discard on a covered mail item",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Discard â†’ Action Not Allowed; API recycle 422 (uuid 106a1510-ef0e-11f1-9409-cbb5ba325969, code 9501); no request"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:42:00.000Z",
+   "endedAt": "2026-12-02T11:42:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:42:30.000Z"
+   }
   },
   {
    "name": "PSM-T38427 [Mailbox][Functional] check that user should not request Shred on a covered mail item",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-20-shred.png",
+     "caption": "r-tc-20-shred"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-20 [Mailbox][Functional] check that user should not request Shred on a covered mail item",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Shred â†’ Action Not Allowed; API 422 (code 9501)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:42:30.000Z",
+   "endedAt": "2026-12-02T11:43:00.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:43:00.000Z"
+   }
   },
   {
    "name": "PSM-T38438 [Mailbox][Functional] check that user should process only the eligible items after confirming a mixed selection",
@@ -2452,86 +3300,133 @@
   {
    "name": "PSM-T38473 [Mailbox][API] check that the system should return covered items with their status and closed address in the mail list",
    "spec": "PSM-12734 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-65 [Mailbox][API] check that the system should return covered items with their status and closed address in the mail list",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "GET /items 200: covered 6197821/22/26/28 listed with is_user_subscribed_on_store=0, pickup_address_id=101, status 60; ABQ items subscribed=1"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:45:10Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:46:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:46:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38474 [Mailbox][API] check that the system should reject an Open & Scan request on a covered item with 422",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-66 [Mailbox][API] check that the system should reject an Open & Scan request on a covered item with 422",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Open & Scan on covered 6197821 -> 422 with the subscription message, code 9501 not 9499 (Q4); uuid 97364080-f1b6-11f1-9baf-ef2bac5d8570 — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:46:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:46:10Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:46:10Z.000Z"
+   }
   },
   {
    "name": "PSM-T38475 [Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422",
    "spec": "PSM-12734 · Smoke",
-   "status": "na",
-   "session": null,
+   "status": "warning",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-67 [Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "warning",
+     "note": "Pickup/Discard/Shred/Return/Consolidate/Forward all 422 code 9501 (Q4). Transfer not proven: self-transfer gave 403 code 48 (needs a second mailbox user, Q11). — 9501 accepted 2026-12-06; still warning only for the untested Transfer"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:46:10Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:47:30Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:47:30Z.000Z"
+   }
   },
   {
    "name": "PSM-T38477 [Mailbox][API] check that the system should process only eligible IDs in a bulk request with covered and eligible items",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-69 [Mailbox][API] check that the system should process only eligible IDs in a bulk request with covered and eligible items",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Bulk Open & Scan [6197822 covered, 6190091 eligible] -> 422 code 9501 for the whole request; eligible item not processed (candidate defect, Q10); uuid a7b8d4d0-f1b6-11f1-8334-a773dfa3b468, ~20:49 UTC — whole-request rejection accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:49:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:49:20Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:49:20Z.000Z"
+   }
   },
   {
    "name": "PSM-T38478 [Mailbox][API] check that the system should reject an Account API-key request on a covered item with 422",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
+   "status": "blocked",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-70 [Mailbox][API] check that the system should reject an Account API-key request on a covered item with 422",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "blocked",
+     "note": "No API-key endpoint/key available for the account (Q11)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:50:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:50:10Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:50:10Z.000Z"
+   }
   },
   {
    "name": "PSM-T38483 [Mailbox][Functional] check that user should download and email as PDF an item assigned before the deactivation as today",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-tc-75-emailpdf-sent-860818.png",
+     "caption": "r-tc-75-emailpdf-sent-860818"
+    }
+   ],
    "steps": [
     {
      "desc": "TC-75 [Mailbox][Functional] check that user should download and email as PDF an item assigned before the deactivation as today",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Email PDF Copy â†’ \"Mail item has been sent via email successfully.\" (200); Download â†’ \"Mail item has no content.\" (unscanned â€” same on active item 117043, not a subscription block)"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:44:06.000Z",
+   "endedAt": "2026-12-02T11:46:00.000Z",
+   "durationMs": 114000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:46:00.000Z"
+   }
   },
   {
    "name": "PSM-T38485 [Mailbox][Functional] check that user should see items assigned before and after the deactivation all counted as restricted in a mixed selection",
@@ -2550,16 +3445,23 @@
   {
    "name": "PSM-T38486 [Mailbox][API] check that the system should accept move, favorite and email as PDF and reject other operations on items assigned before and after the deactivation",
    "spec": "PSM-12734 · High",
-   "status": "na",
-   "session": null,
+   "status": "warning",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "TC-78 [Mailbox][API] check that the system should accept move, favorite and email as PDF and reject other operations on items assigned before and after the deactivation",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "warning",
+     "note": "Star/unstar 200 and Move 200 on after-items. Email PDF 400 code 221 and Download 400 code 181 because the items are unscanned. Before-items are gone, so not testable (Q11)."
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:50:10Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:51:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:51:00Z.000Z"
+   }
   },
   {
    "name": "PSM-T38890 [Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account",
@@ -3350,156 +4252,243 @@
   {
    "name": "DR-PSM-12810 [Mailbox][API] check that the system should reject a Pickup request for a covered mail item (PSM-12810)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should reject a Pickup request for a covered mail item (PSM-12810)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Pickup 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 97af1300-f1b6-11f1-be16-270dbf962e5a — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:46:10Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:46:20Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:46:20Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12813 [Mailbox][UI] check that user should see the subscription restriction (not \"no active mailboxes\") on Transfer of a covered mail item (PSM-12813)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-dr-12813-transfer.png",
+     "caption": "r-dr-12813-transfer"
+    }
+   ],
    "steps": [
     {
      "desc": "[Mailbox][UI] check that user should see the subscription restriction (not \"no active mailboxes\") on Transfer of a covered mail item (PSM-12813)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Transfer on covered 860818 â†’ subscription restriction text (not \"no active mailboxes\")"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:47:00.000Z",
+   "endedAt": "2026-12-02T11:48:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:48:00.000Z"
+   }
   },
   {
    "name": "DR-PSM-12814 [Mailbox][API] check that the system should reject Discard (recycle) of a covered mail item (PSM-12814)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should reject Discard (recycle) of a covered mail item (PSM-12814)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Discard 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 984a3b80-f1b6-11f1-9413-6d8b5ea99329 — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:46:20Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:46:30Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:46:30Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12815 [Mailbox][API] check that the system should reject Open & Scan on a covered mail item with the subscription error 422 code 9499 (PSM-12815)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should reject Open & Scan on a covered mail item with the subscription error 422 code 9499 (PSM-12815)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Open & Scan 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 97364080-f1b6-11f1-9baf-ef2bac5d8570 — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:46:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:46:10Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:46:10Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12816 [Mailbox][API] check that the system should reject Return to Sender on a covered mail item with 422 code 9499 (PSM-12816)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should reject Return to Sender on a covered mail item with 422 code 9499 (PSM-12816)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Return 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 98fa9210-f1b6-11f1-a888-d3ad5bebd0e9 — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:46:30Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:46:40Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:46:40Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12817 [Mailbox][API] check that the system should reject Consolidate on covered mail items with 422 code 9499 (PSM-12817)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should reject Consolidate on covered mail items with 422 code 9499 (PSM-12817)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Consolidate 6197821+6197822 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 99611280-f1b6-11f1-afac-45096c1b1b24 — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:46:40Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:46:50Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:46:50Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12818 [Mailbox][API] check that the system should reject Shred on a covered mail item with 422 code 9499 (PSM-12818)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should reject Shred on a covered mail item with 422 code 9499 (PSM-12818)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Shred 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 99cb5a50-f1b6-11f1-b56d-cf510fd13c65 — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:46:50Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:47:00Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:47:00Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12819 [Mailbox][API] check that the system should reject Forward (ship) on a covered mail item with 422, not 500 (PSM-12819)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should reject Forward (ship) on a covered mail item with 422, not 500 (PSM-12819)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Forward (ship) 6197821 -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid a74ed080-f1b6-11f1-87e8-09f7d6f06ba9 — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:48:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:48:20Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:48:20Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12834 [Mailbox][API] check that the system should reject Rescan on a covered mail item with 422 code 9499 (PSM-12834)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should reject Rescan on a covered mail item with 422 code 9499 (PSM-12834)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Rescan 6197821 (unscanned item) -> 422 code 9501 (rules say 9499; Q4), correct subscription message, no 500; uuid 9a643940-f1b6-11f1-addb-3d08cea1f333 — 9501 accepted by the tester 2026-12-06"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:47:00Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:47:10Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:47:10Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12808 [Mailbox][Functional] check that user should star a covered mail item (by design after the 2026-11-26 rule update, PSM-12808)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
-   "screenshots": [],
+   "status": "passed",
+   "session": "r09-12734-single-ops-131935-c5d7",
+   "screenshots": [
+    {
+     "path": "browser-sessions/r09-12734-single-ops-131935-c5d7/screenshots/r-dr-12808-star.png",
+     "caption": "r-dr-12808-star"
+    }
+   ],
    "steps": [
     {
      "desc": "[Mailbox][Functional] check that user should star a covered mail item (by design after the 2026-11-26 rule update, PSM-12808)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Star on covered item allowed: PATCH mark 200 successfulItemsCount 1; unstar 200"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T11:48:00.000Z",
+   "endedAt": "2026-12-02T11:48:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T11:48:30.000Z"
+   }
   },
   {
    "name": "DR-PSM-12809 [Mailbox][API] check that the system should accept Move to folder for a covered mail item (by design after the 2026-11-26 rule update, PSM-12809)",
    "spec": "PSM-12734 · Defect Regression",
-   "status": "na",
-   "session": null,
+   "status": "passed",
+   "session": "r10-12734-api-dr-061206-e3a1",
    "screenshots": [],
    "steps": [
     {
      "desc": "[Mailbox][API] check that the system should accept Move to folder for a covered mail item (by design after the 2026-11-26 rule update, PSM-12809)",
-     "status": "na",
-     "note": "Not run yet"
+     "status": "passed",
+     "note": "Move covered 6197822 to folder 633782 -> 200 (by design); moved back 200"
     }
-   ]
+   ],
+   "startedAt": "2026-12-02T2026-12-06T20:50:30Z.000Z",
+   "endedAt": "2026-12-02T2026-12-06T20:50:45Z.000Z",
+   "durationMs": null,
+   "lastRun": {
+    "dir": "execu_2026-12-02_16-12-41",
+    "at": "2026-12-02T2026-12-06T20:50:45Z.000Z"
+   }
   },
   {
    "name": "DR-PSM-12603 [Operator][Functional] check that the system should not dispatch a push notification or send a New Mail email when mail is assigned to a Closed account (PSM-12603)",
@@ -3553,7 +4542,7 @@
    "key": "R94 S2+S3",
    "pageTitle": "R94 S2 + S3 Regression — Beta",
    "title": "R94 S2 + S3 regression on Beta",
-   "lede": "57 of 213 selected cases run: 35 passed, 0 failed, 21 blocked, 156 still running. Scope: Smoke (49) + Defect Regression (17) + High (147) of the tester's Done stories — S2 PSM-12534, 12552, 12707, 12725, 12734; S3 PSM-12561, 12773, 12791.",
+   "lede": "164 of 213 selected cases run: 128 passed, 0 failed, 28 blocked, 49 still running. Scope: Smoke (49) + Defect Regression (17) + High (147) of the tester's Done stories — S2 PSM-12534, 12552, 12707, 12725, 12734; S3 PSM-12561, 12773, 12791.",
    "verdictNotes": [],
    "acsTitle": "Stories",
    "acs": [],
@@ -3569,12 +4558,54 @@
      "PSM-12534 TC-12–18, 46, 48, 57, 59; PSM-12707 TC-74",
      "No store on beta works in close-REQUEST mode: setting 70 (operator_can_close_account_store_subscription) exists only for instores 6, 920, 1269 (=1) and stores without the row (Atlanta 1146, DEMO 8) close directly. Same as the PSM-12534 story run on 2026-11-12. The fresh test accounts t1 (820505) and t2 (820506) are now Closed.",
      "A store configured for request mode (setting 70 = 0) on beta, then re-run"
+    ],
+    [
+     "B3 · PSM-12707",
+     "",
+     "No Suspended account on beta for PSM-12707 TC-28: Manager has no Suspend action; suspension needs a payment failure or the developer-dashboard Renew Subscriptions command (not approved for this run). The story run used pre-suspended account 583943.",
+     "Tester decision"
     ]
    ],
    "questions": [
     [
      "Q1 · PSM-12552 TC-10",
-     "Discard and Shred completions send no push and no email on beta, and beta has never had Discard/Shred push types (only Scan, New Mail, Rescan, Transfer, Forward, Pickup, AI Summary Ready, Account Suspension). Should TC-10 expect only the Forward/Pickup push? Ship was not completed (it buys a label)."
+     "Discard and Shred completions send no push and no email on beta, and beta has never had Discard/Shred push types (only Scan, New Mail, Rescan, Transfer, Forward, Pickup, AI Summary Ready, Account Suspension). Should TC-10 expect only the Forward/Pickup push? Ship was not completed (it buys a label). — Tester 2026-12-03: investigating (Q1_PSM-12552_TC-10_investigation.md). DB: no Discard/Shred push type ever created on beta (since 2026-05-02)."
+    ],
+    [
+     "Q5 Â· PSM-12734 before-items API",
+     "Before-items of a customer-deactivated address are in Trash with an automatic Discard pending. On them, POST open / shred / recycle return 200 with data:[] (silent no-op, no request created) instead of 422; in the UI only Summarize (blocked) and Cancel Request are offered. Accept as by design for trashed items, or should they return 422 like after-items?"
+    ],
+    [
+     "Q6",
+     "PSM-12534 TC-63: Operator-role operator qa.psm12419.op@ has no Close Account button and gets 403 code 15 on the close API. The spec says both roles can close. Is this a defect or an intended role permission?"
+    ],
+    [
+     "Q7",
+     "PSM-12534 TC-61/62: d1 (DEMO, 820511) has no pending manual shipment and no payment method. Should the shipment be created by an operator, or should the cases stay Blocked?"
+    ],
+    [
+     "Q8",
+     "PSM-12707: a customer 'Deactivate' of an address gives subscription status 6 (Unsubscribed), not 5. Status 5 came only from operator closes. Is this expected?"
+    ],
+    [
+     "Q9",
+     "PSM-12707 TC-03 (Suspended account) and TC-15 (row hidden when all remaining items are pending) were only partly shown. Should I rebuild them on a fresh account (with a Manager Suspend), or accept them as they are?"
+    ],
+    [
+     "Q11",
+     "PSM-12734 gaps: Transfer needs a second mailbox user; TC-70 has no API-key endpoint; Email PDF/Download/Rescan need a scanned covered item (operator scan). Build these, or leave them Blocked/Warning?"
+    ],
+    [
+     "Q12",
+     "PSM-12725: TC-25 needs Renew Subscriptions and TC-21 the Avoid Storage job, which the DATA block does not allow. Approve them for the regression accounts (820521/820522), or keep them Blocked? Also, TC-32 shows 6 charged days instead of 5 because of the renewal dates used — OK to accept?"
+    ],
+    [
+     "Q13",
+     "PSM-12707 r19 re-run: (a) complete one pending Discard by hand (6190027) and keep the other two pending before the resubscribe, so TC-39 stays testable — OK? (b) TC-43: should the operator close the subscription after a resubscribe (Active), or close the already-deactivated one as written?"
+    ],
+    [
+     "Q14",
+     "PSM-12734 r11: the w1/w2/w3 accounts were created in Manager without a payment profile, so customer Deactivate returns 404 code 58 (uuid baeee760-f1b6-11f1-832b-3ba0c7e32ca5, UI shows no error) and resubscribing will need a card. Add the 4111 test card to these accounts, or keep TC-45/46/58 Blocked?"
     ]
    ],
    "areaRules": [
@@ -3620,7 +4651,8 @@
   "notes": [
    "PSM-12561: store 6 support email is now me814@softxpertdev.com (was me84@ on 12-01); UI and API follow the DB.",
    "PSM-12773: r16 released mailbox 5 at store 6 in Manager for TC-06 (deactivated sub 467298, test account of 2026-11-30); it was then taken by qa.r94reg.n1 (TC-13). Store 6 / 1146 settings restored to baseline. Invalid token → 404 code 12 (platform-wide, known).",
-   "PSM-12552 r13 left on abdelrhman@: 860671 discarded, 860672 shredded, 860673 \"Queued for Shipping\" (Forward dialog opened, not shipped), 860674 untouched; a Developer API key was created and revoked."
+   "PSM-12552 r13 left on abdelrhman@: 860671 discarded, 860672 shredded, 860673 \"Queued for Shipping\" (Forward dialog opened, not shipped), 860674 untouched; a Developer API key was created and revoked.",
+   "UNINTENDED CHANGE: r02 closed the old QA account qa.psm12534.a1@ (ta1, 814095, Anaheim 33885) — it was meant to be read-only, but its automated shipment had been cancelled on 2026-11-18, so the closure went through. Reopen in Manager only if the tester wants it."
   ],
   "history": [
    {

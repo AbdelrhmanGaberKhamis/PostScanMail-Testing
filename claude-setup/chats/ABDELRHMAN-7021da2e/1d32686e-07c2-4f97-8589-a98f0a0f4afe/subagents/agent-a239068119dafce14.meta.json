@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"launchedOnNamedModel":true,"description":"Stage s3 PSM-12725 smoke","toolUseId":"toolu_01Da6r51Frd8MsoxVVwApGbK","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5"}

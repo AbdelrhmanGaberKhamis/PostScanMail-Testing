@@ -1,0 +1,17 @@
+# ENVIRONMENT = STAGE (this overrides every beta URL and host below)
+- **URLs:**
+  - Operator: https://operatorstage.postscanmail.com/
+  - Mailbox: https://appstage.postscanmail.com/login
+  - Manager: https://managerstage.postscanmail.com/ (helmy / 1234)
+  - API: https://ml-api-stage.maillabs.com/api/v2
+  - Developer dashboard: https://ml-api-stage.maillabs.com/developer-dashboard (admin / 1234)
+- **API helpers:** prefix every helper call with `MSYS_NO_PATHCONV=1 PSM_API=https://ml-api-stage.maillabs.com/api/v2` (tools/psm_op.js, tools/psm12734_data.js). tools/psm_bulk_upload.js also needs `OP_URL=https://operatorstage.postscanmail.com/` and `PW_CHANNEL=chrome`. Do not use the integration/psm catalogs: they point at beta.
+- **No database access on stage.** Verify through the API, the UI and the Developer dashboard Logs (read-only).
+- **Accounts:** stage data is re-seeded and masked. Only these are prepared, all with password 12345678:
+  - the qa.r94stg.* accounts in your DATA block;
+  - the operators anaheim-admin@, denize@ (Operator role, Anaheim), albuquerque-admin@, atlanta-admin@, and abdelrahman.gaber@ (DEMO).
+- **Tester rules:**
+  - Before any PSM-12734 covered-item check, the store option "Require USPS Form 1583 for Mail Operations" (Operator → Settings → Advanced Settings) must be UNCHECKED. Uncheck it if needed and record its original state.
+  - When a step needs payment, ALWAYS add the test card first: 4111 1111 1111 1111, CVV 123, expiry 12/2030, billing 1950 W Corporate Way, Anaheim, CA 92801. Never buy shipping labels.
+  - Close mode: on prestage, store 6's setting had to be fixed by the tester. If the direct-close message says "Your request has been sent successfully." while the account closes at once, record it as a QUESTION (data).
+- **Release check:** this pass is SMOKE only.

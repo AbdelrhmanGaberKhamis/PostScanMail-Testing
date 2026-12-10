@@ -1,0 +1,1 @@
+async()=>{const r=await fetch('/developer-dashboard/storage-renewal?accountId=610125&account_id=610125');const h=await r.text();const d=new DOMParser().parseFromString(h,'text/html');return d.body.innerText.replace(/\n{2,}/g,'\n').slice(0,6000)}

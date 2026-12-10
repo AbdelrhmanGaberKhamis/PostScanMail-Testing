@@ -1,0 +1,283 @@
+---
+name: r94-s2-s3-beta-regression
+description: "R94 S2+S3 regression on Beta (started 2026-12-02) — scope/depth decisions, suite files, account and dashboard rules, no Zephyr cycle"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 1d32686e-07c2-4f97-8589-a98f0a0f4afe
+  modified: 2026-12-03T12:06:52.837Z
+---
+
+Tester decisions 2026-12-02 for the R94 S2 + R94 S3 regression on **Beta**:
+- **Scope:** only the tester's own Done stories (S2 12534, 12552, 12707, 12725, 12734; S3 12561, 12773, 12791). Mona's stories count only as changed areas. 12821 was In Progress, so it is excluded.
+- **Depth:** Smoke (49 core) + Defect Regression (14 Done sprint bugs incl. 12808/12809 by-design checks + 3 carried from R94 S1) + High = **213 cases**. The suite was approved as is, without adding the 12419 assign smoke.
+- **Destructive steps:** only on NEW accounts `qa.r94reg.*@softxpertdev.com`, created in Manager without billing.
+- **Renew Storage:** approved for this run, only accountId-scoped on the regression's own QA accounts. Never for all accounts.
+- **No Zephyr cycle:** results go only in the online run report.
+- **Files:** `releases/R94/R94 S3/00_Sprint-Reports/09_Regression/`, with R94-S2-S3_Regression-Suite_Beta.xlsx, R94-S2-S3_Selected-Cases_Beta.md, regression-catalog.json (merged with the R94 S1 catalog) and the suite input JSON. Builder: `tools/build_regression_r94s23.py`.
+
+**Why:** the tester answered the scope questions at the start of the run.
+**How to apply:** keep these rules when resuming the run on another device. Related: [[dev-dashboard-commands-need-approval]], [[no-team-accounts]], [[faster-execution]].
+
+**Run (2026-12-02):**
+- Run folder: `…/09_Regression/Regression - Beta (R94 S2+S3)/execu_2026-12-02_16-12-41`. Specs: `test/regression-r94s23-beta/` (generator tools/build_r94reg_specs.js + r94reg_specs_def.js / def2.js).
+- Data: tools/r94reg_prep.js plus data/prep-plan.json and data/accounts.json. Accounts are created via the Manager API (tools/psm_mgr_api.js, POST /stores/{id}/accounts, PUT /users/{id} password), because beta signup returns 500.
+- Results: data/results.json. Builder: tools/build_regression_r94s23_beta.js, then tools/render_run_page.js (prepend <!DOCTYPE html>).
+- Online report: https://claude.ai/artifact/4KRqKpAkbokytysVpkyL4C (slug 1ade1b9a-c129-4ca1-a8ae-ce6f07ea9735).
+- Blocker B1: beta AI summaries fail with "Invalid Claude API key" (since 11-18), which blocks the PSM-12552 summary cases.
+
+**Stopped 2026-12-03 ~10:35 UTC (the tester said "stop here").**
+- Recorded: 43 pass, 0 fail, 24 blocked, 2 questions (data/results.json).
+- Killed mid-run with no results recorded: r01, r04, r18, r05, r06, r09. Their accounts are partly changed: m1/c1/c2 Discard was in progress, r1 had a Discard, p1–p3 were deactivated/closed, u1/u2 had covered items.
+- Never started: r07, r08, r10, r11, r17, r19, r20.
+- Open questions to raise: B1 (Claude key), B2 (no request-mode store), Q1 (12552 TC-10), Q2 (12534 TC-41). ta1 (qa.psm12534.a1@, 814095) was closed by mistake — offer a Manager reopen.
+- To resume: check each account's state and the session evidence first.
+
+**Resumed 2026-12-03 (PC "Lenovo"), tester decisions:**
+- Stopped sessions r01/r04/r05/r06/r09/r18: reuse the accounts that are still clean and create fresh qa.r94reg.* accounts only where the state is dirty. The old session folders (…-161241-7d17) ARE synced, under the run's browser-sessions/. Fresh accounts are qa.r94reg.<key>b@ (accounts 833658–833670); the old records are kept in accounts.json as <key>_old. New sessions end in -131935-c5d7.
+- Run everything left in parallel: the stopped six plus r07, r08, r10, r11, r17, r19 and r20 (r20 spec generated first).
+- Q2 (12534 TC-41) → accepted as Pass (session expiry = token invalid on the server).
+- 12-03 ~14:00 Cairo: r01, r04, r06 and r09 are done and recorded (tools/r94reg_record.js <rows.json>). r05, r07, r08, r10, r11 and r18 were running when the 5-hour usage limit hit (it resets 17:20 Cairo); r07 was stopped early. Not started: r17, r19, r20. Open end-of-run items: Q1, Q4 (code 9501 vs 9499), Q5 (silent 200 on trashed before-items), B3 (TC-28 needs a Suspended account, i.e. a Renew Subscriptions OK).
+- Q1 (12552 TC-10, no Discard/Shred push or email on beta) → the tester wants a report with reproduce steps to investigate it themselves; it is not a bug and not a pass yet.
+
+**Prestage pass (started 2026-12-07; tester decisions):**
+- Scope: Smoke + Defect Regression only, 66 cases. Beta stays the full run.
+- Accounts: fresh `qa.r94pre.*` accounts, created via the prestage Manager API (`MGR_URL=https://manager-prestage.postscanmail.com API=https://ml-api-prestage.maillabs.com/api/v2`), plus existing ones where they fit. Data is in `09_Regression/data-prestage/`.
+- Renew Storage: approved only per account, for the run's own accounts.
+- Prestage DB passwords are obfuscated, so operator logins fail with 500. Fix them through the Manager UI with tools/psm_mgr_oppw_pre.js <store> <opId…>. Done 12-07 for 188 anaheim-admin, 5425 denize, 3724 albuquerque, 4518 atlanta and 5886 abdelrahman.gaber (DEMO). A direct DB UPDATE of operator.password was denied by the permission classifier, so don't use it.
+- Prestage setting values are obfuscated too: store 6's operator_can_close setting = "Zoho".
+- AI summaries work on prestage.
+- tools/psm_bulk_upload.js takes PSM_API + OP_URL env.
+- Prestage run folder: `09_Regression/Regression - Prestage (R94 S2+S3)/execu_2026-12-07_11-58-11`.
+  - Specs: test/regression-r94s23-prestage/ (p1–p8, generated by `tools/r94reg_specs_pre_def.js`; prestage rules in tools/r94reg_rules_prestage.md).
+  - Results: data-prestage/results.json. Builder: tools/build_regression_r94s23_prestage.js.
+  - p7 (S3 stories) is running and owns the store-6 settings. PSM-12773 TC-13 is run by the orchestrator after p7.
+- Prestage online report: https://claude.ai/artifact/VZaePQtY3JLxwxxoyHJK49 (slug e74c6ad6-9941-449f-a32b-86af3da3ade6). PSM-12773 TC-13 on prestage was run at store 920 (store 6 is Random there): new customer qa.r94pre.n1@ got 972.
+---
+name: r94-s2-s3-stage-regression
+description: R94 S2+S3 regression on Stage (started 2026-12-08), SMOKE only (49 cases), same prep approach as prestage
+metadata:
+  type: project
+---
+Tester decisions 2026-12-08 for the R94 S2+S3 regression on **Stage**:
+- **Scope:** SMOKE only (49 core cases) of the 8 own Done stories. No DR, no High.
+- **Accounts:** same approach as prestage.
+  - Reset the 5 store operators' passwords to 12345678 in stage Manager (Store → Edit → Operators).
+  - Create fresh qa.r94stg.* customers via the Manager API.
+  - Add the test card when payment is needed.
+  - Uncheck the 1583 option for covered-item checks.
+- **Renew Storage:** approved, per account, for the qa.r94stg.* accounts only.
+- **Stage facts:** URLs appstage / operatorstage / managerstage, API ml-api-stage.maillabs.com. It has the R94 code (next-mailbox-number answers 401). On 12-08 every operator login gave 500 (masked passwords).
+
+**Why:** the tester answered at the start. **How to apply:** keep these rules when resuming. Related: [[r94-s2-s3-prestage-regression]], [[stage-env]], [[add-test-card-when-payment-needed]], [[form-1583-option-off-for-covered-checks]].
+- **12-08:** the tester skipped the PSM-12552 (AI summary) and PSM-12725 (storage) smoke cases on stage, and their executors were stopped. Stage TC-01 shows the same close-message data issue as prestage, so the tester was asked to fix store 6's instore_extra_settings on stage.
+---
+name: faster-execution
+description: "User repeatedly asks for faster test execution — split into more, smaller parallel executors, publish early, avoid idle waits"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: 1f91554f-5dfb-4213-92ef-ce1f2cfd07be
+  modified: 2026-10-22T12:57:37.047Z
+---
+
+The user asked to go faster: "be faster please" (2026-10-20), "i need faster execution" (2026-10-22).
+
+**Why:** single executors took 13–25 minutes, waits on setup accounts burned ~15 minutes, and report building came only after everything finished.
+
+**How to apply:**
+- Split specs into more, smaller parallel executors (one per AC group, about 5 minutes each).
+- Prepare accounts and test data before dispatching, so no executor waits on another.
+- Give executors exact URLs, IDs and API calls up front (from recon or memory), so they don't explore.
+- Prefer API checks over UI clicks where the AC allows it.
+- Publish the report as soon as the first results land, then update it at the same URL.
+- Keep relay messages short.
+
+See [[after-every-execution]] and [[always-test-api]].
+
+- Reserve Pending items for UI executors only from items with no earlier history (never items reused by API tests): items that were assigned/recycled before and got a new status-57 op do NOT show in the Operator Pending list (2026-11-04, PSM-12419 barcodes 858370–858379). Check the live Pending list (GET /service-sites/<site>/operations?status_ids[]=57) before reserving.
+---
+name: after-every-execution
+description: "After every test execution, always produce a run execution summary page and bug reports in the user's template"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: 1f91554f-5dfb-4213-92ef-ce1f2cfd07be
+  modified: 2026-12-01T14:39:50.544Z
+---
+
+After every test execution (sequential, parallel or re-run), always deliver:
+1. A **run execution summary**: `report.md` + `run-summary.json` + `bugs/bug-list.md` in the run folder, and the published summary page (republish the same artifact for the same story; for PSM-12352 it is https://claude.ai/artifact/4ANcZEA2npUhrfnK6H2qU8).
+2. **Bug reports** in the user's template, in this exact order: Title / Description / Steps To Reproduce / Expected Results / Actual Results / Attachments / Environments, then the qa-test-cycle extras: Reproducibility, Severity, Priority, Related Test Case(s) / Requirement(s), Technical Details (added 2026-11-02).
+
+Steps must be the **actual click-by-click manual steps**: real URLs, the exact account email (never the password), and exact menu and button names. Short handles like "log in as sub_user" are not enough, because the user could not reproduce D5 from those.
+
+**Folder layout (set by the user 2026-10-14):** `executions/<Jira story summary>/execu_<ts>/`, e.g. `executions/Add Integrations Menu & Zapier Integration Screen/` (PSM-12352) and `executions/Display Connected Zaps/` (PSM-12361). init_run.js always creates `executions/execu_<ts>`, so move it into the story folder right after init, and quote paths (they contain spaces and `&`). Each story gets its own online report artifact: PSM-12352 → https://claude.ai/artifact/4ANcZEA2npUhrfnK6H2qU8 ; PSM-12361 → https://claude.ai/artifact/QZKvGCvLjwPgeWQST5Eyyr ; PSM-12485 → https://claude.ai/artifact
+
+**Always open the Playwright dashboard** (`npx playwright-cli show`, run in background) when starting any test execution — the user asked for it on 2026-10-18 ("when executing test cases open dashboard").
+
+Even a quick re-check (e.g. re-verifying one bug before a Jira update) is an execution: create a run folder with init_run, save screenshots there, and generate its reports.
+
+**The execution report is ONLINE ONLY**: the published artifact (for PSM-12352, https://claude.ai/artifact/4ANcZEA2npUhrfnK6H2qU8). It is the FULL execution report: all test cases with the latest status of each, a "Last updated" column naming the run that last checked it, and the execution history. The user rejected run-scoped pages and local HTML copies ("the report is local i dont want it local", 2026-10-14). Keep its source HTML in the scratchpad, never in `executions/`. Keep the builder SCRIPTS in the project tools/ folder: the scratchpad is wiped between sessions (lost build_report.js on 
+
+**Every execution folder** (`executions/execu_*`) must hold its own `report.md` (linking the online report), `bugs/bug-list.md` and `bugs/reports/`. The user looks in the newest folder; a re-run's results must not live only in the main folder. Whenever any bug changes (new, withdrawn, filed in Jira), regenerate `bugs/bug-list.md` in **all** folders from one source: index table with Jira key/status/assignee, then each bug in the template. Never update the report files without the list. The user caught a stale main list on 2026-10-14.
+
+The user picks which bugs get written up; I suggest the assignee / Caused By and the user confirms it. Draft them first; never file to Jira without their go-ahead.
+
+**Why:** the user asked on 2026-10-14 to "update your memory for every execution", "generate the run execution summary and bug reports", and "i need the actual steps".
+**How to apply:** finish every run with the summary and bug artifacts. Before calling a bug real, re-verify it by hand-style steps (D5 was withdrawn after re-check). See [[postscanmail-beta-env-facts]] and [[psm-12352-operator-no-zapier]].
+
+**Folder layout UPDATE (2026-11-02, replaces the executions/<story> rule above):** runs now live under the story's sprint folder: `releases/<Release>/<Sprint>/<KEY> - <Jira summary>/04_Execution/execu_<ts>/`, and the story's master bug list + reports go in `05_Bugs/` (see CLAUDE.md FOLDER LAYOUT). R93 S2 now holds PSM-12352, PSM-12361 and PSM-12485 (their runs were moved there). PSM-12097, PSM-12088 and PSM-12484 were also moved to R93 S2 (user choice, although Jira lists 12097/12088 in R93 S1); regression runs live in releases/R93/R93 S2/00_Sprint-Reports/09_Regression/. executions/ is now on
+
+**PSM-12561 (2026-12-01, R94 S3):** online report https://claude.ai/artifact/33NuPtMKnvUqBeLpTXJcDM ; builder tools/build_12561.js "<run>" (ARTIFACT_URL env) + tools/render_run_page.js (prepend <!DOCTYPE html>); specs test/psm-12561/; run execu_2026-12-01_15-54-42; Zephyr cycle PSM-R9; 0 bugs. Tester decisions: no Email copy icon = by design, silent token refresh = by design, invalid token → 404 code 12 accepted, with_brand_store=true 422 = note; RA row toggle has no confirm — tell executors NEVER click it. Next bug id still D76.
+
+**PSM-12734 (2026-11-25, R94 S2):** online report https://claude.ai/artifact/LbTDXWK4XgVifdrEZWtU93 ; builder tools/build_12734.js + results in tools/psm12734_results.js (edit there) + tools/render_run_page.js (prepend <!DOCTYPE html>) + tools/build_12734_rtm.js "<run>" (adds execution) + tools/build_12734_progress.js; specs test/psm-12734/; run execu_2026-11-25_14-35-56; Zephyr story cycle PSM-R6. Bugs D62–D68 drafted (none filed), known issue K1 = API 403 code 123 consent on covered items (user: fixed later). Next id D69.
+
+**PSM-12791 (2026-12-01, R94 S3):** online report https://claude.ai/artifact/GuaDcP43Vbf38rraN4iua8 ; builder tools/build_12791.js "<run>" (+ tools/render_run_page.js); specs test/psm-12791/; run execu_2026-12-01_14-45-33: 22/22 Pass, 0 defects; Zephyr cycle PSM-R10 results set; Jira comment 61135 (cleanup note on unused dialog code). No bug ids used (next id still D69+ per PSM-12734).
+
+**PSM-12773 (2026-12-01, R94 S3):** online report https://claude.ai/artifact/Sx8PGraef1823rbPGqfXCN ; builder tools/build_12773.js "<run>" (ARTIFACT_URL env) + tools/render_run_page.js (now supports story.questions + warningLabel 'Question'; prepend <!DOCTYPE html>); specs test/psm-12773/ (00-common + 4 executors, one store each to avoid settings clashes); run execu_2026-12-01_17-25-17: 37 Pass / 1 Fail after Q1–Q3 resolved; Zephyr cycle PSM-R11 results set. D76 = Mailbox Settings horizontal overflow 768/375 (Low, draft). Next bug id D77. Customer-creation cases run by the orchestrator (tool
+---
+name: always-test-api
+description: "Every execution must also test the story's backend endpoints directly, like a senior tester (beta is a test server; any scenario allowed)"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: 1f91554f-5dfb-4213-92ef-ce1f2cfd07be
+  modified: 2026-10-19T14:55:37.260Z
+---
+
+On every story execution, also test the API endpoints behind the feature directly, not only what the UI sends. Cover authorization (other account's id, sub-user, no token, expired token), validation, business-rule enforcement server-side, status codes (401 vs 403 vs 422) and response messages. The user said this on 2026-10-19 (PSM-12088): "i want you ALWAYS check API like a senior tester testing the endpoints".
+
+Beta is a test server: "try any scenario it was all a testing server". Writes and negative scenarios are allowed. Still never print passwords or tokens, and keep traffic light, because ml-api-beta rate-limits (see [[postscanmail-beta-env-facts]]).
+
+**Why:** UI-only checks missed whether the server enforces the rule (PSM-12088 eligibility looked client-side only).
+**How to apply:** add API charters to each run's specs (capture the auth token from the logged-in session, then replay or modify the requests), and report API results in the online report. See [[after-every-execution]].
+---
+name: add-test-card-when-payment-needed
+description: "When a test step needs payment (resubscribe, add address, paid plan), ALWAYS add the test card to the QA account instead of marking the case Blocked"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: 1d32686e-07c2-4f97-8589-a98f0a0f4afe
+  modified: 2026-12-07T13:27:30.453Z
+---
+
+If a step needs a payment method, ALWAYS add the test card to the test account first, then continue. Examples are a customer resubscribing or re-adding an address, choosing a paid plan, or a Forward that needs a card.
+
+- **Card:** 4111 1111 1111 1111, CVV 123, expiry 12/2030. Billing address 1950 W Corporate Way, Anaheim, CA 92801.
+- **Where:** Mailbox → Settings → Billing / Payment Methods (or the payment step of the wizard).
+- **Which accounts:** QA test accounts only (qa.*@softxpertdev.com). Never team accounts.
+- **Any environment:** beta, prestage, stage.
+
+**Why:** PSM-12734 TC-45 was marked Blocked on prestage on 2026-12-07 ("resubscribe needs payment, no card"). The tester said "here ALWAYS update payment method with test card".
+
+**How to apply:**
+- Add this to every executor spec whose cases may hit a payment step.
+- "No card on the account" is never a Blocked reason.
+- Still never buy shipping labels or real services beyond what the case needs, and record any charge in the report.
+
+Related: [[r94-s2-s3-prestage-regression]], [[no-team-accounts]].
+---
+name: postscanmail-beta-env-facts
+description: "Verified PostScanMail beta facts — correct Operator host, where Integrations lives, test accounts, Figma token handling"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 1f91554f-5dfb-4213-92ef-ce1f2cfd07be
+  modified: 2026-11-18T20:56:27.642Z
+---
+
+Verified on 2026-10-14 while testing PSM-12352:
+- **Operator host:** the Operator portal is **https://operatorbeta.postscanmail.com/** (no hyphen). CLAUDE.md was corrected to operatorbeta on 2026-10-14 (it had `operator-beta`, which times out). `environments/beta.json` is correct.
+- **Integrations location:** in the Mailbox, Integrations is not a top-level menu item. Go to SETTINGS → scroll the settings menu → "Integrations" group, which contains Developer API and Zapier. Zapier is at `/settings/integrations/zapier`. `/settings/integrations` is Not Found for every role.
+- **Test accounts** (handles in `environments/beta.json`):
+  - `account_owner` = tj@softxpertdev.com (customer "Freedom Insurance Svcs", Mailbox 22850, account 377)
+  - `admin_user` = mollylgreene@
+  - `sub_user` = support@ (Regular Sub-user)
+  - `operator_admin` = anaheim-admin@
+  - `manager_super_admin` = helmy
+- **Remote login:**
+  - Operator: Customers → search → "Remote Login" icon in the row.
+  - Manager: Customers → open customer → green "Remote Login".
+  - Both are flaky: the new tab can stick on /login (bug D1).
+- **Zapier-connected test account:** abdelrhman@softxpertdev.com (`mailbox_user`, account 600811, user 577211) is already connected to Zapier, with 26 Zaps (5 active, 21 disabled). Use it for connected-state cases (tj@ is connected too since 2026-10-14, see below). The Details page is `/settings/integrations/zapier/{userId}`. The status filter is a `<select>` (default Active), and Zap rows are not an HTML table.
+- **tj@'s account 377 changed on 2026-10-14 ~16:00 UTC:** it is now connected to Zapier. Zapier users: testing zapier testingmore@ (user 776684, 1 Zap), Molly Greene (155852, 2 Zaps), tj@ (465, 1 Zap); totals 4 / 3 connections / 3 active / 1 disabled. Also in the account: connectwithno@ (connection with no Zaps), testingmore1@ (mailbox Active = No), support@ (Regular, no connection). PSM-12352 "initial state" cases can no longer use tj@; use an unconnected account instead.
+- **More accounts (password 12345678, handles in environments/beta.json):** suspended_owner guyst.victor@softxpertdev.com, closed_owner sp_ashworth@softxpert.com.
+- **Developer dashboard:** https://ml-api-beta.maillabs.com/developer-dashboard (handle `dev_dashboard`, admin / 1234). The user checks Zap usage via "details" on the automation-trigger logs page: https://ml-api-beta.maillabs.com/developer-dashboard/logs/automation-triggers Displayed times follow each account's time zone.
+- **Figma design:** the connected-state design is in section "Screens > Zapier" (9053:117079). The Figma API rate-limits (429); don't loop on it.
+- **Login popups:** after login, a 2FA recommendation popup (click Cancel) and a "Share Your Feedback" popup (close with X) can block the menu.
+- **Figma token:** the user tends to paste the Figma token into `config/project.json` `figma.token.envSecret`. It belongs in `.env` as `FIGMA_TOKEN`; move it without printing it. It needs the `file_content:read` scope. Frame 9034:112265 = "Zapier".
+- **Console noise:** 404s on store logo/favicon, item images, Zoho, HelpScout Beacon. Logged as bug D9.
+
+**How to apply:** use these facts in specs and executor prompts so runs don't rediscover them. Related: [[after-every-execution]].
+
+**API (2026-10-19):** base https://ml-api-beta.maillabs.com/api/v2. Log in with POST /users/actions/auth `{username,password,rememberMe,brand_id:6,recaptcha_token:null}` → data.token (Bearer). `node integration/psm_tokens.js [KEY]` stores PSM_TOKEN_OWNER/NOTELIG/SUSPENDED/ADMIN/SUBUSER/INVALID in .env without printing them. Per-identity catalogs live in integration/psm/psm_<identity>_api.json. The web app keeps the token in localStorage auth_token. The closed account sp_ashworth@ cannot log in ("User not found").
+**Accounts:** the Admin sub-user of tj@ (377) is testingmore@ (also connectwithno@). mollylgreene@ is a regular sub-user (beta.json fixed). abdelrhman@ = account 600811 (user 577211); guyst.victor@ = 596879 (suspended).
+**PSM-12088 intended behavior (user):** new sub-users are created inactive (active 0). Operators have no Manage Mailboxes in remote sessions (by design). An API rejection for a not-eligible account must be 403 + "Sorry, the account is not eligible to add a new mailbox at this time." Keep test users; don't delete them.
+**Remote-login tokens:** Manager and Operator remote sessions get a customer JWT issued by /users/{id}/actions/generate-token. The claim `original_provider` is "admins" for Manager and "operators" for Operator, so decode the payload to prove which portal issued it. Rule (user): Managers can add mailboxes in a remote session, Operators cannot.
+**Out of scope / known (user, PSM-12088):**
+- generic 403 "Unauthorized access" for not-eligible accounts (accepted)
+- invalid token → 404
+- duplicate email → 403
+- HTML in mailbox names (logged before)
+**PSM-12097 USD for Canadian stores (user, 2026-10-19/20):**
+- **Canadian store:** a store is Canadian only if its Country in Manager is "Canada" (Edit Store https://managerbeta.postscanmail.com/dashboard/stores-list/<id>/edit → address panel).
+  - Canada: Toronto 1533, Vancouver 668 / 1595, Montreal 867, Beavership 1299.
+  - abdelrhman@'s "Canada, 21320" (store 24181 "test") is Brunei Darussalam, so it is NOT Canadian.
+- **Expected display:** format "$10.00 USD", totals only, the story's screens only. The on-screen Billing Statements page and mixed multi-store statements are out of scope.
+- **Registration on beta:** "Sign Up" goes to production. Use https://appbeta.postscanmail.com/registration?store=<id>&address=<id>&plan=<id> (Toronto: store=1533&address=2621&plan=20565).
+- **Test card:** 4111 1111 1111 1111.
+- **Test account:** qa.psm12097.reg1@softxpertdev.com (account 809453, Toronto).
+- **PDFs:** read with `pdftotext -layout`.
+
+**Learned on PSM-12419 (2026-11-02):**
+- Operator API login: POST /operators/actions/auth {email,password,rememberMe} → data = token string. complete-assign needs a prior POST /operations/actions/lock (else 403 code 91) and `carrier_ids` (barcodes only on barcode sites). users-aliases per_page max 20.
+- The item popup "Mail ID" shows the barcode, not item.id.
+- Operators have only roles (Admin / Operator); Add Operator has no password field and no screen sets one (invite/reset by email only) — operator-role logins are not testable without an inbox. Existing operator passwords are unknown; wrong password → HTTP 500 (D40).
+- No Manager/Operator action sets account status 3 (Payment Issue); none exists at store 101.
+- Developer dashboard (admin/1234) Logs > Email and Logs > Queued Events prove whether emails/push events were sent (used for TC-31/32).
+- Zephyr has no environment named "beta": run `zephyr.js results` without --environment.
+- Deleting account info (Closed & Deleted) is blocked by the permission classifier as irreversible: ask the user first.
+- **Closed vs store-level closure (user rule, PSM-12419):** every store subscription is an account_instore_subscription; one store's subscription can be deactivated/unsubscribed while the account stays Active. "Closed account" means the whole account is closed = ALL its account_instore_subscriptions closed. Recipients of an Active account whose store-101 subscription is closed are hidden from Upload By Customer / Assign (expected).
+- **Operator passwords (user):** set them in Manager → Customers → search → change password.
+
+**Other-store operators on beta (found 2026-11-05, PSM-12437 TC-33):** store 1022 (instore 920 "PostScan Mail") operators albuquerque-admin@softxpertdev.com and 920-PostScanMail@softxpertdev.com, store 1248 (instore 1146) atlanta-admin@ / 1146-PostScanMail@ — they already log in with the beta default password 12345678 (POST /operators/actions/auth), no Manager password change needed. List them via DB: `operator` table (email, service_site_id, deleted_at). Multi-store closed account 178 (101 mailbox 13973, 1022 mailbox 91 "stephen ashworth" alias 272 / user 228, 1248 mailbox 175). Use them to
+
+**Push notifications (2026-11-10, user):** sent/not-sent push notifications can be checked from our dashboard (no real iOS/Android device needed), e.g. PSM-12552 "AI Summary Ready". Size push-notification stories without device time.
+
+**Closure setup facts (verified 2026-11-10, PSM-12534):**
+- Operator close mode = `instore_extra_settings` app_settings_id **70** `operator_can_close_account_store_subscription`: "1" = direct close, other/0/missing row = close request (Manager confirms from the customer profile). Rows = 1 for instores 6 (Anaheim, site 101), 920, 1269. Operator web reads the brand store's row (`GET brands/6/extra-settings`). Close endpoint: `POST accounts/{id}/account-store-subscriptions/actions/close {account_store_subscription_ids, close_account_store_subscription_reason}`; requests table `account_instore_subscription_close_request`.
+- Self-registration at Anaheim fails (POST /stores/6/crm/leads → 503 code 392, Zoho CRM). Workaround: create the customer in Manager → Remote Login → finish the registration payment step (test card 4111…, 12/2030, CVV 123) → `accounts/{id}/actions/activate`. Its password isn't 12345678; act as the customer with the remote-login token.
+- Form 1583 blocks requests ("Consent form is required", code 123): Manager → customer → **USPS Form 1583** tab → 1583 Form Status = Accepted.
+- Mailbox API: scan `POST items/actions/open {ids}`, shred/recycle `POST items/actions/shred|recycle {ids,ddc:0}`, ship `POST items/actions/ship {destination_id,is_insured:0,method_id,ddc:0,is_documents_only:0,ids}` (destination: `POST users/{uid}/shipment-destinations` needs first_name + shipment_destination_phone; methods `GET items/actions/shipment-methods?ids[]=&destination_id=&is_insured=0`).
+- Git Bash rewrites API paths like `/operations/...` → set `MSYS_NO_PATHCONV=1` before node scripts that take a path argument.
+- Test account **814090** (abdelrhman.gaber+222888@softxpertdev.com, mailbox 16680, Anaheim) — closed by the PSM-12534 Q1 check on 2026-11-10.
+
+**Learned on PSM-12734 (2026-11-11):**
+- Beta registration works headless with playwright-cli: https://appbeta.postscanmail.com/registration?store=6&address=1004&plan=9371 (Anaheim). "Add More Addresses" adds a 2nd store in the same signup (address radios are hidden inputs: click `.store-address-container input` via eval). Test card 4111…, CA 92801 billing. A 2nd playwright-cli session can hang on "Please Wait…"; reuse one session and swap `localStorage.auth_token` (token from POST /users/actions/auth) to switch customers.
+- Accounts (pw 12345678): qa.psm12734.single@ = account 814091 (Anaheim mbx 25533, sub 467218); qa.psm12734.multi@ = 814092 (Anaheim mbx 27199 sub 467219 + Cleveland OH 44113 mbx 537 sub 467220, store 1442).
+- Customer deactivates an address: Settings → Manage Addresses (/settings/addresses) → "Deactivate this address" (auto-submits Discard for its items). Not offered for a single-address account.
+- Operator "Close Account" on a profile closes only that store's subscription (status 5) for multi-store accounts; for a single-store account the whole account closes (login blocked). The Operator app has no reopen; Manager has "Reopen Account" (closed accounts only). Per-store reactivation = Customer re-adds the address → the SAME subscription id and mailbox number come back.
+- PSM-12734 data (2026-11-12): multi account now Store A = Albuquerque (instore 920, site 1022, mbx 15) + Store B = Anaheim (customer-deactivated, subscription_status 6; Operator close = 5). Bulk Upload at a site → pending (status 57) items → lock + complete-assign via API (`tools/psm12734_data.js`). Alias search: `GET /service-sites/{site}/users-aliases?per_page=20&search=<name or mailbox>`. albuquerque-admin@ web login doesn't proceed → inject API token into Operator `localStorage.auth_token` + `auth_token_date`. Data file: 02_Test-Cases/PSM-12734_test-data.md.
+
+**Data tools (2026-11-12, PSM-12534) — all in tools/:** `psm_register.js` (headless signup incl. 2nd store via EXTRA_STATE/EXTRA_CITY, DEMO facility checkbox + US-citizen question; CRM leads now 200), `psm_bulk_upload.js` (Operator → Upload New Mail → POST /service-sites/{site}/items/actions/upload), `psm_assign.js` (alias search + lock + complete-assign), `psm_op.js` (operator or `user:<email>` API calls, cached token), `psm_mgr.js accept1583 <acct,...>` (Manager 1583 = Accepted → PUT /user-alias-store-subscriptions/{id} {consent_form_status:"2"}; admin API login POST /admins/actions/
+
+**From the secondary PC (2026-11-18, PSM-12725):**
+- account_status codes: 1 Active, 2 Suspended, 0 Closed (users deleted, login → 404 "User not found"), -1 Invited (can log in). No Payment Issue code on beta.
+- subscription_status codes: 1 Active, 2 Suspended, 0 Closed, 4 Transferred, 5 Deactivated, 6 Unsubscribed.
+- "notelig" role = Invited account qa.invited.beta@softxpertdev.com (account 814118, created in Manager, no billing).
+- Store 6 operator passwords reset to 12345678 (except helmy@). Operator emails can repeat across stores: helmy@softxpertdev.com has records on stores 6, 522, 1487 and logs in via record 2927 (Store 522). When an operator login fails after a reset, query `operator` by email (id, service_site_id, deleted_at) and map service_site_id via `instore.main_service_site_id`.
+- PSM-12725 data: account 814109 Store 6 unsubscribed 14:21:46 and resubscribed 14:57:43 UTC (Standard, plan 7663); one approved all-accounts Renew Storage run at 12:23:56 UTC.
+
+**Close mode is BRAND-level (user confirmed 2026-11-12, PSM-12534):** the Operator close mode comes from setting 70 of the store's BRAND (`instore.brand_instore_id`). All 1,145 PostScan Mail stores use brand 6 (setting 1), so they close directly; Atlanta/Albuquerque are NOT request mode. The only active request-mode store is DEMO (instore 8, brand 8, site 111, also the manual-shipment store). Operator: abdelrahman.gaber@softxpertdev.com (id 5886).
+
+**PSM-12734 run facts (2026-11-25):** covered-item dialogs are client-side in the Mailbox. Endpoints: favorite PATCH /items/actions/mark|unmark {ids}; move POST /items/actions/move?user_folder_id=&ids[]= (query, empty body); pickup POST /items/actions/pickup {ids}; cancel-pickup; return {ids,comment}; transfer {ids,to_user_id}; PATCH mark-for-consolidation; API-key calls: /api/account-docs/v2/addresses/{address_id}/items/actions/open {"mail_ids":["<barcode>"]} with x-api-key. Manager reopen API: POST /accounts/{id}/actions/reopen-account {} (admin token). Customer address deactivate API: POST 
+
+**Shipping / stores (2026-11-26):** Forward = `POST /items/actions/ship {"destination_id","is_insured":0,"method_id","ddc":0,"insurance":0,"is_documents_only":0,"ids"}` (method_id required; 106 = USPS First Class); opening the Forward wizard first sends `PATCH /items/actions/mark-for-consolidation`. Shipping address = `POST /users/{uid}/shipment-destinations`. Manual-label store for tests: **1174 Port & Parcel**, Enterprise AL 36330 (site 1276, no 1583, multi-address OK); Anaheim/Albuquerque cannot switch to Manual Labels (403 code 186 pending shipments). Operator session for any store without
+
+**2026-12-01 (PSM-12791):** Operator Upload Mail is at /mail/upload-mail (not /upload-mail). Its "1. Label Mail Items" barcode section shows only when service_site.is_barcode_enabled = 1 (DB table `service_site`); the user turned it ON for Anaheim site 101 on 2026-12-01 (1022 Albuquerque and 1248 Atlanta are 0). The Operator has no store switcher (user menu = Log out only). Zephyr `results --environment beta` fails (422 "Environment with name beta does not exist") — run results without --environment. Invited Anaheim customer for read-only checks: Noha A (mailbox 24414, /customers/223540, use
+releases/R94/R94 S2/PSM-12707 - Operator - Closed Accounts Report and Discard — Handle Mail Assigned After Store Subscription Closing or Deactivation/01_Gap-Analysis/PSM-12707_Gap-Analysis.md
+releases/R94/R94 S2/PSM-12725 - Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation/01_Gap-Analysis/PSM-12725_Gap-Analysis.md
+releases/R94/R94 S2/PSM-12725 - Mailbox - Storage Fees — Start Storage Counting After Store Subscription Reactivation/01_Gap-Analysis/PSM-12725_Gap-Analysis_2026-11-10.md
+releases/R94/R94 S2/PSM-12734 - Mailbox — Display Mail Assigned After Store Subscription Closing or Deactivation and Restrict Operations/01_Gap-Analysis/PSM-12734_Gap-Analysis.md
+releases/R94/R94 S3/00_Sprint-Reports/09_Regression/R94-S2-S3_suite-input.json

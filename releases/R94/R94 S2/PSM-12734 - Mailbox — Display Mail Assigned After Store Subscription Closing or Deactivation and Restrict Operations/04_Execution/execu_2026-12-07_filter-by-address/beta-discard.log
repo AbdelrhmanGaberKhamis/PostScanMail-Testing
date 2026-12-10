@@ -1,0 +1,5 @@
+2026-12-07T09:23:43.866Z  Operator (anaheim-admin@) Closed Accounts report → Discard
+POST https://ml-api-beta.maillabs.com/api/v2/operations/actions/recycle-account-items
+Body: {"account_ids":[879191]}
+HTTP 200
+{"status":1,"data":true}

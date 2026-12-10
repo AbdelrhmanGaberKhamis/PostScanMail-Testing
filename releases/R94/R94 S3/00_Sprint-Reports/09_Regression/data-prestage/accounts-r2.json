@@ -1,0 +1,23 @@
+{
+ "accounts": {
+  "r2": {
+   "key": "r2",
+   "executor": "P9",
+   "email": "qa.r94pre.r2@softxpertdev.com",
+   "name": "QA R94PR2",
+   "account_id": 610088,
+   "account_number": "326235",
+   "user_id": 587641,
+   "subs": {
+    "6": {
+     "sub_id": 273435,
+     "instore": 6,
+     "site": 101,
+     "mailbox": "87775",
+     "status": 1,
+     "alias_id": 781017
+    }
+   }
+  }
+ }
+}

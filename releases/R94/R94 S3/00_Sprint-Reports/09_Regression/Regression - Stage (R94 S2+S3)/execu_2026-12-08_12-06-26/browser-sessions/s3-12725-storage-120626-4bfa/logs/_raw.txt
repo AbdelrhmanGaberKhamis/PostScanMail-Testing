@@ -1,0 +1,8 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s3-12725-storage-120626-4bfa eval (()=>{const t=document.querySelector('table')||document.body;return t.innerText.replace(/\n{2,}/g,'\n').replace(/\t/g,' ')})()
+### Result
+"Time Uuid AccountId Success Status Message\n"
+### Ran Playwright code
+```js
+await page.evaluate('() => ((()=>{const t=document.querySelector(\'table\')||document.body;return t.innerText.replace(/\\n{2,}/g,\'\\n\').replace(/\\t/g,\' \')})())');
+```

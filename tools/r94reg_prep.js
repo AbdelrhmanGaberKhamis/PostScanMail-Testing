@@ -4,7 +4,7 @@
 // activated, password = beta default; items: Bulk Upload at the store → lock + complete-assign; requests via the customer API.
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
 const { call: mgr } = require('./psm_mgr_api');
-const B = 'https://ml-api-beta.maillabs.com/api/v2';
+const B = process.env.PSM_API || 'https://ml-api-beta.maillabs.com/api/v2';
 const [planFile, outFile, phase = 'all'] = process.argv.slice(2);
 const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
 const out = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : { accounts: {} };
@@ -57,7 +57,7 @@ async function accounts() {
 }
 
 async function upload() {
-  const need = {}; for (const a of plan.accounts) for (const [s, n] of Object.entries(a.items || {})) need[s] = (need[s] || 0) + n;
+  const need = {}; for (const a of plan.accounts) for (const [s, n] of Object.entries(a.items || {})) { const got = (out.accounts[a.key]?.items?.[s] || []).length; need[s] = (need[s] || 0) + Math.max(0, n - got); }
   out.pending = out.pending || {};
   for (const [s, n] of Object.entries(need)) {
     const S = STORES[s]; const have = (await pendingOps(s)).filter((o) => !(out.used || []).includes(o.id));

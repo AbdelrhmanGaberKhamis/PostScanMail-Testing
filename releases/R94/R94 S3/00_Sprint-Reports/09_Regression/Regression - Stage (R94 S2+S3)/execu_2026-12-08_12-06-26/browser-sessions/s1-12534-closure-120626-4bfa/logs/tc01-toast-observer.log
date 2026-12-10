@@ -1,0 +1,17 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s1-12534-closure-120626-4bfa run-code --filename=C:/Users/abdel/AppData/Local/Temp/claude/29c13844c5695f07/1d32686e-07c2-4f97-8589-a98f0a0f4afe/scratchpad/rc2.js
+### Result
+"[\"Please provide a reason as to why you would like to close this account.\\nCancel\\nSubmit\",\"Your request has been sent successfully.\",\"Reopen Account\",\"Mailbox\\n87439\",\"Plan\\nStartup Mailroom\",\"Plan Type\\nMonthly\",\"Closing Date\\n12/08/2026\",\"Closed By\\nMini Me\"]"
+### Ran Playwright code
+```js
+await (async (page) => {
+  await page.evaluate(() => { window.__t = []; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.innerText) window.__t.push(n.innerText.slice(0,200)); }))).observe(document.body,{childList:true,subtree:true}); });
+  await page.getByRole('button',{name:'Close Account'}).click();
+  const dlg = page.locator('[role=dialog]');
+  await dlg.locator('textarea, input').first().fill('QA PSM-12534 closure 3');
+  await dlg.getByRole('button',{name:'Submit'}).click();
+  await page.getByRole('button',{name:'Reopen Account'}).waitFor({timeout:30000});
+  return JSON.stringify(await page.evaluate(() => window.__t));
+}
+)(page);
+```

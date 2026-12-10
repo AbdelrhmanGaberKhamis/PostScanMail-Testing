@@ -2,10 +2,11 @@
 // Each regression spec = run rules + selected TC list (Zephyr keys) + DATA override + the story's common facts
 // + the story spec files as the procedure reference. node tools/build_r94reg_specs.js [onlyFile...]
 const fs = require('fs'); const path = require('path');
-const ROOT = path.join(__dirname, '..'); const OUT = path.join(ROOT, 'test', 'regression-r94s23-beta');
+const ENV = process.env.REG_ENV || 'beta'; // beta | prestage
+const ROOT = path.join(__dirname, '..'); const OUT = path.join(ROOT, 'test', `regression-r94s23-${ENV}`);
 const REG = path.join(ROOT, 'releases', 'R94', 'R94 S3', '00_Sprint-Reports', '09_Regression');
 const suite = JSON.parse(fs.readFileSync(path.join(REG, 'R94-S2-S3_suite-input.json'), 'utf8'));
-const acc = fs.existsSync(path.join(REG, 'data', 'accounts.json')) ? JSON.parse(fs.readFileSync(path.join(REG, 'data', 'accounts.json'), 'utf8')).accounts : {};
+const acc = fs.existsSync(path.join(REG, ENV === 'beta' ? 'data' : `data-${ENV}`, 'accounts.json')) ? JSON.parse(fs.readFileSync(path.join(REG, ENV === 'beta' ? 'data' : `data-${ENV}`, 'accounts.json'), 'utf8')).accounts : {};
 const keyOf = (story, id) => (suite.test_cases.find((t) => t.story === story && t.tc_id === id) || {}).key || '?';
 const titleOf = (story, id) => ((suite.test_cases.find((t) => t.story === story && t.tc_id === id) || {}).title || '').replace(/^TC-\d+ /, '');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -31,13 +32,14 @@ function dataBlock(keys, extra = '') {
     const items = Object.entries(a.items || {}).map(([s, l]) => `${{ 6: 'ANA', 920: 'ABQ', 1146: 'ATL', 8: 'DEMO' }[s]}: ` + l.map((it, i) => { const rq = (a.requests || {})[`${s}:${i}`]; return `${it.item_id}${it.barcode ? '/' + it.barcode : ''}${rq ? ' [' + rq.kind + (rq.status === 200 ? ' pending' : ' NOT created: ' + rq.msg) + ']' : ''}`; }).join(', ')).join(' · ');
     return `- **${k}** = ${a.email} — "${a.name}", account ${a.account_id} (#${a.account_number}), user ${a.user_id}. ${subs}. Items (item id/barcode): ${items || 'none'}`;
   });
-  return `## DATA (fresh accounts created 2026-12-02 for this regression; Active, 1583 accepted at Anaheim; password = defaults.password)\n${lines.join('\n')}\n${extra}`;
+  return `## DATA (fresh accounts created for this regression; Active, Form 1583 accepted; password = defaults.password)\n${lines.join('\n')}\n${extra}`;
 }
 
 function spec(file, { target, type, story, cases, data, refs = [], common, extra = '' }) {
   const dr = (id) => id.startsWith('DR-'); const drTitle = (id) => (suite.test_cases.find((t) => t.key === id) || {}).title || '';
   const rl = cases.map(([id, note]) => `- R-${id} (${dr(id) ? id : keyOf(story, id)}) — ${dr(id) ? drTitle(id) : titleOf(story, id)}${note ? ' — ' + note : ''}`).join('\n');
-  const body = [`Target: ${target}`, `Type: ${type}`, 'env: beta', '', RULES, `## Cases to run (${cases.length})`, rl, '', data, extra, '',
+  const PRE = ENV === 'beta' ? '' : read(`tools/r94reg_rules_${ENV}.md`);
+  const body = [`Target: ${target}`, `Type: ${type}`, `env: ${ENV}`, '', PRE, RULES, `## Cases to run (${cases.length})`, rl, '', data, extra, '',
     ...(common ? ['# Reference — story common facts (original run; data superseded by DATA above)', read(common)] : []),
     ...refs.map((f) => `\n# Reference — ${f} (procedure only; data superseded by DATA above)\n` + read(f))].join('\n');
   fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, file), body); console.log('wrote', file, cases.length, 'cases', body.length, 'chars');

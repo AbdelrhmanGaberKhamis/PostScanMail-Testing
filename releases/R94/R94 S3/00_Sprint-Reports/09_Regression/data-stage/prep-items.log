@@ -1,0 +1,26 @@
+store 6 need 27 fresh pending available 1
+upload 6 20 POSTS POST https://ml-api-stage.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796724649744 200
+upload 6 6 POSTS POST https://ml-api-stage.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/101/items/actions/upload?_=1796724839945 200
+store 920 need 6 fresh pending available 0
+upload 920 6 POSTS POST https://ml-api-stage.maillabs.com/api/broadcasting/auth 200 | POST /service-sites/1022/items/actions/upload?_=1796724919138 200
+DONE upload
+a4 store 6 items 6484097:876474 6484120:876497 6484121:876498 6484122:876499 6484123:876500 6484124:876501
+t1 store 6 items 6484125:876502 6484126:876503 6484127:876504
+k1 store 6 items 6484128:876505 6484129:876506 6484130:876507
+k2 store 6 items 6484131:876508 6484132:876509
+k3 store 6 items 6484133:876510 6484134:876511
+s1 store 6 items 6484135:876512 6484136:876513
+u1 store 6 items 6484137:876514 6484138:876515 6484139:876516
+w3 store 6 items 6484162:876539 6484163:876540
+ai1 store 6 items 6484164:876541 6484165:876542 6484166:876544 6484167:876545
+k1 store 920 items 6484168:118350
+k2 store 920 items 6484169:118351
+s1 store 920 items 6484170:118352
+u1 store 920 items 6484171:118353 6484172:118354
+w3 store 920 items 6484173:118355
+DONE assign
+a4 scan 876474 200 ok
+a4 shred 876497 200 ok
+a4 discard 876498 200 ok
+t1 scan 876502 200 ok
+DONE requests

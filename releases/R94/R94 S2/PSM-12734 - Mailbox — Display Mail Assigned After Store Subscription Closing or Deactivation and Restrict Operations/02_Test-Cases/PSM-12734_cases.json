@@ -3235,5 +3235,70 @@
     "expected": "Status unchanged; no new request"
    }
   ]
+ },
+ {
+  "id": "TC-81",
+  "covers": [
+   "AC-14",
+   "AC-G15"
+  ],
+  "type": "Functional",
+  "title": "[Mailbox][Functional] check that user should see only the remaining address in Filter by address and no address pill after all items of the deactivated address are discarded from the Closed Accounts report",
+  "preconditions": "Beta. Account qa.psm12734.filter@softxpertdev.com (password: 12345678) is Active with two US store addresses – Anaheim, CA (store 6) and Albuquerque, NM (store 920) – and each address has at least one mail item in the Inbox. Manager Super Admin helmy / 1234; Operator anaheim-admin@softxpertdev.com / 12345678.",
+  "priority": "Normal",
+  "component": "PSM-12734 Mailbox - Closed Subscription Items",
+  "labels": "Functional, Positive",
+  "steps": [
+   {
+    "action": "Open the Mailbox web app and log in",
+    "data": "URL: https://appbeta.postscanmail.com/login · email: qa.psm12734.filter@softxpertdev.com",
+    "expected": "The Inbox lists the items of both addresses, each row with its address pill (\"Anaheim, CA\" / \"Albuquerque, NM\")"
+   },
+   {
+    "action": "Open Filter by Address",
+    "data": "N/A",
+    "expected": "The list shows All, the Anaheim address and the Albuquerque address"
+   },
+   {
+    "action": "In the Manager open the customer and click Close Account",
+    "data": "URL: https://managerbeta.postscanmail.com/dashboard/customers/<customer id>",
+    "expected": "\"Close Account Store Subscriptions\" lists All Subscriptions, Anaheim, CA 92801 and Albuquerque, NM 87102"
+   },
+   {
+    "action": "Tick only Anaheim, CA 92801 → Confirm → Deactivate subscription",
+    "data": "N/A",
+    "expected": "The Anaheim subscription is deactivated; the account stays Active; the Anaheim items keep their status"
+   },
+   {
+    "action": "In the Operator app open Reports → Closed Accounts and find the customer row",
+    "data": "URL: https://operatorbeta.postscanmail.com · search: Anaheim mailbox number",
+    "expected": "The row shows the deactivated Anaheim subscription with its items count"
+   },
+   {
+    "action": "Click Discard on the row and confirm",
+    "data": "N/A",
+    "expected": "All Anaheim items of the customer are discarded (Discard complete)"
+   },
+   {
+    "action": "Back in the Mailbox refresh the Inbox",
+    "data": "N/A",
+    "expected": "Only the Albuquerque items are listed"
+   },
+   {
+    "action": "Open Filter by Address",
+    "data": "N/A",
+    "expected": "Filter by address shows only the Albuquerque address (or is hidden because only one address remains); the deactivated Anaheim address with no items is NOT listed"
+   },
+   {
+    "action": "Check the item rows and the mailing-address box",
+    "data": "N/A",
+    "expected": "No address pill/tag colour is shown on the rows and the account is displayed as a single-address account (\"Here is your mailing address:\" with Albuquerque only)"
+   },
+   {
+    "action": "API: GET the subscriptions used by the filter",
+    "data": "GET https://ml-api-beta.maillabs.com/api/v2/accounts/<account id>/account-store-subscriptions?filter_by_items=1&with_store=1",
+    "expected": "Only the Albuquerque subscription is returned"
+   }
+  ]
  }
 ]

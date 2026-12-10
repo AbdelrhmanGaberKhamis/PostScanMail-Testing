@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"launchedOnNamedModel":true,"description":"Prestage retest PSM-12734 TC-45","toolUseId":"toolu_01YaSH8ca9JeH731GVouPthE","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

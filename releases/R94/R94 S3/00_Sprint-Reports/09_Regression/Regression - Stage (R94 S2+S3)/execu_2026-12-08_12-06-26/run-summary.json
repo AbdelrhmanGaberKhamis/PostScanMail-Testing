@@ -1,0 +1,766 @@
+{
+ "schemaVersion": 2,
+ "title": "R94 S2 + S3 Regression — Stage",
+ "date": "2026-12-02",
+ "summary": {
+  "total": 49,
+  "passed": 0,
+  "failed": 0,
+  "blocked": 0,
+  "warnings": 0,
+  "naDescoped": 0,
+  "notRun": 49
+ },
+ "testCases": [
+  {
+   "name": "PSM-T38272 [Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\"",
+   "spec": "PSM-12534 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-01 [Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\"",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38273 [Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure",
+   "spec": "PSM-12534 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-02 [Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38279 [Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store",
+   "spec": "PSM-12534 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-08 [Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38283 [Operator][Functional] check that operator should send a close request and see \"Your request has been sent successfully.\"",
+   "spec": "PSM-12534 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-12 [Operator][Functional] check that operator should send a close request and see \"Your request has been sent successfully.\"",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38285 [Manager][Functional] check that Super Admin should confirm the operator's close request from the customer profile and the account should become Closed",
+   "spec": "PSM-12534 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-14 [Manager][Functional] check that Super Admin should confirm the operator's close request from the customer profile and the account should become Closed",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38293 [Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store",
+   "spec": "PSM-12534 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-22 [Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38317 [Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses",
+   "spec": "PSM-12534 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-45 [Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38377 [Mailbox][Functional] check that the system should not send an \"AI Summary Ready\" push notification when user requests an AI summary on a scanned item",
+   "spec": "PSM-12552 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-01 [Mailbox][Functional] check that the system should not send an \"AI Summary Ready\" push notification when user requests an AI summary on a scanned item",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38378 [Mailbox][Functional] check that the system should not create an in-app notification when an AI summary is ready",
+   "spec": "PSM-12552 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-02 [Mailbox][Functional] check that the system should not create an in-app notification when an AI summary is ready",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38384 [Mailbox][Functional] check that the system should still send the \"Scan Complete\" push and email for an item that gets an automatic AI summary",
+   "spec": "PSM-12552 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-08 [Mailbox][Functional] check that the system should still send the \"Scan Complete\" push and email for an item that gets an automatic AI summary",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38385 [Mailbox][Functional] check that the system should still send the \"New Mail Delivered\" push notification and email",
+   "spec": "PSM-12552 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-09 [Mailbox][Functional] check that the system should still send the \"New Mail Delivered\" push notification and email",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38401 [Mailbox][API] check that the system should return the summary on the item and queue no PushNotificationEvent after an AI summary request",
+   "spec": "PSM-12552 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-25 [Mailbox][API] check that the system should return the summary on the item and queue no PushNotificationEvent after an AI summary request",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38814 [Operator][Functional] check that operator should see a Closed Accounts row for a store subscription deactivated by the customer on an Active account",
+   "spec": "PSM-12707 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-01 [Operator][Functional] check that operator should see a Closed Accounts row for a store subscription deactivated by the customer on an Active account",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38818 [Operator][Functional] check that operator should still see Closed accounts in the Closed Accounts report as before",
+   "spec": "PSM-12707 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-05 [Operator][Functional] check that operator should still see Closed accounts in the Closed Accounts report as before",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38823 [Operator][Functional] check that the system should include items assigned after deactivation in the Mail Items total",
+   "spec": "PSM-12707 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-10 [Operator][Functional] check that the system should include items assigned after deactivation in the Mail Items total",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38824 [Operator][Functional] check that the system should count only items assigned after the subscription's closing/deactivation date",
+   "spec": "PSM-12707 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-11 [Operator][Functional] check that the system should count only items assigned after the subscription's closing/deactivation date",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38840 [Operator][Functional] check that operator should discard all remaining items of a deactivated subscription on an Active account and they should be Recycle Complete at once",
+   "spec": "PSM-12707 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-27 [Operator][Functional] check that operator should discard all remaining items of a deactivated subscription on an Active account and they should be Recycle Complete at once",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38842 [Operator][Functional] check that operator should discard the items of a Closed account as before",
+   "spec": "PSM-12707 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-29 [Operator][Functional] check that operator should discard the items of a Closed account as before",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38851 [Operator][Functional] check that the system should remove the row when the subscription is reactivated",
+   "spec": "PSM-12707 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-38 [Operator][Functional] check that the system should remove the row when the subscription is reactivated",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38868 [Operator][API] check that the system should return rows for closed, deactivated and unsubscribed subscriptions of Active, Suspended and Closed accounts",
+   "spec": "PSM-12707 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-55 [Operator][API] check that the system should return rows for closed, deactivated and unsubscribed subscriptions of Active, Suspended and Closed accounts",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38727 [Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
+   "spec": "PSM-12725 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-01 [Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38730 [Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
+   "spec": "PSM-12725 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-04 [Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38731 [Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
+   "spec": "PSM-12725 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-05 [Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38746 [Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
+   "spec": "PSM-12725 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-20 [Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38758 [Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
+   "spec": "PSM-12725 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-32 [Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38408 [Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-01 [Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38409 [Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-02 [Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38412 [Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-05 [Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38421 [Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-14 [Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38422 [Mailbox][Functional] check that user should not request Open & Scan on a covered mail item",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-15 [Mailbox][Functional] check that user should not request Open & Scan on a covered mail item",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38425 [Mailbox][Functional] check that user should not request Pickup on a covered mail item",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-18 [Mailbox][Functional] check that user should not request Pickup on a covered mail item",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38452 [Mailbox][Functional] check that user should regain operations on old items after resubscribing to the address",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-45 [Mailbox][Functional] check that user should regain operations on old items after resubscribing to the address",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38473 [Mailbox][API] check that the system should return covered items with their status and closed address in the mail list",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-65 [Mailbox][API] check that the system should return covered items with their status and closed address in the mail list",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38475 [Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-67 [Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38890 [Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account",
+   "spec": "PSM-12734 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-79 [Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38892 [Mailbox][Functional] check that user should see the brand support email in the Registered Agent Email field",
+   "spec": "PSM-12561 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-01 [Mailbox][Functional] check that user should see the brand support email in the Registered Agent Email field",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38895 [Mailbox][Functional] check that user should see the store support email when the store has no brand store",
+   "spec": "PSM-12561 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-04 [Mailbox][Functional] check that user should see the store support email when the store has no brand store",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38900 [Mailbox][UI] check that user should see the Registered Agent name, physical address, phone, annual fees and renewal date unchanged",
+   "spec": "PSM-12561 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-09 [Mailbox][UI] check that user should see the Registered Agent name, physical address, phone, annual fees and renewal date unchanged",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38909 [Mailbox][API] check that the system should return brand_store.support_email when with_brand_store=1",
+   "spec": "PSM-12561 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-18 [Mailbox][API] check that the system should return brand_store.support_email when with_brand_store=1",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38936 [Operator][Functional] check that operator should see the next available mailbox number in Your Address when Sequential is selected and Hide mailbox number is unchecked",
+   "spec": "PSM-12773 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-01 [Operator][Functional] check that operator should see the next available mailbox number in Your Address when Sequential is selected and Hide mailbox number is unchecked",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38937 [Operator][Functional] check that operator should see the lowest free number inside the range when there are gaps between assigned numbers",
+   "spec": "PSM-12773 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-02 [Operator][Functional] check that operator should see the lowest free number inside the range when there are gaps between assigned numbers",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38948 [Operator][Functional] check that the system should assign the displayed number to the next new customer registered in the store",
+   "spec": "PSM-12773 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-13 [Operator][Functional] check that the system should assign the displayed number to the next new customer registered in the store",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38958 [Operator][Functional] check that operator should not see the mailbox number or its prefix in Your Address when Hide mailbox number is checked",
+   "spec": "PSM-12773 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-22 [Operator][Functional] check that operator should not see the mailbox number or its prefix in Your Address when Hide mailbox number is checked",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38961 [Operator][Functional] check that operator should see the Random display unchanged (a sample number with the configured Mailbox Length digits) when Random is selected",
+   "spec": "PSM-12773 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-25 [Operator][Functional] check that operator should see the Random display unchanged (a sample number with the configured Mailbox Length digits) when Random is selected",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38967 [Operator][API] check that the system should return the next available mailbox number for the operator's store in the settings response",
+   "spec": "PSM-12773 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-31 [Operator][API] check that the system should return the next available mailbox number for the operator's store in the settings response",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38914 [Operator][UI] check that operator should not see the printer icon beside the customer name on the customer details page",
+   "spec": "PSM-12791 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-01 [Operator][UI] check that operator should not see the printer icon beside the customer name on the customer details page",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38915 [Operator][Functional] check that operator should not be able to open the Print Customer Label dialog from the customer details page",
+   "spec": "PSM-12791 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-02 [Operator][Functional] check that operator should not be able to open the Print Customer Label dialog from the customer details page",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38926 [Operator][Functional] check that operator should still see the \"1. Label Mail Items\" section on the Upload Mail page",
+   "spec": "PSM-12791 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-13 [Operator][Functional] check that operator should still see the \"1. Label Mail Items\" section on the Upload Mail page",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  },
+  {
+   "name": "PSM-T38927 [Operator][Functional] check that operator should still be able to start barcode label printing from \"1. Label Mail Items\" (printer connection check)",
+   "spec": "PSM-12791 · Smoke",
+   "status": "na",
+   "session": null,
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-14 [Operator][Functional] check that operator should still be able to start barcode label printing from \"1. Label Mail Items\" (printer connection check)",
+     "status": "na",
+     "note": "Not run yet"
+    }
+   ]
+  }
+ ],
+ "defects": [],
+ "run": {
+  "environment": "stage",
+  "mode": "parallel",
+  "targetUrl": "https://operatorstage.postscanmail.com/ · https://appstage.postscanmail.com/",
+  "story": {
+   "key": "R94 S2+S3",
+   "pageTitle": "R94 S2 + S3 Regression — Stage",
+   "title": "R94 S2 + S3 regression on Stage (Smoke)",
+   "lede": "0 of 49 selected cases run: 0 passed, 0 failed, 0 blocked, 49 still running. Scope (stage release check): Smoke only (49 cases) of the tester's Done stories; Smoke + DR passed on Prestage, the full run is on Beta — S2 PSM-12534, 12552, 12707, 12725, 12734; S3 PSM-12561, 12773, 12791.",
+   "verdictNotes": [],
+   "acsTitle": "Stories",
+   "acs": [],
+   "blockers": [],
+   "questions": [],
+   "areaRules": [
+    [
+     "PSM-12534",
+     "PSM-12534 Operator closure"
+    ],
+    [
+     "PSM-12552",
+     "PSM-12552 AI summary notifications"
+    ],
+    [
+     "PSM-12707",
+     "PSM-12707 Closed Accounts report"
+    ],
+    [
+     "PSM-12725",
+     "PSM-12725 Storage fees"
+    ],
+    [
+     "PSM-12734",
+     "PSM-12734 Covered items"
+    ],
+    [
+     "PSM-12561",
+     "PSM-12561 Registered Agent email"
+    ],
+    [
+     "PSM-12773",
+     "PSM-12773 Next mailbox number"
+    ],
+    [
+     "PSM-12791",
+     "PSM-12791 Print label removed"
+    ],
+    [
+     "PSM-12698|PSM-12419|Defect",
+     "Operator defect regression"
+    ]
+   ],
+   "bugLede": "No defects found so far."
+  },
+  "notes": [],
+  "history": [
+   {
+    "dir": "execu_2026-12-08_12-06-26",
+    "at": "2026-12-02",
+    "note": "R94 S2 + S3 regression on Stage (Smoke) (17+ executors)"
+   }
+  ]
+ }
+}

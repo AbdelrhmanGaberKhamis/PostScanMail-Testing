@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"launchedOnNamedModel":true,"description":"Stage s7 S3 stories smoke","toolUseId":"toolu_01M1tvJ9KoYnPaDz8ZiTjEs8","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

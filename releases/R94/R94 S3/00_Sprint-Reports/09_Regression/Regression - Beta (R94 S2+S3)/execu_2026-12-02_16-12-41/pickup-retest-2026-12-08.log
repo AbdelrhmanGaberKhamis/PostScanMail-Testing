@@ -1,0 +1,6 @@
+2026-12-08T10:50:33Z
+full body 6197828:
+422 {"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"31ae4750-f2f5-11f1-b425-ebd720f55e89"}]}
+2026-12-08T10:50:34Z
+ids only 6197826:
+422 {"status":0,"errors":[{"code":9499,"msg":"This mail item cannot be processed because it belongs to a closed or deactivated store subscription.","uuid":"32352f80-f2f5-11f1-a89e-4b71f6bf2cf0"}]}

@@ -1,0 +1,403 @@
+{
+ "rows": [
+  {
+   "session": "s1-12534-closure-120626-4bfa",
+   "story": "PSM-12534",
+   "id": "TC-01",
+   "key": "PSM-T38272",
+   "status": "warning",
+   "start": "10:21:08",
+   "end": "10:30:30",
+   "shot": "tc01-toast-t1.png",
+   "note": "QUESTION (data) — account closes directly (Status Closed + Reopen Account) but the dialog asks for a reason and the toast says \"Your request has been sent successfully.\" — same as prestage before the tester fixed store 6 instore_extra_settings (close-mode setting)"
+  },
+  {
+   "session": "s1-12534-closure-120626-4bfa",
+   "story": "PSM-12534",
+   "id": "TC-45",
+   "key": "PSM-T38317",
+   "status": "passed",
+   "start": "10:30:20",
+   "end": "10:30:30",
+   "shot": "",
+   "note": "POST /accounts/610121/account-store-subscriptions/actions/close → 200 {\"success\":true,\"mailbox_numbers\":[\"87439\"]}; items kept"
+  },
+  {
+   "session": "s1-12534-closure-120626-4bfa",
+   "story": "PSM-12534",
+   "id": "TC-02",
+   "key": "PSM-T38273",
+   "status": "passed",
+   "start": "10:24:19",
+   "end": "10:26:00",
+   "shot": "",
+   "note": "a4 closed: Scan + Shred canceled, customer Discard still pending, other items unchanged, no Recycle created"
+  },
+  {
+   "session": "s1-12534-closure-120626-4bfa",
+   "story": "PSM-12534",
+   "id": "TC-08",
+   "key": "PSM-T38279",
+   "status": "passed",
+   "start": "10:20:00",
+   "end": "10:26:30",
+   "shot": "tc08-after-closure.png",
+   "note": "Not listed before closure; after closure 13534 listed, Total 5 of 6 (pending-Discard item not counted — PSM-12707 rule), New 0"
+  },
+  {
+   "session": "s1-12534-closure-120626-4bfa",
+   "story": "PSM-12534",
+   "id": "TC-22",
+   "key": "PSM-T38293",
+   "status": "passed",
+   "start": "10:32:38",
+   "end": "10:33:04",
+   "shot": "tc22-after-discard.png",
+   "note": "Discard a4 row → Recycle Complete for its 5 items, pending Discard not duplicated, t1 untouched"
+  },
+  {
+   "session": "s1-12534-closure-120626-4bfa",
+   "story": "PSM-12534",
+   "id": "TC-12",
+   "key": "PSM-T38283",
+   "status": "blocked",
+   "start": "10:21:08",
+   "end": "10:21:30",
+   "shot": "tc12-after-submit.png",
+   "note": "BLOCKED (B2) — no store on stage works in close-REQUEST mode: the \"request\" message shows but the account closes at once, no pending request"
+  },
+  {
+   "session": "s1-12534-closure-120626-4bfa",
+   "story": "PSM-12534",
+   "id": "TC-14",
+   "key": "PSM-T38285",
+   "status": "blocked",
+   "start": "10:21:30",
+   "end": "10:21:30",
+   "shot": "",
+   "note": "BLOCKED (B2) — no pending close request to confirm"
+  },
+  {
+   "session": "s6-12552-notifications-120626-4bfa",
+   "story": "PSM-12552",
+   "id": "TC-01",
+   "key": "PSM-T38377",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s6-12552-notifications-120626-4bfa",
+   "story": "PSM-12552",
+   "id": "TC-02",
+   "key": "PSM-T38378",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s6-12552-notifications-120626-4bfa",
+   "story": "PSM-12552",
+   "id": "TC-08",
+   "key": "PSM-T38384",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s6-12552-notifications-120626-4bfa",
+   "story": "PSM-12552",
+   "id": "TC-09",
+   "key": "PSM-T38385",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s6-12552-notifications-120626-4bfa",
+   "story": "PSM-12552",
+   "id": "TC-25",
+   "key": "PSM-T38401",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s3-12725-storage-120626-4bfa",
+   "story": "PSM-12725",
+   "id": "TC-01",
+   "key": "PSM-T38727",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s3-12725-storage-120626-4bfa",
+   "story": "PSM-12725",
+   "id": "TC-04",
+   "key": "PSM-T38730",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s3-12725-storage-120626-4bfa",
+   "story": "PSM-12725",
+   "id": "TC-05",
+   "key": "PSM-T38731",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s3-12725-storage-120626-4bfa",
+   "story": "PSM-12725",
+   "id": "TC-20",
+   "key": "PSM-T38746",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s3-12725-storage-120626-4bfa",
+   "story": "PSM-12725",
+   "id": "TC-32",
+   "key": "PSM-T38758",
+   "status": "na",
+   "start": null,
+   "end": null,
+   "shot": "",
+   "note": "Skipped by the tester on 2026-12-08 (stage smoke: AI summary and storage cases out of scope)"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-01",
+   "key": "PSM-T38408",
+   "status": "passed",
+   "start": "10:21:56",
+   "end": "10:23:00",
+   "shot": "tc01-02-inbox.png",
+   "note": "u1 inbox lists covered 876550/876551 (Anaheim, deactivated) + ABQ items; API list matches"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-02",
+   "key": "PSM-T38409",
+   "status": "passed",
+   "start": "10:23:00",
+   "end": "10:23:30",
+   "shot": "tc01-02-inbox.png",
+   "note": "Covered rows show the \"Anaheim, CA\" pill (zip 92801 in the API / item details)"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-05",
+   "key": "PSM-T38412",
+   "status": "passed",
+   "start": "10:27:14",
+   "end": "10:27:30",
+   "shot": "tc05-open-scan-dialog.png",
+   "note": "\"Action Not Allowed … belongs to a closed or deactivated store subscription.\" with Close only; no request"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-14",
+   "key": "PSM-T38421",
+   "status": "passed",
+   "start": "10:31:55",
+   "end": "10:32:10",
+   "shot": "tc14-abq-open-scan.png",
+   "note": "ABQ item: Open & Scan requested normally"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-15",
+   "key": "PSM-T38422",
+   "status": "passed",
+   "start": "10:23:55",
+   "end": "10:27:30",
+   "shot": "tc05-open-scan-dialog.png",
+   "note": "UI blocked; API open → 422 code 9501 (uuid 79b5a930-f2f1-11f1-b2d9-3f8eeb76071c), 1583 option unchecked"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-18",
+   "key": "PSM-T38425",
+   "status": "passed",
+   "start": "10:29:23",
+   "end": "10:29:40",
+   "shot": "tc18-pickup-dialog.png",
+   "note": "Pickup → \"Action Not Allowed … will not be picked up …\""
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-65",
+   "key": "PSM-T38473",
+   "status": "passed",
+   "start": "10:23:00",
+   "end": "10:23:10",
+   "shot": "",
+   "note": "GET /items lists covered 6484179/6484180, status 60, Anaheim CA 92801"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-79",
+   "key": "PSM-T38890",
+   "status": "passed",
+   "start": "10:34:55",
+   "end": "10:42:00",
+   "shot": "tc79-w3-emailpdf.png",
+   "note": "Manager closed w3 Anaheim only: Star/unstar 200 on before/after items; Discard/Open/Shred 422 9501; Email PDF + Download offered"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-45",
+   "key": "PSM-T38452",
+   "status": "passed",
+   "start": "10:43:21",
+   "end": "10:43:31",
+   "shot": "tc45-after-add.png",
+   "note": "u1 re-added Anaheim (Starter, no payment asked) → covered item 6484180 Open & Scan 200 (Scan Pending)"
+  },
+  {
+   "session": "s2-12707-report-120626-4bfa",
+   "story": "PSM-12707",
+   "id": "TC-05",
+   "key": "PSM-T38818",
+   "status": "passed",
+   "start": "10:44:00",
+   "end": "10:44:30",
+   "shot": "tc05-closed-row.png",
+   "note": "Existing Closed account still listed (37713 Valerie Le, Total 8, New 8, Discard)"
+  },
+  {
+   "session": "s2-12707-report-120626-4bfa",
+   "story": "PSM-12707",
+   "id": "TC-01",
+   "key": "PSM-T38814",
+   "status": "passed",
+   "start": "10:20:00",
+   "end": "10:23:00",
+   "shot": "tc01-tc10-tc11-k1-row.png",
+   "note": "k1 customer-deactivated Anaheim (sub status 6, account Active) → row listed, closing 10:20:00"
+  },
+  {
+   "session": "s2-12707-report-120626-4bfa",
+   "story": "PSM-12707",
+   "id": "TC-10",
+   "key": "PSM-T38823",
+   "status": "passed",
+   "start": "10:22:00",
+   "end": "10:23:00",
+   "shot": "tc01-tc10-tc11-k1-row.png",
+   "note": "2 items assigned after deactivation in Total (=2); before-items with auto-Discard not counted (by design)"
+  },
+  {
+   "session": "s2-12707-report-120626-4bfa",
+   "story": "PSM-12707",
+   "id": "TC-11",
+   "key": "PSM-T38824",
+   "status": "passed",
+   "start": "10:22:00",
+   "end": "10:23:00",
+   "shot": "tc01-tc10-tc11-k1-row.png",
+   "note": "New Items After Closing = 2"
+  },
+  {
+   "session": "s2-12707-report-120626-4bfa",
+   "story": "PSM-12707",
+   "id": "TC-27",
+   "key": "PSM-T38840",
+   "status": "passed",
+   "start": "10:42:49",
+   "end": "10:43:10",
+   "shot": "tc27-after.png",
+   "note": "Row Discard → both items trashed/deleted at once, row gone; ABQ item untouched; pending Discards not duplicated"
+  },
+  {
+   "session": "s2-12707-report-120626-4bfa",
+   "story": "PSM-12707",
+   "id": "TC-38",
+   "key": "PSM-T38851",
+   "status": "passed",
+   "start": "10:28:08",
+   "end": "10:38:06",
+   "shot": "k2-added.png",
+   "note": "k2 deactivated then re-added the same Anaheim address → sub 273467 Active again, same mailbox, no row (row was hidden while deactivated since all items had auto-Discards — by design)"
+  },
+  {
+   "session": "s2-12707-report-120626-4bfa",
+   "story": "PSM-12707",
+   "id": "TC-29",
+   "key": "PSM-T38842",
+   "status": "passed",
+   "start": "10:39:47",
+   "end": "10:41:17",
+   "shot": "tc29-after.png",
+   "note": "Operator closed k3 → items preserved (no Discard), row Total 2 → Discard → items removed, row gone"
+  },
+  {
+   "session": "s2-12707-report-120626-4bfa",
+   "story": "PSM-12707",
+   "id": "TC-55",
+   "key": "PSM-T38868",
+   "status": "passed",
+   "start": "10:43:00",
+   "end": "10:43:30",
+   "shot": "",
+   "note": "API returns rows for closed subs of Closed accounts and deactivated subs of Active accounts; no-auth 401 code 32 (no Suspended/status-5 data on stage)"
+  },
+  {
+   "session": "s4-12734-covered-120626-4bfa",
+   "story": "PSM-12734",
+   "id": "TC-67",
+   "key": "PSM-T38475",
+   "status": "passed",
+   "start": "10:23:51",
+   "end": "11:01:49",
+   "shot": "tc18-pickup-dialog.png",
+   "note": "Discard, Shred, Open, Return, Consolidate → 422 9501. Pickup on covered item 6484199 (w3, Anaheim closed by Manager), both 1583 options off → 422 9501 (full UI body uuid c1f64d30-f2f6-11f1-967e-5d393ee950a1, ids-only c4ae02a0-f2f6-11f1-94f8-1360ffcd705a). The earlier 200 on u1 item 6484179 was AFTER u1 re-added Anaheim at 10:43 (TC-45), so that item was no longer covered — D78 withdrawn."
+  }
+ ],
+ "defects": [],
+ "notes": [
+  "Tester 12-08: AI summary (PSM-12552) and storage (PSM-12725) smoke cases skipped on stage; their executors were stopped.",
+  "Stage s4: store 6 \"Require USPS Form 1583 for Mail Operations\" was CHECKED originally and is now UNCHECKED (tester rule).",
+  "Stage store 6: both \"Require USPS Form 1583 for Mail Operations\" and \"…for Pickup Requests\" were CHECKED and are now UNCHECKED (tester rule).",
+  "D78 withdrawn 12-08 11:02 UTC: the stage Pickup 200 at 10:45:47 happened after u1 resubscribed Anaheim (TC-45 at 10:43:21), so the item was eligible again. Retest on a still-covered item (w3 6484199) → 422 9501. u1 subscriptions are now status 2 (suspended) after the resubscribe → its calls return 400 9426; a tester call with another user token returns 403 code 15 (not the owner)."
+ ],
+ "blockers": [],
+ "questions": [
+  {
+   "id": "S-Q1 · PSM-12534 TC-01",
+   "text": "Stage store 6 closes directly but shows the close-REQUEST dialog/toast (\"Your request has been sent successfully.\"). On prestage this was fixed after you updated instore_extra_settings for store 6. Update the same setting on stage and re-check TC-01?"
+  }
+ ]
+}

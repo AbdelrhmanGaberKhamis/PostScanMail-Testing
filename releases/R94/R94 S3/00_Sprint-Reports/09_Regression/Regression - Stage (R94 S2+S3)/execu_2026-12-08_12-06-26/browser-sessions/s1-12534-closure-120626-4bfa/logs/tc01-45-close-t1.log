@@ -1,0 +1,27 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=s1-12534-closure-120626-4bfa run-code --filename=C:/Users/abdel/AppData/Local/Temp/claude/29c13844c5695f07/1d32686e-07c2-4f97-8589-a98f0a0f4afe/scratchpad/rc.js
+### Result
+"{\"url\":\"https://ml-api-stage.maillabs.com/api/v2/accounts/610121/account-store-subscriptions/actions/close?_=1796725835892\",\"status\":200,\"body\":\"{\\\"status\\\":1,\\\"data\\\":{\\\"success\\\":true,\\\"mailbox_numbers\\\":[\\\"87439\\\"]}}\",\"req\":\"{\\\"account_store_subscription_ids\\\":[273464],\\\"close_account_store_subscription_reason\\\":\\\"QA PSM-12534 closure retry\\\"}\",\"toast\":[\"1231|inline-block|visible\",\"1231|block|visible\",\"1231|block|visible\"]}"
+### Ran Playwright code
+```js
+await (async (page) => {
+  await page.getByRole('button',{name:'Close Account'}).click();
+  const dlg = page.locator('[role=dialog]');
+  await dlg.locator('textarea, input').first().fill('QA PSM-12534 closure retry');
+  const respP = page.waitForResponse(r => r.url().includes('actions/close'), {timeout:30000}).catch(e => null);
+  await dlg.getByRole('button',{name:'Submit'}).click();
+  const r = await respP;
+  const out = {};
+  if (r) { out.url = r.url(); out.status = r.status(); out.body = (await r.text()).slice(0,500); out.req = r.request().postData(); }
+  await page.screenshot({path:'C:/Users/abdel/PostScanMail-Testing/releases/R94/R94 S3/00_Sprint-Reports/09_Regression/Regression - Stage (R94 S2+S3)/execu_2026-12-08_12-06-26/browser-sessions/s1-12534-closure-120626-4bfa/screenshots/tc01-toast-t1.png'});
+  out.toast = await page.evaluate(() => Array.from(document.querySelectorAll('[class*=toast],[class*=Toast],[role=alert],[class*=notif],[class*=snack]')).map(e => e.innerText+'|'+getComputedStyle(e).display+'|'+getComputedStyle(e).visibility));
+  return JSON.stringify(out);
+}
+)(page);
+```
+### Page
+- Page URL: https://operatorstage.postscanmail.com/customers/112127
+- Page Title: PostScan Mail Operator
+- Console: 10 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-12-08T10-25-38-635Z.log#L42

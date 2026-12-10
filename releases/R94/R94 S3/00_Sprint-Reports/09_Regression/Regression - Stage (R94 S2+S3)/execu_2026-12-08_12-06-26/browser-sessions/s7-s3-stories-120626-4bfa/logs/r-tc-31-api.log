@@ -1,0 +1,5 @@
+2026-12-08T10:41:34Z
+200 {"status":1,"data":{"mailbox_number":1000}}
+ERR login failed 404 {"status":0,"errors":[{"code":34,"msg":"Operator not found","uuid":"f0846e70-f2f3-11f1-b06f-174a2b4454bf"}]}
+403 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"f0e71bc0-f2f3-11f1-909e-af0efb0e581d"}]}
+{"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"f1560740-f2f3-11f1-992c-1fe6d10ab73d"}]} HTTP 401

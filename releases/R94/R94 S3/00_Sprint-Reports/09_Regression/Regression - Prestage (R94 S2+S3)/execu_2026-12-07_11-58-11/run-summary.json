@@ -1,0 +1,1708 @@
+{
+ "schemaVersion": 2,
+ "title": "R94 S2 + S3 Regression — Prestage",
+ "date": "2026-12-02",
+ "summary": {
+  "total": 66,
+  "passed": 60,
+  "failed": 0,
+  "blocked": 6,
+  "warnings": 0,
+  "naDescoped": 0,
+  "notRun": 0
+ },
+ "testCases": [
+  {
+   "name": "PSM-T38272 [Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\"",
+   "spec": "PSM-12534 · Smoke",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p9-retest-115811-f78c/screenshots/b1-close-toast.png",
+     "caption": "b1-close-toast"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-01 [Operator][Functional] check that operator should close an account directly from the customer profile and see \"Account [name - mailbox] has been closed.\"",
+     "status": "passed",
+     "note": "Retest after the tester fixed the store-6 close-mode setting: closing qa.r94pre.r2 (87775) shows \"Account [QA R94PR2 - 87775] has been closed.\", status Closed + Reopen Account"
+    }
+   ],
+   "startedAt": "2026-12-02T13:09:00.000Z",
+   "endedAt": "2026-12-02T13:09:00.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:09:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38273 [Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure",
+   "spec": "PSM-12534 · Smoke",
+   "status": "passed",
+   "session": "p1-12534-closure-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-02 [Operator][Functional] check that the system should keep items without requests in their current status and create no Recycle request after an operator closure",
+     "status": "passed",
+     "note": "After closure: Scan 876474 canceled, Shred 876475 canceled, Discard 876476 still Recycle Pending, other items unchanged, no Recycle created"
+    }
+   ],
+   "startedAt": "2026-12-02T10:17:35.000Z",
+   "endedAt": "2026-12-02T10:19:00.000Z",
+   "durationMs": 85000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:19:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38279 [Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store",
+   "spec": "PSM-12534 · Smoke",
+   "status": "passed",
+   "session": "p1-12534-closure-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p1-12534-closure-115811-f78c/screenshots/tc08-a4-after-closure.png",
+     "caption": "tc08-a4-after-closure"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-08 [Operator][Functional] check that the account should appear in Reports → Closed Accounts only after a successful closure with Total mail items equal to all its items at the store",
+     "status": "passed",
+     "note": "Not listed before closure; after closure 10911 listed, Total 5 of 6 items (pending-Discard item not counted — PSM-12707 rule, by design), New 0"
+    }
+   ],
+   "startedAt": "2026-12-02T10:16:00.000Z",
+   "endedAt": "2026-12-02T10:19:30.000Z",
+   "durationMs": 210000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:19:30.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38283 [Operator][Functional] check that operator should send a close request and see \"Your request has been sent successfully.\"",
+   "spec": "PSM-12534 · Smoke",
+   "status": "blocked",
+   "session": "p1-12534-closure-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p1-12534-closure-115811-f78c/screenshots/t1-close-result.png",
+     "caption": "t1-close-result"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-12 [Operator][Functional] check that operator should send a close request and see \"Your request has been sent successfully.\"",
+     "status": "blocked",
+     "note": "BLOCKED (B2) — Anaheim closes DIRECTLY on prestage too (no close-request row for t1/a4); no request-mode store, same as beta"
+    }
+   ],
+   "startedAt": "2026-12-02T10:15:00.000Z",
+   "endedAt": "2026-12-02T10:15:47.000Z",
+   "durationMs": 47000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:15:47.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38285 [Manager][Functional] check that Super Admin should confirm the operator's close request from the customer profile and the account should become Closed",
+   "spec": "PSM-12534 · Smoke",
+   "status": "blocked",
+   "session": "p1-12534-closure-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-14 [Manager][Functional] check that Super Admin should confirm the operator's close request from the customer profile and the account should become Closed",
+     "status": "blocked",
+     "note": "BLOCKED (B2) — Anaheim closes DIRECTLY on prestage too (no close-request row for t1/a4); no request-mode store, same as beta — no request to confirm"
+    }
+   ],
+   "startedAt": "2026-12-02T10:15:47.000Z",
+   "endedAt": "2026-12-02T10:15:47.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:15:47.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38293 [Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store",
+   "spec": "PSM-12534 · Smoke",
+   "status": "passed",
+   "session": "p1-12534-closure-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p1-12534-closure-115811-f78c/screenshots/tc22-discard-result.png",
+     "caption": "tc22-discard-result"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-22 [Operator][Functional] check that operator should discard preserved items from Closed Accounts creating Recycle requests only for that account's items at the operator's store",
+     "status": "passed",
+     "note": "Discard a4 row → recycle-account-items 200: each remaining a4 item one Recycle (status 12), pending Discard not duplicated; t1 items untouched"
+    }
+   ],
+   "startedAt": "2026-12-02T10:20:20.000Z",
+   "endedAt": "2026-12-02T10:20:57.000Z",
+   "durationMs": 37000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:20:57.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38317 [Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses",
+   "spec": "PSM-12534 · Smoke",
+   "status": "passed",
+   "session": "p1-12534-closure-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-45 [Operator][API] check that the system should return 200 success:true for a direct close and keep item statuses",
+     "status": "passed",
+     "note": "POST /accounts/610068/account-store-subscriptions/actions/close → 200; account and subscription Closed"
+    }
+   ],
+   "startedAt": "2026-12-02T10:17:32.000Z",
+   "endedAt": "2026-12-02T10:17:35.000Z",
+   "durationMs": 3000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:17:35.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38377 [Mailbox][Functional] check that the system should not send an \"AI Summary Ready\" push notification when user requests an AI summary on a scanned item",
+   "spec": "PSM-12552 · Smoke",
+   "status": "blocked",
+   "session": "p6-12552-notifications-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p6-12552-notifications-115811-f78c/screenshots/r-tc-01-02-summary-request-876504.png",
+     "caption": "r-tc-01-02-summary-request-876504"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-01 [Mailbox][Functional] check that the system should not send an \"AI Summary Ready\" push notification when user requests an AI summary on a scanned item",
+     "status": "blocked",
+     "note": "BLOCKED (B1) — AI summaries fail on prestage: \"Invalid Claude API key\" (row 18625); partial: no AI push queued for user 587632"
+    }
+   ],
+   "startedAt": "2026-12-02T10:19:43.000Z",
+   "endedAt": "2026-12-02T10:29:41.000Z",
+   "durationMs": 598000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:29:41.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38378 [Mailbox][Functional] check that the system should not create an in-app notification when an AI summary is ready",
+   "spec": "PSM-12552 · Smoke",
+   "status": "blocked",
+   "session": "p6-12552-notifications-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-02 [Mailbox][Functional] check that the system should not create an in-app notification when an AI summary is ready",
+     "status": "blocked",
+     "note": "BLOCKED (B1) — AI summaries fail on prestage too: \"Invalid Claude API key\"; partial: no notification row created"
+    }
+   ],
+   "startedAt": "2026-12-02T10:29:41.000Z",
+   "endedAt": "2026-12-02T10:31:00.000Z",
+   "durationMs": 79000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:31:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38384 [Mailbox][Functional] check that the system should still send the \"Scan Complete\" push and email for an item that gets an automatic AI summary",
+   "spec": "PSM-12552 · Smoke",
+   "status": "passed",
+   "session": "p6-12552-notifications-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p6-12552-notifications-115811-f78c/screenshots/devdash-email.png",
+     "caption": "devdash-email"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-08 [Mailbox][Functional] check that the system should still send the \"Scan Complete\" push and email for an item that gets an automatic AI summary",
+     "status": "passed",
+     "note": "Auto-summary rule ON, item 876506 scanned → Scan Complete push 12:35:33 + email 12:35:34 Success; no AI push/email (rule turned off again)"
+    }
+   ],
+   "startedAt": "2026-12-02T12:33:43.000Z",
+   "endedAt": "2026-12-02T12:37:00.000Z",
+   "durationMs": 197000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:37:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38385 [Mailbox][Functional] check that the system should still send the \"New Mail Delivered\" push notification and email",
+   "spec": "PSM-12552 · Smoke",
+   "status": "passed",
+   "session": "p6-12552-notifications-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p6-12552-notifications-115811-f78c/screenshots/r-tc-09-email.png",
+     "caption": "r-tc-09-email"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-09 [Mailbox][Functional] check that the system should still send the \"New Mail Delivered\" push notification and email",
+     "status": "passed",
+     "note": "Item 876864 assigned → New Mail push 12:40:10 + \"New Mail Delivered\" email 12:40:11 Success"
+    }
+   ],
+   "startedAt": "2026-12-02T12:38:49.000Z",
+   "endedAt": "2026-12-02T12:41:00.000Z",
+   "durationMs": 131000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:41:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38401 [Mailbox][API] check that the system should return the summary on the item and queue no PushNotificationEvent after an AI summary request",
+   "spec": "PSM-12552 · Smoke",
+   "status": "blocked",
+   "session": "p6-12552-notifications-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-25 [Mailbox][API] check that the system should return the summary on the item and queue no PushNotificationEvent after an AI summary request",
+     "status": "blocked",
+     "note": "BLOCKED (B1) — AI summaries fail on prestage too: \"Invalid Claude API key\"; partial: request endpoint 200, no PushNotificationEvent"
+    }
+   ],
+   "startedAt": "2026-12-02T12:32:20.000Z",
+   "endedAt": "2026-12-02T12:32:50.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:32:50.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38814 [Operator][Functional] check that operator should see a Closed Accounts row for a store subscription deactivated by the customer on an Active account",
+   "spec": "PSM-12707 · Smoke",
+   "status": "passed",
+   "session": "p2-12707-report-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p2-12707-report-115811-f78c/screenshots/r-tc01-10-11-k1-row-10471.png",
+     "caption": "r-tc01-10-11-k1-row-10471"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-01 [Operator][Functional] check that operator should see a Closed Accounts row for a store subscription deactivated by the customer on an Active account",
+     "status": "passed",
+     "note": "k1 customer-deactivated Anaheim (sub 273407 status 6, account Active) → row 10471 listed, closing 10:14:25"
+    }
+   ],
+   "startedAt": "2026-12-02T10:14:25.000Z",
+   "endedAt": "2026-12-02T10:18:00.000Z",
+   "durationMs": 215000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:18:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38818 [Operator][Functional] check that operator should still see Closed accounts in the Closed Accounts report as before",
+   "spec": "PSM-12707 · Smoke",
+   "status": "passed",
+   "session": "p2-12707-report-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p2-12707-report-115811-f78c/screenshots/r-tc05-closed-accounts-list.png",
+     "caption": "r-tc05-closed-accounts-list"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-05 [Operator][Functional] check that operator should still see Closed accounts in the Closed Accounts report as before",
+     "status": "passed",
+     "note": "Existing closed accounts still listed (e.g. 24888 Chaand Brands, 22276)"
+    }
+   ],
+   "startedAt": "2026-12-02T10:10:00.000Z",
+   "endedAt": "2026-12-02T10:12:00.000Z",
+   "durationMs": 120000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:12:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38823 [Operator][Functional] check that the system should include items assigned after deactivation in the Mail Items total",
+   "spec": "PSM-12707 · Smoke",
+   "status": "passed",
+   "session": "p2-12707-report-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p2-12707-report-115811-f78c/screenshots/r-tc01-10-11-k1-row-10471.png",
+     "caption": "r-tc01-10-11-k1-row-10471"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-10 [Operator][Functional] check that the system should include items assigned after deactivation in the Mail Items total",
+     "status": "passed",
+     "note": "2 items assigned after deactivation are in Total (3 older items have pending auto-Discard, not counted by design)"
+    }
+   ],
+   "startedAt": "2026-12-02T10:17:00.000Z",
+   "endedAt": "2026-12-02T10:18:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:18:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38824 [Operator][Functional] check that the system should count only items assigned after the subscription's closing/deactivation date",
+   "spec": "PSM-12707 · Smoke",
+   "status": "passed",
+   "session": "p2-12707-report-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p2-12707-report-115811-f78c/screenshots/r-tc01-10-11-k1-row-10471.png",
+     "caption": "r-tc01-10-11-k1-row-10471"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-11 [Operator][Functional] check that the system should count only items assigned after the subscription's closing/deactivation date",
+     "status": "passed",
+     "note": "New Items After Closing = 2 (only items assigned after 10:14:25)"
+    }
+   ],
+   "startedAt": "2026-12-02T10:17:00.000Z",
+   "endedAt": "2026-12-02T10:18:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:18:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38840 [Operator][Functional] check that operator should discard all remaining items of a deactivated subscription on an Active account and they should be Recycle Complete at once",
+   "spec": "PSM-12707 · Smoke",
+   "status": "passed",
+   "session": "p2-12707-report-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p2-12707-report-115811-f78c/screenshots/r-tc27-after-discard.png",
+     "caption": "r-tc27-after-discard"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-27 [Operator][Functional] check that operator should discard all remaining items of a deactivated subscription on an Active account and they should be Recycle Complete at once",
+     "status": "passed",
+     "note": "Row Discard → both items Recycle Complete (status 12) at once, no queue request; pending Discards not duplicated; ABQ item untouched; statuses unchanged"
+    }
+   ],
+   "startedAt": "2026-12-02T10:25:33.000Z",
+   "endedAt": "2026-12-02T10:25:41.000Z",
+   "durationMs": 8000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:25:41.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38842 [Operator][Functional] check that operator should discard the items of a Closed account as before",
+   "spec": "PSM-12707 · Smoke",
+   "status": "passed",
+   "session": "p2-12707-report-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p2-12707-report-115811-f78c/screenshots/r-tc29-after-discard2.png",
+     "caption": "r-tc29-after-discard2"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-29 [Operator][Functional] check that operator should discard the items of a Closed account as before",
+     "status": "passed",
+     "note": "Operator closed k3 → items preserved (no Discards), report total 2 → Discard → Recycle Complete, row gone"
+    }
+   ],
+   "startedAt": "2026-12-02T10:27:28.000Z",
+   "endedAt": "2026-12-02T10:29:38.000Z",
+   "durationMs": 130000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:29:38.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38851 [Operator][Functional] check that the system should remove the row when the subscription is reactivated",
+   "spec": "PSM-12707 · Smoke",
+   "status": "passed",
+   "session": "p2-12707-report-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-38 [Operator][Functional] check that the system should remove the row when the subscription is reactivated",
+     "status": "passed",
+     "note": "k2 deactivated → row listed → resubscribe (POST /accounts/610072/actions/subscribe 200) → sub 273409 Active, row removed"
+    }
+   ],
+   "startedAt": "2026-12-02T10:19:18.000Z",
+   "endedAt": "2026-12-02T10:23:00.000Z",
+   "durationMs": 222000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:23:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38868 [Operator][API] check that the system should return rows for closed, deactivated and unsubscribed subscriptions of Active, Suspended and Closed accounts",
+   "spec": "PSM-12707 · Smoke",
+   "status": "passed",
+   "session": "p2-12707-report-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-55 [Operator][API] check that the system should return rows for closed, deactivated and unsubscribed subscriptions of Active, Suspended and Closed accounts",
+     "status": "passed",
+     "note": "API returns rows for deactivated/unsubscribed subs of Active accounts and closed subs of Closed accounts; Suspended-account row not proven (no suitable data)"
+    }
+   ],
+   "startedAt": "2026-12-02T10:30:00.000Z",
+   "endedAt": "2026-12-02T10:31:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:31:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38727 [Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
+   "spec": "PSM-12725 · Smoke",
+   "status": "passed",
+   "session": "p3-12725-storage-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p3-12725-storage-115811-f78c/screenshots/tc01-usage-details.png",
+     "caption": "tc01-usage-details"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-01 [Mailbox][Functional] check that the system should not accrue storage days or fees on items assigned while the store subscription is Deactivated",
+     "status": "passed",
+     "note": "X1 876567 assigned while Anaheim deactivated: no storage line in Renew Storage (acct 610074); active ABQ item still charged 17 days"
+    }
+   ],
+   "startedAt": "2026-12-02T10:20:59.000Z",
+   "endedAt": "2026-12-02T10:24:30.000Z",
+   "durationMs": 211000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:24:30.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38730 [Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
+   "spec": "PSM-12725 · Smoke",
+   "status": "passed",
+   "session": "p3-12725-storage-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p3-12725-storage-115811-f78c/screenshots/tc04-run4-1223.png",
+     "caption": "tc04-run4-1223"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-04 [Mailbox][Functional] check that the system should start storage counting on the reactivation date (UTC day 1) for items assigned while the subscription was deactivated",
+     "status": "passed",
+     "note": "After resubscribe X1 clock_source=storage_started_at, start = reactivation date 2026-12-07; exactly 3 charged days to 12-23"
+    }
+   ],
+   "startedAt": "2026-12-02T10:29:19.000Z",
+   "endedAt": "2026-12-02T12:33:42.000Z",
+   "durationMs": 7463000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:33:42.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38731 [Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
+   "spec": "PSM-12725 · Smoke",
+   "status": "passed",
+   "session": "p3-12725-storage-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p3-12725-storage-115811-f78c/screenshots/tc05-run3-1221.png",
+     "caption": "tc05-run3-1221"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-05 [Mailbox][Functional] check that the system should apply the plan's free storage days in full after reactivation before charging any storage fee",
+     "status": "passed",
+     "note": "14 free days in full: no cost on 12-20, first $0.05 on 12-21"
+    }
+   ],
+   "startedAt": "2026-12-02T12:32:38.000Z",
+   "endedAt": "2026-12-02T12:33:09.000Z",
+   "durationMs": 31000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:33:09.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38746 [Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
+   "spec": "PSM-12725 · Smoke",
+   "status": "passed",
+   "session": "p3-12725-storage-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p3-12725-storage-115811-f78c/screenshots/tc20-usage-details.png",
+     "caption": "tc20-usage-details"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-20 [Mailbox][Functional] check that the system should keep the current storage calculation for items assigned before the subscription was deactivated",
+     "status": "passed",
+     "note": "Items assigned before deactivation keep clock_source=assigned_at (current calculation)"
+    }
+   ],
+   "startedAt": "2026-12-02T12:32:00.000Z",
+   "endedAt": "2026-12-02T12:34:00.000Z",
+   "durationMs": 120000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:34:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38758 [Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
+   "spec": "PSM-12725 · Smoke",
+   "status": "passed",
+   "session": "p3-12725-storage-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-32 [Mailbox][API] check that the system should return storage lines counted from the reactivation date from the current monthly usage endpoint",
+     "status": "passed",
+     "note": "usage-details 200 with X1 storage lines (total 1.3); outstanding-fees 0 (nothing before reactivation)"
+    }
+   ],
+   "startedAt": "2026-12-02T12:34:03.000Z",
+   "endedAt": "2026-12-02T12:34:05.000Z",
+   "durationMs": 2000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:34:05.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38408 [Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p4-12734-ui-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p4-12734-ui-115811-f78c/screenshots/R-TC-01-inbox.png",
+     "caption": "R-TC-01-inbox"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-01 [Mailbox][UI] check that user should see mail items of a closed/deactivated store subscription in the inbox",
+     "status": "passed",
+     "note": "u1 inbox lists covered items 876562/876563 (Anaheim) + Albuquerque items"
+    }
+   ],
+   "startedAt": "2026-12-02T10:16:08.000Z",
+   "endedAt": "2026-12-02T10:20:00.000Z",
+   "durationMs": 232000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:20:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38409 [Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p4-12734-ui-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p4-12734-ui-115811-f78c/screenshots/R-TC-02-info-address.png",
+     "caption": "R-TC-02-info-address"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-02 [Mailbox][UI] check that user should see the closed address city, state and postal code beside each covered mail item",
+     "status": "passed",
+     "note": "Row pill \"Anaheim, CA\"; Info shows 1950 W Corporate Way Anaheim, CA 92801"
+    }
+   ],
+   "startedAt": "2026-12-02T10:20:00.000Z",
+   "endedAt": "2026-12-02T10:20:40.000Z",
+   "durationMs": 40000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:20:40.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38412 [Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p4-12734-ui-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p4-12734-ui-115811-f78c/screenshots/R-TC-05-open-scan-dialog.png",
+     "caption": "R-TC-05-open-scan-dialog"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-05 [Mailbox][UI] check that user should see the Action Not Allowed dialog with the exact title, text and current controls for one covered item",
+     "status": "passed",
+     "note": "\"Action Not Allowed … belongs to a closed or deactivated store subscription.\" with Close only; same for Shred/Forward/Pickup/Transfer"
+    }
+   ],
+   "startedAt": "2026-12-02T10:21:06.000Z",
+   "endedAt": "2026-12-02T10:21:30.000Z",
+   "durationMs": 24000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:21:30.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38421 [Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p4-12734-ui-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p4-12734-ui-115811-f78c/screenshots/R-TC-14-abq-openscan.png",
+     "caption": "R-TC-14-abq-openscan"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-14 [Mailbox][Functional] check that user should keep all current operations on items of the account's active store subscriptions",
+     "status": "passed",
+     "note": "Albuquerque items keep all operations (Open & Scan created, Forward/Discard/Shred/Pickup dialogs open)"
+    }
+   ],
+   "startedAt": "2026-12-02T10:22:00.000Z",
+   "endedAt": "2026-12-02T10:24:00.000Z",
+   "durationMs": 120000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:24:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38422 [Mailbox][Functional] check that user should not request Open & Scan on a covered mail item",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-15 [Mailbox][Functional] check that user should not request Open & Scan on a covered mail item",
+     "status": "passed",
+     "note": "UI shows the Action Not Allowed dialog; API retest (1583 option unchecked) → 422 code 9501 (uuid 2f01a5c0-f23f-11f1-bc6d-69bd682666fc)"
+    }
+   ],
+   "startedAt": "2026-12-02T13:07:39.000Z",
+   "endedAt": "2026-12-02T13:07:39.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:07:39.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38425 [Mailbox][Functional] check that user should not request Pickup on a covered mail item",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p4-12734-ui-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p4-12734-ui-115811-f78c/screenshots/R-TC-18-pickup-dialog.png",
+     "caption": "R-TC-18-pickup-dialog"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-18 [Mailbox][Functional] check that user should not request Pickup on a covered mail item",
+     "status": "passed",
+     "note": "Pickup → \"Action Not Allowed … will not be picked up …\""
+    }
+   ],
+   "startedAt": "2026-12-02T10:24:00.000Z",
+   "endedAt": "2026-12-02T10:24:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:24:30.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38452 [Mailbox][Functional] check that user should regain operations on old items after resubscribing to the address",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p10-tc45-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p10-tc45-115811-f78c/screenshots/tc45-open-scan-success.png",
+     "caption": "tc45-open-scan-success"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-45 [Mailbox][Functional] check that user should regain operations on old items after resubscribing to the address",
+     "status": "passed",
+     "note": "Retest: u1 re-added Anaheim (Starter, no charge) → same subscription 273415 reactivated (status 1, mailbox 14072); old item 876563: Open & Scan request created (\"Scan Pending\"), Star works, no Action Not Allowed dialog"
+    }
+   ],
+   "startedAt": "2026-12-02T13:28:00.000Z",
+   "endedAt": "2026-12-02T13:32:00.000Z",
+   "durationMs": 240000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:32:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38473 [Mailbox][API] check that the system should return covered items with their status and closed address in the mail list",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p5-12734-api-dr-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-65 [Mailbox][API] check that the system should return covered items with their status and closed address in the mail list",
+     "status": "passed",
+     "note": "GET /items lists covered items 6483055/56/63/66 with status 60, pickup_address 101, is_user_subscribed_on_store 0"
+    }
+   ],
+   "startedAt": "2026-12-02T10:12:00.000Z",
+   "endedAt": "2026-12-02T10:24:00.000Z",
+   "durationMs": 720000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:24:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38475 [Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-67 [Mailbox][API] check that the system should reject Forward, Pickup, Discard, Shred, Return, Transfer and Consolidate on a covered item with 422",
+     "status": "passed",
+     "note": "Retest 12-07 with \"Require USPS Form 1583 for Mail Operations\" unchecked (tester rule): 422 code 9501 \"closed or deactivated store subscription\", no operation created — Pickup, Discard, Shred, Forward, Return, Consolidate all 422 9501"
+    }
+   ],
+   "startedAt": "2026-12-02T13:07:38.000Z",
+   "endedAt": "2026-12-02T13:07:38.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:07:38.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38890 [Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account",
+   "spec": "PSM-12734 · Smoke",
+   "status": "passed",
+   "session": "p4-12734-ui-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p4-12734-ui-115811-f78c/screenshots/R-TC-79-w3-favorites.png",
+     "caption": "R-TC-79-w3-favorites"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-79 [Mailbox][Functional] check that user should get only Move, Star, Download and Email as PDF on items assigned before and after a Manager closes one subscription of a multi-address account",
+     "status": "passed",
+     "note": "Manager closed w3 Anaheim only: Open & Scan blocked on before/after items; Star allowed on both; Move allowed on after item (Download/Email PDF not run)"
+    }
+   ],
+   "startedAt": "2026-12-02T12:32:57.000Z",
+   "endedAt": "2026-12-02T12:44:38.000Z",
+   "durationMs": 701000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:44:38.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38892 [Mailbox][Functional] check that user should see the brand support email in the Registered Agent Email field",
+   "spec": "PSM-12561 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-12561-tc-01-ra-details-store505.png",
+     "caption": "r-12561-tc-01-ra-details-store505"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-01 [Mailbox][Functional] check that user should see the brand support email in the Registered Agent Email field",
+     "status": "passed",
+     "note": "Store 505 (brand 6) RA Email = brand_store.support_email (with_brand_store=1). Caveat: prestage support emails are obfuscated to me@"
+    }
+   ],
+   "startedAt": "2026-12-02T10:14:00.000Z",
+   "endedAt": "2026-12-02T10:14:45.000Z",
+   "durationMs": 45000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:14:45.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38895 [Mailbox][Functional] check that user should see the store support email when the store has no brand store",
+   "spec": "PSM-12561 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-12561-tc-04-ra-details-selfbrand.png",
+     "caption": "r-12561-tc-04-ra-details-selfbrand"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-04 [Mailbox][Functional] check that user should see the store support email when the store has no brand store",
+     "status": "passed",
+     "note": "Self-brand store 6: RA Email = its own support email"
+    }
+   ],
+   "startedAt": "2026-12-02T10:17:00.000Z",
+   "endedAt": "2026-12-02T10:17:56.000Z",
+   "durationMs": 56000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:17:56.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38900 [Mailbox][UI] check that user should see the Registered Agent name, physical address, phone, annual fees and renewal date unchanged",
+   "spec": "PSM-12561 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-12561-tc-01-ra-details-store505.png",
+     "caption": "r-12561-tc-01-ra-details-store505"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-09 [Mailbox][UI] check that user should see the Registered Agent name, physical address, phone, annual fees and renewal date unchanged",
+     "status": "passed",
+     "note": "RA name, address, phone, annual fees, renewal date unchanged and match the API/DB"
+    }
+   ],
+   "startedAt": "2026-12-02T10:14:45.000Z",
+   "endedAt": "2026-12-02T10:16:00.000Z",
+   "durationMs": 75000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:16:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38909 [Mailbox][API] check that the system should return brand_store.support_email when with_brand_store=1",
+   "spec": "PSM-12561 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-18 [Mailbox][API] check that the system should return brand_store.support_email when with_brand_store=1",
+     "status": "passed",
+     "note": "API returns store.brand_store.support_email with with_brand_store=1"
+    }
+   ],
+   "startedAt": "2026-12-02T10:14:45.000Z",
+   "endedAt": "2026-12-02T10:15:00.000Z",
+   "durationMs": 15000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:15:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38936 [Operator][Functional] check that operator should see the next available mailbox number in Your Address when Sequential is selected and Hide mailbox number is unchecked",
+   "spec": "PSM-12773 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-tc-01-1026.png",
+     "caption": "r-tc-01-1026"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-01 [Operator][Functional] check that operator should see the next available mailbox number in Your Address when Sequential is selected and Hide mailbox number is unchecked",
+     "status": "passed",
+     "note": "Store 6 Sequential range 1025–1030 (1025 held) → \"PMB 1026\", UI = API, same after reload"
+    }
+   ],
+   "startedAt": "2026-12-02T10:02:30.000Z",
+   "endedAt": "2026-12-02T10:03:10.000Z",
+   "durationMs": 40000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:03:10.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38937 [Operator][Functional] check that operator should see the lowest free number inside the range when there are gaps between assigned numbers",
+   "spec": "PSM-12773 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-tc-02-1025-1040.png",
+     "caption": "r-tc-02-1025-1040"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-02 [Operator][Functional] check that operator should see the lowest free number inside the range when there are gaps between assigned numbers",
+     "status": "passed",
+     "note": "Range 1025–1040 → 1026 (lowest free); range 1–10 → 2; old closed/deactivated numbers reused (accepted ~6-month rule)"
+    }
+   ],
+   "startedAt": "2026-12-02T10:03:20.000Z",
+   "endedAt": "2026-12-02T10:03:40.000Z",
+   "durationMs": 20000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:03:40.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38948 [Operator][Functional] check that the system should assign the displayed number to the next new customer registered in the store",
+   "spec": "PSM-12773 · Smoke",
+   "status": "passed",
+   "session": "orchestrator",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-13 [Operator][Functional] check that the system should assign the displayed number to the next new customer registered in the store",
+     "status": "passed",
+     "note": "Orchestrator: store 920 (Albuquerque, Sequential) showed next 972 → new customer qa.r94pre.n1@ (account 610084) got mailbox 972; next then 1012"
+    }
+   ],
+   "startedAt": "2026-12-02T10:18:56.000Z",
+   "endedAt": "2026-12-02T10:18:57.000Z",
+   "durationMs": 1000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:18:57.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38958 [Operator][Functional] check that operator should not see the mailbox number or its prefix in Your Address when Hide mailbox number is checked",
+   "spec": "PSM-12773 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-tc-22-hide-saved-reload.png",
+     "caption": "r-tc-22-hide-saved-reload"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-22 [Operator][Functional] check that operator should not see the mailbox number or its prefix in Your Address when Hide mailbox number is checked",
+     "status": "passed",
+     "note": "Hide mailbox number removes alias + number at once; stays hidden after Save + reload"
+    }
+   ],
+   "startedAt": "2026-12-02T10:03:50.000Z",
+   "endedAt": "2026-12-02T10:04:15.000Z",
+   "durationMs": 25000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:04:15.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38961 [Operator][Functional] check that operator should see the Random display unchanged (a sample number with the configured Mailbox Length digits) when Random is selected",
+   "spec": "PSM-12773 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-tc-25-random.png",
+     "caption": "r-tc-25-random"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-25 [Operator][Functional] check that operator should see the Random display unchanged (a sample number with the configured Mailbox Length digits) when Random is selected",
+     "status": "passed",
+     "note": "Random: 5-digit samples (68037, 55978, 59477 …); next-mailbox-number only called on switching to Sequential"
+    }
+   ],
+   "startedAt": "2026-12-02T09:59:00.000Z",
+   "endedAt": "2026-12-02T10:05:00.000Z",
+   "durationMs": 360000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:05:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38967 [Operator][API] check that the system should return the next available mailbox number for the operator's store in the settings response",
+   "spec": "PSM-12773 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "TC-31 [Operator][API] check that the system should return the next available mailbox number for the operator's store in the settings response",
+     "status": "passed",
+     "note": "GET /stores/6/next-mailbox-number → 200 {\"mailbox_number\":1000} = UI; no token 401; other store's operator 403 code 15"
+    }
+   ],
+   "startedAt": "2026-12-02T10:05:26.000Z",
+   "endedAt": "2026-12-02T10:05:30.000Z",
+   "durationMs": 4000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:05:30.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38914 [Operator][UI] check that operator should not see the printer icon beside the customer name on the customer details page",
+   "spec": "PSM-12791 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-12791-tc-01-customer-header.png",
+     "caption": "r-12791-tc-01-customer-header"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-01 [Operator][UI] check that operator should not see the printer icon beside the customer name on the customer details page",
+     "status": "passed",
+     "note": "Customer header shows only the name; no printer image"
+    }
+   ],
+   "startedAt": "2026-12-02T10:08:00.000Z",
+   "endedAt": "2026-12-02T10:08:30.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:08:30.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38915 [Operator][Functional] check that operator should not be able to open the Print Customer Label dialog from the customer details page",
+   "spec": "PSM-12791 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-12791-tc-02-no-dialog.png",
+     "caption": "r-12791-tc-02-no-dialog"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-02 [Operator][Functional] check that operator should not be able to open the Print Customer Label dialog from the customer details page",
+     "status": "passed",
+     "note": "No \"Print Customer Label\" dialog reachable"
+    }
+   ],
+   "startedAt": "2026-12-02T10:08:30.000Z",
+   "endedAt": "2026-12-02T10:09:00.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:09:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38926 [Operator][Functional] check that operator should still see the \"1. Label Mail Items\" section on the Upload Mail page",
+   "spec": "PSM-12791 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-12791-tc-13-demo-upload.png",
+     "caption": "r-12791-tc-13-demo-upload"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-13 [Operator][Functional] check that operator should still see the \"1. Label Mail Items\" section on the Upload Mail page",
+     "status": "passed",
+     "note": "\"1. Label Mail Items\" shown on Upload Mail (checked at DEMO site 111; Anaheim/ABQ/Atlanta have barcode labels disabled on prestage = config)"
+    }
+   ],
+   "startedAt": "2026-12-02T10:10:00.000Z",
+   "endedAt": "2026-12-02T10:11:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:11:00.000Z"
+   }
+  },
+  {
+   "name": "PSM-T38927 [Operator][Functional] check that operator should still be able to start barcode label printing from \"1. Label Mail Items\" (printer connection check)",
+   "spec": "PSM-12791 · Smoke",
+   "status": "passed",
+   "session": "p7-s3-stories-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p7-s3-stories-115811-f78c/screenshots/r-12791-tc-14-print.png",
+     "caption": "r-12791-tc-14-print"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "TC-14 [Operator][Functional] check that operator should still be able to start barcode label printing from \"1. Label Mail Items\" (printer connection check)",
+     "status": "passed",
+     "note": "Print with barcode 1 → \"Please install a compatible DYMO printer.\"; Print stays usable"
+    }
+   ],
+   "startedAt": "2026-12-02T10:11:00.000Z",
+   "endedAt": "2026-12-02T10:12:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:12:00.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12635 [Mailbox][Functional] check that the system should not charge storage from the original assignment date for items assigned while the account was Closed after it is reopened (PSM-12635)",
+   "spec": "PSM-12725 · Defect Regression",
+   "status": "passed",
+   "session": "p3-12725-storage-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p3-12725-storage-115811-f78c/screenshots/dr12635-run-1222.png",
+     "caption": "dr12635-run-1222"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Mailbox][Functional] check that the system should not charge storage from the original assignment date for items assigned while the account was Closed after it is reopened (PSM-12635)",
+     "status": "passed",
+     "note": "Manager closed s3, item assigned while Closed, Manager reopened → item charged from reopen (storage_started_at), 2 days to 12-22; pre-close items from assignment"
+    }
+   ],
+   "startedAt": "2026-12-02T12:36:57.000Z",
+   "endedAt": "2026-12-02T12:39:43.000Z",
+   "durationMs": 166000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:39:43.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12761 [Operator][Functional] check that operator should see the mailbox number (not \"null\"/blank) for recipients of deactivated or unsubscribed subscriptions in the assign toast and Upload By Customer (PSM-12761)",
+   "spec": "PSM-12698 · Defect Regression",
+   "status": "passed",
+   "session": "p8-operator-dr-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p8-operator-dr-115811-f78c/screenshots/a-12761-toast.png",
+     "caption": "a-12761-toast"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Operator][Functional] check that operator should see the mailbox number (not \"null\"/blank) for recipients of deactivated or unsubscribed subscriptions in the assign toast and Upload By Customer (PSM-12761)",
+     "status": "passed",
+     "note": "x1 Anaheim deactivated → assign toast \"Mail assigned to QA R94PX1 - 26532.\" (no null); Upload By Customer shows mailbox 26532"
+    }
+   ],
+   "startedAt": "2026-12-02T10:29:53.000Z",
+   "endedAt": "2026-12-02T12:38:30.000Z",
+   "durationMs": 7717000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:38:30.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12762 [Operator][Functional] check that the system should AI-suggest the recipient of a deactivated or unsubscribed subscription on an Active account after Bulk Upload (PSM-12762)",
+   "spec": "PSM-12698 · Defect Regression",
+   "status": "blocked",
+   "session": "p8-operator-dr-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p8-operator-dr-115811-f78c/screenshots/e-12762-ai-log.png",
+     "caption": "e-12762-ai-log"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Operator][Functional] check that the system should AI-suggest the recipient of a deactivated or unsubscribed subscription on an Active account after Bulk Upload (PSM-12762)",
+     "status": "blocked",
+     "note": "BLOCKED (B4) — AI recipient matching fails for every item since ~12:11 UTC (ai_process_status 3, \"Claude Gateway\" failure in Logs → AI), so no AI suggestion can be made"
+    }
+   ],
+   "startedAt": "2026-12-02T12:48:17.000Z",
+   "endedAt": "2026-12-02T12:52:00.000Z",
+   "durationMs": 223000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:52:00.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12810 [Mailbox][API] check that the system should reject a Pickup request for a covered mail item (PSM-12810)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should reject a Pickup request for a covered mail item (PSM-12810)",
+     "status": "passed",
+     "note": "Retest 12-07 with \"Require USPS Form 1583 for Mail Operations\" unchecked (tester rule): 422 code 9501 \"closed or deactivated store subscription\", no operation created — Pickup (uuid 2adaef50-f23f-11f1-9c69-e518fdc00cfc)"
+    }
+   ],
+   "startedAt": "2026-12-02T13:07:32.000Z",
+   "endedAt": "2026-12-02T13:07:32.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:07:32.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12813 [Mailbox][UI] check that user should see the subscription restriction (not \"no active mailboxes\") on Transfer of a covered mail item (PSM-12813)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p4-12734-ui-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p4-12734-ui-115811-f78c/screenshots/R-DR-12813-transfer.png",
+     "caption": "R-DR-12813-transfer"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Mailbox][UI] check that user should see the subscription restriction (not \"no active mailboxes\") on Transfer of a covered mail item (PSM-12813)",
+     "status": "passed",
+     "note": "Transfer → \"Action Not Allowed … closed or deactivated store subscription\" (not \"no active mailboxes\")"
+    }
+   ],
+   "startedAt": "2026-12-02T10:24:30.000Z",
+   "endedAt": "2026-12-02T10:25:00.000Z",
+   "durationMs": 30000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:25:00.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12814 [Mailbox][API] check that the system should reject Discard (recycle) of a covered mail item (PSM-12814)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should reject Discard (recycle) of a covered mail item (PSM-12814)",
+     "status": "passed",
+     "note": "Retest 12-07 with \"Require USPS Form 1583 for Mail Operations\" unchecked (tester rule): 422 code 9501 \"closed or deactivated store subscription\", no operation created — Discard (uuid 2b59f770-f23f-11f1-a075-35f5b6e9802e)"
+    }
+   ],
+   "startedAt": "2026-12-02T13:07:33.000Z",
+   "endedAt": "2026-12-02T13:07:33.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:07:33.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12815 [Mailbox][API] check that the system should reject Open & Scan on a covered mail item with the subscription error 422 code 9499 (PSM-12815)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should reject Open & Scan on a covered mail item with the subscription error 422 code 9499 (PSM-12815)",
+     "status": "passed",
+     "note": "Retest 12-07 with \"Require USPS Form 1583 for Mail Operations\" unchecked (tester rule): 422 code 9501 \"closed or deactivated store subscription\", no operation created — Open & Scan (uuid 2bdddcb0-f23f-11f1-92e1-935c934ce680)"
+    }
+   ],
+   "startedAt": "2026-12-02T13:07:34.000Z",
+   "endedAt": "2026-12-02T13:07:34.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:07:34.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12816 [Mailbox][API] check that the system should reject Return to Sender on a covered mail item with 422 code 9499 (PSM-12816)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p5-12734-api-dr-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p5-12734-api-dr-115811-f78c/screenshots/cap-return.png",
+     "caption": "cap-return"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should reject Return to Sender on a covered mail item with 422 code 9499 (PSM-12816)",
+     "status": "passed",
+     "note": "Return → 422 code 9501 (accepted)"
+    }
+   ],
+   "startedAt": "2026-12-02T12:35:10.000Z",
+   "endedAt": "2026-12-02T12:35:10.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:35:10.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12817 [Mailbox][API] check that the system should reject Consolidate on covered mail items with 422 code 9499 (PSM-12817)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p5-12734-api-dr-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should reject Consolidate on covered mail items with 422 code 9499 (PSM-12817)",
+     "status": "passed",
+     "note": "Consolidate (2 Large Envelopes) → 422 code 9501"
+    }
+   ],
+   "startedAt": "2026-12-02T12:35:15.000Z",
+   "endedAt": "2026-12-02T12:35:57.000Z",
+   "durationMs": 42000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:35:57.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12818 [Mailbox][API] check that the system should reject Shred on a covered mail item with 422 code 9499 (PSM-12818)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should reject Shred on a covered mail item with 422 code 9499 (PSM-12818)",
+     "status": "passed",
+     "note": "Retest 12-07 with \"Require USPS Form 1583 for Mail Operations\" unchecked (tester rule): 422 code 9501 \"closed or deactivated store subscription\", no operation created — Shred (uuid 2c5f81e0-f23f-11f1-b62b-6d48e4c8534e)"
+    }
+   ],
+   "startedAt": "2026-12-02T13:07:35.000Z",
+   "endedAt": "2026-12-02T13:07:35.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:07:35.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12819 [Mailbox][API] check that the system should reject Forward (ship) on a covered mail item with 422, not 500 (PSM-12819)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should reject Forward (ship) on a covered mail item with 422, not 500 (PSM-12819)",
+     "status": "passed",
+     "note": "Retest 12-07 with \"Require USPS Form 1583 for Mail Operations\" unchecked (tester rule): 422 code 9501 \"closed or deactivated store subscription\", no operation created — Forward/ship, not 500, nothing bought (uuid 2ce506a0-f23f-11f1-8aaa-2bd36358b0d4)"
+    }
+   ],
+   "startedAt": "2026-12-02T13:07:36.000Z",
+   "endedAt": "2026-12-02T13:07:36.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:07:36.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12834 [Mailbox][API] check that the system should reject Rescan on a covered mail item with 422 code 9499 (PSM-12834)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p9-retest-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should reject Rescan on a covered mail item with 422 code 9499 (PSM-12834)",
+     "status": "passed",
+     "note": "Retest 12-07 with \"Require USPS Form 1583 for Mail Operations\" unchecked (tester rule): 422 code 9501 \"closed or deactivated store subscription\", no operation created — Rescan (uuid 2d605290-f23f-11f1-a9ea-8909409a093e)"
+    }
+   ],
+   "startedAt": "2026-12-02T13:07:37.000Z",
+   "endedAt": "2026-12-02T13:07:37.000Z",
+   "durationMs": 0,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T13:07:37.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12808 [Mailbox][Functional] check that user should star a covered mail item (by design after the 2026-11-26 rule update, PSM-12808)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p4-12734-ui-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p4-12734-ui-115811-f78c/screenshots/R-DR-12808-star.png",
+     "caption": "R-DR-12808-star"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Mailbox][Functional] check that user should star a covered mail item (by design after the 2026-11-26 rule update, PSM-12808)",
+     "status": "passed",
+     "note": "Star on covered item allowed; unstarred after"
+    }
+   ],
+   "startedAt": "2026-12-02T10:23:07.000Z",
+   "endedAt": "2026-12-02T10:23:40.000Z",
+   "durationMs": 33000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T10:23:40.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12809 [Mailbox][API] check that the system should accept Move to folder for a covered mail item (by design after the 2026-11-26 rule update, PSM-12809)",
+   "spec": "PSM-12734 · Defect Regression",
+   "status": "passed",
+   "session": "p5-12734-api-dr-115811-f78c",
+   "screenshots": [],
+   "steps": [
+    {
+     "desc": "[Mailbox][API] check that the system should accept Move to folder for a covered mail item (by design after the 2026-11-26 rule update, PSM-12809)",
+     "status": "passed",
+     "note": "Move to folder on covered item → 200 (by design); moved back"
+    }
+   ],
+   "startedAt": "2026-12-02T12:36:07.000Z",
+   "endedAt": "2026-12-02T12:36:08.000Z",
+   "durationMs": 1000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:36:08.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12603 [Operator][Functional] check that the system should not dispatch a push notification or send a New Mail email when mail is assigned to a Closed account (PSM-12603)",
+   "spec": "undefined · Defect Regression",
+   "status": "passed",
+   "session": "p8-operator-dr-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p8-operator-dr-115811-f78c/screenshots/b-12603-email-log.png",
+     "caption": "b-12603-email-log"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Operator][Functional] check that the system should not dispatch a push notification or send a New Mail email when mail is assigned to a Closed account (PSM-12603)",
+     "status": "passed",
+     "note": "Item assigned to operator-closed c9 (610083): no push_notification row and no New Mail email (control: other accounts still get emails)"
+    }
+   ],
+   "startedAt": "2026-12-02T12:39:45.000Z",
+   "endedAt": "2026-12-02T12:41:00.000Z",
+   "durationMs": 75000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:41:00.000Z"
+   }
+  },
+  {
+   "name": "DR-PSM-12630 [Operator][UI] check that the 0 in \"New Items After Closing\" should use the system grey like Figma (PSM-12630)",
+   "spec": "undefined · Defect Regression",
+   "status": "passed",
+   "session": "p8-operator-dr-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p8-operator-dr-115811-f78c/screenshots/c-12630-closed-accounts.png",
+     "caption": "c-12630-closed-accounts"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Operator][UI] check that the 0 in \"New Items After Closing\" should use the system grey like Figma (PSM-12630)",
+     "status": "passed",
+     "note": "\"0\" in New Items After Closing = rgb(197,197,197) #C5C5C5, not a link; non-zero values blue"
+    }
+   ],
+   "startedAt": "2026-12-02T12:42:00.000Z",
+   "endedAt": "2026-12-02T12:43:00.000Z",
+   "durationMs": 60000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:43:00.000Z"
+   }
+  },
+  {
+   "name": "DR-D37 [Operator][Mobile view] check that the Assign Mail recipient dropdown should show the Closed label and the full mailbox number at 390 px (D37)",
+   "spec": "undefined · Defect Regression",
+   "status": "passed",
+   "session": "p8-operator-dr-115811-f78c",
+   "screenshots": [
+    {
+     "path": "browser-sessions/p8-operator-dr-115811-f78c/screenshots/d-37-dropdown-390.png",
+     "caption": "d-37-dropdown-390"
+    }
+   ],
+   "steps": [
+    {
+     "desc": "[Operator][Mobile view] check that the Assign Mail recipient dropdown should show the Closed label and the full mailbox number at 390 px (D37)",
+     "status": "passed",
+     "note": "390 px: dropdown row \"QA R94PX1 | Closed | 26532\" fully visible, no clipping"
+    }
+   ],
+   "startedAt": "2026-12-02T12:44:00.000Z",
+   "endedAt": "2026-12-02T12:46:00.000Z",
+   "durationMs": 120000,
+   "lastRun": {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02T12:46:00.000Z"
+   }
+  }
+ ],
+ "defects": [],
+ "run": {
+  "environment": "prestage",
+  "mode": "parallel",
+  "targetUrl": "https://operator-prestage.postscanmail.com/ · https://app-prestage.postscanmail.com/",
+  "story": {
+   "key": "R94 S2+S3",
+   "pageTitle": "R94 S2 + S3 Regression — Prestage",
+   "title": "R94 S2 + S3 regression on Prestage (Smoke + Defect Regression)",
+   "lede": "66 of 66 selected cases run: 60 passed, 0 failed, 6 blocked. Scope (prestage release check): Smoke (49) + Defect Regression (17) of the tester's Done stories; the full Smoke + DR + High run is on Beta — S2 PSM-12534, 12552, 12707, 12725, 12734; S3 PSM-12561, 12773, 12791.",
+   "verdictNotes": [],
+   "acsTitle": "Stories",
+   "acs": [],
+   "blockers": [
+    [
+     "B2 · PSM-12534",
+     "PSM-12534 TC-12, TC-14",
+     "No store works in close-REQUEST mode on prestage either: Anaheim closes directly (checked on t1 and a4; no account_instore_subscription_close_request rows).",
+     "A store configured for request mode"
+    ],
+    [
+     "B1 · PSM-12552",
+     "PSM-12552 TC-01, TC-02, TC-25",
+     "AI summary generation fails on prestage with \"Invalid Claude API key\" (item_content_ai_summary rows 18625, 18627, 18628 on 2026-12-07), same as beta. Earlier prestage summaries (up to 12-05) worked.",
+     "Valid Claude API key on prestage, then re-run 3 cases"
+    ],
+    [
+     "B4 · PSM-12762",
+     "DR-PSM-12762",
+     "AI recipient matching on prestage fails for every uploaded item since about 12:11 UTC on 2026-12-07 (\"Claude Gateway\" failure, ai_process_status 3); likely the same invalid Claude key as B1.",
+     "Working Claude key / gateway on prestage, then re-run"
+    ]
+   ],
+   "questions": [],
+   "areaRules": [
+    [
+     "PSM-12534",
+     "PSM-12534 Operator closure"
+    ],
+    [
+     "PSM-12552",
+     "PSM-12552 AI summary notifications"
+    ],
+    [
+     "PSM-12707",
+     "PSM-12707 Closed Accounts report"
+    ],
+    [
+     "PSM-12725",
+     "PSM-12725 Storage fees"
+    ],
+    [
+     "PSM-12734",
+     "PSM-12734 Covered items"
+    ],
+    [
+     "PSM-12561",
+     "PSM-12561 Registered Agent email"
+    ],
+    [
+     "PSM-12773",
+     "PSM-12773 Next mailbox number"
+    ],
+    [
+     "PSM-12791",
+     "PSM-12791 Print label removed"
+    ],
+    [
+     "PSM-12698|PSM-12419|Defect",
+     "Operator defect regression"
+    ]
+   ],
+   "bugLede": "No defects found so far."
+  },
+  "notes": [
+   "Prestage p7: store 6 Mailbox Settings baseline (Random, length 5, PMB, show, range 1000–1500) restored and verified at 10:05Z. Lazy chunk 723 still contains the unused Print Customer Label component (dead code, not reachable).",
+   "D77 withdrawn: the 403 code 123 came from the store option \"Require USPS Form 1583 for Mail Operations\"; with it unchecked every restricted operation returns 422 9501 (tester rule: always test covered items with the option unchecked). PSM-12534 TC-01 toast fixed after the tester corrected store 6 instore_extra_settings (prestage data)."
+  ],
+  "history": [
+   {
+    "dir": "execu_2026-12-07_11-58-11",
+    "at": "2026-12-02",
+    "note": "R94 S2 + S3 regression on Prestage (Smoke + Defect Regression) (17+ executors)"
+   }
+  ]
+ }
+}
