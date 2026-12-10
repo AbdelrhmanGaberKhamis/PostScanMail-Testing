@@ -77,3 +77,14 @@ Two redesigned emails use a title that is not the subject. The old emails had no
 2. **Email as PDF (item content):** the title is always "Item Content", but the subject is user-defined ("Scanned Mail Item: Mail ID …"). Keep "Item Content", or use the subject?
 
 Also, minor: in the **Account closed** email, the title "Your PostScan Mail account has been closed." is followed by the first sentence "Your PostScan Mail account has been closed, any mail…", so the same line appears twice. Is that acceptable?
+
+---
+
+## Re-verification (PSM-12865 moved to Ready for Testing 2026-12-06 10:27 UTC)
+| Email (beta, new design) | Trigger | Email UID / time (UTC) | Result |
+|---|---|---|---|
+| Your scan request has been cancelled | qa12821.owner, Operator cancel-scan 13:06:36 | 549836 / 12-06 13:06:35 | PASS — one divider |
+| Your USPS Form 1583 has been accepted! | qa12821.owner, Operator Approve Forms → Accept 13:35:02 | 549860 / 12-06 | PASS — one divider |
+| Item Transferred | adriane@ (acct 36312) → wayne hartard, comment, 20:05:04 | 550185 / 12-06 20:05:05 | PASS — one divider |
+| Your Consolidation Request is Cancelled | qa12821.bill, 1 Large Envelope + 1 Envelope | — | PENDING — beta API ml-api-beta unreachable since 12-07 00:51 UTC |
+Side data: shipment 355940 (2 Envelopes, $5.62 sandbox) open on qa12821.bill; items 6221385/86 unmarked there; adriane@ password set to 12345678 via Manager.
