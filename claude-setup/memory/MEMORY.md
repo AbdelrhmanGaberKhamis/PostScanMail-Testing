@@ -34,4 +34,6 @@
 - [1583 option off for covered checks](form-1583-option-off-for-covered-checks.md) — uncheck 'Require USPS Form 1583 for Mail Operations' (Operator → Settings → Advanced) before PSM-12734 covered-item checks; 403 code 123 with it on is not a bug
 - [Add test card when payment needed](add-test-card-when-payment-needed.md) — ALWAYS add test card 4111…1111 / 123 / 12-2030 to the QA account when a step needs payment (resubscribe, paid plan); never Blocked for 'no card'
 - [R94 S2+S3 Stage regression](r94-s2-s3-stage-regression.md) — 12-08: SMOKE only (49), operators reset via Manager, qa.r94stg.* accounts, Renew Storage per-account OK
+- [R95 OCR decisions](r95-ocr-decisions.md) — 12-13: all languages, 2 Dev-Dashboard switches (both On; historical = stop control), migration auto at release + 2 prompts, HIPAA = non-admin Manager only, no cover with searchable PDF
+- [Beta DB refresh 12-10](beta-db-refresh-2026-12.md) — old beta QA customers gone; new qa.psm12661.* accounts; scan/discard/trash data recipe
 - [Verify covered state before bug](verify-covered-state-before-bug.md) — re-check subscription/item state at call time + retry on another covered item before reporting an 'allowed' bypass (D78 false alarm 12-08)

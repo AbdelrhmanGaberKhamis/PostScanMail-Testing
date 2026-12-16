@@ -1,0 +1,744 @@
+{
+  "story_id": "PSM-12661",
+  "story_title": "Mailbox - Open Mail Content on the Matching Page",
+  "module": "Mail Search",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-1.1",
+      "text": "Clicking an OCR content match opens the correct PDF on the page containing the selected text",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.2",
+      "text": "Single OCR match opens the matching PDF and page",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.3",
+      "text": "Multiple OCR matches: any match can be selected and opens its PDF and page",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.4",
+      "text": "Several matches on different pages of the same PDF open the corresponding page",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.5",
+      "text": "Same behaviour for Exact Match and Partial Match",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-1.6",
+      "text": "Works from Inbox, All Mail Items, Scan Archive, Trash, Outgoing Mail and My Folders",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.1",
+      "text": "Opening the item from OCR results without a match: expands as today, search kept, results return on collapse",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.2",
+      "text": "Same when both Sender Name/Mail ID and OCR content match",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-2.3",
+      "text": "Same when only Sender Name or Mail ID matches",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-2.4",
+      "text": "With several matches on one item, a specific match can still be opened instead of the first",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-3.1",
+      "text": "Matching PDF opens in the existing PostScan Mail PDF viewer",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-3.2",
+      "text": "Viewer displays the correct page on open",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-3.3",
+      "text": "Existing viewer controls navigate between pages and PDFs",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-3.4",
+      "text": "Page navigation works for all content PDFs and images",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-3.5",
+      "text": "No additional viewer, text search or highlighting",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-3.6",
+      "text": "Opening mail items outside OCR search works as before",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.1",
+      "text": "Results use only the current PDF version and its page numbers",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.2",
+      "text": "Unavailable PDF/page shows: \"We couldn't open the selected page. Please try again or open the mail item to view its content.\"",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.3",
+      "text": "Opening a match does not trigger OCR processing or Claude AI Summary",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-5.1",
+      "text": "Customers open only PDFs they are authorized to access",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-5.2",
+      "text": "Document permissions are checked again when a match is opened",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-5.3",
+      "text": "Changing Mail ID, PDF ID or page number cannot open unauthorized PDFs",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G01",
+      "text": "HIPAA mailboxes: non-admin Managers cannot open OCR matches; admin Managers can; Operators in remote login only for items of their own store (Q-06, 13-Dec)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G02",
+      "text": "Clicking the mail item expands it as today; clicking a search result opens the matching page (Q-07, 13-Dec) — 'first matching page' wording no longer applies",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "PO-1",
+      "text": "OCR search supports all languages incl. Arabic RTL and mixed pages (PO clarification 13-Dec)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-01",
+      "text": "Search results, pager page, filters and match type are kept when returning from the viewer (Back, close, refresh)",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-02",
+      "text": "Opening a match works on desktop widths and in mobile web view",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-03",
+      "text": "Expired/missing session returns 401 and redirects to login; no content without a valid token",
+      "source": "Implied",
+      "priority": "High"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T39341",
+      "title": "[Mailbox][Functional] check that user should open the matching PDF on the page that contains the selected OCR match when the item has a single match",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.1",
+        "AC-1.2",
+        "AC-3.1",
+        "AC-3.2",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T39342",
+      "title": "[Mailbox][Functional] check that user should open the page of the selected match when one PDF has matches on several pages",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.3",
+        "AC-1.4"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T39343",
+      "title": "[Mailbox][Functional] check that user should open the second content PDF on its matching page when the match is in the item's second PDF",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.3",
+        "AC-3.3"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T39344",
+      "title": "[Mailbox][Functional] check that user should open page 1 when the OCR match is on the first page of the PDF",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.4"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T39345",
+      "title": "[Mailbox][Functional] check that user should open the last page when the OCR match is on the last page of a multi-page PDF",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.4"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T39346",
+      "title": "[Mailbox][Functional] check that user should open the same page from each excerpt when the text appears twice on one page",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Low",
+      "covers": [
+        "AC-1.3"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T39347",
+      "title": "[Mailbox][Functional] check that user should open the matching page from a Partial Match search result",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.5"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T39348",
+      "title": "[Mailbox][Functional] check that user should open the matching page from a match shown on the second page of the excerpt pager",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.3"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T39349",
+      "title": "[Mailbox][Functional] check that user should open the matching page of a match in Arabic right-to-left text",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.1",
+        "PO-1"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T39350",
+      "title": "[Mailbox][Functional] check that user should open the matching page from the search results in All Mail Items",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.6"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T39351",
+      "title": "[Mailbox][Functional] check that user should open the matching page from the search results in Scan Archive",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.6"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T39352",
+      "title": "[Mailbox][Functional] check that user should open the matching page from the search results in Outgoing Mail",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.6"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T39353",
+      "title": "[Mailbox][Functional] check that user should open the matching page from the search results in Trash",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.6"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T39354",
+      "title": "[Mailbox][Functional] check that user should open the matching page from the search results in My Folders",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.6"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T39355",
+      "title": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when clicking the item of an OCR-only result",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-2.1",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T39356",
+      "title": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches both the Sender Name and the OCR content",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-2.2"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T39357",
+      "title": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches only the Sender Name",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-2.3"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T39358",
+      "title": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches only the Mail ID",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-2.3"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T39359",
+      "title": "[Mailbox][Functional] check that user should still open a specific match after expanding and collapsing an item with several matches",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-2.4"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T39360",
+      "title": "[Mailbox][Functional] check that user should move between pages and PDFs with the existing viewer controls after opening a match",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-3.1",
+        "AC-3.3"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T39361",
+      "title": "[Mailbox][Functional] check that the system should open the right viewer page when the item has a cover image and several content files before the matching page",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-3.2",
+        "AC-3.4"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T39362",
+      "title": "[Mailbox][Functional] check that user should open the matching page of an uploaded image converted to PDF",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-3.4"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T39363",
+      "title": "[Mailbox][Functional] check that user should open mail items outside the search results exactly as before",
+      "type": "Functional",
+      "labels": "Functional, Regression",
+      "priority": "High",
+      "covers": [
+        "AC-3.6"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T39364",
+      "title": "[Mailbox][Functional] check that user should return to the same results, pager page, filters and match type after closing the opened match",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T39365",
+      "title": "[Mailbox][Functional] check that the system should go back to the search results on browser Back after opening a match",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T39366",
+      "title": "[Mailbox][Functional] check that the system should keep a usable state on page refresh after opening a match",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Low",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T39367",
+      "title": "[Mailbox][Functional] check that the system should open only the new page content after a Rescan replaces the PDF",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-4.1"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T39368",
+      "title": "[Mailbox][Functional] check that user should see the cannot-open message when the PDF was replaced by a Rescan after the results loaded",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-4.2"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T39369",
+      "title": "[Mailbox][Functional] check that user should see the cannot-open message when the digital copy was deleted after the results loaded",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-4.2"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T39370",
+      "title": "[Mailbox][Functional] check that the system should not start OCR processing or an AI Summary when a match is opened",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-4.3"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T39371",
+      "title": "[Mailbox][Functional] check that the system should open only the last selected page when two matches are clicked quickly",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Low",
+      "covers": [
+        "AC-1.3"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T39372",
+      "title": "[Mailbox][UI] check that the OCR match should look clickable and show a loading state until the page opens",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-1.1"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T39373",
+      "title": "[Mailbox][UI] check that the viewer should show no extra text search box or text highlights after a match opens",
+      "type": "UI",
+      "labels": "UI, Negative",
+      "priority": "Low",
+      "covers": [
+        "AC-3.5"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T39374",
+      "title": "[Mailbox][Authentication] check that the system should return 401 and redirect to login when a match is clicked after the session expired",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "High",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T39375",
+      "title": "[Mailbox][Authentication] check that the system should redirect a logged-out user to login when the opened match URL is used directly",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Medium",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T39376",
+      "title": "[Mailbox][Authorization] check that a regular sub-user should open matches only for items they can see",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-5.1"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T39377",
+      "title": "[Mailbox][Authorization] check that the system should block opening a match when the item was moved to another user after the search",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-5.2"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T39378",
+      "title": "[Mailbox][Authorization] check that a non-admin Manager in remote login should not open OCR matches for a HIPAA mailbox",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T39379",
+      "title": "[Mailbox][Authorization] check that an admin Manager in remote login should open OCR matches for a HIPAA mailbox",
+      "type": "Authorization",
+      "labels": "Authorization, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T39380",
+      "title": "[Mailbox][Authorization] check that an Operator in remote login should open OCR matches only for items of their own store",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T39381",
+      "title": "[Mailbox][API] check that the system should return the right PDF and page with 200 for the item owner",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.1",
+        "AC-5.2"
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T39382",
+      "title": "[Mailbox][API] check that the system should return 401 when there is no token or the token is invalid",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "Medium",
+      "covers": [
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T39383",
+      "title": "[Mailbox][API] check that the system should return 403 or 404 with no content when the Mail ID is changed to another account's item",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-5.3"
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T39384",
+      "title": "[Mailbox][API] check that the system should return 403 or 404 with no content when the PDF ID is changed to another account's PDF",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-5.3"
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T39385",
+      "title": "[Mailbox][API] check that the system should reject page numbers 0, -1, beyond the page count and non-numeric",
+      "type": "API",
+      "labels": "API, Boundary",
+      "priority": "Medium",
+      "covers": [
+        "AC-5.3",
+        "AC-4.2"
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T39386",
+      "title": "[Mailbox][Responsiveness] check that user should open the matching page at 1920, 1366, 1024 and 768 px widths",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Medium",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T39387",
+      "title": "[Mailbox][Mobile view] check that user should open the matching page in mobile web view at 390x844",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Medium",
+      "covers": [
+        "REQ-02"
+      ]
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "text": "Page mapping when the viewer shows a cover image or several PDFs/images before the matching page (TC-21 tests the expected rule)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-02",
+      "text": "Uploaded images: does the match open the converted PDF page or the image? (TC-22 records the behaviour)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-03",
+      "text": "Full list of triggers for the 'We couldn't open the selected page' message (Rescan, deleted copy, Trash, page beyond count)",
+      "priority": "Low"
+    },
+    {
+      "id": "GAP-04",
+      "text": "No Figma frame for the results / match UI; steps assume the excerpt row is clicked (tester decision 15-Dec)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-05",
+      "text": "Partial Match may not be built (PSM-12652 Q-14); TC-07 is Blocked if not",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-06",
+      "text": "Open-match endpoint not built yet; API cases use the captured request <OPEN_MATCH_REQUEST>",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-07",
+      "text": "Story description and AC 2 not yet updated to the 13-Dec decisions (Jira comment 62633)",
+      "priority": "Low"
+    }
+  ]
+}

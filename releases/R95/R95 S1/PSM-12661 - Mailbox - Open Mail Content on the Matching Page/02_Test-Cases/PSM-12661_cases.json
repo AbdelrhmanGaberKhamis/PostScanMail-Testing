@@ -1,0 +1,1999 @@
+[
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-01",
+    "covers": [
+      "AC-1.1",
+      "AC-1.2",
+      "AC-3.1",
+      "AC-3.2",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the matching PDF on the page that contains the selected OCR match when the item has a single match",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ORCHIDVALE",
+        "expected": "Item S1 is listed with exactly one OCR excerpt row: \"…ORCHIDVALE…\" highlighted, PDF 1, page 2"
+      },
+      {
+        "action": "Click the OCR excerpt row of item S1 (PDF 1, page 2)",
+        "data": "N/A",
+        "expected": "The existing PostScan Mail PDF viewer opens PDF 1 of item S1 directly on page 2 (page indicator \"2 / 3\"); the page shows the ORCHIDVALE text"
+      },
+      {
+        "action": "Compare the page shown with page 2 of the original test PDF",
+        "data": "file: S1_orchidvale_3p.pdf, page 2",
+        "expected": "The page content is identical to page 2 of the source PDF (not page 1 or 3 — no 0/1-based offset)"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "The viewer closes and the search results for ORCHIDVALE are still displayed"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com (account 600811) has item S1 in the Inbox: one content PDF of 3 pages, the word ORCHIDVALE printed only on page 2."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-02",
+    "covers": [
+      "AC-1.3",
+      "AC-1.4"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the page of the selected match when one PDF has matches on several pages",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: BLUEHARBOR",
+        "expected": "Item M1 is listed with its OCR excerpt rows ordered by page: page 1, page 3, page 3, page 6"
+      },
+      {
+        "action": "Click the OCR excerpt row for page 3 of item M1",
+        "data": "N/A",
+        "expected": "The viewer opens PDF 1 of item M1 on page 3 (\"3 / 6\")"
+      },
+      {
+        "action": "Close the viewer and click the excerpt row for page 6",
+        "data": "N/A",
+        "expected": "The viewer opens item M1 on page 6 (\"6 / 6\"), not on page 3 or page 1"
+      },
+      {
+        "action": "Close the viewer and click the excerpt row for page 1",
+        "data": "N/A",
+        "expected": "The viewer opens item M1 on page 1 (\"1 / 6\")"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item M1 in the Inbox: one content PDF of 6 pages, the word BLUEHARBOR on pages 1, 3 (twice) and 6."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-03",
+    "covers": [
+      "AC-1.3",
+      "AC-3.3"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the second content PDF on its matching page when the match is in the item's second PDF",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: COPPERFIELD",
+        "expected": "Item P2 is listed with one OCR excerpt row: PDF 2, page 3"
+      },
+      {
+        "action": "Click the OCR excerpt row of item P2",
+        "data": "N/A",
+        "expected": "The viewer opens PDF 2 (not PDF 1) of item P2 on page 3 (\"3 / 4\"); the page shows COPPERFIELD"
+      },
+      {
+        "action": "Use the viewer control to go to the previous PDF",
+        "data": "N/A",
+        "expected": "PDF 1 of item P2 is displayed; switching back to PDF 2 works with the existing controls"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item P2 in the Inbox with two content PDFs: PDF 1 (2 pages, no keyword) and PDF 2 (4 pages, the word COPPERFIELD on page 3)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-04",
+    "covers": [
+      "AC-1.4"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Boundary",
+    "title": "[Mailbox][Functional] check that user should open page 1 when the OCR match is on the first page of the PDF",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: FIRSTLIGHT",
+        "expected": "Item B1 is listed with one OCR excerpt row: PDF 1, page 1"
+      },
+      {
+        "action": "Click the OCR excerpt row of item B1",
+        "data": "N/A",
+        "expected": "The viewer opens item B1 on page 1 (\"1 / 5\"); no error, no blank page"
+      },
+      {
+        "action": "Click the viewer \"previous page\" control",
+        "data": "N/A",
+        "expected": "The control is disabled or stays on page 1; no error is shown"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item M1 (6-page PDF, BLUEHARBOR on pages 1, 3, 3, 6). To isolate page 1, item B1 also exists: 5-page PDF with the word FIRSTLIGHT on page 1 only."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-05",
+    "covers": [
+      "AC-1.4"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Boundary",
+    "title": "[Mailbox][Functional] check that user should open the last page when the OCR match is on the last page of a multi-page PDF",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: LASTHARBOR",
+        "expected": "Item B2 is listed with one OCR excerpt row: PDF 1, page 9"
+      },
+      {
+        "action": "Click the OCR excerpt row of item B2",
+        "data": "N/A",
+        "expected": "The viewer opens item B2 on page 9 (\"9 / 9\")"
+      },
+      {
+        "action": "Click the viewer \"next page\" control",
+        "data": "N/A",
+        "expected": "The control is disabled or stays on page 9; no error is shown"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item B2: 9-page PDF with the word LASTHARBOR on page 9 only."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-06",
+    "covers": [
+      "AC-1.3"
+    ],
+    "type": "Functional",
+    "priority": "Low",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that user should open the same page from each excerpt when the text appears twice on one page",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: BLUEHARBOR",
+        "expected": "Item M1 shows two excerpt rows for page 3 (or one row per the PSM-12652 excerpt rule); note how many"
+      },
+      {
+        "action": "Click the OCR excerpt row first page-3 row of item M1",
+        "data": "N/A",
+        "expected": "The viewer opens item M1 on page 3"
+      },
+      {
+        "action": "Close the viewer and click the second page-3 excerpt row",
+        "data": "N/A",
+        "expected": "The viewer opens item M1 on page 3 again; no error, no other page"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item M1: BLUEHARBOR appears twice on page 3 of its 6-page PDF."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-07",
+    "covers": [
+      "AC-1.5"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the matching page from a Partial Match search result",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Partial Match, search: orchid",
+        "expected": "Item S1 is listed with an excerpt row containing \"ORCHIDVALE\" (prefix \"orchid\" highlighted), PDF 1, page 2"
+      },
+      {
+        "action": "Click the OCR excerpt row of item S1",
+        "data": "N/A",
+        "expected": "The viewer opens item S1 on page 2 (\"2 / 3\"), same as for the Exact Match search in TC-01"
+      },
+      {
+        "action": "Close the viewer, switch the match type to Exact Match and search again",
+        "data": "match type: Exact Match, search: orchid",
+        "expected": "Item S1 is not listed for \"orchid\" with Exact Match (only whole-word matches), confirming the result came from the Partial Match"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1 (3-page PDF, ORCHIDVALE on page 2). Partial Match is available (PSM-12652 Q-14 still open — mark Blocked if it is not built)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-08",
+    "covers": [
+      "AC-1.3"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that user should open the matching page from a match shown on the second page of the excerpt pager",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: REDCOMET",
+        "expected": "Item PG shows 5 excerpt rows (pages 1–5) and a pager for its matches"
+      },
+      {
+        "action": "Click \"Next\" in the excerpt pager of item PG",
+        "data": "N/A",
+        "expected": "Excerpt rows for pages 6 and 7 are displayed"
+      },
+      {
+        "action": "Click the OCR excerpt row for page 7",
+        "data": "N/A",
+        "expected": "The viewer opens item PG on page 7 (\"7 / 8\")"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "Item PG still shows the second excerpt pager page (pages 6–7), not page 1"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item PG: 8-page PDF with the word REDCOMET once on each of pages 1–7 (7 matches, more than the 5 shown per pager page)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-09",
+    "covers": [
+      "AC-1.1",
+      "PO-1"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that user should open the matching page of a match in Arabic right-to-left text",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: اختبار",
+        "expected": "Item AR is listed with one excerpt row: the Arabic text shown right-to-left in the correct word order with \"اختبار\" highlighted, PDF 1, page 2"
+      },
+      {
+        "action": "Click the OCR excerpt row of item AR",
+        "data": "N/A",
+        "expected": "The viewer opens item AR on page 2 (\"2 / 3\") showing the Arabic sentence"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "The Arabic search text and results are kept"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item AR: 3-page PDF, page 2 contains the Arabic sentence \"مستند اختبار البحث الضوئي\" (pages 1 and 3 English only)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-10",
+    "covers": [
+      "AC-1.6"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the matching page from the search results in All Mail Items",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Click \"All Mail Items\" in the left menu",
+        "data": "N/A",
+        "expected": "The All Mail Items list is displayed with its items and the search box"
+      },
+      {
+        "action": "In the All Mail Items search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: AMBERFIELD",
+        "expected": "The All Mail Items results list item AM with one excerpt row: PDF 1, page 3"
+      },
+      {
+        "action": "Click the OCR excerpt row of item AM",
+        "data": "N/A",
+        "expected": "The viewer opens the item on page 3 (\"3 / 4\")"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "The All Mail Items page is still displayed with the AMBERFIELD search results"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item AM (any folder, 4-page PDF, AMBERFIELD on page 3)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-11",
+    "covers": [
+      "AC-1.6"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the matching page from the search results in Scan Archive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Click \"Scan Archive\" in the left menu",
+        "data": "N/A",
+        "expected": "The Scan Archive list is displayed with its items and the search box"
+      },
+      {
+        "action": "In the Scan Archive search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: LIMESTONE",
+        "expected": "The Scan Archive results list item SA with one excerpt row: PDF 1, page 4"
+      },
+      {
+        "action": "Click the OCR excerpt row of item SA",
+        "data": "N/A",
+        "expected": "The viewer opens the item on page 4 (\"4 / 5\")"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "The Scan Archive page is still displayed with the LIMESTONE search results"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item SA in Scan Archive (5-page PDF, LIMESTONE on page 4)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-12",
+    "covers": [
+      "AC-1.6"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the matching page from the search results in Outgoing Mail",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Click \"Outgoing Mail\" in the left menu",
+        "data": "N/A",
+        "expected": "The Outgoing Mail list is displayed with its items and the search box"
+      },
+      {
+        "action": "In the Outgoing Mail search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: AMBERGATE",
+        "expected": "The Outgoing Mail results list item OG with one excerpt row: PDF 1, page 2"
+      },
+      {
+        "action": "Click the OCR excerpt row of item OG",
+        "data": "N/A",
+        "expected": "The viewer opens the item on page 2 (\"2 / 3\")"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "The Outgoing Mail page is still displayed with the AMBERGATE search results"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item OG with a pending Forward request, shown in Outgoing Mail (3-page PDF, AMBERGATE on page 2)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-13",
+    "covers": [
+      "AC-1.6"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the matching page from the search results in Trash",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Click \"Trash\" in the left menu",
+        "data": "N/A",
+        "expected": "The Trash list is displayed with its items and the search box"
+      },
+      {
+        "action": "In the Trash search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: FROSTLINE",
+        "expected": "The Trash results list item TR with one excerpt row: PDF 1, page 4"
+      },
+      {
+        "action": "Click the OCR excerpt row of item TR",
+        "data": "N/A",
+        "expected": "The viewer opens the item on page 4 (\"4 / 4\")"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "The Trash page is still displayed with the FROSTLINE search results"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item TR moved to Trash (4-page PDF, FROSTLINE on page 4)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-14",
+    "covers": [
+      "AC-1.6"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the matching page from the search results in My Folders",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Click \"My Folders\" in the left menu, then the folder \"QA-12661\"",
+        "data": "folder: QA-12661",
+        "expected": "The My Folders list is displayed with its items and the search box"
+      },
+      {
+        "action": "In the My Folders search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: PINECREST",
+        "expected": "The My Folders results list item FD with one excerpt row: PDF 1, page 5"
+      },
+      {
+        "action": "Click the OCR excerpt row of item FD",
+        "data": "N/A",
+        "expected": "The viewer opens the item on page 5 (\"5 / 6\")"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "The My Folders page is still displayed with the PINECREST search results"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item FD moved to the custom folder \"QA-12661\" (6-page PDF, PINECREST on page 5)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-15",
+    "covers": [
+      "AC-2.1",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when clicking the item of an OCR-only result",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ORCHIDVALE",
+        "expected": "Item S1 is listed with its OCR excerpt row"
+      },
+      {
+        "action": "Click the mail item row itself (sender / Mail ID area), not an excerpt row",
+        "data": "N/A",
+        "expected": "The item expands as today with the Cover / Content / Info tabs, on the same default tab as outside search; no PDF page is forced open"
+      },
+      {
+        "action": "Check the search box and the other results",
+        "data": "N/A",
+        "expected": "The search box still shows \"ORCHIDVALE\" with the same filter and match type; the search is not discarded"
+      },
+      {
+        "action": "Collapse the item",
+        "data": "N/A",
+        "expected": "The search results list is displayed again, the same items in the same order, including the excerpt rows"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1 (ORCHIDVALE only inside the PDF; sender name and Mail ID do not contain it)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-16",
+    "covers": [
+      "AC-2.2"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches both the Sender Name and the OCR content",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Sender Name / Mail ID + Mail Content, match type: Exact Match, search: Tidewater",
+        "expected": "Item BOTH is listed once, marked as a Sender match, with its OCR excerpt row for page 1"
+      },
+      {
+        "action": "Click the mail item row itself (sender / Mail ID area), not an excerpt row",
+        "data": "N/A",
+        "expected": "The item expands as today with the Cover / Content / Info tabs, on the same default tab as outside search; no PDF page is forced open"
+      },
+      {
+        "action": "Check the search box and the other results",
+        "data": "N/A",
+        "expected": "The search box still shows \"Tidewater\" with the same filter and match type; the search is not discarded"
+      },
+      {
+        "action": "Collapse the item",
+        "data": "N/A",
+        "expected": "The search results list is displayed again, the same items in the same order, including the excerpt rows"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item BOTH: sender name \"Tidewater Supplies\", PDF page 1 contains \"Tidewater\"."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-17",
+    "covers": [
+      "AC-2.3"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches only the Sender Name",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Sender Name / Mail ID + Mail Content, match type: Exact Match, search: Quillfeather",
+        "expected": "Item SND is listed as a Sender match with no OCR excerpt rows"
+      },
+      {
+        "action": "Click the mail item row itself (sender / Mail ID area), not an excerpt row",
+        "data": "N/A",
+        "expected": "The item expands as today with the Cover / Content / Info tabs, on the same default tab as outside search; no PDF page is forced open"
+      },
+      {
+        "action": "Check the search box and the other results",
+        "data": "N/A",
+        "expected": "The search box still shows \"Quillfeather\" with the same filter and match type; the search is not discarded"
+      },
+      {
+        "action": "Collapse the item",
+        "data": "N/A",
+        "expected": "The search results list is displayed again, the same items in the same order, including the excerpt rows"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item SND: sender name \"Quillfeather Legal\"; the word Quillfeather is not in its content."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-18",
+    "covers": [
+      "AC-2.3"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches only the Mail ID",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Sender Name / Mail ID, match type: Exact Match, search: <S1 Mail ID>",
+        "expected": "Item S1 is listed as a Mail ID match with no OCR excerpt rows"
+      },
+      {
+        "action": "Click the mail item row itself (sender / Mail ID area), not an excerpt row",
+        "data": "N/A",
+        "expected": "The item expands as today with the Cover / Content / Info tabs, on the same default tab as outside search; no PDF page is forced open"
+      },
+      {
+        "action": "Check the search box and the other results",
+        "data": "N/A",
+        "expected": "The search box still shows \"<S1 Mail ID>\" with the same filter and match type; the search is not discarded"
+      },
+      {
+        "action": "Collapse the item",
+        "data": "N/A",
+        "expected": "The search results list is displayed again, the same items in the same order, including the excerpt rows"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1; note its Mail ID (barcode shown on the row) before the test, e.g. <S1 Mail ID from the test-data file>."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-19",
+    "covers": [
+      "AC-2.4"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should still open a specific match after expanding and collapsing an item with several matches",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: BLUEHARBOR",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"BLUEHARBOR\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Click the item row of M1 to expand it, then collapse it",
+        "data": "N/A",
+        "expected": "The item expands as today and, after collapsing, the excerpt rows (pages 1, 3, 3, 6) are shown again"
+      },
+      {
+        "action": "Click the OCR excerpt row for page 6 of item M1",
+        "data": "N/A",
+        "expected": "The viewer opens item M1 on page 6, not on the first match (page 1)"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item M1 (6-page PDF, BLUEHARBOR on pages 1, 3, 3, 6)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-20",
+    "covers": [
+      "AC-3.1",
+      "AC-3.3"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should move between pages and PDFs with the existing viewer controls after opening a match",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: COPPERFIELD",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"COPPERFIELD\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Click the OCR excerpt row of item P2",
+        "data": "N/A",
+        "expected": "The existing PostScan Mail viewer opens PDF 2 on page 3 (same viewer, toolbar and controls as when opening content normally)"
+      },
+      {
+        "action": "Click \"next page\", then \"previous page\" twice",
+        "data": "N/A",
+        "expected": "Pages change 3 → 4 → 3 → 2 and the page indicator updates each time"
+      },
+      {
+        "action": "Switch to PDF 1 with the existing PDF/file control",
+        "data": "N/A",
+        "expected": "PDF 1 opens on its page 1 (\"1 / 2\")"
+      },
+      {
+        "action": "Use the existing zoom and download/print controls of the viewer",
+        "data": "N/A",
+        "expected": "They behave as they do outside search; no control is missing or disabled"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item P2 (PDF 1 = 2 pages; PDF 2 = 4 pages, COPPERFIELD on page 3)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-21",
+    "covers": [
+      "AC-3.2",
+      "AC-3.4"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that the system should open the right viewer page when the item has a cover image and several content files before the matching page",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: SILVERMAPLE",
+        "expected": "Item C1 is listed with one excerpt row: PDF 2, page 4"
+      },
+      {
+        "action": "Click the OCR excerpt row of item C1",
+        "data": "N/A",
+        "expected": "The viewer shows page 4 of PDF 2 with the SILVERMAPLE text — not the cover, the JPG or a page of PDF 1 (no offset caused by the files before it)"
+      },
+      {
+        "action": "Step back with \"previous page\" until the start of PDF 2",
+        "data": "N/A",
+        "expected": "Pages 3, 2, 1 of PDF 2 are shown in order; the viewer then moves to PDF 1 / the JPG as it does today"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item C1: cover image + content files in this order: JPG image, PDF 1 (3 pages), PDF 2 (5 pages, the word SILVERMAPLE on page 4). Open point from Phase 1: page mapping with cover/several files."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-22",
+    "covers": [
+      "AC-3.4"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should open the matching page of an uploaded image converted to PDF",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: GREENLANTERN",
+        "expected": "Item IMG is listed with one excerpt row (page 1)"
+      },
+      {
+        "action": "Click the OCR excerpt row of item IMG",
+        "data": "N/A",
+        "expected": "The viewer opens the content showing GREENLANTERN (converted page 1 or the image); record which one opens"
+      },
+      {
+        "action": "Use the viewer controls to move between the files of the item",
+        "data": "N/A",
+        "expected": "Navigation works as for any other item; no error"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item IMG whose content was uploaded as a JPG image containing the word GREENLANTERN (converted to PDF by the scan flow). Open point from Phase 1: whether the converted page or the image opens."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-23",
+    "covers": [
+      "AC-3.6"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Regression",
+    "title": "[Mailbox][Functional] check that user should open mail items outside the search results exactly as before",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Click item S1 in the Inbox without searching",
+        "data": "N/A",
+        "expected": "The item expands with the Cover / Content / Info tabs as before PSM-12661"
+      },
+      {
+        "action": "Open the Content tab and open the PDF",
+        "data": "N/A",
+        "expected": "The PDF opens in the existing viewer on page 1, with the same controls as before"
+      },
+      {
+        "action": "Open item S1 from All Mail Items and from the item details via the menu",
+        "data": "N/A",
+        "expected": "Behaviour is unchanged on every entry point; no search-related element is shown"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has scanned item S1 in the Inbox. No search text entered."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-24",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that user should return to the same results, pager page, filters and match type after closing the opened match",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Partial Match, search: notice",
+        "expected": "Results are listed over 2 or more list pages"
+      },
+      {
+        "action": "Go to list page 2 and scroll down to an item with an excerpt row",
+        "data": "list page: 2",
+        "expected": "List page 2 is displayed"
+      },
+      {
+        "action": "Click the OCR excerpt row of that item",
+        "data": "N/A",
+        "expected": "The viewer opens on the matching page"
+      },
+      {
+        "action": "Close the viewer",
+        "data": "N/A",
+        "expected": "The same list page 2, scroll position, search text \"notice\", filter Mail Content and Partial Match are kept"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has at least 25 items containing the word \"notice\" in their PDFs (2+ list pages), including item PG."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-25",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that the system should go back to the search results on browser Back after opening a match",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ORCHIDVALE",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"ORCHIDVALE\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Click the OCR excerpt row of item S1",
+        "data": "N/A",
+        "expected": "The viewer opens item S1 on page 2"
+      },
+      {
+        "action": "Click the browser Back button",
+        "data": "N/A",
+        "expected": "The viewer closes and the ORCHIDVALE search results are shown; the user is not taken out of the Mailbox or logged out"
+      },
+      {
+        "action": "Click the browser Forward button",
+        "data": "N/A",
+        "expected": "Either the viewer reopens on page 2 or the results stay displayed; no error and no blank page"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1 (ORCHIDVALE on page 2)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-26",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Functional",
+    "priority": "Low",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that the system should keep a usable state on page refresh after opening a match",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ORCHIDVALE",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"ORCHIDVALE\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Click the OCR excerpt row of item S1",
+        "data": "N/A",
+        "expected": "The viewer opens item S1 on page 2"
+      },
+      {
+        "action": "Press F5 to refresh the browser",
+        "data": "N/A",
+        "expected": "The page reloads to the results, the Inbox or the same viewer page; no error message, no blank screen, the user stays logged in"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1 (ORCHIDVALE on page 2)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-27",
+    "covers": [
+      "AC-4.1"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Positive",
+    "title": "[Mailbox][Functional] check that the system should open only the new page content after a Rescan replaces the PDF",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: WILLOWBROOK",
+        "expected": "Item RS is listed with one excerpt row: page 4 (the old page-2 match is gone)"
+      },
+      {
+        "action": "Click the OCR excerpt row of item RS",
+        "data": "N/A",
+        "expected": "The viewer opens the NEW PDF on page 4 (\"4 / 4\") with the WILLOWBROOK text"
+      },
+      {
+        "action": "Search for a word that existed only in the old PDF",
+        "data": "search: OLDWILLOW (old page 1 only)",
+        "expected": "No result for item RS (old text is not searchable)"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item RS: 3-page PDF with WILLOWBROOK on page 2. Operator anaheim-admin@softxpertdev.com completes a content Rescan replacing it with a 4-page PDF that has WILLOWBROOK on page 4 only; the new PDF is OCR-indexed."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-28",
+    "covers": [
+      "AC-4.2"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Negative",
+    "title": "[Mailbox][Functional] check that user should see the cannot-open message when the PDF was replaced by a Rescan after the results loaded",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HAZELCOURT",
+        "expected": "Item RS2 is listed with an excerpt row: page 3"
+      },
+      {
+        "action": "Without refreshing the Mailbox, complete the content Rescan of RS2 in the Operator portal with a 1-page PDF",
+        "data": "Operator: https://operatorbeta.postscanmail.com/ (anaheim-admin@softxpertdev.com), file: RS2_rescan_1p.pdf",
+        "expected": "Rescan is completed"
+      },
+      {
+        "action": "Click the OCR excerpt row of item RS2 in the still-open results",
+        "data": "N/A",
+        "expected": "The message \"We couldn't open the selected page. Please try again or open the mail item to view its content.\" is shown; the old page is not displayed; no technical error"
+      },
+      {
+        "action": "Click the item row to open the mail item",
+        "data": "N/A",
+        "expected": "The item expands and shows the new 1-page content"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item RS2: 3-page PDF with HAZELCOURT on page 3. A content Rescan for RS2 is ready to be completed by operator anaheim-admin@softxpertdev.com."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-29",
+    "covers": [
+      "AC-4.2"
+    ],
+    "type": "Functional",
+    "priority": "Medium",
+    "labels": "Functional, Negative",
+    "title": "[Mailbox][Functional] check that user should see the cannot-open message when the digital copy was deleted after the results loaded",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: STONEBRIDGE",
+        "expected": "Item DD is listed with an excerpt row: page 2"
+      },
+      {
+        "action": "In a second tab request Discard for item DD with \"delete digital copy\" checked; complete it as operator anaheim-admin@softxpertdev.com",
+        "data": "Operator: https://operatorbeta.postscanmail.com/",
+        "expected": "Discard is completed and the digital copy is deleted"
+      },
+      {
+        "action": "Click the OCR excerpt row of item DD in the first tab (no refresh)",
+        "data": "N/A",
+        "expected": "The message \"We couldn't open the selected page. Please try again or open the mail item to view its content.\" is shown; no PDF content is displayed"
+      },
+      {
+        "action": "Search STONEBRIDGE again",
+        "data": "search: STONEBRIDGE",
+        "expected": "Item DD is no longer returned"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item DD: 2-page PDF with STONEBRIDGE on page 2. Operator can complete a Discard that deletes the digital copy (open a second tab for the customer)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-30",
+    "covers": [
+      "AC-4.3"
+    ],
+    "type": "Functional",
+    "priority": "High",
+    "labels": "Functional, Negative",
+    "title": "[Mailbox][Functional] check that the system should not start OCR processing or an AI Summary when a match is opened",
+    "steps": [
+      {
+        "action": "In the Developer Dashboard note the latest OCR processing log entry and the latest AI-summary / queued-event entry for item S1",
+        "data": "Dashboard → OCR log, Logs → Queued Events",
+        "expected": "Last entries and times noted (UTC)"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ORCHIDVALE",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"ORCHIDVALE\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Click the OCR excerpt row of item S1 three times (close the viewer between)",
+        "data": "N/A",
+        "expected": "The viewer opens page 2 each time"
+      },
+      {
+        "action": "Refresh the Dashboard logs and check item S1 in the Mailbox",
+        "data": "N/A",
+        "expected": "No new OCR job/retry and no AI Summary request or fee for item S1; the item shows no new AI Summary"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1 (OCR Completed, no AI Summary yet). Developer Dashboard: https://ml-api-beta.maillabs.com/developer-dashboard (admin / 1234)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-31",
+    "covers": [
+      "AC-1.3"
+    ],
+    "type": "Functional",
+    "priority": "Low",
+    "labels": "Functional, Edge",
+    "title": "[Mailbox][Functional] check that the system should open only the last selected page when two matches are clicked quickly",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: BLUEHARBOR",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"BLUEHARBOR\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Click the page-1 excerpt row and immediately (within 1 second) the page-6 excerpt row",
+        "data": "N/A",
+        "expected": "One viewer opens on page 6; no second viewer, no page 1 flashing over page 6, no error"
+      },
+      {
+        "action": "Double-click the page-3 excerpt row",
+        "data": "N/A",
+        "expected": "A single viewer opens on page 3"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item M1 (BLUEHARBOR on pages 1, 3, 3, 6)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-32",
+    "covers": [
+      "AC-1.1"
+    ],
+    "type": "UI",
+    "priority": "Low",
+    "labels": "UI, Positive",
+    "title": "[Mailbox][UI] check that the OCR match should look clickable and show a loading state until the page opens",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: BLUEHARBOR",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"BLUEHARBOR\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Hover over an excerpt row of item M1",
+        "data": "N/A",
+        "expected": "The pointer cursor and a hover style are shown on the excerpt row"
+      },
+      {
+        "action": "Turn on Slow 4G throttling and click the page-6 excerpt row",
+        "data": "DevTools → Network → Slow 4G",
+        "expected": "A loading indicator is shown until the page appears; the row cannot trigger a second open while loading"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item M1 (6-page PDF). Use Chrome DevTools Network throttling \"Slow 4G\" for step 5."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-33",
+    "covers": [
+      "AC-3.5"
+    ],
+    "type": "UI",
+    "priority": "Low",
+    "labels": "UI, Negative",
+    "title": "[Mailbox][UI] check that the viewer should show no extra text search box or text highlights after a match opens",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ORCHIDVALE",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"ORCHIDVALE\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Click the OCR excerpt row of item S1",
+        "data": "N/A",
+        "expected": "The viewer opens on page 2"
+      },
+      {
+        "action": "Inspect the viewer toolbar and the page",
+        "data": "N/A",
+        "expected": "The viewer looks the same as outside search: no new search box, no \"find in document\" control, the word ORCHIDVALE is not highlighted on the page"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1 (ORCHIDVALE on page 2)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-34",
+    "covers": [
+      "REQ-03"
+    ],
+    "type": "Authentication",
+    "priority": "High",
+    "labels": "Authentication, Negative",
+    "title": "[Mailbox][Authentication] check that the system should return 401 and redirect to login when a match is clicked after the session expired",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ORCHIDVALE",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"ORCHIDVALE\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "In DevTools → Application → Local Storage, change auth_token to an invalid value",
+        "data": "auth_token: invalid.expired.token",
+        "expected": "Value saved"
+      },
+      {
+        "action": "Click the OCR excerpt row of item S1",
+        "data": "N/A",
+        "expected": "The open request returns 401 (Network tab); no PDF page is shown; the user is redirected to the login page"
+      },
+      {
+        "action": "Log in again",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds; searching ORCHIDVALE and opening the excerpt opens page 2 normally"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1. Session expiry is simulated by replacing localStorage auth_token with an expired/invalid token (DevTools → Application)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-35",
+    "covers": [
+      "REQ-03"
+    ],
+    "type": "Authentication",
+    "priority": "Medium",
+    "labels": "Authentication, Negative",
+    "title": "[Mailbox][Authentication] check that the system should redirect a logged-out user to login when the opened match URL is used directly",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ORCHIDVALE",
+        "expected": "The results list the item with its OCR excerpt row(s); each excerpt shows \"ORCHIDVALE\" highlighted and the PDF name / page number of the match"
+      },
+      {
+        "action": "Click the OCR excerpt row of item S1",
+        "data": "N/A",
+        "expected": "The viewer opens page 2; copy the browser URL (or the PDF request URL from the Network tab)"
+      },
+      {
+        "action": "Log out from the user menu",
+        "data": "N/A",
+        "expected": "The login page is shown"
+      },
+      {
+        "action": "Paste the copied URL in the same browser",
+        "data": "URL: <copied match URL>",
+        "expected": "The login page (or 401) is shown; no PDF content is returned"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1. Applies if opening a match changes the browser URL or uses a file URL (otherwise use the PDF/page request URL from the Network tab)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-36",
+    "covers": [
+      "AC-5.1"
+    ],
+    "type": "Authorization",
+    "priority": "High",
+    "labels": "Authorization, Negative",
+    "title": "[Mailbox][Authorization] check that a regular sub-user should open matches only for items they can see",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: mollylgreene@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: MOSSRIDGE",
+        "expected": "Item MR is listed with an excerpt row: page 3"
+      },
+      {
+        "action": "Click the OCR excerpt row of item MR",
+        "data": "N/A",
+        "expected": "The viewer opens item MR on page 3"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: KESTRELPOINT",
+        "expected": "No results: the owner's item KP is not listed and no excerpt of it is shown"
+      },
+      {
+        "action": "Log in as the owner and search KESTRELPOINT",
+        "data": "email: tj@softxpertdev.com, password: 12345678",
+        "expected": "The owner sees item KP and opens page 2 (control check)"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Account 377 (owner tj@softxpertdev.com) has regular sub-user mollylgreene@softxpertdev.com. Item KP (owned by tj@, word KESTRELPOINT on page 2) and item MR (owned by mollylgreene@, word MOSSRIDGE on page 3) are scanned and indexed."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-37",
+    "covers": [
+      "AC-5.2"
+    ],
+    "type": "Authorization",
+    "priority": "High",
+    "labels": "Authorization, Negative",
+    "title": "[Mailbox][Authorization] check that the system should block opening a match when the item was moved to another user after the search",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: tj@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: IRONWOOD",
+        "expected": "Item IW is listed with an excerpt row: page 2"
+      },
+      {
+        "action": "In a second session (or via the item menu in another tab) transfer item IW to mollylgreene@",
+        "data": "Transfer to: mollylgreene@softxpertdev.com",
+        "expected": "Transfer completes"
+      },
+      {
+        "action": "Click the OCR excerpt row of item IW in the first tab without refreshing",
+        "data": "N/A",
+        "expected": "Permissions are checked again: the page is not shown; \"We couldn't open the selected page. Please try again or open the mail item to view its content.\" (or 403) is displayed"
+      },
+      {
+        "action": "Log in as mollylgreene@ and search IRONWOOD",
+        "data": "email: mollylgreene@softxpertdev.com, password: 12345678",
+        "expected": "Item IW is listed for the new owner and its excerpt opens page 2"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Account 377: owner tj@softxpertdev.com has item IW (word IRONWOOD on page 2); sub-user mollylgreene@softxpertdev.com exists. Two browser sessions."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-38",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Authorization",
+    "priority": "High",
+    "labels": "Authorization, Negative",
+    "title": "[Mailbox][Authorization] check that a non-admin Manager in remote login should not open OCR matches for a HIPAA mailbox",
+    "steps": [
+      {
+        "action": "Log in to Manager as the non-admin Manager",
+        "data": "URL: https://managerbeta.postscanmail.com/, username: qa.psm12661.support, password: 1234",
+        "expected": "Manager dashboard is displayed"
+      },
+      {
+        "action": "Customers → search the HIPAA customer → open it → click \"Remote Login\"",
+        "data": "customer: qa.psm12661.hipaa@softxpertdev.com",
+        "expected": "The customer Mailbox opens in a new tab in a remote session"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HELIOSTAT",
+        "expected": "No OCR excerpt rows are shown for item HP (Mail Content search not available / returns no content matches)"
+      },
+      {
+        "action": "Expand item HP from the Inbox and open its Content tab",
+        "data": "N/A",
+        "expected": "Only the existing HIPAA behaviour applies; no OCR match page can be opened"
+      },
+      {
+        "action": "Replay the open-match request (from TC-41) with this remote-session token",
+        "data": "<OPEN_MATCH_REQUEST> for item HP, page 2",
+        "expected": "403; no PDF/page content in the response"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer qa.psm12661.hipaa@softxpertdev.com (created in Manager without billing) has an active HIPAA subscription on its mailbox and item HP (word HELIOSTAT on page 2). Manager user qa.psm12661.support (non-admin role, e.g. Support) created by Super Admin helmy."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-39",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Authorization",
+    "priority": "Medium",
+    "labels": "Authorization, Positive",
+    "title": "[Mailbox][Authorization] check that an admin Manager in remote login should open OCR matches for a HIPAA mailbox",
+    "steps": [
+      {
+        "action": "Log in to Manager as Super Admin",
+        "data": "URL: https://managerbeta.postscanmail.com/, username: helmy, password: 1234",
+        "expected": "Manager dashboard is displayed"
+      },
+      {
+        "action": "Customers → search the HIPAA customer → open it → click \"Remote Login\"",
+        "data": "customer: qa.psm12661.hipaa@softxpertdev.com",
+        "expected": "The customer Mailbox opens in a remote session"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HELIOSTAT",
+        "expected": "Item HP is listed with an excerpt row: page 2"
+      },
+      {
+        "action": "Click the OCR excerpt row of item HP",
+        "data": "N/A",
+        "expected": "The viewer opens item HP on page 2"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Same HIPAA customer and item HP as TC-38. Manager Super Admin helmy."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-40",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Authorization",
+    "priority": "Medium",
+    "labels": "Authorization, Negative",
+    "title": "[Mailbox][Authorization] check that an Operator in remote login should open OCR matches only for items of their own store",
+    "steps": [
+      {
+        "action": "Log in to the Operator portal as the Anaheim admin",
+        "data": "URL: https://operatorbeta.postscanmail.com/, email: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Operator home page is displayed"
+      },
+      {
+        "action": "Customers → search the customer → click the \"Remote Login\" icon",
+        "data": "customer: qa.psm12661.multi@softxpertdev.com",
+        "expected": "The customer Mailbox opens in a remote session (Anaheim items only)"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ANAHEIMOAK",
+        "expected": "Item AN is listed with an excerpt row: page 2"
+      },
+      {
+        "action": "Click the OCR excerpt row of item AN",
+        "data": "N/A",
+        "expected": "The viewer opens item AN on page 2"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: MESAROCK",
+        "expected": "No result for item AQ (other store); no excerpt shown"
+      },
+      {
+        "action": "Replay the open-match request for item AQ page 3 with this remote token",
+        "data": "<OPEN_MATCH_REQUEST> for item AQ",
+        "expected": "403/404; no content returned"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer qa.psm12661.multi@softxpertdev.com has addresses at Anaheim (store 6) and Albuquerque (store 1022), with item AN (word ANAHEIMOAK on page 2, Anaheim) and item AQ (word MESAROCK on page 3, Albuquerque)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-41",
+    "covers": [
+      "AC-1.1",
+      "AC-5.2"
+    ],
+    "type": "API",
+    "priority": "High",
+    "labels": "API, Positive",
+    "title": "[Mailbox][API] check that the system should return the right PDF and page with 200 for the item owner",
+    "steps": [
+      {
+        "action": "Get a customer token",
+        "data": "POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth {\"username\":\"abdelrhman@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+        "expected": "200; data.token returned"
+      },
+      {
+        "action": "Capture the open-match request the web app sends (DevTools → Network) when an excerpt row is clicked",
+        "data": "<OPEN_MATCH_REQUEST> = method, URL, Mail ID, PDF ID and page parameters (endpoint not built yet)",
+        "expected": "Request and its parameters noted"
+      },
+      {
+        "action": "Send the open-match request for item S1, PDF 1, page 2 with the owner token",
+        "data": "Authorization: Bearer <owner token>, <OPEN_MATCH_REQUEST> (S1, PDF 1, page 2)",
+        "expected": "200; the response points to PDF 1 of item S1 and page 2 (or returns that page); response time < 2 s"
+      },
+      {
+        "action": "Open the returned PDF/page reference",
+        "data": "N/A",
+        "expected": "It is the current PDF version of S1 and page 2 shows ORCHIDVALE"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1 (ORCHIDVALE on page 2 of PDF 1)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-42",
+    "covers": [
+      "REQ-03"
+    ],
+    "type": "API",
+    "priority": "Medium",
+    "labels": "API, Negative",
+    "title": "[Mailbox][API] check that the system should return 401 when there is no token or the token is invalid",
+    "steps": [
+      {
+        "action": "Send the open-match request without the Authorization header",
+        "data": "<OPEN_MATCH_REQUEST> (S1, PDF 1, page 2), no token",
+        "expected": "401; no PDF/page data in the body"
+      },
+      {
+        "action": "Send it with an invalid token",
+        "data": "Authorization: Bearer abc.def.ghi",
+        "expected": "401; no PDF/page data"
+      },
+      {
+        "action": "Send it with the token of a logged-out session",
+        "data": "Authorization: Bearer <token used before logout>",
+        "expected": "401; no PDF/page data"
+      },
+      {
+        "action": "Check the error bodies",
+        "data": "N/A",
+        "expected": "Generic message only; no stack trace, file path or storage URL"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1; <OPEN_MATCH_REQUEST> captured in TC-41."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-43",
+    "covers": [
+      "AC-5.3"
+    ],
+    "type": "API",
+    "priority": "High",
+    "labels": "API, Negative",
+    "title": "[Mailbox][API] check that the system should return 403 or 404 with no content when the Mail ID is changed to another account's item",
+    "steps": [
+      {
+        "action": "Get a customer token",
+        "data": "POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth {\"username\":\"abdelrhman@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+        "expected": "200; data.token returned"
+      },
+      {
+        "action": "Capture the open-match request the web app sends (DevTools → Network) when an excerpt row is clicked",
+        "data": "<OPEN_MATCH_REQUEST> = method, URL, Mail ID, PDF ID and page parameters (endpoint not built yet)",
+        "expected": "Request and its parameters noted"
+      },
+      {
+        "action": "Send the open-match request with the Mail ID of item KP (account 377)",
+        "data": "<OPEN_MATCH_REQUEST> with Mail ID = KP, page 2, owner token of 600811",
+        "expected": "403 or 404; no PDF, page image, text or signed URL in the response"
+      },
+      {
+        "action": "Send it with a non-existent Mail ID",
+        "data": "Mail ID: 999999999",
+        "expected": "404; no content"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com (account 600811) is logged in via API; item KP belongs to account 377 (tj@softxpertdev.com)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-44",
+    "covers": [
+      "AC-5.3"
+    ],
+    "type": "API",
+    "priority": "High",
+    "labels": "API, Negative",
+    "title": "[Mailbox][API] check that the system should return 403 or 404 with no content when the PDF ID is changed to another account's PDF",
+    "steps": [
+      {
+        "action": "Get a customer token",
+        "data": "POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth {\"username\":\"abdelrhman@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+        "expected": "200; data.token returned"
+      },
+      {
+        "action": "Capture the open-match request the web app sends (DevTools → Network) when an excerpt row is clicked",
+        "data": "<OPEN_MATCH_REQUEST> = method, URL, Mail ID, PDF ID and page parameters (endpoint not built yet)",
+        "expected": "Request and its parameters noted"
+      },
+      {
+        "action": "Send the open-match request with own Mail ID S1 but the PDF ID of item KP",
+        "data": "<OPEN_MATCH_REQUEST> Mail ID = S1, PDF ID = <KP PDF ID>, page 1",
+        "expected": "403 or 404; KP content is not returned"
+      },
+      {
+        "action": "Send it with the PDF ID of S1's replaced (pre-Rescan) PDF from item RS",
+        "data": "PDF ID = <RS old PDF ID>",
+        "expected": "404 or the cannot-open error; old content is not returned"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com is logged in via API; the PDF ID of item KP (account 377) is known from tj@'s own request."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-45",
+    "covers": [
+      "AC-5.3",
+      "AC-4.2"
+    ],
+    "type": "API",
+    "priority": "Medium",
+    "labels": "API, Boundary",
+    "title": "[Mailbox][API] check that the system should reject page numbers 0, -1, beyond the page count and non-numeric",
+    "steps": [
+      {
+        "action": "Get a customer token",
+        "data": "POST https://ml-api-beta.maillabs.com/api/v2/users/actions/auth {\"username\":\"abdelrhman@softxpertdev.com\",\"password\":\"12345678\",\"rememberMe\":false,\"brand_id\":6,\"recaptcha_token\":null}",
+        "expected": "200; data.token returned"
+      },
+      {
+        "action": "Capture the open-match request the web app sends (DevTools → Network) when an excerpt row is clicked",
+        "data": "<OPEN_MATCH_REQUEST> = method, URL, Mail ID, PDF ID and page parameters (endpoint not built yet)",
+        "expected": "Request and its parameters noted"
+      },
+      {
+        "action": "Send the request for S1 with page 3 (last valid)",
+        "data": "page: 3",
+        "expected": "200; page 3 returned"
+      },
+      {
+        "action": "Send it with page 4 (beyond the count)",
+        "data": "page: 4",
+        "expected": "4xx (422/404) or the cannot-open error; no 500"
+      },
+      {
+        "action": "Send it with page 0, -1, \"abc\" and 99999999999",
+        "data": "page: 0 / -1 / abc / 99999999999",
+        "expected": "4xx validation error for each; no 500, no content of another page"
+      },
+      {
+        "action": "Open the same out-of-range page from the web app by editing the request (DevTools override)",
+        "data": "page: 4",
+        "expected": "The UI shows \"We couldn't open the selected page. Please try again or open the mail item to view its content.\""
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item S1 (PDF 1 has 3 pages)."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-46",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "Responsiveness",
+    "priority": "Medium",
+    "labels": "Responsiveness, Positive",
+    "title": "[Mailbox][Responsiveness] check that user should open the matching page at 1920, 1366, 1024 and 768 px widths",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Set the browser width to 1920 px, search BLUEHARBOR and open the page-6 excerpt",
+        "data": "width: 1920",
+        "expected": "Excerpts are readable, not cut; the viewer opens on page 6 and fits the screen"
+      },
+      {
+        "action": "Repeat at 1366 px",
+        "data": "width: 1366",
+        "expected": "Same result; no horizontal scroll of the page"
+      },
+      {
+        "action": "Repeat at 1024 px",
+        "data": "width: 1024",
+        "expected": "Same result; excerpt rows wrap, viewer controls are reachable"
+      },
+      {
+        "action": "Repeat at 768 px",
+        "data": "width: 768",
+        "expected": "Same result; viewer opens on page 6, close control visible"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item M1 (BLUEHARBOR on pages 1, 3, 3, 6). Chrome DevTools device toolbar."
+  },
+  {
+    "status": "Draft",
+    "component": "Mail Search",
+    "id": "TC-47",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "Mobile view",
+    "priority": "Medium",
+    "labels": "Mobile view, Positive",
+    "title": "[Mailbox][Mobile view] check that user should open the matching page in mobile web view at 390x844",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: abdelrhman@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox (https://appbeta.postscanmail.com/mail/inbox) is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Open the search on the mobile layout and search BLUEHARBOR",
+        "data": "filter: Mail Content, match: Exact Match, search: BLUEHARBOR",
+        "expected": "Results and excerpt rows are readable without horizontal scroll"
+      },
+      {
+        "action": "Tap the page-3 excerpt row",
+        "data": "N/A",
+        "expected": "The viewer opens full width on page 3; page controls are tappable (min. 44 px)"
+      },
+      {
+        "action": "Swipe/tap to page 4, then close the viewer",
+        "data": "N/A",
+        "expected": "Page changes to 4; closing returns to the same results"
+      }
+    ],
+    "preconditions": "Beta environment with PSM-12643 (extraction), PSM-12652 (search) and PSM-12661 deployed; Developer Dashboard OCR switch \"New scans & rescans\" = On. Test items from 02_Test-Cases/PSM-12661_test-data.md are scanned, OCR-indexed (Dashboard log shows \"Completed\") and searchable. Customer abdelrhman@softxpertdev.com has item M1 (BLUEHARBOR on pages 1, 3, 3, 6). Chrome DevTools device \"iPhone 12 Pro\" (390x844), touch emulation on."
+  }
+]
