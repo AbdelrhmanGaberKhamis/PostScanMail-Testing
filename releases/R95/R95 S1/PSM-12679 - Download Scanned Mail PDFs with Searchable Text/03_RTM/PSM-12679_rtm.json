@@ -1,0 +1,1064 @@
+{
+  "story_id": "PSM-12679",
+  "story_title": "Download Scanned Mail PDFs with Searchable Text",
+  "module": "Download PDF",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-1.1",
+      "text": "Download dialog offers \"Download searchable PDF\" and \"Download original\" when a searchable PDF exists",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.2",
+      "text": "\"Download searchable PDF\" downloads the correct OCR-processed PDF",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.3",
+      "text": "Text of the searchable PDF can be searched, selected and copied in a compatible reader",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.4",
+      "text": "Searchable PDF keeps the original appearance, images, page order and quality",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.5",
+      "text": "Downloading either version does not change the original PDF or the mail item information",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.6",
+      "text": "Existing PDF download naming stays unchanged (plus the _searchable suffix, AC-G06)",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-1.7",
+      "text": "\"Download original\" downloads the PDF as scanned, without searchable text",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.8",
+      "text": "The last chosen version is remembered per user, not per account",
+      "source": "Story AC",
+      "priority": "High",
+      "status": "Partial",
+      "note": "Where it is stored (server or browser) is still with the developers; TC-23 and TC-60 depend on it"
+    },
+    {
+      "id": "AC-2.1",
+      "text": "Searchable option shown only when a successfully generated searchable version exists",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.2",
+      "text": "Option hidden when the mail item has no extracted text",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.2.1",
+      "text": "Option available when some files of a multi-file item succeeded and some did not",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.3",
+      "text": "Existing searchable PDFs stay downloadable when OCR processing is disabled",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.4",
+      "text": "Disabling OCR does not remove already generated searchable PDFs",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.5",
+      "text": "PDFs without a searchable version never show the option, OCR on or off",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.6",
+      "text": "The existing Download stays available for originals regardless of OCR status",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.7",
+      "text": "Downloading either version does not start or retry OCR",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-3.1",
+      "text": "Excluded large items without a searchable version show only the original Download",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-3.2",
+      "text": "Original download of large items unchanged",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-4.1",
+      "text": "Multi-PDF items: original or available searchable version can be downloaded",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.2",
+      "text": "Each searchable download returns the PDF of the selected item",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.3",
+      "text": "After a content Rescan the previous searchable version is no longer available",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.4",
+      "text": "Replacement original is downloadable while OCR is pending or unsuccessful",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.5",
+      "text": "Searchable download for the replacement only after successful OCR",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.6",
+      "text": "Replacing one PDF does not affect the other PDFs of the item",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-4.7",
+      "text": "Bulk / combined download keeps using original PDFs",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-5.1",
+      "text": "Searchable download available for processed historical PDFs",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-5.2",
+      "text": "Historical PDFs without a searchable version keep the original Download",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-5.3",
+      "text": "Retained historical content downloadable for discarded, shipped or picked-up items",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-5.4",
+      "text": "Historical items need no new Open & Scan for a searchable PDF",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-6.1",
+      "text": "Manager downloads keep using the original PDF",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-6.2",
+      "text": "Open & Scan email attachments keep using the original PDF",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-6.3",
+      "text": "No searchable option added to Manager downloads",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-6.4",
+      "text": "Manager download and Open & Scan email workflows unchanged",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-7.1",
+      "text": "Customers download only PDFs they are authorized to access",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-7.2",
+      "text": "Permissions validated on every request for either version",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-7.3",
+      "text": "Changing links or document references does not give access to other PDFs",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-7.4",
+      "text": "Deleted PDFs and accounts closed with data deletion cannot be downloaded through old links",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-7.5",
+      "text": "Download does not trigger OCR, AI Summary or other processing",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-7.6",
+      "text": "PDF viewing, Open & Scan, Rescan, Mobile and Automations > Specific Sender unaffected",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-7.7",
+      "text": "No searchable download for HIPAA subscriptions in remote login by a non-admin Manager",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-N1",
+      "text": "No version selected at first; the choice is remembered after a completed download (story note)",
+      "source": "Story AC",
+      "priority": "High",
+      "status": "Partial",
+      "note": "Download button state with no version selected asked in Jira comment 63015 (TC-03 expects disabled)"
+    },
+    {
+      "id": "AC-N2",
+      "text": "Version is chosen first; cover choice only for Original, no cover for Searchable (story note)",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G01",
+      "text": "After successful OCR (new, rescanned, historical PDFs and images) a searchable version is created and stored next to the original (PO 63007)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G02",
+      "text": "With Searchable selected the cover options are disabled and the file has no cover page, also via the API (PO-3)",
+      "source": "Gap Analysis",
+      "priority": "High",
+      "status": "Partial",
+      "note": "Return of the last cover choice when switching back to Original (TC-06) is an assumption (Q-09)"
+    },
+    {
+      "id": "AC-G03",
+      "text": "Partly processed item: one download with searchable versions of processed PDFs + originals of the rest (Q-17)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G04",
+      "text": "HIPAA: only non-admin Managers lose the searchable download; admin Managers keep it; Operators in remote login only for their own store (Q-06)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G05",
+      "text": "Remembered Searchable falls back to Original for an item without one; the saved choice is kept (PO 63007)",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G06",
+      "text": "Searchable file name gets the \"_searchable\" suffix; existing naming otherwise (PO 63007)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G07",
+      "text": "Option labels are the story labels \"Download searchable PDF\" / \"Download original\" (PO 63007)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G08",
+      "text": "Dialog layout per Figma node 12864-117373: \"1 PDF version\" then \"2 Cover image\" (PO 63007)",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T39388",
+      "title": "[Mailbox][UI] check that user should see the Download PDF dialog with \"1 PDF version\" (Download searchable PDF / Download original) above \"2 Cover image\" for an item with a searchable PDF",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.1",
+        "AC-N2",
+        "AC-G07",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T39389",
+      "title": "[Mailbox][Figma] check that the Download PDF dialog should match Figma node 12864-117373 (texts, order, radios, disabled cover state)",
+      "type": "Figma",
+      "labels": "Figma, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T39390",
+      "title": "[Mailbox][UI] check that user should see no PDF version selected the first time the dialog is opened",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-N1"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T39391",
+      "title": "[Mailbox][Functional] check that user should see the cover options disabled with \"Don't include mail item cover image\" selected when \"Download searchable PDF\" is selected",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G02",
+        "AC-N2"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T39392",
+      "title": "[Mailbox][Functional] check that user should be able to choose to include or not include the cover when \"Download original\" is selected",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-N2"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T39393",
+      "title": "[Mailbox][Functional] check that user should get the last cover choice back when switching from \"Download searchable PDF\" to \"Download original\"",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T39394",
+      "title": "[Mailbox][UI] check that user should see only the original download (no PDF version choice) for an item without a searchable PDF",
+      "type": "UI",
+      "labels": "UI, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-2.1",
+        "AC-2.2",
+        "AC-2.5"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T39395",
+      "title": "[Mailbox][Functional] check that user should download the OCR-processed PDF with \"Download searchable PDF\"",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.2",
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T39396",
+      "title": "[Mailbox][Functional] check that user should search, select and copy text in the downloaded searchable PDF in Acrobat, Chrome and Edge",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.3"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T39397",
+      "title": "[Mailbox][Functional] check that the searchable PDF should keep the original's appearance, images, page order, page count and quality",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.4"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T39398",
+      "title": "[Mailbox][Functional] check that the searchable PDF should contain no cover page even when the cover was included in the previous download",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T39399",
+      "title": "[Mailbox][Functional] check that user should download the scanned PDF without a text layer with \"Download original\"",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.7"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T39400",
+      "title": "[Mailbox][Functional] check that user should download the original PDF with the cover image as page 1 when \"Include mail item cover image\" is chosen",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-N2",
+        "AC-7.6"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T39401",
+      "title": "[Mailbox][Functional] check that the system should add the \"_searchable\" suffix to the searchable file name and keep the existing name for the original",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.6",
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T39402",
+      "title": "[Mailbox][Functional] check that the system should add the \"_searchable\" suffix to the suggested filename when \"Use Suggested Filename\" is checked",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.6",
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T39403",
+      "title": "[Mailbox][Functional] check that downloading either version should not change the original PDF or the mail item's information",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.5"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T39404",
+      "title": "[Mailbox][Functional] check that user should copy Arabic and mixed Arabic/English text in the right order from a searchable PDF",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.3"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T39405",
+      "title": "[Mailbox][Functional] check that user should download a searchable PDF for scanned image (JPG) content",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T39406",
+      "title": "[Mailbox][Functional] check that the dialog should preselect the version user chose in their last completed download",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.8",
+        "AC-N1"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T39407",
+      "title": "[Mailbox][Functional] check that cancelling the dialog should not change the remembered version",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-N1"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T39408",
+      "title": "[Mailbox][Functional] check that the remembered version should be kept per user, not per account (owner vs sub-user)",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.8"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T39409",
+      "title": "[Mailbox][Functional] check that a remembered \"Download searchable PDF\" should fall back to Original for an item without a searchable version and stay saved",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T39410",
+      "title": "[Mailbox][Functional] check that the remembered version should apply on another browser for the same user",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Low",
+      "covers": [
+        "AC-1.8"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T39411",
+      "title": "[Mailbox][Functional] check that user B should not get user A's remembered version on the same browser",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.8"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T39412",
+      "title": "[Mailbox][Functional] check that user should download one file with searchable versions of the processed PDFs and originals of the rest for a partly processed item",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-2.2.1",
+        "AC-4.1",
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T39413",
+      "title": "[Mailbox][Functional] check that user should see only the original download for an item whose OCR failed",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-2.1",
+        "AC-2.5"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T39414",
+      "title": "[Mailbox][Functional] check that user should see only the original download while OCR is pending",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-2.1",
+        "AC-2.6"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T39415",
+      "title": "[Mailbox][Functional] check that user should still download existing searchable PDFs when the \"New scans & rescans\" switch is Off",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-2.3",
+        "AC-2.4"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T39416",
+      "title": "[Mailbox][Functional] check that user should see only the original download for items scanned while the switch is Off",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-2.5",
+        "AC-2.6"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T39418",
+      "title": "[Mailbox][Functional] check that the system should not start or retry OCR or AI Summary when either version is downloaded",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-2.7",
+        "AC-7.5"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T39419",
+      "title": "[Mailbox][Functional] check that user should see only the original download for a large item excluded from OCR",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "Medium",
+      "covers": [
+        "AC-3.1",
+        "AC-3.2"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T39420",
+      "title": "[Mailbox][Functional] check that user should download the correct searchable PDF of each content PDF of a multi-PDF item",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-4.1",
+        "AC-4.2"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T39421",
+      "title": "[Mailbox][Functional] check that the previous searchable PDF should no longer be offered after a content Rescan while the new original stays downloadable",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "High",
+      "covers": [
+        "AC-4.3",
+        "AC-4.4"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T39422",
+      "title": "[Mailbox][Functional] check that \"Download searchable PDF\" should return for the replacement PDF only after its OCR succeeds",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-4.5"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T39423",
+      "title": "[Mailbox][Functional] check that rescanning one PDF should not affect downloads of the item's other PDFs",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Medium",
+      "covers": [
+        "AC-4.6"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T39424",
+      "title": "[Mailbox][Functional] check that bulk download should keep using the original PDFs",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-4.7"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T39425",
+      "title": "[Mailbox][Functional] check that user should download a searchable PDF for a processed historical item without a new Open & Scan",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-5.1",
+        "AC-5.4"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T39426",
+      "title": "[Mailbox][Functional] check that user should see only the original download for an unprocessed historical item",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-5.2"
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T39427",
+      "title": "[Mailbox][Functional] check that user should download searchable PDFs of discarded (copy kept), shipped and picked-up historical items",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-5.3"
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T39428",
+      "title": "[Mailbox][Functional] check that user should get the same download dialog from Inbox, All Mail Items, Scan Archive, My Folders, Trash and the PDF viewer",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.1"
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T39429",
+      "title": "[Mailbox][Responsiveness] check that the Download PDF dialog should display without overlap at 1366, 1024 and 768 px",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T39430",
+      "title": "[Mailbox][Mobile view] check that user should choose the version and download it in the mobile web view (390 px)",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T39431",
+      "title": "[Mailbox][Mobile] check that the mobile app download should stay unchanged (original PDF)",
+      "type": "Mobile",
+      "labels": "Mobile, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-7.6"
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T39432",
+      "title": "[Manager][Functional] check that Manager downloads should keep using the original PDF without a searchable option",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-6.1",
+        "AC-6.3"
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T39433",
+      "title": "[Operator][Functional] check that the Open & Scan email attachment should stay the original scanned PDF",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-6.2",
+        "AC-6.4"
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T39434",
+      "title": "[Mailbox][Functional] check that \"Email as PDF\" should keep sending the original PDF",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-7.6"
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T39435",
+      "title": "[Mailbox][Functional] check that PDF viewing, Rescan and Automations > Specific Sender should behave as before",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-7.6"
+      ]
+    },
+    {
+      "id": "TC-48",
+      "key": "PSM-T39436",
+      "title": "[Manager][Authorization] check that a non-admin Manager in remote login should not see \"Download searchable PDF\" for a HIPAA mailbox",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.7",
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-49",
+      "key": "PSM-T39437",
+      "title": "[Manager][Authorization] check that an admin Manager in remote login should download the searchable PDF for a HIPAA mailbox",
+      "type": "Authorization",
+      "labels": "Authorization, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-50",
+      "key": "PSM-T39438",
+      "title": "[Operator][Authorization] check that operator in remote login should get the searchable download only for mail items of their own store",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-51",
+      "key": "PSM-T39439",
+      "title": "[Manager][Authorization] check that a non-admin Manager in remote login should see the searchable download for a non-HIPAA mailbox",
+      "type": "Authorization",
+      "labels": "Authorization, Boundary",
+      "priority": "Medium",
+      "covers": [
+        "AC-7.7"
+      ]
+    },
+    {
+      "id": "TC-52",
+      "key": "PSM-T39440",
+      "title": "[Mailbox][Authorization] check that a sub-user should not download either version of items they can't access",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.1"
+      ]
+    },
+    {
+      "id": "TC-53",
+      "key": "PSM-T39441",
+      "title": "[Mailbox][API] check that the system should return 200 with the searchable PDF for the user's own item",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.2",
+        "AC-7.2"
+      ]
+    },
+    {
+      "id": "TC-54",
+      "key": "PSM-T39442",
+      "title": "[Mailbox][API] check that the system should return 403/404 for the searchable or original PDF of another account's item",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.1",
+        "AC-7.3"
+      ]
+    },
+    {
+      "id": "TC-55",
+      "key": "PSM-T39443",
+      "title": "[Mailbox][API] check that the system should reject a searchable request for an item without a searchable version and start no OCR",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-2.1",
+        "AC-2.7"
+      ]
+    },
+    {
+      "id": "TC-56",
+      "key": "PSM-T39444",
+      "title": "[Mailbox][API] check that the system should not add a cover page when the searchable request asks for the cover",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-57",
+      "key": "PSM-T39445",
+      "title": "[Mailbox][API] check that the system should return 403/404 for the old searchable link after a content Rescan",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-4.3"
+      ]
+    },
+    {
+      "id": "TC-58",
+      "key": "PSM-T39446",
+      "title": "[Mailbox][API] check that the system should refuse old links of deleted PDFs and of accounts closed with data deletion",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.4"
+      ]
+    },
+    {
+      "id": "TC-59",
+      "key": "PSM-T39447",
+      "title": "[Manager][API] check that the system should return 403 when a non-admin Manager remote session requests a HIPAA searchable PDF",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.7"
+      ]
+    },
+    {
+      "id": "TC-60",
+      "key": "PSM-T39448",
+      "title": "[Mailbox][API] check that the system should save the remembered version for the user, not the account",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "Medium",
+      "covers": [
+        "AC-1.8"
+      ]
+    },
+    {
+      "id": "TC-61",
+      "key": "PSM-T39449",
+      "title": "[Mailbox][API] check that the system should return 401 for download requests without a token or with an expired one",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.2"
+      ]
+    },
+    {
+      "id": "TC-62",
+      "key": "PSM-T39450",
+      "title": "[Mailbox][Authentication] check that user should be sent to login with no file downloaded when the session expires while the dialog is open",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-7.2"
+      ]
+    },
+    {
+      "id": "TC-63",
+      "key": "PSM-T39451",
+      "title": "[Mailbox][Authentication] check that a logged-out user should not download a copied searchable link",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Medium",
+      "covers": [
+        "AC-7.3"
+      ]
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "text": "Download PDF button state while no version is selected (Jira 63015; TC-03 expects disabled)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-02",
+      "text": "\"Include AI Summary\" in the new dialog together with the searchable PDF — in scope? (Jira 63015; not covered)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-03",
+      "text": "Where the remembered version is stored — server or browser (developers; TC-23, TC-60)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-04",
+      "text": "Q-09: last cover choice returns when switching back to Original (TC-06 written on this assumption)",
+      "priority": "Low"
+    },
+    {
+      "id": "GAP-05",
+      "text": "Download endpoint not known yet: API cases use <DOWNLOAD_REQUEST> captured at execution",
+      "priority": "Low"
+    }
+  ]
+}

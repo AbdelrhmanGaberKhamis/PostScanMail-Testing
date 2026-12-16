@@ -1,0 +1,977 @@
+{
+  "story_id": "PSM-12670",
+  "story_title": "Make Previously Scanned Mail Content Searchable",
+  "module": "Historical OCR",
+  "prepared_by": "",
+  "requirements": [
+    {
+      "id": "AC-1.1",
+      "text": "Completed Open & Scan items with retained digital content are eligible",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.2",
+      "text": "Eligible content includes directly uploaded PDFs and images",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.3",
+      "text": "Eligible regardless of physical status (Discarded, Shredded, Shipment/Pickup Completed)",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.4",
+      "text": "Items without completed Open & Scan or retained content are excluded",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.5",
+      "text": "Permanently deleted PDFs are not submitted",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.6",
+      "text": "Reopened account: eligible unprocessed PDFs are queued",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-1.7",
+      "text": "PDFs already indexed for their current version are not reprocessed",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.1",
+      "text": "Eligible historical PDFs are queued automatically, no customer/Operator action",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.2",
+      "text": "Each PDF of a mail item is processed independently",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.3",
+      "text": "Historical PDFs and retries run in a separate lane from new/rescanned PDFs",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-2.4",
+      "text": "New and rescanned PDFs take priority over historical processing",
+      "source": "Story AC",
+      "priority": "Medium",
+      "status": "Partial",
+      "note": "No measurable rule in the story; TC-36 uses the assumed rule \"new PDF finishes before queued historical PDFs\""
+    },
+    {
+      "id": "AC-2.5",
+      "text": "Historical processing does not delay Open & Scan, Rescan or other workflows",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-2.6",
+      "text": "Historical processing does not hurt normal platform performance",
+      "source": "Story AC",
+      "priority": "Medium",
+      "status": "Partial",
+      "note": "Only functional timing checks (TC-37); Performance tests not requested and volume is pending technical validation"
+    },
+    {
+      "id": "AC-2.7",
+      "text": "Original PDF viewable while OCR is pending, running or failed",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-3.2",
+      "text": "Original historical PDFs are preserved separately from searchable versions",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-3.3",
+      "text": "Text indexed with correct customer, mailbox, Mail ID, PDF and page",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-3.4",
+      "text": "Multiple matches per item across PDFs and pages",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-3.5",
+      "text": "Pending/failed/not indexed PDFs return no OCR matches",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-3.6",
+      "text": "Excluded items stay searchable by Sender Name and Mail ID",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-4.1",
+      "text": "Historical failures and retries follow the failure rules (Soft 3 attempts, Hard none)",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.2",
+      "text": "One failed PDF does not block other PDFs",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-4.3",
+      "text": "Failure/retry records hold no sensitive document content",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-5.1",
+      "text": "Reopening an account lets its eligible content enter the historical queue",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-5.2",
+      "text": "Permanently deleted content is not restored or processed after reopening",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-7.1",
+      "text": "OCR text not stored in application logs, monitoring or error reports",
+      "source": "Story AC",
+      "priority": "High",
+      "status": "Partial",
+      "note": "Application logs/error reports need a developer grep (TC-46); how QA verifies non-UI security ACs is still open with the PO"
+    },
+    {
+      "id": "AC-7.2",
+      "text": "Originals, searchable PDFs and text follow access, retention and deletion rules",
+      "source": "Story AC",
+      "priority": "High"
+    },
+    {
+      "id": "AC-7.3",
+      "text": "No change to item status, metadata, folders or PDF order",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-7.4",
+      "text": "No Claude AI Summary or unrelated processing triggered",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-7.5",
+      "text": "Manager downloads, O&S email attachments, Mobile and Automations > Specific Sender unchanged",
+      "source": "Story AC",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G01",
+      "text": "Historical switch is a stop control: Off → current item finishes, no new item; On → nothing resumes until a prompt runs",
+      "source": "Gap Analysis",
+      "priority": "High",
+      "status": "Partial",
+      "note": "Prompt run while the switch is Off (TC-32) is assumed — asked the PO on 2026-12-15"
+    },
+    {
+      "id": "AC-G02",
+      "text": "Migration starts once at release; two prompts (one account / all eligible) show a count and ask for confirmation; Super Admin only",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G03",
+      "text": "PDFs scanned while \"New scans & rescans\" is Off become historical items",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G04",
+      "text": "All OCR-supported languages incl. Arabic RTL and mixed-language pages",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G05",
+      "text": "Account statuses: Active/Suspended/Grace period (± deactivated subscription) included; Closed excluded",
+      "source": "Gap Analysis",
+      "priority": "High"
+    },
+    {
+      "id": "AC-G06",
+      "text": "Limit per mail item: under 100 pages and under 40 MB for all content files together",
+      "source": "Gap Analysis",
+      "priority": "Medium",
+      "status": "Partial",
+      "note": "40 MB definition (MiB vs MB) still with the developers; TC-21 uses 40 × 1,048,576 bytes (assumed)"
+    },
+    {
+      "id": "AC-G07",
+      "text": "System failures (Foxit unavailable, timeouts) retried up to 3 attempts; Hard never retried",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G08",
+      "text": "Shredded without saved copy and Returned-to-store items are excluded",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "AC-G09",
+      "text": "Prompts skip Hard and System failures",
+      "source": "Gap Analysis",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-01",
+      "text": "Expired session during content search redirects to login (401)",
+      "source": "Implied",
+      "priority": "Medium"
+    },
+    {
+      "id": "REQ-02",
+      "text": "Historical results usable at tablet and mobile widths",
+      "source": "Implied",
+      "priority": "Low"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "key": "PSM-T39452",
+      "title": "[Dashboard][Functional] check that the system should start the historical migration automatically once after the release deployment",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-2.1",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "key": "PSM-T39453",
+      "title": "[Dashboard][Functional] check that the system should process a historical Open & Scan PDF through the one-account prompt and make its content searchable in the Mailbox",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.1",
+        "AC-2.1",
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "key": "PSM-T39454",
+      "title": "[Dashboard][Functional] check that operator should see the eligible file count and a confirmation before the \"all eligible\" prompt runs, and Cancel should change nothing",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "key": "PSM-T39455",
+      "title": "[Dashboard][Functional] check that operator should see the eligible file count of the selected account before the one-account prompt runs",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "key": "PSM-T39456",
+      "title": "[Dashboard][Functional] check that the system should reject the one-account prompt for an unknown, closed or invalid account number",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G02",
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "key": "PSM-T39457",
+      "title": "[Dashboard][Functional] check that the system should skip Hard and System failures when a prompt is run again",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G09"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "key": "PSM-T39458",
+      "title": "[Operator][Functional] check that the system should process historical content that was created from an uploaded image (JPG)",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.2"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "key": "PSM-T39459",
+      "title": "[Operator][Functional] check that the system should process each PDF of a mail item with several PDFs on its own and list matches across PDFs and pages",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-2.2",
+        "AC-3.4"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "key": "PSM-T39460",
+      "title": "[Mailbox][Functional] check that the system should process a Discarded item whose digital copy was kept (Scan Archive)",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.3"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "key": "PSM-T39461",
+      "title": "[Mailbox][Functional] check that the system should process a Shredded item whose digital copy was kept",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-1.3",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "key": "PSM-T39462",
+      "title": "[Mailbox][Functional] check that the system should not process a Shredded item without a saved copy",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-1.4",
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "key": "PSM-T39463",
+      "title": "[Mailbox][Functional] check that the system should process a Pickup Completed item",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-1.3"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "key": "PSM-T39464",
+      "title": "[Mailbox][Functional] check that the system should process a Shipment Completed item",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-1.3"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "key": "PSM-T39465",
+      "title": "[Mailbox][Functional] check that the system should not submit an item whose digital copy was permanently deleted (Trash)",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-1.5"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "key": "PSM-T39466",
+      "title": "[Operator][Functional] check that the system should exclude an item returned to the store from historical OCR",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G08"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "key": "PSM-T39467",
+      "title": "[Mailbox][Functional] check that the system should exclude items without a completed Open & Scan and keep them searchable by Sender Name and Mail ID",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-1.4",
+        "AC-3.6"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "key": "PSM-T39468",
+      "title": "[Dashboard][Functional] check that the system should not reprocess a PDF already indexed by the new-scan lane",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.7"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "key": "PSM-T39469",
+      "title": "[Dashboard][Functional] check that the system should not create duplicate results when the same prompt is run twice",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-1.7"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "key": "PSM-T39470",
+      "title": "[Operator][Functional] check that the system should treat a PDF scanned while \"New scans & rescans\" is Off as historical and process it",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G03"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "key": "PSM-T39471",
+      "title": "[Operator][Functional] check that the system should process a 99-page item and exclude a 100-page item",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "Normal",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "key": "PSM-T39472",
+      "title": "[Operator][Functional] check that the system should process an item just under 40 MB and exclude one of 40 MB or more",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "Normal",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "key": "PSM-T39473",
+      "title": "[Operator][Functional] check that the system should apply the page limit to all content files of the mail item together",
+      "type": "Functional",
+      "labels": "Functional, Boundary",
+      "priority": "Normal",
+      "covers": [
+        "AC-G06"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "key": "PSM-T39474",
+      "title": "[Mailbox][Functional] check that user should find Arabic historical content with the correct (not garbled) text",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "key": "PSM-T39475",
+      "title": "[Mailbox][Functional] check that user should find both languages of a mixed-language historical item",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G04"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "key": "PSM-T39476",
+      "title": "[Mailbox][Functional] check that the system should process historical content of a Suspended account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "key": "PSM-T39477",
+      "title": "[Mailbox][Functional] check that the system should process historical content of a Grace period account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "key": "PSM-T39478",
+      "title": "[Mailbox][Functional] check that the system should process historical content of a Active with a deactivated subscription account",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "key": "PSM-T39479",
+      "title": "[Operator][Functional] check that the system should exclude historical content of a Closed account",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "key": "PSM-T39480",
+      "title": "[Operator][Functional] check that the system should queue the unprocessed eligible PDFs of a reopened account and make them searchable",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-1.6",
+        "AC-5.1"
+      ]
+    },
+    {
+      "id": "TC-30",
+      "key": "PSM-T39481",
+      "title": "[Operator][Functional] check that the system should not restore or process permanently deleted content after an account is reopened",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-5.2"
+      ]
+    },
+    {
+      "id": "TC-31",
+      "key": "PSM-T39482",
+      "title": "[Operator][Functional] check that the system should stop processing an account that is closed while its historical items are queued",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-32",
+      "key": "PSM-T39483",
+      "title": "[Dashboard][Functional] check that the system should not process historical items when a prompt is run while the Historical switch is Off",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-33",
+      "key": "PSM-T39484",
+      "title": "[Dashboard][Functional] check that the system should finish the current mail item and start no further item when the Historical switch is turned Off",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-34",
+      "key": "PSM-T39485",
+      "title": "[Dashboard][Functional] check that the system should not resume when the Historical switch is turned On again until a prompt is run, then continue with the remaining items",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-G01"
+      ]
+    },
+    {
+      "id": "TC-35",
+      "key": "PSM-T39486",
+      "title": "[Dashboard][Functional] check that the two switches should not affect each other's lane",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-2.3"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "key": "PSM-T39487",
+      "title": "[Operator][Functional] check that the system should process a new Open & Scan PDF before queued historical PDFs",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-2.4"
+      ]
+    },
+    {
+      "id": "TC-37",
+      "key": "PSM-T39488",
+      "title": "[Operator][Functional] check that operator should complete Open & Scan, Rescan and other operations normally during a historical run",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-2.5",
+        "AC-2.6"
+      ]
+    },
+    {
+      "id": "TC-38",
+      "key": "PSM-T39489",
+      "title": "[Operator][Functional] check that the system should keep only the Rescan result searchable when an item is rescanned while its historical job is queued",
+      "type": "Functional",
+      "labels": "Functional, Edge",
+      "priority": "Normal",
+      "covers": [
+        "AC-2.3"
+      ]
+    },
+    {
+      "id": "TC-39",
+      "key": "PSM-T39490",
+      "title": "[Mailbox][Functional] check that user should view the original PDF while its historical OCR is pending, running or failed",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-2.7"
+      ]
+    },
+    {
+      "id": "TC-40",
+      "key": "PSM-T39491",
+      "title": "[Mailbox][Functional] check that user should not get OCR matches from historical PDFs that are pending, failed or not indexed",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-3.5"
+      ]
+    },
+    {
+      "id": "TC-41",
+      "key": "PSM-T39492",
+      "title": "[Mailbox][Functional] check that user should open the correct mail item, PDF and page from a historical OCR match",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-3.3"
+      ]
+    },
+    {
+      "id": "TC-42",
+      "key": "PSM-T39493",
+      "title": "[Mailbox][Functional] check that the system should keep the original historical PDF unchanged after processing",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-3.2",
+        "AC-7.2"
+      ]
+    },
+    {
+      "id": "TC-43",
+      "key": "PSM-T39494",
+      "title": "[Dashboard][Functional] check that the system should retry a Soft failure up to 3 attempts in total",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-4.1"
+      ]
+    },
+    {
+      "id": "TC-44",
+      "key": "PSM-T39495",
+      "title": "[Dashboard][Functional] check that the system should not retry a Hard failure (corrupt or password-protected PDF) and should continue with the other PDFs",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-4.1",
+        "AC-4.2"
+      ]
+    },
+    {
+      "id": "TC-45",
+      "key": "PSM-T39496",
+      "title": "[Dashboard][Functional] check that the system should retry a System failure (Foxit unavailable or timeout) up to 3 attempts",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-G07"
+      ]
+    },
+    {
+      "id": "TC-46",
+      "key": "PSM-T39497",
+      "title": "[Dashboard][Functional] check that failure and retry records should contain no document text",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-4.3",
+        "AC-7.1"
+      ]
+    },
+    {
+      "id": "TC-47",
+      "key": "PSM-T39498",
+      "title": "[Mailbox][Functional] check that historical processing should not change item status, folder, metadata or PDF order",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-7.3"
+      ]
+    },
+    {
+      "id": "TC-48",
+      "key": "PSM-T39499",
+      "title": "[Mailbox][Functional] check that historical processing should not trigger Claude AI Summary",
+      "type": "Functional",
+      "labels": "Functional, Negative",
+      "priority": "Normal",
+      "covers": [
+        "AC-7.4"
+      ]
+    },
+    {
+      "id": "TC-49",
+      "key": "PSM-T39500",
+      "title": "[Manager][Functional] check that Manager downloads and Open & Scan email attachments should stay unchanged",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-7.5"
+      ]
+    },
+    {
+      "id": "TC-50",
+      "key": "PSM-T39501",
+      "title": "[Mailbox][Functional] check that Automations > Specific Sender should behave as before",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-7.5"
+      ]
+    },
+    {
+      "id": "TC-51",
+      "key": "PSM-T39502",
+      "title": "[Mailbox][Functional] check that the system should process historical content of a HIPAA mailbox like any other mailbox",
+      "type": "Functional",
+      "labels": "Functional, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-G05"
+      ]
+    },
+    {
+      "id": "TC-52",
+      "key": "PSM-T39503",
+      "title": "[Mailbox][Authorization] check that user should not find another account's historical OCR content",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.2"
+      ]
+    },
+    {
+      "id": "TC-53",
+      "key": "PSM-T39504",
+      "title": "[Operator][Authorization] check that operator should not reach the Developer Dashboard OCR prompts (UI or API → 401/403)",
+      "type": "Authorization",
+      "labels": "Authorization, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-54",
+      "key": "PSM-T39505",
+      "title": "[Mailbox][Authentication] check that user should be sent to login when the session expires during a content search",
+      "type": "Authentication",
+      "labels": "Authentication, Negative",
+      "priority": "Normal",
+      "covers": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "TC-55",
+      "key": "PSM-T39506",
+      "title": "[Mailbox][API] check that the system should return historical OCR matches with Mail ID, PDF and page in the search response",
+      "type": "API",
+      "labels": "API, Positive",
+      "priority": "High",
+      "covers": [
+        "AC-3.3",
+        "AC-3.4"
+      ]
+    },
+    {
+      "id": "TC-56",
+      "key": "PSM-T39507",
+      "title": "[Mailbox][API] check that the system should return 401 for a content search without a token",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.2"
+      ]
+    },
+    {
+      "id": "TC-57",
+      "key": "PSM-T39508",
+      "title": "[Mailbox][API] check that the system should return 403 for a content search on another account",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-7.2"
+      ]
+    },
+    {
+      "id": "TC-58",
+      "key": "PSM-T39509",
+      "title": "[Dashboard][API] check that the system should reject the prompt endpoints for non-Super-Admin tokens",
+      "type": "API",
+      "labels": "API, Negative",
+      "priority": "High",
+      "covers": [
+        "AC-G02"
+      ]
+    },
+    {
+      "id": "TC-59",
+      "key": "PSM-T39510",
+      "title": "[Mailbox][UI] check that user should see a historical match shown the same way as a new-scan match",
+      "type": "UI",
+      "labels": "UI, Positive",
+      "priority": "Normal",
+      "covers": [
+        "AC-3.3"
+      ]
+    },
+    {
+      "id": "TC-60",
+      "key": "PSM-T39511",
+      "title": "[Mailbox][Responsiveness] check that user should search and open historical content at tablet and mobile widths",
+      "type": "Responsiveness",
+      "labels": "Responsiveness, Positive",
+      "priority": "Low",
+      "covers": [
+        "REQ-02"
+      ]
+    },
+    {
+      "id": "TC-61",
+      "key": "PSM-T39512",
+      "title": "[Mobile][Functional] check that the mobile app should show and open historically processed items as before",
+      "type": "Mobile view",
+      "labels": "Mobile view, Positive",
+      "priority": "Low",
+      "covers": [
+        "AC-7.5"
+      ]
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "text": "AC-3.1 searchable text layer: out of scope here, implemented and tested in PSM-12679 (decision 2026-12-13)",
+      "priority": "Low"
+    },
+    {
+      "id": "GAP-02",
+      "text": "Prompt run while the Historical switch is Off — asked the PO 2026-12-15 (TC-32 assumed)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-03",
+      "text": "Retry delay between attempts — developers to confirm (TC-43, TC-45)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-04",
+      "text": "Exact 40 MB definition — developers to confirm (TC-21)",
+      "priority": "Low"
+    },
+    {
+      "id": "GAP-05",
+      "text": "Soft/System failures need developer help to simulate on beta (TC-43, TC-45)",
+      "priority": "Medium"
+    },
+    {
+      "id": "GAP-06",
+      "text": "Developer Dashboard OCR page (PSM-12901) and prompt endpoint not built yet: names/requests captured at execution",
+      "priority": "Medium"
+    }
+  ]
+}

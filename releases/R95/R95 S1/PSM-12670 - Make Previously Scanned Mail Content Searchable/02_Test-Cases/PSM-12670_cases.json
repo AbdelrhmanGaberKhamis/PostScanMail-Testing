@@ -1,0 +1,3271 @@
+[
+  {
+    "id": "TC-01",
+    "covers": [
+      "AC-2.1",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should start the historical migration automatically once after the release deployment",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Run on the first environment where the OCR release is deployed (deployment time noted in UTC). Item H-AUTO (account main) was scanned before the deployment and has no OCR result.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Lane = Historical, date = deployment day (UTC)",
+        "data": "Lane = Historical, date = deployment day (UTC)",
+        "expected": "Historical-lane entries exist starting after the deployment time, without anyone running a prompt"
+      },
+      {
+        "action": "Note the Pending counter, wait 30 minutes and refresh the page",
+        "data": "N/A",
+        "expected": "Pending decreases and Processed increases for the historical lane (the migration is running)"
+      },
+      {
+        "action": "Check the log for a second automatic start (e.g. after a later deployment or restart)",
+        "data": "N/A",
+        "expected": "Only one automatic start is recorded; later deployments/restarts do not start it again"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: <H-AUTO keyword>",
+        "expected": "Item H-AUTO is listed with an OCR excerpt row after its log entry shows \"Completed\""
+      }
+    ]
+  },
+  {
+    "id": "TC-02",
+    "covers": [
+      "AC-1.1",
+      "AC-2.1",
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should process a historical Open & Scan PDF through the one-account prompt and make its content searchable in the Mailbox",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account main (qa.psm12670.main@) has item H1: one historical content PDF of 3 pages, keyword HISTORYOAK on page 2, not yet processed.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HISTORYOAK",
+        "expected": "No OCR excerpt row is returned (H1 not processed yet)"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that includes H1 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H1",
+        "data": "Mail ID of H1",
+        "expected": "One Historical-lane entry for H1 with result \"Completed\", pages 3"
+      },
+      {
+        "action": "Return to the Mailbox tab and repeat the search",
+        "data": "filter: Mail Content, match type: Exact Match, search: HISTORYOAK",
+        "expected": "Item H1 is listed with one OCR excerpt row \"…HISTORYOAK…\", PDF 1, page 2"
+      }
+    ]
+  },
+  {
+    "id": "TC-03",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that operator should see the eligible file count and a confirmation before the \"all eligible\" prompt runs, and Cancel should change nothing",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Note the Pending counter before the test. Do NOT confirm the run unless the user approves an all-accounts run on beta.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Click the prompt \"All eligible historical content\"",
+        "data": "N/A",
+        "expected": "A confirmation dialog shows the total number of eligible files (a number ≥ 0) and Confirm / Cancel buttons; nothing has started yet"
+      },
+      {
+        "action": "Compare the number with the Pending counter of the historical lane",
+        "data": "N/A",
+        "expected": "The numbers match (or the difference is explained by Hard/System failures being skipped)"
+      },
+      {
+        "action": "Click Cancel",
+        "data": "N/A",
+        "expected": "The dialog closes; no new Historical-lane log entries appear in the next 5 minutes and the counters are unchanged"
+      },
+      {
+        "action": "Open the prompt again and close it with Esc / outside click",
+        "data": "N/A",
+        "expected": "Nothing starts"
+      }
+    ]
+  },
+  {
+    "id": "TC-04",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that operator should see the eligible file count of the selected account before the one-account prompt runs",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account main has exactly <N> eligible unprocessed historical PDFs (counted from the test-data list).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Open the prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "The confirmation shows exactly <N> files for this account"
+      },
+      {
+        "action": "Click Cancel",
+        "data": "N/A",
+        "expected": "Nothing starts for the account"
+      },
+      {
+        "action": "Open the prompt again with an account that has no historical items",
+        "data": "account number: <empty account number>",
+        "expected": "The count is 0 and a message says there is nothing to process (Confirm disabled or the run ends at once with 0 files)"
+      }
+    ]
+  },
+  {
+    "id": "TC-05",
+    "covers": [
+      "AC-G02",
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should reject the one-account prompt for an unknown, closed or invalid account number",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account closed1 is Closed and has historical items.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Enter an account number that does not exist",
+        "data": "account number: 999999999",
+        "expected": "A validation message (e.g. \"Account not found\"); no run starts"
+      },
+      {
+        "action": "Enter the Closed account number",
+        "data": "account number: <closed1 account number>",
+        "expected": "The count is 0 or the account is rejected as closed; no run starts"
+      },
+      {
+        "action": "Enter invalid values one by one",
+        "data": "abc, -5, \"  \", 12 34, <script>",
+        "expected": "Each is rejected with a validation message; no run starts; no error page"
+      },
+      {
+        "action": "Leave the field empty and click Confirm",
+        "data": "empty",
+        "expected": "Required-field message; no run starts"
+      }
+    ]
+  },
+  {
+    "id": "TC-06",
+    "covers": [
+      "AC-G09"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should skip Hard and System failures when a prompt is run again",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account main has item H-HARD (corrupt PDF, Hard failure) and, if a developer can produce one, item H-SYS (System failure after 3 attempts), plus one new unprocessed item H-NEW.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Filter the log by H-HARD and H-SYS",
+        "data": "Mail IDs of H-HARD, H-SYS",
+        "expected": "H-HARD shows a Hard failure; H-SYS shows a System failure after 3 attempts"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that excludes H-HARD and H-SYS and includes H-NEW and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail IDs of H-HARD, H-SYS, H-NEW",
+        "data": "Mail IDs of H-HARD, H-SYS, H-NEW",
+        "expected": "No new attempt for H-HARD or H-SYS; H-NEW is \"Completed\""
+      }
+    ]
+  },
+  {
+    "id": "TC-07",
+    "covers": [
+      "AC-1.2"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should process historical content that was created from an uploaded image (JPG)",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-IMG (account main): the Operator uploaded a JPG as content (converted to PDF) while \"New scans & rescans\" was Off; the image text contains GREENMEADOW.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-IMG",
+        "data": "Mail ID of H-IMG",
+        "expected": "One Historical-lane entry for H-IMG, result \"Completed\", pages 1"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: GREENMEADOW",
+        "expected": "Item H-IMG is listed with an OCR excerpt row on PDF 1, page 1"
+      },
+      {
+        "action": "Click the excerpt row",
+        "data": "N/A",
+        "expected": "The viewer opens the converted image page containing GREENMEADOW"
+      }
+    ]
+  },
+  {
+    "id": "TC-08",
+    "covers": [
+      "AC-2.2",
+      "AC-3.4"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should process each PDF of a mail item with several PDFs on its own and list matches across PDFs and pages",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-MULTI (account main): PDF 1 (2 pages, CEDARFALL on p1) + PDF 2 (4 pages, CEDARFALL on p2 and p4), historical.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-MULTI",
+        "data": "Mail ID of H-MULTI",
+        "expected": "Two separate Historical-lane entries (one per PDF): PDF 1 pages 2, PDF 2 pages 4, both \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: CEDARFALL",
+        "expected": "Item H-MULTI is listed once with three excerpt rows: PDF 1 p1, PDF 2 p2, PDF 2 p4"
+      },
+      {
+        "action": "Click the row PDF 2 page 4",
+        "data": "N/A",
+        "expected": "The viewer opens PDF 2 on page 4"
+      }
+    ]
+  },
+  {
+    "id": "TC-09",
+    "covers": [
+      "AC-1.3"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should process a Discarded item whose digital copy was kept (Scan Archive)",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-SA (account main): historical, keyword LIMEARCH on p1, Discard completed with the digital copy kept → Scan Archive.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Go to Scan Archive",
+        "data": "N/A",
+        "expected": "Scan Archive list is displayed"
+      },
+      {
+        "action": "Find item H-SA",
+        "data": "Mail ID of H-SA",
+        "expected": "H-SA is in Scan Archive with its PDF viewable"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that includes H-SA and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-SA",
+        "data": "Mail ID of H-SA",
+        "expected": "H-SA \"Completed\" in the Historical lane"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: LIMEARCH",
+        "expected": "H-SA is returned with an OCR excerpt row; opening it shows Scan Archive item page 1"
+      }
+    ]
+  },
+  {
+    "id": "TC-10",
+    "covers": [
+      "AC-1.3",
+      "AC-G08"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should process a Shredded item whose digital copy was kept",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-SHK (account main): historical, keyword SHREDKEEP on p1, Shred completed with the digital copy kept.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Open Search Mail and look up H-SHK",
+        "data": "Mail ID of H-SHK",
+        "expected": "Status Shredded; the content PDF is still available"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that includes H-SHK and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-SHK",
+        "data": "Mail ID of H-SHK",
+        "expected": "H-SHK \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: SHREDKEEP",
+        "expected": "H-SHK is returned with an OCR excerpt row"
+      }
+    ]
+  },
+  {
+    "id": "TC-11",
+    "covers": [
+      "AC-1.4",
+      "AC-G08"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should not process a Shredded item without a saved copy",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-SHD (account main): historical, keyword SHREDGONE on p1, Shred completed without saving the digital copy.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that does NOT include H-SHD and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-SHD",
+        "data": "Mail ID of H-SHD",
+        "expected": "No Historical-lane entry for H-SHD"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: SHREDGONE",
+        "expected": "No OCR excerpt row; message \"No results\" (or no H-SHD match)"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail ID, match type: Exact Match, search: <Mail ID of H-SHD>",
+        "expected": "H-SHD is found by Mail ID as before (no content match)"
+      }
+    ]
+  },
+  {
+    "id": "TC-12",
+    "covers": [
+      "AC-1.3"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should process a Pickup Completed item",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-PU (account main): historical, keyword PICKUPELM on p1, Pickup Completed by the Operator.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that includes H-PU and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-PU",
+        "data": "Mail ID of H-PU",
+        "expected": "H-PU \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: PICKUPELM",
+        "expected": "H-PU is returned with an OCR excerpt row"
+      },
+      {
+        "action": "Click the excerpt row",
+        "data": "N/A",
+        "expected": "The PDF opens on page 1; the item still shows status Pickup Completed"
+      }
+    ]
+  },
+  {
+    "id": "TC-13",
+    "covers": [
+      "AC-1.3"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should process a Shipment Completed item",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-SH (account main): historical, keyword SHIPWILLOW on p1, Shipment Completed (needs a store with shipment methods; Anaheim beta has none — use a store that has them or a production-copied item that is already Shipment Completed).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <account number of H-SH>",
+        "expected": "A confirmation shows a count that includes H-SH and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-SH",
+        "data": "Mail ID of H-SH",
+        "expected": "H-SH \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: <owner email of H-SH>, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: SHIPWILLOW",
+        "expected": "H-SH is returned with an OCR excerpt row"
+      }
+    ]
+  },
+  {
+    "id": "TC-14",
+    "covers": [
+      "AC-1.5"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should not submit an item whose digital copy was permanently deleted (Trash)",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-TR (account main): historical, keyword FROSTGONE on p1, Discard completed with \"delete digital copy\" (in Trash, content gone).",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that does NOT include H-TR and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-TR",
+        "data": "Mail ID of H-TR",
+        "expected": "No Historical-lane entry for H-TR"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: FROSTGONE",
+        "expected": "No OCR excerpt row for H-TR"
+      }
+    ]
+  },
+  {
+    "id": "TC-15",
+    "covers": [
+      "AC-G08"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should exclude an item returned to the store from historical OCR",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-RET (account main): historical, keyword RETURNPINE on p1, \"Return to store\" completed.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that does NOT include H-RET and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-RET",
+        "data": "Mail ID of H-RET",
+        "expected": "No Historical-lane entry for H-RET"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: RETURNPINE",
+        "expected": "No OCR excerpt row for H-RET"
+      }
+    ]
+  },
+  {
+    "id": "TC-16",
+    "covers": [
+      "AC-1.4",
+      "AC-3.6"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should exclude items without a completed Open & Scan and keep them searchable by Sender Name and Mail ID",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-NOSC (account main): envelope image only, sender \"Quillbrook Partners\", Open & Scan never requested; item H-PEND: Open & Scan requested but not completed.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that excludes H-NOSC and H-PEND and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail IDs of H-NOSC, H-PEND",
+        "data": "Mail IDs of H-NOSC, H-PEND",
+        "expected": "No Historical-lane entries for either item"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Sender Name, match type: Exact Match, search: Quillbrook Partners",
+        "expected": "H-NOSC is listed (sender match)"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail ID, match type: Exact Match, search: <Mail ID of H-PEND>",
+        "expected": "H-PEND is listed (Mail ID match)"
+      }
+    ]
+  },
+  {
+    "id": "TC-17",
+    "covers": [
+      "AC-1.7"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should not reprocess a PDF already indexed by the new-scan lane",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item N1 (account main): scanned while \"New scans & rescans\" was On, keyword NEWLANE on p1, already \"Completed\" in the New lane.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of N1",
+        "data": "Mail ID of N1",
+        "expected": "One New-lane entry \"Completed\""
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that does NOT include N1 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of N1",
+        "data": "Mail ID of N1",
+        "expected": "Still only the New-lane entry; no Historical-lane entry for N1"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: NEWLANE",
+        "expected": "N1 is listed with exactly one excerpt row (no duplicate)"
+      }
+    ]
+  },
+  {
+    "id": "TC-18",
+    "covers": [
+      "AC-1.7"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should not create duplicate results when the same prompt is run twice",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H1 was processed in TC-02.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Edge",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that does NOT include H1 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Immediately open the prompt again for the same account and confirm",
+        "data": "account number: <main account number>",
+        "expected": "Either the second run is blocked (\"a run is already in progress\") or it counts only files not yet processed"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H1",
+        "data": "Mail ID of H1",
+        "expected": "H1 has a single Historical-lane \"Completed\" entry from TC-02, no new attempt"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HISTORYOAK",
+        "expected": "H1 shows exactly one excerpt row (PDF 1, page 2)"
+      }
+    ]
+  },
+  {
+    "id": "TC-19",
+    "covers": [
+      "AC-G03"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should treat a PDF scanned while \"New scans & rescans\" is Off as historical and process it",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Item H-OFF (account main) has a pending Open & Scan request; test file OFFSWITCH_2p.pdf (keyword OFFSWITCH on p2). The user approved switching \"New scans & rescans\" Off and On.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Turn \"New scans & rescans\" Off",
+        "data": "N/A",
+        "expected": "The switch shows Off after a page refresh"
+      },
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Complete the Open & Scan of H-OFF",
+        "data": "file: OFFSWITCH_2p.pdf",
+        "expected": "The scan completes normally"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-OFF",
+        "data": "Mail ID of H-OFF",
+        "expected": "No New-lane entry for H-OFF"
+      },
+      {
+        "action": "Turn \"New scans & rescans\" On again",
+        "data": "N/A",
+        "expected": "Switch On; H-OFF is still not processed by the New lane"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that includes H-OFF and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-OFF",
+        "data": "Mail ID of H-OFF",
+        "expected": "H-OFF \"Completed\" in the Historical lane"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: OFFSWITCH",
+        "expected": "H-OFF is returned with an excerpt row on page 2"
+      }
+    ]
+  },
+  {
+    "id": "TC-20",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should process a 99-page item and exclude a 100-page item",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Historical items H-99 (one PDF, 99 pages, keyword NINETYNINE on p99) and H-100 (one PDF, 100 pages, keyword ONEHUNDRED on p100), both under 40 MB.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Boundary",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that includes H-99 and excludes H-100 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail IDs of H-99, H-100",
+        "data": "Mail IDs of H-99, H-100",
+        "expected": "H-99 \"Completed\" (99 pages); H-100 has no entry or is logged as excluded by the limit"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: NINETYNINE",
+        "expected": "H-99 returned, page 99"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ONEHUNDRED",
+        "expected": "No OCR match for H-100"
+      }
+    ]
+  },
+  {
+    "id": "TC-21",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should process an item just under 40 MB and exclude one of 40 MB or more",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. ASSUMED limit definition: 40 MB = 40 × 1,048,576 bytes of stored content files per mail item (developers to confirm). Historical items H-39 (39.9 MB, keyword UNDERFORTY) and H-40 (40.0 MB, keyword ATFORTY), each under 100 pages.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Boundary",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that includes H-39 and excludes H-40 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail IDs of H-39, H-40",
+        "data": "Mail IDs of H-39, H-40",
+        "expected": "H-39 \"Completed\"; H-40 not processed (no entry or \"excluded: size\")"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: UNDERFORTY",
+        "expected": "H-39 returned"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: ATFORTY",
+        "expected": "No OCR match for H-40"
+      }
+    ]
+  },
+  {
+    "id": "TC-22",
+    "covers": [
+      "AC-G06"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should apply the page limit to all content files of the mail item together",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Historical item H-SPLIT: PDF 1 (60 pages) + PDF 2 (40 pages) = 100 pages, keyword SPLITLIMIT on PDF 1 p1; item H-SPLIT99: 60 + 39 pages, keyword SPLITOK.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Boundary",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows a count that excludes both PDFs of H-SPLIT and includes both PDFs of H-SPLIT99 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail IDs of H-SPLIT, H-SPLIT99",
+        "data": "Mail IDs of H-SPLIT, H-SPLIT99",
+        "expected": "H-SPLIT not processed; H-SPLIT99 both PDFs \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: SPLITLIMIT",
+        "expected": "No OCR match for H-SPLIT"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: SPLITOK",
+        "expected": "H-SPLIT99 returned"
+      }
+    ]
+  },
+  {
+    "id": "TC-23",
+    "covers": [
+      "AC-G04"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that user should find Arabic historical content with the correct (not garbled) text",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Historical item H-AR: PDF 3 pages, Arabic text \"مستند اختبار تاريخي\" on page 2.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-AR",
+        "data": "Mail ID of H-AR",
+        "expected": "H-AR \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: مستند اختبار تاريخي",
+        "expected": "H-AR returned with an excerpt row on page 2; the excerpt shows the Arabic words right-to-left, not Latin garbage (known risk PSM-12833)"
+      }
+    ]
+  },
+  {
+    "id": "TC-24",
+    "covers": [
+      "AC-G04"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that user should find both languages of a mixed-language historical item",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Historical item H-MIX: page 1 English \"MAPLEGROVE\" + Arabic \"شجرة القيقب\"; page 2 French \"Château Élysée\".",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-MIX",
+        "data": "Mail ID of H-MIX",
+        "expected": "H-MIX \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: MAPLEGROVE",
+        "expected": "H-MIX page 1"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: شجرة القيقب",
+        "expected": "H-MIX page 1"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: Château Élysée",
+        "expected": "H-MIX page 2 (accents kept)"
+      }
+    ]
+  },
+  {
+    "id": "TC-25",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should process historical content of a Suspended account",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account susp is Suspended (checked in Manager → Customers); its historical item has keyword SUSPENDOAK on p1.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Manager web app",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Log in as Super Admin",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Manager dashboard is displayed"
+      },
+      {
+        "action": "Open the account in Manager → Customers",
+        "data": "account: susp",
+        "expected": "The account / subscription status is Suspended"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <susp account number>",
+        "expected": "A confirmation shows a count greater than 0 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of the susp item",
+        "data": "Mail ID of the susp item",
+        "expected": "The item is \"Completed\" in the Historical lane"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: <susp email>, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: SUSPENDOAK",
+        "expected": "The item is returned with an OCR excerpt row (or, if login is blocked by the status, confirm through Operator remote login)"
+      }
+    ]
+  },
+  {
+    "id": "TC-26",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should process historical content of a Grace period account",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account grace is Grace period (checked in Manager → Customers); its historical item has keyword GRACEBIRCH on p1.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Manager web app",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Log in as Super Admin",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Manager dashboard is displayed"
+      },
+      {
+        "action": "Open the account in Manager → Customers",
+        "data": "account: grace",
+        "expected": "The account / subscription status is Grace period"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <grace account number>",
+        "expected": "A confirmation shows a count greater than 0 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of the grace item",
+        "data": "Mail ID of the grace item",
+        "expected": "The item is \"Completed\" in the Historical lane"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: <grace email>, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: GRACEBIRCH",
+        "expected": "The item is returned with an OCR excerpt row (or, if login is blocked by the status, confirm through Operator remote login)"
+      }
+    ]
+  },
+  {
+    "id": "TC-27",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should process historical content of a Active with a deactivated subscription account",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account deact is Active with a deactivated subscription (checked in Manager → Customers); its historical item has keyword DEACTFERN on p1.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Manager web app",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Log in as Super Admin",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Manager dashboard is displayed"
+      },
+      {
+        "action": "Open the account in Manager → Customers",
+        "data": "account: deact",
+        "expected": "The account / subscription status is Active with a deactivated subscription"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <deact account number>",
+        "expected": "A confirmation shows a count greater than 0 and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of the deact item",
+        "data": "Mail ID of the deact item",
+        "expected": "The item is \"Completed\" in the Historical lane"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: <deact email>, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: DEACTFERN",
+        "expected": "The item is returned with an OCR excerpt row (or, if login is blocked by the status, confirm through Operator remote login)"
+      }
+    ]
+  },
+  {
+    "id": "TC-28",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should exclude historical content of a Closed account",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account closed1 has a historical item (keyword CLOSEDASH) and was closed WITHOUT data deletion.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Open the prompt \"All eligible historical content\" and read the count (Cancel unless an all-accounts run is approved)",
+        "data": "N/A",
+        "expected": "closed1 files are not part of the count (compare with the one-account prompt for closed1, which shows 0 or rejects it)"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by account closed1",
+        "data": "account closed1",
+        "expected": "No Historical-lane entries for closed1 after the last run"
+      },
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Open the closed1 profile (Customers → search) and check its items",
+        "data": "account: closed1",
+        "expected": "Status Closed; items unchanged"
+      }
+    ]
+  },
+  {
+    "id": "TC-29",
+    "covers": [
+      "AC-1.6",
+      "AC-5.1"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should queue the unprocessed eligible PDFs of a reopened account and make them searchable",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account reopen1 has historical item H-RO (keyword REOPENASH, content kept) and was closed without data deletion; not processed.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Open Customers → reopen1 → Reopen and confirm",
+        "data": "account: reopen1",
+        "expected": "The account is reopened (status Active). If reopen returns 422 for a missing email domain, append @softxpertdev.com to the owner email and retry"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by account reopen1",
+        "data": "account reopen1",
+        "expected": "H-RO is queued in the Historical lane without anyone running a prompt (or within the next scheduled run) and ends \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: <reopen1 email>, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: REOPENASH",
+        "expected": "H-RO is returned with an OCR excerpt row"
+      }
+    ]
+  },
+  {
+    "id": "TC-30",
+    "covers": [
+      "AC-5.2"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should not restore or process permanently deleted content after an account is reopened",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account reopen2 had historical item H-RD (keyword DELETEDASH) whose digital copy was permanently deleted (closure with data deletion or \"delete images for closed accounts\" job ran).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Reopen account reopen2",
+        "data": "account: reopen2",
+        "expected": "Account reopened"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by account reopen2",
+        "data": "account reopen2",
+        "expected": "No Historical-lane entry for H-RD"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: <reopen2 email>, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Open item H-RD",
+        "data": "Mail ID of H-RD",
+        "expected": "The deleted content is not restored (no PDF to view)"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: DELETEDASH",
+        "expected": "No OCR match"
+      }
+    ]
+  },
+  {
+    "id": "TC-31",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should stop processing an account that is closed while its historical items are queued",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account close2 has 10 historical items (keyword CLOSEMID on each). The user approved the run.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Edge",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <close2 account number>",
+        "expected": "A confirmation shows 10 files and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "While the run is in progress, close account close2 (without data deletion)",
+        "data": "account: close2",
+        "expected": "Account closed"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by account close2",
+        "data": "account close2",
+        "expected": "Items already started finish; no item starts after the closure time"
+      },
+      {
+        "action": "Compare the number of \"Completed\" items with 10",
+        "data": "N/A",
+        "expected": "Fewer than 10 completed; the rest have no entry"
+      }
+    ]
+  },
+  {
+    "id": "TC-32",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should not process historical items when a prompt is run while the Historical switch is Off",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. EXPECTED RESULT ASSUMED — asked the PO (2026-12-15). The user approved switching \"Historical items\" Off. Account main has unprocessed historical item H-SWOFF.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Turn \"Historical items\" Off",
+        "data": "N/A",
+        "expected": "Switch Off after refresh"
+      },
+      {
+        "action": "Run the prompt \"One customer account\" for account main",
+        "data": "account number: <main account number>",
+        "expected": "ASSUMED: the prompt is blocked or shows \"Historical processing is turned off\"; nothing starts"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-SWOFF",
+        "data": "Mail ID of H-SWOFF",
+        "expected": "No Historical-lane entry"
+      },
+      {
+        "action": "Turn \"Historical items\" On again",
+        "data": "N/A",
+        "expected": "Switch On"
+      }
+    ]
+  },
+  {
+    "id": "TC-33",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should finish the current mail item and start no further item when the Historical switch is turned Off",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account bulk has 20 historical items, one of them H-BIG with 3 PDFs. The user approved the run and the switch change.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <bulk account number>",
+        "expected": "A confirmation shows 20 items and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "When the log shows H-BIG started, turn \"Historical items\" Off",
+        "data": "N/A",
+        "expected": "Switch Off"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by account bulk",
+        "data": "account bulk",
+        "expected": "All 3 PDFs of H-BIG finish; no other item starts after the switch time"
+      },
+      {
+        "action": "Wait 15 minutes and refresh the log",
+        "data": "N/A",
+        "expected": "Still no new Historical-lane entry for account bulk"
+      }
+    ]
+  },
+  {
+    "id": "TC-34",
+    "covers": [
+      "AC-G01"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should not resume when the Historical switch is turned On again until a prompt is run, then continue with the remaining items",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Continues from TC-33: account bulk has items left unprocessed.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Turn \"Historical items\" On",
+        "data": "N/A",
+        "expected": "Switch On"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by account bulk (wait 15 minutes)",
+        "data": "account bulk (wait 15 minutes)",
+        "expected": "No new Historical-lane entry — nothing resumes by itself"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <bulk account number>",
+        "expected": "A confirmation shows only the remaining items and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by account bulk",
+        "data": "account bulk",
+        "expected": "Only the remaining items are processed; items completed before the stop are not reprocessed"
+      }
+    ]
+  },
+  {
+    "id": "TC-35",
+    "covers": [
+      "AC-2.3"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the two switches should not affect each other's lane",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Items: H-LANE (historical, unprocessed) and a pending Open & Scan request N-LANE. The user approved the switch changes.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the OCR section of the Developer Dashboard",
+        "data": "N/A",
+        "expected": "The switches \"New scans & rescans\" and \"Historical items\", the two historical prompts (\"One customer account\" / \"All eligible historical content\"), the counters and the OCR log are displayed"
+      },
+      {
+        "action": "Turn \"Historical items\" Off (keep \"New scans & rescans\" On)",
+        "data": "N/A",
+        "expected": "Only the Historical switch is Off"
+      },
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Complete the Open & Scan of N-LANE",
+        "data": "file: NLANE_2p.pdf",
+        "expected": "Scan completes"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of N-LANE",
+        "data": "Mail ID of N-LANE",
+        "expected": "N-LANE \"Completed\" in the New lane (Historical Off does not stop it)"
+      },
+      {
+        "action": "Turn \"Historical items\" On and \"New scans & rescans\" Off, then run the one-account prompt for main",
+        "data": "account number: <main account number>",
+        "expected": "Prompt runs"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-LANE",
+        "data": "Mail ID of H-LANE",
+        "expected": "H-LANE \"Completed\" in the Historical lane (New Off does not stop it)"
+      },
+      {
+        "action": "Turn \"New scans & rescans\" On again",
+        "data": "N/A",
+        "expected": "Both switches On"
+      }
+    ]
+  },
+  {
+    "id": "TC-36",
+    "covers": [
+      "AC-2.4"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should process a new Open & Scan PDF before queued historical PDFs",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. ASSUMED measurable rule (gap analysis): a new Open & Scan PDF completed while historical PDFs are queued finishes OCR before the queued historical PDFs. Account bulk2 has 30 queued historical items; N-PRIO has a pending Open & Scan.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <bulk2 account number>",
+        "expected": "A confirmation shows 30 items and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Right after the run starts, complete the Open & Scan of N-PRIO",
+        "data": "file: NPRIO_1p.pdf",
+        "expected": "Scan completes; note the time (UTC)"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of N-PRIO and account bulk2",
+        "data": "Mail ID of N-PRIO and account bulk2",
+        "expected": "N-PRIO is \"Completed\" in the New lane within the normal new-scan time, before the last queued historical items of bulk2"
+      }
+    ]
+  },
+  {
+    "id": "TC-37",
+    "covers": [
+      "AC-2.5",
+      "AC-2.6"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that operator should complete Open & Scan, Rescan and other operations normally during a historical run",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. A historical run for account bulk3 (≥ 30 items) is in progress. Account main has pending requests: Open & Scan (N-OS), Rescan (N-RS), Discard (N-DC).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Complete the Open & Scan of N-OS",
+        "data": "file: NOS_2p.pdf",
+        "expected": "Completes in the usual time (no spinner > 10 s, no error)"
+      },
+      {
+        "action": "Complete the Rescan of N-RS",
+        "data": "file: NRS_2p.pdf",
+        "expected": "Completes normally"
+      },
+      {
+        "action": "Complete the Discard of N-DC",
+        "data": "N/A",
+        "expected": "Completes normally"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Open Inbox, All Mail Items and Scan Archive",
+        "data": "N/A",
+        "expected": "Each page loads in under 5 s as before"
+      }
+    ]
+  },
+  {
+    "id": "TC-38",
+    "covers": [
+      "AC-2.3"
+    ],
+    "type": "Functional",
+    "title": "[Operator][Functional] check that the system should keep only the Rescan result searchable when an item is rescanned while its historical job is queued",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Historical item H-RS (keyword OLDBIRCH p1) is queued in a running historical run; Rescan request pending with file HRS_new_2p.pdf (keyword NEWBIRCH p2).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Edge",
+    "steps": [
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Complete the content Rescan of H-RS before its historical job runs",
+        "data": "file: HRS_new_2p.pdf",
+        "expected": "Rescan completes"
+      },
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-RS",
+        "data": "Mail ID of H-RS",
+        "expected": "The New lane processes the rescanned PDF; the historical job for the old PDF is dropped or skipped"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: NEWBIRCH",
+        "expected": "H-RS returned once, page 2"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: OLDBIRCH",
+        "expected": "No OCR match (old version not searchable)"
+      }
+    ]
+  },
+  {
+    "id": "TC-39",
+    "covers": [
+      "AC-2.7"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that user should view the original PDF while its historical OCR is pending, running or failed",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Items: H-PENDV (historical, not processed), H-HARD (Hard failure). A historical run is started for main.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Open H-PENDV and view its PDF",
+        "data": "Mail ID of H-PENDV",
+        "expected": "The original PDF opens and all pages display"
+      },
+      {
+        "action": "Open H-PENDV again while the log shows it running",
+        "data": "N/A",
+        "expected": "PDF opens normally"
+      },
+      {
+        "action": "Open H-HARD and view its PDF",
+        "data": "Mail ID of H-HARD",
+        "expected": "The original PDF opens as before (no error caused by the OCR failure)"
+      }
+    ]
+  },
+  {
+    "id": "TC-40",
+    "covers": [
+      "AC-3.5"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that user should not get OCR matches from historical PDFs that are pending, failed or not indexed",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H-PENDV (pending, keyword PENDINGLARK), H-HARD (Hard failure, keyword HARDLARK).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: PENDINGLARK",
+        "expected": "No OCR excerpt row"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HARDLARK",
+        "expected": "No OCR excerpt row"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail ID, match type: Exact Match, search: <Mail ID of H-PENDV>",
+        "expected": "H-PENDV still found by Mail ID"
+      }
+    ]
+  },
+  {
+    "id": "TC-41",
+    "covers": [
+      "AC-3.3"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that user should open the correct mail item, PDF and page from a historical OCR match",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H-MULTI processed (TC-08); H1 processed (TC-02).",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HISTORYOAK",
+        "expected": "H1, PDF 1, page 2 — Mail ID matches the item card"
+      },
+      {
+        "action": "Click the excerpt row",
+        "data": "N/A",
+        "expected": "The viewer opens item H1 (same Mail ID), PDF 1, page 2 showing HISTORYOAK"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: CEDARFALL",
+        "expected": "H-MULTI rows PDF 1 p1, PDF 2 p2, PDF 2 p4"
+      },
+      {
+        "action": "Click PDF 2 p2",
+        "data": "N/A",
+        "expected": "Viewer opens PDF 2 page 2 of H-MULTI (no page offset)"
+      }
+    ]
+  },
+  {
+    "id": "TC-42",
+    "covers": [
+      "AC-3.2",
+      "AC-7.2"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should keep the original historical PDF unchanged after processing",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Before the run: original PDF of H1 downloaded and its SHA-256 and size saved.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Tick H1 → Download → \"Download original\" → Download PDF",
+        "data": "item: H1",
+        "expected": "A PDF downloads"
+      },
+      {
+        "action": "Compute SHA-256 and size of the file and compare with the values saved before the run",
+        "data": "certutil -hashfile <file> SHA256",
+        "expected": "Hash and size are identical (searchable version is stored separately — PSM-12679)"
+      },
+      {
+        "action": "View H1 in the viewer",
+        "data": "N/A",
+        "expected": "Same pages, same look as before the run"
+      }
+    ]
+  },
+  {
+    "id": "TC-43",
+    "covers": [
+      "AC-4.1"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should retry a Soft failure up to 3 attempts in total",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. A developer provides a way to cause a Soft failure for item H-SOFT (Foxit error mapped to Soft). Retry delay: developers to confirm.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-SOFT",
+        "data": "Mail ID of H-SOFT",
+        "expected": "Attempt 1 Soft failure, then attempts 2 and 3 after the retry delay; no 4th attempt"
+      },
+      {
+        "action": "Check the failed-files list",
+        "data": "N/A",
+        "expected": "H-SOFT listed with Mail ID, account number, Foxit reason and type Soft"
+      }
+    ]
+  },
+  {
+    "id": "TC-44",
+    "covers": [
+      "AC-4.1",
+      "AC-4.2"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should not retry a Hard failure (corrupt or password-protected PDF) and should continue with the other PDFs",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Historical item H-HARD: PDF 1 corrupt / password-protected, PDF 2 valid (keyword AFTERHARD); item H-NEXT valid.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail IDs of H-HARD, H-NEXT",
+        "data": "Mail IDs of H-HARD, H-NEXT",
+        "expected": "H-HARD PDF 1: one attempt, Hard failure, no retry; H-HARD PDF 2 and H-NEXT \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: AFTERHARD",
+        "expected": "H-HARD PDF 2 is returned"
+      }
+    ]
+  },
+  {
+    "id": "TC-45",
+    "covers": [
+      "AC-G07"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that the system should retry a System failure (Foxit unavailable or timeout) up to 3 attempts",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. A developer makes the Foxit service unreachable (or forces a timeout) on beta for the test window; item H-SYS is historical.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-SYS",
+        "data": "Mail ID of H-SYS",
+        "expected": "Up to 3 attempts with type System; no 4th attempt"
+      },
+      {
+        "action": "Developer restores the Foxit service; run the one-account prompt again",
+        "data": "account number: <main account number>",
+        "expected": "H-SYS is skipped (AC-G09)"
+      }
+    ]
+  },
+  {
+    "id": "TC-46",
+    "covers": [
+      "AC-4.3",
+      "AC-7.1"
+    ],
+    "type": "Functional",
+    "title": "[Dashboard][Functional] check that failure and retry records should contain no document text",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H-HARD and H-SOFT have failure entries; their documents contain the marker SECRETWORD.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail IDs of H-HARD, H-SOFT",
+        "data": "Mail IDs of H-HARD, H-SOFT",
+        "expected": "Entries show IDs, type, Foxit error code/text, pages, size"
+      },
+      {
+        "action": "Open each entry's details and search the page (Ctrl+F)",
+        "data": "SECRETWORD",
+        "expected": "SECRETWORD is not found anywhere in the log, details or failed-files list"
+      },
+      {
+        "action": "Ask the developer to grep the application logs / error reports of the run",
+        "data": "SECRETWORD",
+        "expected": "No match (evidence attached by the developer)"
+      }
+    ]
+  },
+  {
+    "id": "TC-47",
+    "covers": [
+      "AC-7.3"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that historical processing should not change item status, folder, metadata or PDF order",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Before the run: screenshot of H-MULTI (folder QA-12670, starred, status Scanned, PDF order 1 then 2) and of H-SA (Scan Archive).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Open folder QA-12670 and item H-MULTI",
+        "data": "N/A",
+        "expected": "Same folder, star, status, sender, dates and PDF order as the screenshot"
+      },
+      {
+        "action": "Open Scan Archive and item H-SA",
+        "data": "N/A",
+        "expected": "Still in Scan Archive with the same status"
+      }
+    ]
+  },
+  {
+    "id": "TC-48",
+    "covers": [
+      "AC-7.4"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that historical processing should not trigger Claude AI Summary",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H1 has no AI summary before the run (summary feature available on the account).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Negative",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <main account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Open item H1 after it is processed",
+        "data": "N/A",
+        "expected": "No new AI summary was generated; the summary area is as before the run"
+      },
+      {
+        "action": "Check Developer Dashboard → Logs → Queued Events for the run time",
+        "data": "N/A",
+        "expected": "No AI-summary events for H1"
+      }
+    ]
+  },
+  {
+    "id": "TC-49",
+    "covers": [
+      "AC-7.5"
+    ],
+    "type": "Functional",
+    "title": "[Manager][Functional] check that Manager downloads and Open & Scan email attachments should stay unchanged",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H1 processed; Open & Scan email notifications with attachments enabled on account main; N-EM pending Open & Scan.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Manager web app",
+        "data": "URL: https://managerbeta.postscanmail.com/",
+        "expected": "The Manager login page is displayed"
+      },
+      {
+        "action": "Log in as Super Admin",
+        "data": "username: helmy, password: 1234",
+        "expected": "Login succeeds and the Manager dashboard is displayed"
+      },
+      {
+        "action": "Open account main → mail items → H1 → download the PDF",
+        "data": "item: H1",
+        "expected": "The original PDF downloads (same hash as before processing)"
+      },
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Complete the Open & Scan of N-EM",
+        "data": "file: NEM_1p.pdf",
+        "expected": "Scan completes"
+      },
+      {
+        "action": "Open the catch-all inbox and the Open & Scan email for N-EM",
+        "data": "Roundcube catch-all",
+        "expected": "The email has the scanned PDF attached as before"
+      }
+    ]
+  },
+  {
+    "id": "TC-50",
+    "covers": [
+      "AC-7.5"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that Automations > Specific Sender should behave as before",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Automation on account main: Specific Sender \"Harborline Co\" → auto Open & Scan. A new item from Harborline Co is assigned.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Open Settings → Automations and check the Specific Sender rule",
+        "data": "sender: Harborline Co",
+        "expected": "Rule present and enabled"
+      },
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Assign a new item from \"Harborline Co\" to account main",
+        "data": "sender: Harborline Co",
+        "expected": "An Open & Scan request is created automatically, as before"
+      },
+      {
+        "action": "Complete the scan",
+        "data": "file: HARB_1p.pdf",
+        "expected": "Completes; processed in the New lane, not the Historical lane"
+      }
+    ]
+  },
+  {
+    "id": "TC-51",
+    "covers": [
+      "AC-G05"
+    ],
+    "type": "Functional",
+    "title": "[Mailbox][Functional] check that the system should process historical content of a HIPAA mailbox like any other mailbox",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Account hipaa has HIPAA enabled (Manager) and historical item H-HIP (keyword HIPAAPINE).",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Functional, Positive",
+    "steps": [
+      {
+        "action": "Open the Developer Dashboard",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "The Developer Dashboard login page is displayed"
+      },
+      {
+        "action": "Log in to the Developer Dashboard",
+        "data": "username: admin, password: 1234",
+        "expected": "Login succeeds; the OCR section (switches, prompts, counters, log) is available in the menu"
+      },
+      {
+        "action": "Open the historical prompt \"One customer account\" and enter the account number",
+        "data": "account number: <hipaa account number>",
+        "expected": "A confirmation shows the number of eligible, not yet indexed PDFs of the account and Confirm / Cancel buttons"
+      },
+      {
+        "action": "Click Confirm",
+        "data": "N/A",
+        "expected": "The run starts; a success message is shown and the OCR log gets Historical-lane entries for the account"
+      },
+      {
+        "action": "Wait for processing, then filter the OCR log by Mail ID of H-HIP",
+        "data": "Mail ID of H-HIP",
+        "expected": "H-HIP \"Completed\""
+      },
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.hipaa@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HIPAAPINE",
+        "expected": "H-HIP returned to the customer"
+      }
+    ]
+  },
+  {
+    "id": "TC-52",
+    "covers": [
+      "AC-7.2"
+    ],
+    "type": "Authorization",
+    "title": "[Mailbox][Authorization] check that user should not find another account's historical OCR content",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H1 (account main) processed with keyword HISTORYOAK; account other (qa.psm12670.other@) has no such item.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Authorization, Negative",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.other@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HISTORYOAK",
+        "expected": "No results; nothing from account main is shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail ID, match type: Exact Match, search: <Mail ID of H1>",
+        "expected": "No results"
+      }
+    ]
+  },
+  {
+    "id": "TC-53",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "Authorization",
+    "title": "[Operator][Authorization] check that operator should not reach the Developer Dashboard OCR prompts (UI or API → 401/403)",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. Operator anaheim-admin@ is logged in to the Operator app; no Developer Dashboard session.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Authorization, Negative",
+    "steps": [
+      {
+        "action": "Open the Operator web app",
+        "data": "URL: https://operatorbeta.postscanmail.com/",
+        "expected": "The Operator login page is displayed"
+      },
+      {
+        "action": "Log in as the operator",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Operator dashboard of store Anaheim is displayed"
+      },
+      {
+        "action": "Check the Operator menu for OCR switches or historical prompts",
+        "data": "N/A",
+        "expected": "No OCR control page or prompt in the Operator app"
+      },
+      {
+        "action": "Open the Developer Dashboard OCR URL in the same browser",
+        "data": "URL: https://ml-api-beta.maillabs.com/developer-dashboard",
+        "expected": "Redirected to the Developer Dashboard login; no OCR data shown"
+      },
+      {
+        "action": "Log in to the Developer Dashboard with the operator credentials",
+        "data": "username: anaheim-admin@softxpertdev.com, password: 12345678",
+        "expected": "Login rejected"
+      }
+    ]
+  },
+  {
+    "id": "TC-54",
+    "covers": [
+      "REQ-01"
+    ],
+    "type": "Authentication",
+    "title": "[Mailbox][Authentication] check that user should be sent to login when the session expires during a content search",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H1 processed.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Authentication, Negative",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In a second tab log out of the Mailbox",
+        "data": "N/A",
+        "expected": "Login page shown in the second tab"
+      },
+      {
+        "action": "In the first tab search for the keyword",
+        "data": "filter: Mail Content, search: HISTORYOAK",
+        "expected": "No results are shown; the user is redirected to login (API 401)"
+      }
+    ]
+  },
+  {
+    "id": "TC-55",
+    "covers": [
+      "AC-3.3",
+      "AC-3.4"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should return historical OCR matches with Mail ID, PDF and page in the search response",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. API base https://ml-api-beta.maillabs.com; customer token of qa.psm12670.main@softxpertdev.com taken from DevTools after login (header Authorization: Bearer <TOKEN>). Search request <SEARCH_REQUEST> captured from the Mailbox content search (PSM-12652).",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "API, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Search CEDARFALL in the UI and copy the request from DevTools",
+        "data": "search: CEDARFALL",
+        "expected": "<SEARCH_REQUEST> captured; 200"
+      },
+      {
+        "action": "Replay <SEARCH_REQUEST> with the token",
+        "data": "search: CEDARFALL",
+        "expected": "200; H-MULTI returned once with 3 matches: (PDF 1, p1), (PDF 2, p2), (PDF 2, p4); Mail ID and item id equal H-MULTI"
+      },
+      {
+        "action": "Replay with search HISTORYOAK",
+        "data": "search: HISTORYOAK",
+        "expected": "200; H1 with one match (PDF 1, p2)"
+      }
+    ]
+  },
+  {
+    "id": "TC-56",
+    "covers": [
+      "AC-7.2"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should return 401 for a content search without a token",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. API base https://ml-api-beta.maillabs.com; customer token of qa.psm12670.main@softxpertdev.com taken from DevTools after login (header Authorization: Bearer <TOKEN>). Search request <SEARCH_REQUEST> captured from the Mailbox content search (PSM-12652).",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Replay <SEARCH_REQUEST> without the Authorization header",
+        "data": "no token",
+        "expected": "401; no item data in the body"
+      },
+      {
+        "action": "Replay with a logged-out token",
+        "data": "token after logout",
+        "expected": "401"
+      },
+      {
+        "action": "Replay with a malformed token",
+        "data": "Bearer abc",
+        "expected": "401"
+      }
+    ]
+  },
+  {
+    "id": "TC-57",
+    "covers": [
+      "AC-7.2"
+    ],
+    "type": "API",
+    "title": "[Mailbox][API] check that the system should return 403 for a content search on another account",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. API base https://ml-api-beta.maillabs.com; customer token of qa.psm12670.main@softxpertdev.com taken from DevTools after login (header Authorization: Bearer <TOKEN>). Search request <SEARCH_REQUEST> captured from the Mailbox content search (PSM-12652). Token of qa.psm12670.other@ also captured.",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Replay <SEARCH_REQUEST> for account main using the other account's token",
+        "data": "account id: <main account id>, token: <OTHER_TOKEN>",
+        "expected": "403 (or 404); no H1 data in the body"
+      },
+      {
+        "action": "Replay with the main token but the other account id",
+        "data": "account id: <other account id>",
+        "expected": "403/404"
+      }
+    ]
+  },
+  {
+    "id": "TC-58",
+    "covers": [
+      "AC-G02"
+    ],
+    "type": "API",
+    "title": "[Dashboard][API] check that the system should reject the prompt endpoints for non-Super-Admin tokens",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. API base https://ml-api-beta.maillabs.com; customer token of qa.psm12670.main@softxpertdev.com taken from DevTools after login (header Authorization: Bearer <TOKEN>). Search request <SEARCH_REQUEST> captured from the Mailbox content search (PSM-12652). Prompt request <PROMPT_REQUEST> captured from the Developer Dashboard (one-account prompt, Cancelled before confirm where possible).",
+    "priority": "High",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "API, Negative",
+    "steps": [
+      {
+        "action": "Replay <PROMPT_REQUEST> without a session/token",
+        "data": "no auth",
+        "expected": "401 or redirect to the Developer Dashboard login; no run starts"
+      },
+      {
+        "action": "Replay with the customer token",
+        "data": "token: <TOKEN>",
+        "expected": "401/403; no run starts"
+      },
+      {
+        "action": "Replay with an Operator token",
+        "data": "token: <OPERATOR_TOKEN>",
+        "expected": "401/403; no run starts"
+      },
+      {
+        "action": "Check the OCR log",
+        "data": "N/A",
+        "expected": "No Historical-lane entries created by these calls"
+      }
+    ]
+  },
+  {
+    "id": "TC-59",
+    "covers": [
+      "AC-3.3"
+    ],
+    "type": "UI",
+    "title": "[Mailbox][UI] check that user should see a historical match shown the same way as a new-scan match",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H1 (historical, HISTORYOAK) and N1 (new lane, NEWLANE) processed.",
+    "priority": "Normal",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "UI, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: HISTORYOAK",
+        "expected": "H1 excerpt row: highlighted keyword, PDF number, page number"
+      },
+      {
+        "action": "In the Inbox search box select the filter and match type, type the search text and press Enter",
+        "data": "filter: Mail Content, match type: Exact Match, search: NEWLANE",
+        "expected": "N1 excerpt row in the same layout, fonts, colours and labels as H1; nothing marks one as \"historical\""
+      }
+    ]
+  },
+  {
+    "id": "TC-60",
+    "covers": [
+      "REQ-02"
+    ],
+    "type": "Responsiveness",
+    "title": "[Mailbox][Responsiveness] check that user should search and open historical content at tablet and mobile widths",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. H-MULTI processed.",
+    "priority": "Low",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Responsiveness, Positive",
+    "steps": [
+      {
+        "action": "Open the Mailbox web app",
+        "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+        "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+      },
+      {
+        "action": "Log in as the customer",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+      },
+      {
+        "action": "Set the browser width to 768 px and search CEDARFALL",
+        "data": "width: 768, search: CEDARFALL",
+        "expected": "Results and excerpt rows fit the screen without horizontal scroll"
+      },
+      {
+        "action": "Set the width to 375 px and repeat",
+        "data": "width: 375",
+        "expected": "Results readable; excerpt text wraps; rows tappable"
+      },
+      {
+        "action": "Tap the PDF 2 p4 row",
+        "data": "N/A",
+        "expected": "Viewer opens PDF 2 page 4 and fits the screen"
+      }
+    ]
+  },
+  {
+    "id": "TC-61",
+    "covers": [
+      "AC-7.5"
+    ],
+    "type": "Mobile view",
+    "title": "[Mobile][Functional] check that the mobile app should show and open historically processed items as before",
+    "preconditions": "Beta with PSM-12643, PSM-12652, PSM-12670 and PSM-12901 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On unless stated. Historical test items are prepared per 02_Test-Cases/PSM-12670_test-data.md (Open & Scan completed while \"New scans & rescans\" was Off, so they are not OCR-processed yet). Every switch change or prompt run on beta needs the user's OK for that run. iOS app on BrowserStack (or Android device) logged in as account main; H1 and H-MULTI processed.",
+    "priority": "Low",
+    "status": "Draft",
+    "component": "Historical OCR",
+    "labels": "Mobile view, Positive",
+    "steps": [
+      {
+        "action": "Open the mobile app and log in",
+        "data": "email: qa.psm12670.main@softxpertdev.com, password: 12345678",
+        "expected": "Inbox shown"
+      },
+      {
+        "action": "Open item H1 and view its PDF",
+        "data": "item: H1",
+        "expected": "PDF opens as before; no error, no extra file"
+      },
+      {
+        "action": "Open item H-MULTI",
+        "data": "item: H-MULTI",
+        "expected": "Both PDFs listed in the same order; status and folder unchanged"
+      }
+    ]
+  }
+]

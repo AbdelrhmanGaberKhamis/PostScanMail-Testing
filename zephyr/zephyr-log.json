@@ -8793,5 +8793,914 @@
         "status": "Pass"
       }
     ]
+  },
+  {
+    "at": "2026-12-15T04:01:32.568Z",
+    "action": "push",
+    "csv": "releases/R95/R95 S1/PSM-12661 - Mailbox - Open Mail Content on the Matching Page/02_Test-Cases/PSM-12661_Open-Matching-Page_Zephyr.csv",
+    "story": "PSM-12661",
+    "folder": "Stories/PSM-12661 Open-Matching-Page",
+    "created": [
+      {
+        "key": "PSM-T39341",
+        "name": "[Mailbox][Functional] check that user should open the matching PDF on the page that contains the selected OCR match when the item has a single match"
+      },
+      {
+        "key": "PSM-T39342",
+        "name": "[Mailbox][Functional] check that user should open the page of the selected match when one PDF has matches on several pages"
+      },
+      {
+        "key": "PSM-T39343",
+        "name": "[Mailbox][Functional] check that user should open the second content PDF on its matching page when the match is in the item's second PDF"
+      },
+      {
+        "key": "PSM-T39344",
+        "name": "[Mailbox][Functional] check that user should open page 1 when the OCR match is on the first page of the PDF"
+      },
+      {
+        "key": "PSM-T39345",
+        "name": "[Mailbox][Functional] check that user should open the last page when the OCR match is on the last page of a multi-page PDF"
+      },
+      {
+        "key": "PSM-T39346",
+        "name": "[Mailbox][Functional] check that user should open the same page from each excerpt when the text appears twice on one page"
+      },
+      {
+        "key": "PSM-T39347",
+        "name": "[Mailbox][Functional] check that user should open the matching page from a Partial Match search result"
+      },
+      {
+        "key": "PSM-T39348",
+        "name": "[Mailbox][Functional] check that user should open the matching page from a match shown on the second page of the excerpt pager"
+      },
+      {
+        "key": "PSM-T39349",
+        "name": "[Mailbox][Functional] check that user should open the matching page of a match in Arabic right-to-left text"
+      },
+      {
+        "key": "PSM-T39350",
+        "name": "[Mailbox][Functional] check that user should open the matching page from the search results in All Mail Items"
+      },
+      {
+        "key": "PSM-T39351",
+        "name": "[Mailbox][Functional] check that user should open the matching page from the search results in Scan Archive"
+      },
+      {
+        "key": "PSM-T39352",
+        "name": "[Mailbox][Functional] check that user should open the matching page from the search results in Outgoing Mail"
+      },
+      {
+        "key": "PSM-T39353",
+        "name": "[Mailbox][Functional] check that user should open the matching page from the search results in Trash"
+      },
+      {
+        "key": "PSM-T39354",
+        "name": "[Mailbox][Functional] check that user should open the matching page from the search results in My Folders"
+      },
+      {
+        "key": "PSM-T39355",
+        "name": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when clicking the item of an OCR-only result"
+      },
+      {
+        "key": "PSM-T39356",
+        "name": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches both the Sender Name and the OCR content"
+      },
+      {
+        "key": "PSM-T39357",
+        "name": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches only the Sender Name"
+      },
+      {
+        "key": "PSM-T39358",
+        "name": "[Mailbox][Functional] check that user should see the mail item expand as today with the search kept when the item matches only the Mail ID"
+      },
+      {
+        "key": "PSM-T39359",
+        "name": "[Mailbox][Functional] check that user should still open a specific match after expanding and collapsing an item with several matches"
+      },
+      {
+        "key": "PSM-T39360",
+        "name": "[Mailbox][Functional] check that user should move between pages and PDFs with the existing viewer controls after opening a match"
+      },
+      {
+        "key": "PSM-T39361",
+        "name": "[Mailbox][Functional] check that the system should open the right viewer page when the item has a cover image and several content files before the matching page"
+      },
+      {
+        "key": "PSM-T39362",
+        "name": "[Mailbox][Functional] check that user should open the matching page of an uploaded image converted to PDF"
+      },
+      {
+        "key": "PSM-T39363",
+        "name": "[Mailbox][Functional] check that user should open mail items outside the search results exactly as before"
+      },
+      {
+        "key": "PSM-T39364",
+        "name": "[Mailbox][Functional] check that user should return to the same results, pager page, filters and match type after closing the opened match"
+      },
+      {
+        "key": "PSM-T39365",
+        "name": "[Mailbox][Functional] check that the system should go back to the search results on browser Back after opening a match"
+      },
+      {
+        "key": "PSM-T39366",
+        "name": "[Mailbox][Functional] check that the system should keep a usable state on page refresh after opening a match"
+      },
+      {
+        "key": "PSM-T39367",
+        "name": "[Mailbox][Functional] check that the system should open only the new page content after a Rescan replaces the PDF"
+      },
+      {
+        "key": "PSM-T39368",
+        "name": "[Mailbox][Functional] check that user should see the cannot-open message when the PDF was replaced by a Rescan after the results loaded"
+      },
+      {
+        "key": "PSM-T39369",
+        "name": "[Mailbox][Functional] check that user should see the cannot-open message when the digital copy was deleted after the results loaded"
+      },
+      {
+        "key": "PSM-T39370",
+        "name": "[Mailbox][Functional] check that the system should not start OCR processing or an AI Summary when a match is opened"
+      },
+      {
+        "key": "PSM-T39371",
+        "name": "[Mailbox][Functional] check that the system should open only the last selected page when two matches are clicked quickly"
+      },
+      {
+        "key": "PSM-T39372",
+        "name": "[Mailbox][UI] check that the OCR match should look clickable and show a loading state until the page opens"
+      },
+      {
+        "key": "PSM-T39373",
+        "name": "[Mailbox][UI] check that the viewer should show no extra text search box or text highlights after a match opens"
+      },
+      {
+        "key": "PSM-T39374",
+        "name": "[Mailbox][Authentication] check that the system should return 401 and redirect to login when a match is clicked after the session expired"
+      },
+      {
+        "key": "PSM-T39375",
+        "name": "[Mailbox][Authentication] check that the system should redirect a logged-out user to login when the opened match URL is used directly"
+      },
+      {
+        "key": "PSM-T39376",
+        "name": "[Mailbox][Authorization] check that a regular sub-user should open matches only for items they can see"
+      },
+      {
+        "key": "PSM-T39377",
+        "name": "[Mailbox][Authorization] check that the system should block opening a match when the item was moved to another user after the search"
+      },
+      {
+        "key": "PSM-T39378",
+        "name": "[Mailbox][Authorization] check that a non-admin Manager in remote login should not open OCR matches for a HIPAA mailbox"
+      },
+      {
+        "key": "PSM-T39379",
+        "name": "[Mailbox][Authorization] check that an admin Manager in remote login should open OCR matches for a HIPAA mailbox"
+      },
+      {
+        "key": "PSM-T39380",
+        "name": "[Mailbox][Authorization] check that an Operator in remote login should open OCR matches only for items of their own store"
+      },
+      {
+        "key": "PSM-T39381",
+        "name": "[Mailbox][API] check that the system should return the right PDF and page with 200 for the item owner"
+      },
+      {
+        "key": "PSM-T39382",
+        "name": "[Mailbox][API] check that the system should return 401 when there is no token or the token is invalid"
+      },
+      {
+        "key": "PSM-T39383",
+        "name": "[Mailbox][API] check that the system should return 403 or 404 with no content when the Mail ID is changed to another account's item"
+      },
+      {
+        "key": "PSM-T39384",
+        "name": "[Mailbox][API] check that the system should return 403 or 404 with no content when the PDF ID is changed to another account's PDF"
+      },
+      {
+        "key": "PSM-T39385",
+        "name": "[Mailbox][API] check that the system should reject page numbers 0, -1, beyond the page count and non-numeric"
+      },
+      {
+        "key": "PSM-T39386",
+        "name": "[Mailbox][Responsiveness] check that user should open the matching page at 1920, 1366, 1024 and 768 px widths"
+      },
+      {
+        "key": "PSM-T39387",
+        "name": "[Mailbox][Mobile view] check that user should open the matching page in mobile web view at 390x844"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-15T04:02:27.453Z",
+    "action": "cycle",
+    "cycle": "PSM-R13",
+    "name": "PSM-12661 - Mailbox - Open Mail Content on the Matching Page",
+    "story": "PSM-12661",
+    "added": [
+      "PSM-T39371",
+      "PSM-T39372",
+      "PSM-T39350",
+      "PSM-T39370",
+      "PSM-T39379",
+      "PSM-T39357",
+      "PSM-T39358",
+      "PSM-T39377",
+      "PSM-T39355",
+      "PSM-T39378",
+      "PSM-T39356",
+      "PSM-T39375",
+      "PSM-T39353",
+      "PSM-T39376",
+      "PSM-T39354",
+      "PSM-T39373",
+      "PSM-T39351",
+      "PSM-T39374",
+      "PSM-T39352",
+      "PSM-T39348",
+      "PSM-T39349",
+      "PSM-T39382",
+      "PSM-T39360",
+      "PSM-T39383",
+      "PSM-T39361",
+      "PSM-T39380",
+      "PSM-T39381",
+      "PSM-T39368",
+      "PSM-T39346",
+      "PSM-T39369",
+      "PSM-T39347",
+      "PSM-T39366",
+      "PSM-T39344",
+      "PSM-T39367",
+      "PSM-T39345",
+      "PSM-T39386",
+      "PSM-T39364",
+      "PSM-T39342",
+      "PSM-T39387",
+      "PSM-T39365",
+      "PSM-T39343",
+      "PSM-T39384",
+      "PSM-T39362",
+      "PSM-T39385",
+      "PSM-T39363",
+      "PSM-T39341",
+      "PSM-T39359"
+    ]
+  },
+  {
+    "at": "2026-12-15T14:30:41.272Z",
+    "action": "push",
+    "csv": "releases/R95/R95 S1/PSM-12679 - Download Scanned Mail PDFs with Searchable Text/02_Test-Cases/PSM-12679_Download-Searchable-PDF_Zephyr.csv",
+    "story": "PSM-12679",
+    "folder": "Stories/PSM-12679 Download-Searchable-PDF",
+    "created": [
+      {
+        "key": "PSM-T39388",
+        "name": "[Mailbox][UI] check that user should see the Download PDF dialog with \"1 PDF version\" (Download searchable PDF / Download original) above \"2 Cover image\" for an item with a searchable PDF"
+      },
+      {
+        "key": "PSM-T39389",
+        "name": "[Mailbox][Figma] check that the Download PDF dialog should match Figma node 12864-117373 (texts, order, radios, disabled cover state)"
+      },
+      {
+        "key": "PSM-T39390",
+        "name": "[Mailbox][UI] check that user should see no PDF version selected the first time the dialog is opened"
+      },
+      {
+        "key": "PSM-T39391",
+        "name": "[Mailbox][Functional] check that user should see the cover options disabled with \"Don't include mail item cover image\" selected when \"Download searchable PDF\" is selected"
+      },
+      {
+        "key": "PSM-T39392",
+        "name": "[Mailbox][Functional] check that user should be able to choose to include or not include the cover when \"Download original\" is selected"
+      },
+      {
+        "key": "PSM-T39393",
+        "name": "[Mailbox][Functional] check that user should get the last cover choice back when switching from \"Download searchable PDF\" to \"Download original\""
+      },
+      {
+        "key": "PSM-T39394",
+        "name": "[Mailbox][UI] check that user should see only the original download (no PDF version choice) for an item without a searchable PDF"
+      },
+      {
+        "key": "PSM-T39395",
+        "name": "[Mailbox][Functional] check that user should download the OCR-processed PDF with \"Download searchable PDF\""
+      },
+      {
+        "key": "PSM-T39396",
+        "name": "[Mailbox][Functional] check that user should search, select and copy text in the downloaded searchable PDF in Acrobat, Chrome and Edge"
+      },
+      {
+        "key": "PSM-T39397",
+        "name": "[Mailbox][Functional] check that the searchable PDF should keep the original's appearance, images, page order, page count and quality"
+      },
+      {
+        "key": "PSM-T39398",
+        "name": "[Mailbox][Functional] check that the searchable PDF should contain no cover page even when the cover was included in the previous download"
+      },
+      {
+        "key": "PSM-T39399",
+        "name": "[Mailbox][Functional] check that user should download the scanned PDF without a text layer with \"Download original\""
+      },
+      {
+        "key": "PSM-T39400",
+        "name": "[Mailbox][Functional] check that user should download the original PDF with the cover image as page 1 when \"Include mail item cover image\" is chosen"
+      },
+      {
+        "key": "PSM-T39401",
+        "name": "[Mailbox][Functional] check that the system should add the \"_searchable\" suffix to the searchable file name and keep the existing name for the original"
+      },
+      {
+        "key": "PSM-T39402",
+        "name": "[Mailbox][Functional] check that the system should add the \"_searchable\" suffix to the suggested filename when \"Use Suggested Filename\" is checked"
+      },
+      {
+        "key": "PSM-T39403",
+        "name": "[Mailbox][Functional] check that downloading either version should not change the original PDF or the mail item's information"
+      },
+      {
+        "key": "PSM-T39404",
+        "name": "[Mailbox][Functional] check that user should copy Arabic and mixed Arabic/English text in the right order from a searchable PDF"
+      },
+      {
+        "key": "PSM-T39405",
+        "name": "[Mailbox][Functional] check that user should download a searchable PDF for scanned image (JPG) content"
+      },
+      {
+        "key": "PSM-T39406",
+        "name": "[Mailbox][Functional] check that the dialog should preselect the version user chose in their last completed download"
+      },
+      {
+        "key": "PSM-T39407",
+        "name": "[Mailbox][Functional] check that cancelling the dialog should not change the remembered version"
+      },
+      {
+        "key": "PSM-T39408",
+        "name": "[Mailbox][Functional] check that the remembered version should be kept per user, not per account (owner vs sub-user)"
+      },
+      {
+        "key": "PSM-T39409",
+        "name": "[Mailbox][Functional] check that a remembered \"Download searchable PDF\" should fall back to Original for an item without a searchable version and stay saved"
+      },
+      {
+        "key": "PSM-T39410",
+        "name": "[Mailbox][Functional] check that the remembered version should apply on another browser for the same user"
+      },
+      {
+        "key": "PSM-T39411",
+        "name": "[Mailbox][Functional] check that user B should not get user A's remembered version on the same browser"
+      },
+      {
+        "key": "PSM-T39412",
+        "name": "[Mailbox][Functional] check that user should download one file with searchable versions of the processed PDFs and originals of the rest for a partly processed item"
+      },
+      {
+        "key": "PSM-T39413",
+        "name": "[Mailbox][Functional] check that user should see only the original download for an item whose OCR failed"
+      },
+      {
+        "key": "PSM-T39414",
+        "name": "[Mailbox][Functional] check that user should see only the original download while OCR is pending"
+      },
+      {
+        "key": "PSM-T39415",
+        "name": "[Mailbox][Functional] check that user should still download existing searchable PDFs when the \"New scans & rescans\" switch is Off"
+      },
+      {
+        "key": "PSM-T39416",
+        "name": "[Mailbox][Functional] check that user should see only the original download for items scanned while the switch is Off"
+      },
+      {
+        "key": "PSM-T39418",
+        "name": "[Mailbox][Functional] check that the system should not start or retry OCR or AI Summary when either version is downloaded"
+      },
+      {
+        "key": "PSM-T39419",
+        "name": "[Mailbox][Functional] check that user should see only the original download for a large item excluded from OCR"
+      },
+      {
+        "key": "PSM-T39420",
+        "name": "[Mailbox][Functional] check that user should download the correct searchable PDF of each content PDF of a multi-PDF item"
+      },
+      {
+        "key": "PSM-T39421",
+        "name": "[Mailbox][Functional] check that the previous searchable PDF should no longer be offered after a content Rescan while the new original stays downloadable"
+      },
+      {
+        "key": "PSM-T39422",
+        "name": "[Mailbox][Functional] check that \"Download searchable PDF\" should return for the replacement PDF only after its OCR succeeds"
+      },
+      {
+        "key": "PSM-T39423",
+        "name": "[Mailbox][Functional] check that rescanning one PDF should not affect downloads of the item's other PDFs"
+      },
+      {
+        "key": "PSM-T39424",
+        "name": "[Mailbox][Functional] check that bulk download should keep using the original PDFs"
+      },
+      {
+        "key": "PSM-T39425",
+        "name": "[Mailbox][Functional] check that user should download a searchable PDF for a processed historical item without a new Open & Scan"
+      },
+      {
+        "key": "PSM-T39426",
+        "name": "[Mailbox][Functional] check that user should see only the original download for an unprocessed historical item"
+      },
+      {
+        "key": "PSM-T39427",
+        "name": "[Mailbox][Functional] check that user should download searchable PDFs of discarded (copy kept), shipped and picked-up historical items"
+      },
+      {
+        "key": "PSM-T39428",
+        "name": "[Mailbox][Functional] check that user should get the same download dialog from Inbox, All Mail Items, Scan Archive, My Folders, Trash and the PDF viewer"
+      },
+      {
+        "key": "PSM-T39429",
+        "name": "[Mailbox][Responsiveness] check that the Download PDF dialog should display without overlap at 1366, 1024 and 768 px"
+      },
+      {
+        "key": "PSM-T39430",
+        "name": "[Mailbox][Mobile view] check that user should choose the version and download it in the mobile web view (390 px)"
+      },
+      {
+        "key": "PSM-T39431",
+        "name": "[Mailbox][Mobile] check that the mobile app download should stay unchanged (original PDF)"
+      },
+      {
+        "key": "PSM-T39432",
+        "name": "[Manager][Functional] check that Manager downloads should keep using the original PDF without a searchable option"
+      },
+      {
+        "key": "PSM-T39433",
+        "name": "[Operator][Functional] check that the Open & Scan email attachment should stay the original scanned PDF"
+      },
+      {
+        "key": "PSM-T39434",
+        "name": "[Mailbox][Functional] check that \"Email as PDF\" should keep sending the original PDF"
+      },
+      {
+        "key": "PSM-T39435",
+        "name": "[Mailbox][Functional] check that PDF viewing, Rescan and Automations > Specific Sender should behave as before"
+      },
+      {
+        "key": "PSM-T39436",
+        "name": "[Manager][Authorization] check that a non-admin Manager in remote login should not see \"Download searchable PDF\" for a HIPAA mailbox"
+      },
+      {
+        "key": "PSM-T39437",
+        "name": "[Manager][Authorization] check that an admin Manager in remote login should download the searchable PDF for a HIPAA mailbox"
+      },
+      {
+        "key": "PSM-T39438",
+        "name": "[Operator][Authorization] check that operator in remote login should get the searchable download only for mail items of their own store"
+      },
+      {
+        "key": "PSM-T39439",
+        "name": "[Manager][Authorization] check that a non-admin Manager in remote login should see the searchable download for a non-HIPAA mailbox"
+      },
+      {
+        "key": "PSM-T39440",
+        "name": "[Mailbox][Authorization] check that a sub-user should not download either version of items they can't access"
+      },
+      {
+        "key": "PSM-T39441",
+        "name": "[Mailbox][API] check that the system should return 200 with the searchable PDF for the user's own item"
+      },
+      {
+        "key": "PSM-T39442",
+        "name": "[Mailbox][API] check that the system should return 403/404 for the searchable or original PDF of another account's item"
+      },
+      {
+        "key": "PSM-T39443",
+        "name": "[Mailbox][API] check that the system should reject a searchable request for an item without a searchable version and start no OCR"
+      },
+      {
+        "key": "PSM-T39444",
+        "name": "[Mailbox][API] check that the system should not add a cover page when the searchable request asks for the cover"
+      },
+      {
+        "key": "PSM-T39445",
+        "name": "[Mailbox][API] check that the system should return 403/404 for the old searchable link after a content Rescan"
+      },
+      {
+        "key": "PSM-T39446",
+        "name": "[Mailbox][API] check that the system should refuse old links of deleted PDFs and of accounts closed with data deletion"
+      },
+      {
+        "key": "PSM-T39447",
+        "name": "[Manager][API] check that the system should return 403 when a non-admin Manager remote session requests a HIPAA searchable PDF"
+      },
+      {
+        "key": "PSM-T39448",
+        "name": "[Mailbox][API] check that the system should save the remembered version for the user, not the account"
+      },
+      {
+        "key": "PSM-T39449",
+        "name": "[Mailbox][API] check that the system should return 401 for download requests without a token or with an expired one"
+      },
+      {
+        "key": "PSM-T39450",
+        "name": "[Mailbox][Authentication] check that user should be sent to login with no file downloaded when the session expires while the dialog is open"
+      },
+      {
+        "key": "PSM-T39451",
+        "name": "[Mailbox][Authentication] check that a logged-out user should not download a copied searchable link"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-15T14:32:24.504Z",
+    "action": "cycle",
+    "cycle": "PSM-R14",
+    "name": "PSM-12679 - Download Scanned Mail PDFs with Searchable Text",
+    "story": "PSM-12679",
+    "added": [
+      "PSM-T39393",
+      "PSM-T39394",
+      "PSM-T39391",
+      "PSM-T39392",
+      "PSM-T39390",
+      "PSM-T39434",
+      "PSM-T39435",
+      "PSM-T39432",
+      "PSM-T39399",
+      "PSM-T39433",
+      "PSM-T39430",
+      "PSM-T39397",
+      "PSM-T39431",
+      "PSM-T39398",
+      "PSM-T39395",
+      "PSM-T39396",
+      "PSM-T39429",
+      "PSM-T39427",
+      "PSM-T39428",
+      "PSM-T39425",
+      "PSM-T39426",
+      "PSM-T39445",
+      "PSM-T39401",
+      "PSM-T39446",
+      "PSM-T39402",
+      "PSM-T39443",
+      "PSM-T39444",
+      "PSM-T39400",
+      "PSM-T39441",
+      "PSM-T39442",
+      "PSM-T39440",
+      "PSM-T39438",
+      "PSM-T39439",
+      "PSM-T39436",
+      "PSM-T39437",
+      "PSM-T39412",
+      "PSM-T39413",
+      "PSM-T39410",
+      "PSM-T39411",
+      "PSM-T39450",
+      "PSM-T39451",
+      "PSM-T39409",
+      "PSM-T39407",
+      "PSM-T39408",
+      "PSM-T39449",
+      "PSM-T39405",
+      "PSM-T39406",
+      "PSM-T39447",
+      "PSM-T39403",
+      "PSM-T39448",
+      "PSM-T39404",
+      "PSM-T39423",
+      "PSM-T39424",
+      "PSM-T39421",
+      "PSM-T39388",
+      "PSM-T39422",
+      "PSM-T39389",
+      "PSM-T39420",
+      "PSM-T39418",
+      "PSM-T39419",
+      "PSM-T39416",
+      "PSM-T39414",
+      "PSM-T39415"
+    ]
+  },
+  {
+    "at": "2026-12-15T16:31:14.893Z",
+    "action": "push",
+    "csv": "releases/R95/R95 S1/PSM-12670 - Make Previously Scanned Mail Content Searchable/02_Test-Cases/PSM-12670_Historical-OCR_Zephyr.csv",
+    "story": "PSM-12670",
+    "folder": "Stories/PSM-12670 Historical-OCR",
+    "created": [
+      {
+        "key": "PSM-T39452",
+        "name": "[Dashboard][Functional] check that the system should start the historical migration automatically once after the release deployment"
+      },
+      {
+        "key": "PSM-T39453",
+        "name": "[Dashboard][Functional] check that the system should process a historical Open & Scan PDF through the one-account prompt and make its content searchable in the Mailbox"
+      },
+      {
+        "key": "PSM-T39454",
+        "name": "[Dashboard][Functional] check that operator should see the eligible file count and a confirmation before the \"all eligible\" prompt runs, and Cancel should change nothing"
+      },
+      {
+        "key": "PSM-T39455",
+        "name": "[Dashboard][Functional] check that operator should see the eligible file count of the selected account before the one-account prompt runs"
+      },
+      {
+        "key": "PSM-T39456",
+        "name": "[Dashboard][Functional] check that the system should reject the one-account prompt for an unknown, closed or invalid account number"
+      },
+      {
+        "key": "PSM-T39457",
+        "name": "[Dashboard][Functional] check that the system should skip Hard and System failures when a prompt is run again"
+      },
+      {
+        "key": "PSM-T39458",
+        "name": "[Operator][Functional] check that the system should process historical content that was created from an uploaded image (JPG)"
+      },
+      {
+        "key": "PSM-T39459",
+        "name": "[Operator][Functional] check that the system should process each PDF of a mail item with several PDFs on its own and list matches across PDFs and pages"
+      },
+      {
+        "key": "PSM-T39460",
+        "name": "[Mailbox][Functional] check that the system should process a Discarded item whose digital copy was kept (Scan Archive)"
+      },
+      {
+        "key": "PSM-T39461",
+        "name": "[Mailbox][Functional] check that the system should process a Shredded item whose digital copy was kept"
+      },
+      {
+        "key": "PSM-T39462",
+        "name": "[Mailbox][Functional] check that the system should not process a Shredded item without a saved copy"
+      },
+      {
+        "key": "PSM-T39463",
+        "name": "[Mailbox][Functional] check that the system should process a Pickup Completed item"
+      },
+      {
+        "key": "PSM-T39464",
+        "name": "[Mailbox][Functional] check that the system should process a Shipment Completed item"
+      },
+      {
+        "key": "PSM-T39465",
+        "name": "[Mailbox][Functional] check that the system should not submit an item whose digital copy was permanently deleted (Trash)"
+      },
+      {
+        "key": "PSM-T39466",
+        "name": "[Operator][Functional] check that the system should exclude an item returned to the store from historical OCR"
+      },
+      {
+        "key": "PSM-T39467",
+        "name": "[Mailbox][Functional] check that the system should exclude items without a completed Open & Scan and keep them searchable by Sender Name and Mail ID"
+      },
+      {
+        "key": "PSM-T39468",
+        "name": "[Dashboard][Functional] check that the system should not reprocess a PDF already indexed by the new-scan lane"
+      },
+      {
+        "key": "PSM-T39469",
+        "name": "[Dashboard][Functional] check that the system should not create duplicate results when the same prompt is run twice"
+      },
+      {
+        "key": "PSM-T39470",
+        "name": "[Operator][Functional] check that the system should treat a PDF scanned while \"New scans & rescans\" is Off as historical and process it"
+      },
+      {
+        "key": "PSM-T39471",
+        "name": "[Operator][Functional] check that the system should process a 99-page item and exclude a 100-page item"
+      },
+      {
+        "key": "PSM-T39472",
+        "name": "[Operator][Functional] check that the system should process an item just under 40 MB and exclude one of 40 MB or more"
+      },
+      {
+        "key": "PSM-T39473",
+        "name": "[Operator][Functional] check that the system should apply the page limit to all content files of the mail item together"
+      },
+      {
+        "key": "PSM-T39474",
+        "name": "[Mailbox][Functional] check that user should find Arabic historical content with the correct (not garbled) text"
+      },
+      {
+        "key": "PSM-T39475",
+        "name": "[Mailbox][Functional] check that user should find both languages of a mixed-language historical item"
+      },
+      {
+        "key": "PSM-T39476",
+        "name": "[Mailbox][Functional] check that the system should process historical content of a Suspended account"
+      },
+      {
+        "key": "PSM-T39477",
+        "name": "[Mailbox][Functional] check that the system should process historical content of a Grace period account"
+      },
+      {
+        "key": "PSM-T39478",
+        "name": "[Mailbox][Functional] check that the system should process historical content of a Active with a deactivated subscription account"
+      },
+      {
+        "key": "PSM-T39479",
+        "name": "[Operator][Functional] check that the system should exclude historical content of a Closed account"
+      },
+      {
+        "key": "PSM-T39480",
+        "name": "[Operator][Functional] check that the system should queue the unprocessed eligible PDFs of a reopened account and make them searchable"
+      },
+      {
+        "key": "PSM-T39481",
+        "name": "[Operator][Functional] check that the system should not restore or process permanently deleted content after an account is reopened"
+      },
+      {
+        "key": "PSM-T39482",
+        "name": "[Operator][Functional] check that the system should stop processing an account that is closed while its historical items are queued"
+      },
+      {
+        "key": "PSM-T39483",
+        "name": "[Dashboard][Functional] check that the system should not process historical items when a prompt is run while the Historical switch is Off"
+      },
+      {
+        "key": "PSM-T39484",
+        "name": "[Dashboard][Functional] check that the system should finish the current mail item and start no further item when the Historical switch is turned Off"
+      },
+      {
+        "key": "PSM-T39485",
+        "name": "[Dashboard][Functional] check that the system should not resume when the Historical switch is turned On again until a prompt is run, then continue with the remaining items"
+      },
+      {
+        "key": "PSM-T39486",
+        "name": "[Dashboard][Functional] check that the two switches should not affect each other's lane"
+      },
+      {
+        "key": "PSM-T39487",
+        "name": "[Operator][Functional] check that the system should process a new Open & Scan PDF before queued historical PDFs"
+      },
+      {
+        "key": "PSM-T39488",
+        "name": "[Operator][Functional] check that operator should complete Open & Scan, Rescan and other operations normally during a historical run"
+      },
+      {
+        "key": "PSM-T39489",
+        "name": "[Operator][Functional] check that the system should keep only the Rescan result searchable when an item is rescanned while its historical job is queued"
+      },
+      {
+        "key": "PSM-T39490",
+        "name": "[Mailbox][Functional] check that user should view the original PDF while its historical OCR is pending, running or failed"
+      },
+      {
+        "key": "PSM-T39491",
+        "name": "[Mailbox][Functional] check that user should not get OCR matches from historical PDFs that are pending, failed or not indexed"
+      },
+      {
+        "key": "PSM-T39492",
+        "name": "[Mailbox][Functional] check that user should open the correct mail item, PDF and page from a historical OCR match"
+      },
+      {
+        "key": "PSM-T39493",
+        "name": "[Mailbox][Functional] check that the system should keep the original historical PDF unchanged after processing"
+      },
+      {
+        "key": "PSM-T39494",
+        "name": "[Dashboard][Functional] check that the system should retry a Soft failure up to 3 attempts in total"
+      },
+      {
+        "key": "PSM-T39495",
+        "name": "[Dashboard][Functional] check that the system should not retry a Hard failure (corrupt or password-protected PDF) and should continue with the other PDFs"
+      },
+      {
+        "key": "PSM-T39496",
+        "name": "[Dashboard][Functional] check that the system should retry a System failure (Foxit unavailable or timeout) up to 3 attempts"
+      },
+      {
+        "key": "PSM-T39497",
+        "name": "[Dashboard][Functional] check that failure and retry records should contain no document text"
+      },
+      {
+        "key": "PSM-T39498",
+        "name": "[Mailbox][Functional] check that historical processing should not change item status, folder, metadata or PDF order"
+      },
+      {
+        "key": "PSM-T39499",
+        "name": "[Mailbox][Functional] check that historical processing should not trigger Claude AI Summary"
+      },
+      {
+        "key": "PSM-T39500",
+        "name": "[Manager][Functional] check that Manager downloads and Open & Scan email attachments should stay unchanged"
+      },
+      {
+        "key": "PSM-T39501",
+        "name": "[Mailbox][Functional] check that Automations > Specific Sender should behave as before"
+      },
+      {
+        "key": "PSM-T39502",
+        "name": "[Mailbox][Functional] check that the system should process historical content of a HIPAA mailbox like any other mailbox"
+      },
+      {
+        "key": "PSM-T39503",
+        "name": "[Mailbox][Authorization] check that user should not find another account's historical OCR content"
+      },
+      {
+        "key": "PSM-T39504",
+        "name": "[Operator][Authorization] check that operator should not reach the Developer Dashboard OCR prompts (UI or API → 401/403)"
+      },
+      {
+        "key": "PSM-T39505",
+        "name": "[Mailbox][Authentication] check that user should be sent to login when the session expires during a content search"
+      },
+      {
+        "key": "PSM-T39506",
+        "name": "[Mailbox][API] check that the system should return historical OCR matches with Mail ID, PDF and page in the search response"
+      },
+      {
+        "key": "PSM-T39507",
+        "name": "[Mailbox][API] check that the system should return 401 for a content search without a token"
+      },
+      {
+        "key": "PSM-T39508",
+        "name": "[Mailbox][API] check that the system should return 403 for a content search on another account"
+      },
+      {
+        "key": "PSM-T39509",
+        "name": "[Dashboard][API] check that the system should reject the prompt endpoints for non-Super-Admin tokens"
+      },
+      {
+        "key": "PSM-T39510",
+        "name": "[Mailbox][UI] check that user should see a historical match shown the same way as a new-scan match"
+      },
+      {
+        "key": "PSM-T39511",
+        "name": "[Mailbox][Responsiveness] check that user should search and open historical content at tablet and mobile widths"
+      },
+      {
+        "key": "PSM-T39512",
+        "name": "[Mobile][Functional] check that the mobile app should show and open historically processed items as before"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-15T16:32:20.113Z",
+    "action": "cycle",
+    "cycle": "PSM-R15",
+    "name": "PSM-12670 - Make Previously Scanned Mail Content Searchable",
+    "story": "PSM-12670",
+    "added": [
+      "PSM-T39470",
+      "PSM-T39471",
+      "PSM-T39511",
+      "PSM-T39478",
+      "PSM-T39512",
+      "PSM-T39479",
+      "PSM-T39476",
+      "PSM-T39510",
+      "PSM-T39477",
+      "PSM-T39474",
+      "PSM-T39475",
+      "PSM-T39472",
+      "PSM-T39473",
+      "PSM-T39508",
+      "PSM-T39509",
+      "PSM-T39506",
+      "PSM-T39507",
+      "PSM-T39504",
+      "PSM-T39505",
+      "PSM-T39502",
+      "PSM-T39469",
+      "PSM-T39503",
+      "PSM-T39481",
+      "PSM-T39482",
+      "PSM-T39480",
+      "PSM-T39489",
+      "PSM-T39487",
+      "PSM-T39488",
+      "PSM-T39485",
+      "PSM-T39486",
+      "PSM-T39483",
+      "PSM-T39484",
+      "PSM-T39492",
+      "PSM-T39493",
+      "PSM-T39490",
+      "PSM-T39491",
+      "PSM-T39456",
+      "PSM-T39457",
+      "PSM-T39498",
+      "PSM-T39454",
+      "PSM-T39499",
+      "PSM-T39455",
+      "PSM-T39496",
+      "PSM-T39452",
+      "PSM-T39497",
+      "PSM-T39453",
+      "PSM-T39494",
+      "PSM-T39495",
+      "PSM-T39460",
+      "PSM-T39500",
+      "PSM-T39467",
+      "PSM-T39501",
+      "PSM-T39468",
+      "PSM-T39465",
+      "PSM-T39466",
+      "PSM-T39463",
+      "PSM-T39464",
+      "PSM-T39461",
+      "PSM-T39462",
+      "PSM-T39458",
+      "PSM-T39459"
+    ]
   }
 ]
