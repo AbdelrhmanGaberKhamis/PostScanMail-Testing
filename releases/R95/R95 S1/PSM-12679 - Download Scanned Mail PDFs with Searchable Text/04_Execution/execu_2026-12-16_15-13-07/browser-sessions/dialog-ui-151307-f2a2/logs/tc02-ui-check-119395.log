@@ -1,0 +1,10 @@
+SOURCE figma file=u3jJviqKhCntT2uNoNXRJg node=12864:119395
+GET https://api.figma.com/v1/files/u3jJviqKhCntT2uNoNXRJg/nodes?ids=12864%3A119395
+HTTP_STATUS:429
+RETRY in 31728ms (HTTP 429)
+GET https://api.figma.com/v1/files/u3jJviqKhCntT2uNoNXRJg/nodes?ids=12864%3A119395 (attempt 2/3)
+HTTP_STATUS:429
+RETRY in 32056ms (HTTP 429)
+GET https://api.figma.com/v1/files/u3jJviqKhCntT2uNoNXRJg/nodes?ids=12864%3A119395 (attempt 3/3)
+HTTP_STATUS:429
+FALLBACK UNAVAILABLE: no baseline for this frame has been cached yet

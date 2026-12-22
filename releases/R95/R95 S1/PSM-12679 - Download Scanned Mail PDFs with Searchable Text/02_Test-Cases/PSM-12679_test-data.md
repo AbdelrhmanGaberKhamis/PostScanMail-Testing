@@ -1,3 +1,35 @@
+# PSM-12679 — Test data (beta, PREPARED 2026-12-16)
+
+The plan below (written 12-15) used accounts that no longer exist after the ~12-10 beta DB refresh. **Actual data used in the 12-16 run** (also in `test/psm-12679/00-common.md`):
+
+| Handle | Mail ID | item id | Account | Content | Notes |
+|---|---|---|---|---|---|
+| S1 | 876637 | 6519566 | qa.psm12661.main@ (663525 / acct 329201) | cover + PDF 3 p ORCHIDVALE p2 | |
+| PH | 876678 | 6519616 | main | PDF 8 p REDCOMET | |
+| AR | 876679 | 6519617 | main | PDF 3 p Arabic | PSM-12833 |
+| IMG | 876680 | 6519618 | main | JPG GREENLANTERN | |
+| MX | 876681 | 6519619 | main | PDF 4 p COPPERFIELD + blank 2 p | blank = OCR done, no text |
+| NF | 876682 | 6519620 | main | blank 2 p | encrypted PDFs are rejected at upload ("Pdf info error") |
+| M2 | 876683 | 6519621 | main | PDF 3 p + PDF 5 p SILVERMAPLE | |
+| RS | 876684 | 6519622 | main | PDF 3 p OLDWILLOW/WILLOWBROOK | rescan RS_new_4p.pdf |
+| R2 | 876685 | 6519623 | main | KESTRELPOINT 3 p + MOSSRIDGE 3 p | rescan RS2_rescan_1p.pdf |
+| SA | 876686 | 6519624 | main | LIMESTONE 5 p | Scan Archive |
+| FD | 876687 | 6519625 | main | PINECREST 6 p | My Folders → QA-12661 |
+| TR | 876688 | 6519626 | main | FROSTLINE 4 p | moved to Trash in TC-40 |
+| DD | 876689 | 6519627 | main | STONEBRIDGE 2 p | discarded + digital deleted in TC-58 |
+| LG | 876690 | 6519628 | main | 100 p (test-files/LG_100p.pdf) | OCR'd despite the limit (PSM-12832?) |
+| S2 | 876691 | 6519629 | main | Tidewater 2 p | bulk / email |
+| PN / OFF | 876638 / 876639 | 6519567 / 6519568 | main | scanned during TC-27 / TC-29 | |
+| NX | 876504… | 6515522… | main | scanned 15-Dec (before the deploy) | no searchable version |
+| FR1 | 876692 | 6519630 | qa.psm12679.fresh@ (670074 / acct 341300) | IRONWOOD 2 p | |
+| CL | 876693 | 6519631 | qa.psm12679.close@ (670075 / acct 316585) | AMBERGATE 3 p | account closed in TC-58 |
+| HP | 876694 | 6519632 | qa.psm12661.hipaa@ (663526) | HELIOSTAT 2 p | HIPAA enabled by the user 12-16 |
+| AN | 876695 | 6519633 | qa.psm12661.multi@ (663527) | ANAHEIMOAK 2 p | Anaheim |
+
+Out of scope (user, 12-16): historical items (TC-37..39). TC-43 (mobile app) skipped by the user.
+
+---
+
 # PSM-12679 — Test data plan (beta)
 
 Prepare once PSM-12643 extraction + the searchable-PDF build are deployed and both Dashboard switches are On.

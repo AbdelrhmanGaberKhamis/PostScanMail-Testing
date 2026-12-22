@@ -1,0 +1,7 @@
+2026-12-16T13:56:39.129Z old-token searchable {"use_ai_generated_filename":0,"searchable_pdf":true} -> 403 application/json 109 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"83b24f50-f958-11f1-8cf5-efa8d30b9db2"}]}
+2026-12-16T13:56:39.301Z old-token original {"use_ai_generated_filename":0,"searchable_pdf":false,"include_cover_image":false} -> 403 application/json 109 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"83cf1780-f958-11f1-a19c-61b67f925f52"}]}
+fresh login 404 {"status":0,"errors":[{"code":5,"msg":"User not found","uuid":"851939f0-f958-11f1-9528-838aa47304f7"}]}
+2026-12-16T13:56:42.781Z POST /items/6519627/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876689.pdf bytes=376884
+2026-12-16T13:56:48.463Z POST /items/6519627/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876689.pdf bytes=233973
+
+6519631	2026-12-16 12:50:14	660360	801399	1	NULL	NULL	NULL	2026-12-16 12:47:22	NULL	2026-12-16 13:56:25	NULL	NULL	876693	00000000	NULL	876693	2026-12-16 12:50:14	188	NULL	1	22229941	0	NULL	0	0

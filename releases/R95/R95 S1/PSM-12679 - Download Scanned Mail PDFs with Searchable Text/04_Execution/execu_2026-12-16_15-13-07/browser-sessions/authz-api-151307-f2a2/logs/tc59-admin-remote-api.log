@@ -1,0 +1,5 @@
+2026-12-16T13:38:32.124Z generate-token 200 ok
+claims original_provider= admins
+2026-12-16T13:38:33.319Z POST download {"use_ai_generated_filename":0,"searchable_pdf":true} 200 attachment; filename=Envelope-876694.pdf 374637 
+2026-12-16T13:38:34.413Z POST download {"use_ai_generated_filename":0,"searchable_pdf":false,"include_cover_image":false} 200 attachment; filename=Envelope-876694.pdf 231625 
+download-file-name 200 {"status":1,"data":{"with_cover_image":"Envelope-876694.pdf","without_cover_image":"Envelope-876694.pdf","is_ai_generated_file_name_failed":false,"has_searchable_pdf":true}}

@@ -1,0 +1,13 @@
+2026-12-16T13:52:49.624Z POST /items/6519627/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876689.pdf bytes=376884
+2026-12-16T13:52:52.006Z POST /items/6519627/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876689.pdf bytes=233973
+200 {"status":1,"data":{"with_cover_image":"Envelope-876689.pdf","without_cover_image":"Envelope-876689.pdf","is_ai_generated_file_name_failed":false,"has_searchable_pdf":true}}
+
+6519627	2
+200 {"status":1,"data":{"id":6519627,"recieved_date":"2026-12-16 12:50:09","recieved_by":652265,"assigned_user_alias_id":799100,"item_type_id":1,"is_trashed":1,"is_deleted":null,"is_transferred":null,"scans_trash_date":"2026-12-16 13:50:54","barcode":"876689","send_notification_bk":null,"numeric_barcode":876689,"assigned_at":"2026-12-16 12:50:09","assigned_by":188,"mail_operation_return_id":null,"is_barcode_generated":1,"last_mail_operation_id":22229940,"quality_review_status":0,"item_lock_id":null,"is_assigned_by_ocr":0,"is_consolidated":0,"user_item":{"id":6175438,"user_id":652265,"item_id":6519627,"user_folder_id":617911,"is_read":1,"is_marked":0,"is_marked_for_consolidation":0,"user":{"user_code_num":652265,"first_name":"QA","middle_name":null,"last_name":"Main12661","full_name":"QA Main12661","username":"qa.psm12661.main@softxpertdev.com","email":"qa.psm12661.main@softxpertdev.com",
+
+6519627	2026-12-16 12:50:09	652265	799100	1	1	NULL	NULL	2026-12-16 12:47:22	NULL	2026-12-16 13:50:54	652265	2026-12-16 13:50:54	876689	10000000	NULL	876689	2026-12-16 12:50:09	188	NULL	1	22229940	0	NULL	0	0
+404 {"status":0,"errors":[{"code":88,"msg":"Route not found","uuid":"901f6150-f958-11f1-9ed5-d5a494bf4b30"}]}
+200 {"status":1,"data":{"with_cover_image":"Envelope-876689.pdf","without_cover_image":"Envelope-876689.pdf","is_ai_generated_file_name_failed":false,"has_searchable_pdf":true}}
+ERROR #1146 - Table 'psm_beta_db.item_content' doesn't exist
+ERROR #1146 - Table 'psm_beta_db.item_content' doesn't exist
+2026-12-16T13:57:17.070Z POST /items/6519627/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876689.pdf bytes=376884

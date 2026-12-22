@@ -37,3 +37,4 @@
 - [R95 OCR decisions](r95-ocr-decisions.md) — 12-13: all languages, 2 Dev-Dashboard switches (both On; historical = stop control), migration auto at release + 2 prompts, HIPAA = non-admin Manager only, no cover with searchable PDF
 - [Beta DB refresh 12-10](beta-db-refresh-2026-12.md) — old beta QA customers gone; new qa.psm12661.* accounts; scan/discard/trash data recipe
 - [Verify covered state before bug](verify-covered-state-before-bug.md) — re-check subscription/item state at call time + retry on another covered item before reporting an 'allowed' bypass (D78 false alarm 12-08)
+- [PSM-12679 run decisions](psm-12679-run-decisions.md) — 12-16: historical NOT tested in 12679, HIPAA on store 6 enabled by user, mobile skipped, scan via tools/psm_scan.js (msedge)
