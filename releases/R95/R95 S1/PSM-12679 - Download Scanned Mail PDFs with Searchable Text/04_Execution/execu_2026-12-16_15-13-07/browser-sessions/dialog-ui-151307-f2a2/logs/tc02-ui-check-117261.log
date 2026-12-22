@@ -1,0 +1,10 @@
+SOURCE figma file=u3jJviqKhCntT2uNoNXRJg node=12864:117261
+GET https://api.figma.com/v1/files/u3jJviqKhCntT2uNoNXRJg/nodes?ids=12864%3A117261
+HTTP_STATUS:200
+node: 12864:117261 "Pop up" FRAME 577x918
+GET https://api.figma.com/v1/images/u3jJviqKhCntT2uNoNXRJg?ids=12864%3A117261&format=png
+HTTP_STATUS:200
+render URL received (short-lived) — downloading immediately
+DOWNLOAD HTTP_STATUS:200
+saved: C:/Users/abdel/PostScanMail-Testing/releases/R95/R95 S1/PSM-12679 - Download Scanned Mail PDFs with Searchable Text/04_Execution/execu_2026-12-16_15-13-07/browser-sessions/dialog-ui-151307-f2a2/screenshots/tc02-ui-check-baseline-117261.png (88996 bytes, render 589x930)
+cached baseline -> test\.ui-baselines\u3jJviqKhCntT2uNoNXRJg-12864-117261-s1.png

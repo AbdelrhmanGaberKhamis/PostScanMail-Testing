@@ -1,0 +1,46 @@
+== TC-53
+2026-12-16T13:14:15.140Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876637.pdf bytes=558112
+2026-12-16T13:14:19.041Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876637.pdf bytes=345468
+== TC-54
+2026-12-16T13:14:22.033Z POST /items/6519632/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"9bba8770-f952-11f1-87a4-05177193f732"}]}
+2026-12-16T13:14:23.500Z POST /items/6519632/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"9c9a8fa0-f952-11f1-9415-bdb8bd326f28"}]}
+2026-12-16T13:14:24.982Z POST /items/6519633/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"9d7b73a0-f952-11f1-aa50-8b1854bb64e4"}]}
+2026-12-16T13:14:27.065Z POST /items/6519633/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"9eb9afa0-f952-11f1-9489-3993632c4a17"}]}
+== TC-55
+2026-12-16T13:14:29.396Z POST /items/6515522/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 400 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":221,"msg":"Content not found.","uuid":"a02588f0-f952-11f1-b606-11271c05a230"}]}
+== TC-56
+2026-12-16T13:14:31.199Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"include_cover_image":true,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876637.pdf bytes=558112
+2026-12-16T13:14:36.276Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"include_cover_image":true,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876637.pdf bytes=374743
+== TC-61
+2026-12-16T13:14:37.305Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 401 type=application/json disp=null bytes=112 body={"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"a509b0a0-f952-11f1-aef5-7583f97376eb"}]}
+2026-12-16T13:14:38.035Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 404 type=application/json disp=null bytes=103 body={"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"a57ac9f0-f952-11f1-b505-274e279a7914"}]}
+-- s
+C:/Users/abdel/AppData/Local/Temp/claude/s/403192428315/scratchpad/o/s.pdf pages 3 sizes [(612, 792)]
+  p1: QA TEST DOCUMENT S1 Page 1 of 3 Dear customer, this letter is a general notice about your account S1-1. Please keep this
+  p2: QA TEST DOCUMENT S1 Page 2 of 3 Reference: ORCHIDVALE Dear customer, this letter is a general notice about your account 
+  p3: QA TEST DOCUMENT S1 Page 3 of 3 Dear customer, this letter is a general notice about your account S1-3. Please keep this
+-- o
+C:/Users/abdel/AppData/Local/Temp/claude/s/403192428315/scratchpad/o/o.pdf pages 3 sizes [(612, 792)]
+  p1: <no text>
+  p2: <no text>
+  p3: <no text>
+-- nx
+Traceback (most recent call last):
+  File "C:\Users\abdel\PostScanMail-Testing\tools\pdf_text.py", line 7, in <module>
+    r = pypdf.PdfReader(f)
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users/abdel/AppData/Local/Temp/claude/s/403192428315/scratchpad/py\pypdf\_reader.py", line 168, in __init__
+    self._initialize_stream(stream)
+  File "C:\Users/abdel/AppData/Local/Temp/claude/s/403192428315/scratchpad/py\pypdf\_reader.py", line 189, in _initialize_stream
+    with open(stream, "rb") as fh:
+-- c1
+C:/Users/abdel/AppData/Local/Temp/claude/s/403192428315/scratchpad/o/c1.pdf pages 3 sizes [(612, 792)]
+  p1: QA TEST DOCUMENT S1 Page 1 of 3 Dear customer, this letter is a general notice about your account S1-1. Please keep this
+  p2: QA TEST DOCUMENT S1 Page 2 of 3 Reference: ORCHIDVALE Dear customer, this letter is a general notice about your account 
+  p3: QA TEST DOCUMENT S1 Page 3 of 3 Dear customer, this letter is a general notice about your account S1-3. Please keep this
+-- c2
+C:/Users/abdel/AppData/Local/Temp/claude/s/403192428315/scratchpad/o/c2.pdf pages 4 sizes [(595, 842), (612, 792)]
+  p1: <no text>
+  p2: <no text>
+  p3: <no text>
+  p4: <no text>

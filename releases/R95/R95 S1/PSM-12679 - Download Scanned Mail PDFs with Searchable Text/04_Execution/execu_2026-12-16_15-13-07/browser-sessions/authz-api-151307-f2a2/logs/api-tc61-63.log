@@ -1,0 +1,7 @@
+2026-12-16T13:15:12.200Z POST /items/6519566/actions/download 200 application/pdf %PDF-1.4..%......1 0 obj..<</ModDate(D:20261216122337+00'00')/Producer(Skia/PDF m155)/Creator(Chromium)/CreationDate(D:20261215132530+00'00')>>..endobj..2 0 obj
+2026-12-16T13:15:12.671Z GET /items/6519566/actions/download 405 application/json {"status":0,"errors":[{"code":168,"msg":"Method not allowed","uuid":"b9cc94f0-f952-11f1-8954-093681fb5151"}]}
+2026-12-16T13:15:12.873Z GET /items/6519566/actions/download?searchable_pdf=1 405 application/json {"status":0,"errors":[{"code":168,"msg":"Method not allowed","uuid":"b9ebdfa0-f952-11f1-9dff-57f9f648c2a8"}]}
+2026-12-16T13:15:13.079Z GET /items/6519566/actions/download-file-name?use_ai_generated_filename=0 200 application/json {"status":1,"data":{"with_cover_image":"Envelope-876637.pdf","without_cover_image":"Envelope-876637.pdf","is_ai_generated_file_name_failed":false,"has_searchabl
+2026-12-16T13:15:13.236Z POST /users/actions/logout 200 application/json {"status":1,"data":true}
+2026-12-16T13:15:13.402Z POST /items/6519566/actions/download 404 application/json {"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"ba3cf1f0-f952-11f1-913a-71cb641e57a0"}]}
+2026-12-16T13:15:13.558Z POST /items/6519566/actions/download 404 application/json {"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"ba548340-f952-11f1-9f48-2979631b44e1"}]}

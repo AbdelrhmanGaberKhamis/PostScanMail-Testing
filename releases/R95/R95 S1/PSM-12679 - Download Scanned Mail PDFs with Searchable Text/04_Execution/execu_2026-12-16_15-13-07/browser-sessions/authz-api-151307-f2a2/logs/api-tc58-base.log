@@ -1,0 +1,6 @@
+2026-12-16T13:15:24.503Z POST /items/6519627/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876689.pdf bytes=376884
+2026-12-16T13:15:26.804Z POST /items/6519627/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876689.pdf bytes=233973
+2026-12-16T13:15:29.250Z POST /items/6519631/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876693.pdf bytes=559225
+2026-12-16T13:15:32.885Z POST /items/6519631/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876693.pdf bytes=346367
+200 {"status":1,"data":{"id":587860,"user_id":652265,"receive_notification_type":null,"notify_content_check":0,"auto_deposit":0,"account_bank_acount_id":null,"include_cover_image_in_pdf":0,"download_s
+{"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"c7498c00-f952-11f1-b5df-25722c612655"}]}

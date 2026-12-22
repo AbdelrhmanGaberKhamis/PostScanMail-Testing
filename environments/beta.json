@@ -325,6 +325,26 @@
     "qa12734_opclose": {
       "email": "qa.psm12734.opclose@softxpertdev.com",
       "note": "PSM-12734 account 814127; Anaheim mbx 37136 closed by Operator 2026-11-25 12:29:18, Albuquerque mbx 229 Active"
+    },
+    "qa12661_main": {
+      "email": "qa.psm12661.main@softxpertdev.com",
+      "note": "R95 main QA customer, account 663525, acct no 329201, user 652265, mbx 25307 (Anaheim)"
+    },
+    "qa12661_hipaa": {
+      "email": "qa.psm12661.hipaa@softxpertdev.com",
+      "note": "account 663526, acct no 340714, mbx 26035; HIPAA enabled by the user 2026-12-16"
+    },
+    "qa12661_multi": {
+      "email": "qa.psm12661.multi@softxpertdev.com",
+      "note": "account 663527, acct no 291841, Anaheim 90371 + Albuquerque 66"
+    },
+    "qa12679_fresh": {
+      "email": "qa.psm12679.fresh@softxpertdev.com",
+      "note": "PSM-12679 never-used-dialog user, account 670074, acct no 341300, user 660359"
+    },
+    "qa12679_close": {
+      "email": "qa.psm12679.close@softxpertdev.com",
+      "note": "PSM-12679 DISPOSABLE (closed with data deletion in TC-58), account 670075, acct no 316585, user 660360"
     }
   }
 }

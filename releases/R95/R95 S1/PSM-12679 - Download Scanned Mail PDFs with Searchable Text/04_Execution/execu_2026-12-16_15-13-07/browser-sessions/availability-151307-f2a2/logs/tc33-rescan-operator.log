@@ -1,0 +1,5 @@
+rescan elems 1
+T0 2026-12-16T13:30:57.631Z
+T1 2026-12-16T13:31:02.753Z
+BODY 1228 ShipDesk Operator Mini Me PostScan Mail Mail Customers Reports Settings Requests 5026 Upload New Mail Assign Mail 1 Returned 1 Mail Management Quality Control 2292 Shipping powered by ShipDesk Requests Mailbox 25307 Customer QA Main12661 Area ID - Open & Scan 1 Discard 1 Shipment 0 Rescan 0 Shred (Paid) 0 Pickup 1 Consolidation 0 No Results.
+POSTS POST https://ml-api-beta.maillabs.com/api/broadcasting/auth 200 | POST /operations/actions/complete-rescan?_=1797427862748 200
