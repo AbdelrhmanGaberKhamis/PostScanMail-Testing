@@ -1,0 +1,5 @@
+2026-12-22T12:46:26.015Z POST /items/6519619/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876681-searchable.pdf bytes=745655
+2026-12-22T12:46:28.463Z POST /items/6519619/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/zip disp=attachment; filename=Envelope-876681.zip bytes=397335
+2026-12-22T12:46:30.681Z POST /items/6519620/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 400 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":221,"msg":"Content not found.","uuid":"b54ad5e0-fe05-11f1-ab7c-4bfc81b64a4f"}]}
+2026-12-22T12:46:32.211Z POST /items/6519620/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876682.pdf bytes=551
+2026-12-22T12:46:33.572Z POST /items/6519621/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876683-searchable.pdf bytes=1476018

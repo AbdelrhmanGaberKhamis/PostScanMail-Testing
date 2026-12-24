@@ -1,0 +1,4 @@
+### Result
+Total messages: 1 (Errors: 1, Warnings: 0)
+
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-beta.maillabs.com/api/v2/stores?subdomain=appbeta.postscanmail.com&_=1797945314584:0

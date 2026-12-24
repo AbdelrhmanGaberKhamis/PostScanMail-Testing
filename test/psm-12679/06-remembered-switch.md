@@ -1,7 +1,11 @@
 Target: https://appbeta.postscanmail.com/login
+RATE LIMIT RULES (MANDATORY): max one API call every 3 s; poll settings/OCR every ≥20 s; one token per script; on a 429 pause 5 min, second 429 → stop and mark the rest BLOCKED "rate limit" (but ALWAYS turn the OCR switch back On first).
+RE-RUN USER DECISION 12-22: TC-21 (and the same-account half of TC-60) = BLOCKED — sub-user qa.psm12679.sub@ cannot log in (404 User not found; old deleted invite row 660361); do not create another sub-user.
+RE-RUN NOTE 12-22: spec 01 saw settings-general go from download_searchable_pdf 1 → 0 after downloading NX (no searchable version) at ~12:52Z — possible break of the fallback rule (12-16 TC-22 passed). In TC-22 capture the download POST body and every settings save request, and settings-general before/after.
 Type: Functional — PSM-12679 remembered choice + OCR switch (WAVE 2: runs after every other spec finished)
 Drivers: browser, api
 
+RE-RUN: TC-03 uses qa.psm12679.fresh2@softxpertdev.com + item FR2 (never used the dialog) instead of qa12679_fresh/FR1; TC-29 scans OFF2 instead of OFF; TC-21/TC-60 use owner qa12661_main + sub-user qa.psm12679.sub@ (same account 663525). IDs in test-data "Re-run data 2026-12-22".
 Accounts: qa12679_fresh (FR1 876692 / 6519630), qa12661_main (S1 6519566, PH 6519616, NX 876504 / 6515522), qa12661_multi (user B for TC-24, read-only), operator_admin, dev_dashboard. Steps/expected: TC-03, 19, 20, 21, 22, 23, 24, 60, 28, 29 in PSM-12679_cases.json. Read the remembered values with api GET /users/actions/settings-general (`download_searchable_pdf`, `include_cover_image_in_pdf`) before and after each change, and capture the save request the app sends after a download.
 
 ## TC-03 First use (qa12679_fresh, FR1)

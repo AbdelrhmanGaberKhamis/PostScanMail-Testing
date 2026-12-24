@@ -1,0 +1,6 @@
+2026-12-22T12:50:39.403Z manager login support 200
+2026-12-22T12:50:39.866Z hipaa generate-token 200 
+ dfn 200 {"status":1,"data":{"with_cover_image":"Envelope-876694.pdf","without_cover_image":"Envelope-876694.pdf","searchable":"Envelope-876694-searchable.pdf","is_ai_generated_file_name_failed":false,"has_searchable_pdf":false}}
+ download searchable=true 403 null 109 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"49ead520-fe06-11f1-b655-9b85e0484aa7"}]}
+ download searchable=false 403 null 109 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"4a073040-fe06-11f1-b6fc-8b88c3d72b34"}]}
+2026-12-22T12:50:40.609Z main generate-token 200 

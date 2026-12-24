@@ -26,6 +26,29 @@ The plan below (written 12-15) used accounts that no longer exist after the ~12-
 | HP | 876694 | 6519632 | qa.psm12661.hipaa@ (663526) | HELIOSTAT 2 p | HIPAA enabled by the user 12-16 |
 | AN | 876695 | 6519633 | qa.psm12661.multi@ (663527) | ANAHEIMOAK 2 p | Anaheim |
 
+## Re-run data 2026-12-22
+
+Prepared 2026-12-22 (~11:30-12:00 UTC) on beta, store Anaheim, by anaheim-admin@. Scans through the Operator UI (psm_scan.js). OCR checked in `item_content_ocr` (status 2 = done) and `GET /items/{id}/actions/download-file-name`.
+
+| Handle | Mail ID | item id | Account | Content | OCR status |
+|---|---|---|---|---|---|
+| PN2 | 876750 | 6555541 | qa.psm12661.main@ (663525 / acct 329201) | Open & Scan requested, NOT scanned | none (has_searchable_pdf false) |
+| OFF2 | 876751 | 6555542 | main | Open & Scan requested, NOT scanned | none (has_searchable_pdf false) |
+| RSB | 876752 | 6555543 | main | RS_old_3p.pdf | 2 (done), has_searchable_pdf true |
+| R2B | 876753 | 6555544 | main | KP_kestrelpoint_3p.pdf + MR_mossridge_3p.pdf | 2 (done, 2 files), true; **2026-12-24: rescan undone, now Not Scanned, do not reuse** |
+| TR2 | 876754 | 6555545 | main | TR_frostline_4p.pdf (in Inbox) | 2 (done), true |
+| DD2 | 876755 | 6555546 | main | DD_stonebridge_2p.pdf | 2 (done), true |
+| BK | 876756 | 6555547 | main | ONE Open & Scan: C1a_plain_3p.pdf + C1_image.jpg + C1b_silvermaple_5p.pdf | 2 (done, 3 OCR rows), true |
+| FR2 | 876757 | 6555548 | qa.psm12679.fresh2@ (user 734302, Manager customer id 729983, acct 306069) | IW_ironwood_2p.pdf | 2 (done), true |
+| CL2 | 876758 | 6555549 | qa.psm12679.close2@ (user 734303, Manager customer id 729984, acct 155030) | OG_ambergate_3p.pdf | 2 (done), true |
+
+- fresh2 / close2: created in Manager (store 6 - PostScan Mail, Anaheim, Free plan, no billing), password 12345678 set by psm_mgr_pw.js, 1583 accepted. Only API calls were made as these users (open request, download-file-name); never logged in to the Mailbox web UI, no Download dialog, no settings endpoint.
+- Item OPs created by bulk upload: 22259978-22259986 (envelope image, 9 items 876750-876758).
+- Mailbox web bundle on 2026-12-22: **main-2XHDIUES.js** (the 12-16 run used main.0d8c6f3e3f966271.js, so the web app was redeployed - re-read the dialog texts/labels).
+- Sub-user qa.psm12679.sub@ (account 663525): the 12-16 invite was never sent (resend/invite fails with 9488 "Email address is not verified to receive email notifications"). Old row 660361 deleted, re-invited -> new user 734305; the invitation e-mail did not arrive (catch-all Junk folder has no mail for it). Activated by building the link from the DB key: `https://reset-password-beta.postscanmail.com/access-users/accept-invitation?token=<forgot_password.user_link_random_key>` -> page "Activate Your Account", password 12345678, POST /accounts/663525/access-users/734305/actions/activate 200, `active = 1`. **BUT login `POST /users/actions/auth` still returns 404 "User not found"** (suspected: soft-deleted old row 660361 with the same username shadows the lookup; also is_email_verified = 0). Sub-user NOT confirmed loginable -> TC-21 / TC-52 still blocked unless the dev/PO clears this.
+- Manager user qa.psm12679.support (admin id 19742, role Support): password was NULL (invite link of 12-16 expired). Requested a new reset (POST /admins/actions/forgot-password), the e-mail did not arrive, built the link from `admin_forgot_password` key: `https://reset-password-beta.postscanmail.com/admins/reset-password?resetToken=<key>` (note: e-mails use reset-password-STAGE.postscanmail.com, which says "Invalid URL" for beta tokens), set password 12345678 (POST /admins/actions/reset-password 200). **Login to https://managerbeta.postscanmail.com/ works** (POST /admins/actions/auth 200, lands on /dashboard/stores-list).
+- Catch-all note: app e-mails land in the **Junk** folder of the Roundcube catch-all (INBOX search finds nothing); search with scope "all folders".
+
 Out of scope (user, 12-16): historical items (TC-37..39). TC-43 (mobile app) skipped by the user.
 
 ---
@@ -82,3 +105,14 @@ Content goes in through Operator Open & Scan (anaheim-admin@softxpertdev.com) wi
 - TC-43 runs on BrowserStack (iOS test build) or an Android build.
 - Placeholders filled at execution: `<DOWNLOAD_REQUEST>` (download endpoint, captured from DevTools), item/file ids, `<limit from PSM-12643>`.
 - Open with PO (Jira): Download button state with no version selected (TC-03); "Include AI Summary" with the searchable PDF (not covered). Developers: where the remembered choice is stored (TC-23, TC-60).
+
+## Sub-user data 2026-12-22 (afternoon, TC-21 / TC-52)
+
+Existing account tj@softxpertdev.com (user 465, Manager customer 377, account no. 22850, Anaheim) with the regular sub-user mollylgreene@softxpertdev.com (user 155852, alias 249520). Both emails were stored without a domain (login 404); they were set back to @softxpertdev.com and the passwords reset to the default in Manager. support@ (18026) still has no domain.
+
+| Handle | Mail ID | item id | Owner | Content | OCR |
+|---|---|---|---|---|---|
+| KP3 | 876760 | 6555555 | tj@ (alias 1011 Thomas Ferguson) | KP_kestrelpoint_3p.pdf | 2 (done), true |
+| MR3 | 876761 | 6555556 | mollylgreene@ (alias 249520) | MR_mossridge_3p.pdf | 2 (done), true |
+
+- TC-36 check (tester): qa.psm12661.main@ — LG Mail ID 876690 (100 p), BK Mail ID 876756 (PDF + JPG + PDF).

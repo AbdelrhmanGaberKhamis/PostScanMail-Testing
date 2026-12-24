@@ -1,0 +1,4 @@
+2026-12-22T14:08:22.564Z POST /items/6555546/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 404 type=application/json disp=null bytes=104
+{"status":0,"errors":[{"code":14,"msg":"Item not found","uuid":"24e1cd00-fe11-11f1-b886-2bab9b023dd9"}]}
+2026-12-22T14:08:25.861Z POST /items/6555546/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 404 type=application/json disp=null bytes=104
+{"status":0,"errors":[{"code":14,"msg":"Item not found","uuid":"26d93aa0-fe11-11f1-91bf-b1260043d717"}]}

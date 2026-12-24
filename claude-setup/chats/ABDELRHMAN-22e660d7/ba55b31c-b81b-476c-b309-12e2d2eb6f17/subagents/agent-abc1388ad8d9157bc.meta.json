@@ -1,0 +1,1 @@
+{"agentType":"agentex:qa-executor","isBuiltIn":false,"launchedOnNamedModel":true,"description":"Execute spec 05 authz API","toolUseId":"toolu_01MTC4w9eMRScnnCSAg6MdkY","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

@@ -2,7 +2,7 @@ Target: https://appbeta.postscanmail.com/login
 Type: Functional + API — PSM-12679 availability, mixed items, rescan, bulk (stateful — run in order, in one session)
 Drivers: browser, api, db
 
-Accounts: qa12661_main (customer) and operator_admin (anaheim-admin@). Items reserved for this spec: MX 876681, NF 876682, M2 876683, RS 876684, R2 876685, LG 876690, S2 876691, PN 876638, S1 876637 (read-only), PH 876678 (bulk only). Steps/expected: TC-25, 26, 27, 30, 31, 32, 33, 34, 35, 36 and TC-57 in PSM-12679_cases.json. Do NOT touch the Developer Dashboard switches.
+Accounts: qa12661_main (customer) and operator_admin (anaheim-admin@). Items reserved for this spec: MX 876681, NF 876682, M2 876683, RSB, R2B, LG 876690, BK, PN2, S1 876637 (read-only). RE-RUN: use PN2 instead of PN, RSB instead of RS, R2B instead of R2 (IDs in the test-data "Re-run data 2026-12-22" section); TC-36 uses LG + BK per the 00-common override (not a multi-item selection); TC-35 per the override. Steps/expected: TC-25, 26, 27, 30, 31, 32, 33, 34, 35, 36 and TC-57 in PSM-12679_cases.json. Do NOT touch the Developer Dashboard switches.
 
 ## TC-25 Mixed item (MX 876681, item 6519619: PDF 4 p COPPERFIELD + blank PDF 2 p)
 Dialog shows the version choice? Download searchable → one file? pages = 4 + 2 = 6 in viewer order; COPPERFIELD in the text layer; blank pages present. db: SELECT o.id,o.item_id,o.processing_status_id,COUNT(p.id) FROM item_content_ocr o LEFT JOIN item_content_ocr_page p ON p.item_content_ocr_id=o.id WHERE o.item_id=6519619 GROUP BY o.id.

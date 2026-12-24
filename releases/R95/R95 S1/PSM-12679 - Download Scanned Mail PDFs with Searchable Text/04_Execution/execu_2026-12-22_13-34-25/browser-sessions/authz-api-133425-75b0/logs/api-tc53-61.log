@@ -1,0 +1,15 @@
+TC53
+2026-12-22T12:45:48.563Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876637-searchable.pdf bytes=558112
+2026-12-22T12:45:50.600Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876637.pdf bytes=345468
+TC54
+2026-12-22T12:45:52.543Z POST /items/6519632/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"9e896e30-fe05-11f1-88e6-6f89e8262dd0"}]}
+2026-12-22T12:45:53.899Z POST /items/6519632/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"9f59a3c0-fe05-11f1-96ff-a92f15b11c30"}]}
+2026-12-22T12:45:55.225Z POST /items/6519633/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"a02317a0-fe05-11f1-b0a9-470f3c3436b3"}]}
+TC55
+2026-12-22T12:45:56.530Z POST /items/6515522/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 400 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":221,"msg":"Content not found.","uuid":"a0f09420-fe05-11f1-8840-39b106d46ac3"}]}
+TC56
+2026-12-22T12:45:57.886Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"include_cover_image":true,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876637-searchable.pdf bytes=558112
+2026-12-22T12:46:00.003Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"include_cover_image":true,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876637.pdf bytes=374754
+TC61
+2026-12-22T12:46:00.889Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 401 type=application/json disp=null bytes=112 body={"status":0,"errors":[{"code":32,"msg":"User not authenticated","uuid":"a3b03460-fe05-11f1-8dee-61f65f7de664"}]}
+2026-12-22T12:46:01.423Z POST /items/6519566/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 404 type=application/json disp=null bytes=103 body={"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"a41e40f0-fe05-11f1-821c-5bb7e8e5dadb"}]}

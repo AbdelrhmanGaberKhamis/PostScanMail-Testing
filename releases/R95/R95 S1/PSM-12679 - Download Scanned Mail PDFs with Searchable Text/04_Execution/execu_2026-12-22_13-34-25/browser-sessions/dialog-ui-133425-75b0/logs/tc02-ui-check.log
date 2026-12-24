@@ -1,0 +1,9 @@
+SOURCE figma file=u3jJviqKhCntT2uNoNXRJg node=12864:117373
+GET https://api.figma.com/v1/files/u3jJviqKhCntT2uNoNXRJg/nodes?ids=12864%3A117373
+HTTP_STATUS:200
+node: 12864:117373 "Buttons" INSTANCE 167x40
+GET https://api.figma.com/v1/images/u3jJviqKhCntT2uNoNXRJg?ids=12864%3A117373&format=png
+HTTP_STATUS:200
+render URL received (short-lived) — downloading immediately
+DOWNLOAD HTTP_STATUS:200
+INVALID: rendered baseline for node 12864:117373 is too small to be a usable baseline (1829 bytes)

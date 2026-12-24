@@ -38,3 +38,6 @@
 - [Beta DB refresh 12-10](beta-db-refresh-2026-12.md) — old beta QA customers gone; new qa.psm12661.* accounts; scan/discard/trash data recipe
 - [Verify covered state before bug](verify-covered-state-before-bug.md) — re-check subscription/item state at call time + retry on another covered item before reporting an 'allowed' bypass (D78 false alarm 12-08)
 - [PSM-12679 run decisions](psm-12679-run-decisions.md) — 12-16: historical NOT tested in 12679, HIPAA on store 6 enabled by user, mobile skipped, scan via tools/psm_scan.js (msedge)
+- [Beta API rate limit](beta-api-rate-limit.md) — 12-22: ml-api-beta blocked this IP ~45 min after 429; ≤2 executors, ≥3 s between calls, poll ≥15 s
+- [Search bulk data loader](search-bulk-data-loader.md) — 1,050 unique items on qa.psm12661.main@; API limit header 250, 6 scripted lanes ~100/min
+- [R95 S2 decisions](r95-s2-decisions.md) — 12-24: PSM-13001 deletion rules + coverage, PSM-13010 on hold (monthly replaces 12670 start), HIPAA for 12679 unchanged, D81/D82 not filed

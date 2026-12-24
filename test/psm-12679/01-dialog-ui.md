@@ -2,7 +2,7 @@ Target: https://appbeta.postscanmail.com/login
 Type: UI / Figma / Responsiveness / Mobile view — PSM-12679 Download PDF dialog
 Drivers: browser, ui-check, api
 
-Account: qa12661_main only. Items: S1 (876637), NX (876504, no searchable), SA (876686), FD (876687), TR (876688). Steps and expected results: TC-01, 02, 04, 05, 06, 07, 40, 41, 42 in PSM-12679_cases.json (replace handles with the items here). Do NOT download anything in this spec except where a TC says so (other specs check file content).
+Account: qa12661_main only. Items: S1 (876637), NX (876504, no searchable), SA (876686), FD (876687), TR2 (RE-RUN: replaces TR 876688 — see test-data "Re-run data 2026-12-22"). TC-40: download from Trash IS expected (00-common override). Steps and expected results: TC-01, 02, 04, 05, 06, 07, 40, 41, 42 in PSM-12679_cases.json (replace handles with the items here). Do NOT download anything in this spec except where a TC says so (other specs check file content).
 
 ## TC-01 Dialog structure (S1)
 1. Log in as qa12661_main, open Inbox, tick S1 (Mail ID 876637) → "Digital & Scan Settings ▾" → "Download".

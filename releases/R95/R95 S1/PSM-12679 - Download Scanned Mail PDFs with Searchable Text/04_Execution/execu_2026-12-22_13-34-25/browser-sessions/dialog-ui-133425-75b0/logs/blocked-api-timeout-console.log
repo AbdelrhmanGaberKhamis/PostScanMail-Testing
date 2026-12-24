@@ -1,0 +1,6 @@
+npm notice run postscanmail-testing@1.0.0 npx
+npm notice run playwright-cli -s=dialog-ui-133425-75b0 console error
+### Result
+Total messages: 1 (Errors: 1, Warnings: 0)
+
+[ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://ml-api-beta.maillabs.com/api/v2/stores?subdomain=appbeta.postscanmail.com&_=1797945792598:0

@@ -1,0 +1,781 @@
+Target: https://appbeta.postscanmail.com/login
+Type: Re-run 2026-12-22 (afternoon) — TC-21 and TC-52 with an existing account that has real sub-users (user decision: "check the accounts on DB that have sub users and use them")
+Drivers: browser, api, db
+
+RATE LIMIT RULES (MANDATORY): at most ONE beta API call every 3 s across all your scripts; poll OCR every 20 s (max 30 polls); one token per node script; on a 429 stop everything for 5 min, a second 429 → mark the rest BLOCKED "rate limit" and return.
+
+Read first: 00-common.md (last section wins; hyphen "-searchable" accepted), PSM-12679_cases.json (TC-21, TC-52 steps/expected).
+
+## Accounts (from the beta DB, verified 2026-12-22 16:25 UTC; password 12345678 for all)
+- Owner: handle account_owner = tj@softxpertdev.com (user 465, account no. 22850, Anaheim). Owner aliases: Thomas Ferguson (alias 1011), T.J. Ferguson (1027) and others.
+- Regular sub-user: handle molly_sub_user = mollylgreene@softxpertdev.com (user 155852, alias "Molly Greene" 249520, is_admin 0).
+- Second regular sub-user (spare): handle sub_user = support@softxpertdev.com (user 18026).
+- If a login fails (wrong password), set it with tools/psm_mgr_pw.js (Manager) to 12345678 — do NOT create new users. Never touch tj@'s Zapier setup.
+
+## Prep (no OCR'd items exist in this account yet)
+1. Operator anaheim-admin@ (handle operator_admin): create 2 pending items with `PW_CHANNEL=msedge node tools/psm_bulk_upload.js anaheim-admin@softxpertdev.com 2 "releases/R95/R95 S1/PSM-12661 - Mailbox - Open Mail Content on the Matching Page/02_Test-Cases/test-files/envelope.png" <SESSION_DIR>/screenshots`.
+2. Assign them (tools/psm_assign.js anaheim-admin@softxpertdev.com 101 <search> <opId>): item **KP3** → Thomas Ferguson (tj@'s mailbox 22850), item **MR3** → Molly Greene (molly's alias). Record Mail ID (barcode) + item id of both.
+3. Request Open & Scan: KP3 as tj@, MR3 as mollylgreene@ (Mailbox UI or the API the UI uses). If payment is needed, add test card 4111 1111 1111 1111 / 123 / 12-2030 (saved rule).
+4. Scan: `PW_CHANNEL=msedge node tools/psm_scan.js 22850 <barcode> "<PSM-12661 test-files>/KP_kestrelpoint_3p.pdf" <SESSION_DIR>/screenshots` for KP3 and `.../MR_mossridge_3p.pdf` for MR3.
+5. Wait for OCR: db `SELECT item_id, processing_status_id FROM item_content_ocr WHERE item_id IN (...)` every 20 s → 2 (done); then download-file-name → has_searchable_pdf true.
+6. Record what molly can see: log in as molly → is KP3 listed? (A regular sub-user normally sees only her own mailbox items.)
+
+## TC-21 Remembered choice is per user, not per account (AC-1.8)
+Follow the TC-21 steps in the cases JSON with tj@ (item KP3, choose searchable, download) and mollylgreene@ (item MR3, choose original, download), log out between users, then log in again as each and open the dialog: tj@ → Searchable preselected, molly → Original preselected. Also record GET /users/actions/settings-general for both (download_searchable_pdf true vs false). PASS only if each user keeps their own choice.
+
+## TC-52 Sub-user without access (AC-7.1)
+As mollylgreene@: KP3 (owner's mailbox) must not be listed; search its Mail ID → not found / no Download. API with molly's token: `node tools/psm12679_dl.js mollylgreene@softxpertdev.com <KP3 item id> 1 - x.pdf` and `... 0 0 y.pdf` → expected 403/404, no PDF; also GET /items/<KP3>/actions/download-file-name → 403/404. Control: the same calls on MR3 → 200. If molly CAN see KP3 in the UI (account sharing), record the access rule and ask (NEEDS-USER) instead of failing.
+
+Report per TC: status, evidence (screenshots, response codes + errors[].uuid on failures, UTC time), and the prepared data (handles, Mail IDs, item ids) for the test-data file.
+Common facts for every PSM-12679 spec (data prepared and checked 2026-12-16 on beta) — included in each executor prompt; not a spec on its own.
+
+- Story: PSM-12679 "Download Scanned Mail PDFs with Searchable Text" (In Progress; development PSM-12681 Done 2026-12-15, developer mostafa ahmed). Zephyr: TC-n = PSM-T(39387+n) (TC-01 = PSM-T39388 … TC-63 = PSM-T39450… see `zephyr/zephyr-log.json` if unsure); story cycle PSM-R14.
+- Source of steps / expected results: `releases/R95/R95 S1/PSM-12679 - Download Scanned Mail PDFs with Searchable Text/02_Test-Cases/PSM-12679_cases.json` — read every TC you run there. Replace the item handles in the JSON with the real items below (the JSON was written before the data existed). Business rules: `01_Gap-Analysis/PSM-12679_Gap-Analysis.md` ("PO answers" section).
+- Business rules (story + PO answers 15-Dec):
+  - Dialog "Download PDF": section "1 PDF version" with **"Download searchable PDF"** / **"Download original"** (PO: keep the STORY labels, not Figma's "Searchable PDF (OCR)" / "Original PDF (not scanned)"), then "2 Cover image" (Include / Don't include). Figma: node 12864-117373 (cover options greyed out + "Don't include" selected while Searchable is chosen). Searchable download never has a cover page.
+  - Version option shown only when the item has a searchable version (API `has_searchable_pdf`). Mixed item → one download: searchable versions of processed PDFs + originals of the rest.
+  - Remembered choice per user (server: GET /users/actions/settings-general → `download_searchable_pdf`, `include_cover_image_in_pdf`). Remembered Searchable + item without one → Original for that item, saved choice unchanged.
+  - Searchable file name = existing name + **"_searchable"** suffix (e.g. `Envelope-876637_searchable.pdf`). Original keeps `Envelope-<Mail ID>.pdf`.
+  - Story note: no version selected at first (open PO question: Download button disabled until a choice — QA expects disabled).
+  - HIPAA: only non-admin Managers (remote login) lose the searchable download; admin Managers keep it; Operators (remote login) only for items of their own store.
+  - Manager downloads, bulk download, Open & Scan email attachments and "Email as PDF" stay ORIGINAL.
+  - Historical items are OUT OF SCOPE (user, 2026-12-16).
+- What the deployed web app does (read from the beta JS bundle 2026-12-16 — VERIFY in the UI, do not assume): the option texts in the code are "Searchable PDF (OCR)" / "Original PDF" with descriptions; default `downloadSearchable=false` when no saved setting; the cover section seems to be hidden (ngIf) when Searchable is selected; a note "Your selection will be remembered for future downloads." Endpoints the app calls:
+  - `GET /items/{id}/actions/download-file-name?use_ai_generated_filename=0|1` → `{with_cover_image, without_cover_image, has_searchable_pdf}`
+  - `POST /items/{id}/actions/download` body `{include_cover_image, use_ai_generated_filename, searchable_pdf}` → PDF blob (Content-Disposition file name)
+  - `GET /users/actions/settings-general` (remembered values); the save call is sent when a download completes — capture it.
+- Pre-check done by the orchestrator (API, item S1 876637): searchable_pdf=true → 3 pages WITH text layer (ORCHIDVALE p2); searchable_pdf=false cover=0 → 3 pages no text; cover=1 → 4 pages (cover first); searchable_pdf=true + include_cover_image=true → identical to searchable (cover ignored). **Content-Disposition for the searchable file = `Envelope-876637.pdf` (no `_searchable`)** — confirm what file name the browser actually saves.
+- Accounts (password = defaults.password; handles in environments/beta.json; never print passwords):
+  - `qa12661_main` = qa.psm12661.main@softxpertdev.com — account 663525, acct no 329201, user 652265, alias 799100, mbx 25307 (Anaheim). Operator requests page: https://operatorbeta.postscanmail.com/mail/requests/329201
+  - `qa12679_fresh` = qa.psm12679.fresh@softxpertdev.com — account 670074, acct no 341300, user 660359 (never opened the new dialog; ONLY the remembered-choice spec uses it).
+  - `qa12679_close` = qa.psm12679.close@softxpertdev.com — account 670075, acct no 316585 (DISPOSABLE: closed with data deletion in TC-58 only).
+  - `qa12661_hipaa` = qa.psm12661.hipaa@softxpertdev.com — account 663526, acct no 340714, mbx 26035 (HIPAA enabled by the user today; store 6 enable_hipaa_subscription = 1).
+  - `qa12661_multi` = qa.psm12661.multi@softxpertdev.com — account 663527, acct no 291841, Anaheim 90371 + Albuquerque 66 (Albuquerque operators broken since the DB refresh → no Albuquerque item).
+  - Operator `operator_admin` = anaheim-admin@ (store Anaheim, site 101). Manager `manager_super_admin` = helmy (admin). Developer Dashboard: only the spec that says so may touch it.
+- Items (all scanned 2026-12-16 by anaheim-admin@, OCR status 2, `has_searchable_pdf = true` unless noted). Account qa12661_main:
+
+| Handle | Mail ID | item id | Content (viewer order) | Notes |
+|---|---|---|---|---|
+| S1 | 876637 | 6519566 | envelope image (cover) + PDF 3 p | ORCHIDVALE p2 |
+| PH | 876678 | 6519616 | PDF 8 p | REDCOMET p1–p7 |
+| AR | 876679 | 6519617 | PDF 3 p Arabic | Arabic OCR garbled = known PSM-12833 |
+| IMG | 876680 | 6519618 | JPG | GREENLANTERN |
+| MX | 876681 | 6519619 | PDF 4 p (COPPERFIELD) + blank PDF 2 p | blank file: OCR done, 0 text pages |
+| NF | 876682 | 6519620 | blank PDF 2 p only | OCR done, NO text — but `has_searchable_pdf = true` (check vs AC-2.2) |
+| M2 | 876683 | 6519621 | PDF 3 p (plain) + PDF 5 p (SILVERMAPLE) | |
+| RS | 876684 | 6519622 | PDF 3 p (OLDWILLOW p1, WILLOWBROOK p2) | rescan file RS_new_4p.pdf |
+| R2 | 876685 | 6519623 | PDF 3 p KESTRELPOINT + PDF 3 p MOSSRIDGE | rescan file RS2_rescan_1p.pdf replaces PDF 2 |
+| SA | 876686 | 6519624 | PDF 5 p LIMESTONE | Scan Archive (discarded, copy kept) |
+| FD | 876687 | 6519625 | PDF 6 p PINECREST | My Folders → QA-12661 |
+| TR | 876688 | 6519626 | PDF 4 p FROSTLINE | Inbox; move to Trash in TC-40 |
+| DD | 876689 | 6519627 | PDF 2 p STONEBRIDGE | Discard + delete digital copy in TC-58 |
+| LG | 876690 | 6519628 | PDF 100 p | at the 100-page OCR limit, but OCR'd (100 pages) — known PSM-12832? |
+| S2 | 876691 | 6519629 | PDF 2 p Tidewater | spare / bulk |
+| PN | 876638 | 6519567 | Open & Scan requested, NOT scanned | scan during TC-27 |
+| OFF | 876639 | 6519568 | Open & Scan requested, NOT scanned | scan during TC-29 (switch Off) |
+| NX | 876504 (+876505…876525) | 6515522… | scanned 15-Dec before the deploy | `has_searchable_pdf = false` → "item without a searchable version" |
+
+  Other accounts: FR1 876692 / 6519630 (qa12679_fresh, IRONWOOD 2 p); CL 876693 / 6519631 (qa12679_close, AMBERGATE 3 p); HP 876694 / 6519632 (qa12661_hipaa, HELIOSTAT 2 p); AN 876695 / 6519633 (qa12661_multi Anaheim, ANAHEIMOAK 2 p).
+- Test files: `releases/R95/R95 S1/PSM-12661 - Mailbox - Open Mail Content on the Matching Page/02_Test-Cases/test-files/` (original sources, image-only PDFs) and `releases/R95/R95 S1/PSM-12679 - Download Scanned Mail PDFs with Searchable Text/02_Test-Cases/test-files/`.
+- Helpers (run from WORKING_DIR, absolute paths; never print tokens):
+  - API download: `node tools/psm12679_dl.js <email> <itemId> <searchable 1|0|-> <cover 1|0|-> <outFile> [none|bad]` (prints status, Content-Disposition, bytes; uuid in the body on errors).
+  - PDF check: `PYPDF_PATH=C:/Users/abdel/AppData/Local/Temp/claude/s/403192428315/scratchpad/py python -I tools/pdf_text.py <file.pdf>` (pages, sizes, text per page; "<no text>" = no text layer).
+  - Generic API: `MSYS_NO_PATHCONV=1 node tools/psm_op.js user:<email> <METHOD> <path> '<json>'` (customer) or `node tools/psm_op.js <operatorEmail> …`.
+  - Operator scan: `PW_CHANNEL=msedge node tools/psm_scan.js <acctNo> <MailID> <file1>[,<file2>] <shotDir>` (completes an Open & Scan request; prints `complete-scan … 200`).
+  - Read-only DB: `MSYS_NO_PATHCONV=1 node tools/pma.js "SELECT …"` — SELECT only (tables item_content_ocr: item_id, processing_status_id 2 = done; item_content_ocr_page: item_content_ocr_id, page_number, ocr_text).
+  - Browser downloads: record the file name the browser saves (playwright download event) — the file name is an expected result.
+- URLs: Mailbox https://appbeta.postscanmail.com/login → /mail/inbox; Operator https://operatorbeta.postscanmail.com/; Manager https://managerbeta.postscanmail.com/. After login close the 2FA recommendation (Cancel) and "Share Your Feedback" (X) popups. Beta is slow (pages up to 60 s): wait, retry once = infra. Mailbox: tick the row checkbox → "Digital & Scan Settings ▾" → "Download" opens the dialog (clicking the barcode opens the inline preview).
+- Every console error / failed network call is a defect, except known noise: 404 on item images, store logo/favicon, Zoho, HelpScout Beacon, WebSocket on logout. Screenshot every scenario (pass and fail). Record request/response + `errors[].uuid` + UTC time for every failure.
+- Destructive actions are approved only for the items/accounts your spec names. Never touch other accounts, team accounts (mona/nada/Rafik), or another spec's items.
+- Verdict per TC: PASS / FAIL (defect, with evidence) / BLOCKED (reason). When an observation conflicts with a PO answer but might be intended, mark QUESTION with what you observed. Known bugs: PSM-12832 (page/size limit not applied on the first Open & Scan), PSM-12833 (Arabic OCR garbled) — reference them, don't re-file.
+
+## RE-RUN 2026-12-22 — overrides (these WIN over everything above)
+- This is a re-run of execu_2026-12-16_15-13-07 (report: `releases/R95/R95 S1/PSM-12679 - Download Scanned Mail PDFs with Searchable Text/04_Execution/execu_2026-12-16_15-13-07/report.md`). For each TC also state "same as 12-16 / changed" in one phrase. Draft defects from 12-16 (not filed): D80 no "_searchable" suffix, D81 searchable page redrawn (visible Foxit text), D82 Arabic wiped/garbled on the page, D83 searchable offered for item without text, D84 labels follow Figma not story, D85 cover section hidden instead of disabled. If one still reproduces, report it under the SAME D-number (retest result), with fresh evidence; if it no longer reproduces, say "D8x fixed".
+- Consumed 12-16 items are NOT reused. Fresh items (IDs in `02_Test-Cases/PSM-12679_test-data.md`, section "Re-run data 2026-12-22"): PN2 (replaces PN), OFF2 (replaces OFF), RSB (replaces RS), R2B (replaces R2), TR2 (replaces TR), DD2 (replaces DD), BK (PDF + JPG + PDF in ONE Open & Scan), FR2 on new user qa.psm12679.fresh2@ (never used the dialog), CL2 on new disposable account qa.psm12679.close2@. Sub-user qa.psm12679.sub@softxpertdev.com (regular access user of account 663525) and Manager non-admin user qa.psm12679.support (role Support) are loginable with password 12345678 unless the data section says otherwise.
+- User decisions 2026-12-22:
+  - **Trash (TC-40):** an item that was opened & scanned and has content CAN be downloaded from Trash — the Download dialog is expected there (FAIL if missing).
+  - **"Bulk / combined download" (AC-4.7, TC-36)** = a LARGE content PDF (LG) or PDF + images uploaded together in one Open & Scan (BK) — NOT a multi-item selection. "Download original" of these must be the unchanged original content (same files/pages as uploaded, no text layer, no "_searchable"). Record whether the searchable option is offered and what it contains; if offered, mark QUESTION vs AC-4.7 (not FAIL) with the evidence.
+  - **Rescan (TC-35):** a content Rescan replaces all content — rescan R2B and check the NEW content: searchable version appears after OCR with the new text, old text (KESTRELPOINT/MOSSRIDGE) gone from both versions. PASS/FAIL on that (no per-PDF replace needed).
+  - **Deleted digital copy (TC-58):** after Discard with "Delete Scanned Content(s)" is completed, the content must be PERMANENTLY deleted: both versions must fail to download (UI and API). Still downloadable = FAIL (defect), not a question.
+- Scope: 59 cases. NOT run: TC-37, 38, 39 (historical, user decision) and TC-43 (mobile app, user decision) → report as "Not run (user)".
+{
+  "portalUrl": "https://appbeta.postscanmail.com/mail/inbox",
+  "portals": {
+    "mailbox": "https://appbeta.postscanmail.com/mail/inbox",
+    "operator": "https://operatorbeta.postscanmail.com/",
+    "manager": "https://managerbeta.postscanmail.com/"
+  },
+  "defaults": {
+    "password": "12345678",
+    "timezone": "UTC",
+    "unauthorizedStatus": 401,
+    "unauthorizedRedirect": "default page (e.g. \"add new store\") when applicable"
+  },
+  "users": {
+    "account_owner": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "tj@softxpertdev.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "primary Mailbox account (account 377); since 2026-10-14 ~16:00 UTC has sub-users with Zapier connections"
+    },
+    "admin_user": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "testingmore@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin",
+      "notes": "Admin sub-user of account_owner (tj@, account 377) — verified 2026-10-19 (mollylgreene@ is NOT an admin: is_admin=0)"
+    },
+    "sub_user": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "support@softxpertdev.com",
+      "password": "12345678",
+      "role": "regular sub-user",
+      "notes": "Regular sub-user of account_owner (tj@)"
+    },
+    "mailbox_user": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "abdelrhman@softxpertdev.com",
+      "password": "12345678",
+      "notes": "secondary Mailbox account (from CLAUDE.md) — use as the other customer account for isolation checks"
+    },
+    "operator_admin": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "anaheim-admin@softxpertdev.com",
+      "password": "12345678"
+    },
+    "manager_super_admin": {
+      "app": "manager",
+      "url": "https://managerbeta.postscanmail.com/",
+      "username": "helmy",
+      "password": "1234",
+      "role": "super admin",
+      "notes": "can create users and assign roles"
+    },
+    "zap_user_1": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "testingmore@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user",
+      "notes": "tj@ account 377 — mailbox \"testing zapier\" (Zapier user)"
+    },
+    "zap_user_2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "testingmore1@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user (Active = No)",
+      "notes": "tj@ account 377 — mailbox \"testing zapier1\", inactive"
+    },
+    "connect_no_zaps": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "connectwithno@softxpertdev.com",
+      "password": "12345678",
+      "role": "admin sub-user",
+      "notes": "tj@ account 377 — Zapier connection with no Zaps"
+    },
+    "suspended_owner": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "guyst.victor@softxpertdev.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "suspended customer account with Zaps"
+    },
+    "closed_owner": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "sp_ashworth@softxpert.com",
+      "password": "12345678",
+      "role": "account owner",
+      "notes": "closed customer account that had Zaps"
+    },
+    "dev_dashboard": {
+      "app": "developer-dashboard",
+      "url": "https://ml-api-beta.maillabs.com/developer-dashboard",
+      "username": "admin",
+      "password": "1234",
+      "notes": "API developer dashboard (Zap usage / webhook history)"
+    },
+    "molly_sub_user": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "mollylgreene@softxpertdev.com",
+      "password": "12345678",
+      "role": "regular sub-user",
+      "notes": "Regular (non-admin) sub-user of tj@ — no Manage Mailboxes"
+    },
+    "operator_role": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "qa.psm12419.op@softxpertdev.com",
+      "password": "12345678",
+      "notes": "Anaheim (site 101) operator with the Operator role (not Admin)"
+    },
+    "operator_atlanta": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "atlanta-admin@softxpertdev.com",
+      "password": "12345678",
+      "notes": "Atlanta (instore 1146, site 1248) Admin; setting 70 unset = close REQUEST mode"
+    },
+    "operator_albuquerque": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "albuquerque-admin@softxpertdev.com",
+      "password": "12345678",
+      "notes": "Albuquerque (instore 920, site 1022) Admin; direct close. Web login may hang: inject the API token into localStorage auth_token + auth_token_date"
+    },
+    "ta1": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a1@softxpertdev.com",
+      "password": "12345678",
+      "account": 814095,
+      "mailbox": 33885,
+      "subscription": 467229,
+      "notes": "PSM-12534 TA-1 Anaheim — has a pending automated shipment; never closed (blocked/negative cases)"
+    },
+    "ta2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a2@softxpertdev.com",
+      "password": "12345678",
+      "account": 814099,
+      "mailbox": 68377,
+      "subscription": 467233,
+      "notes": "PSM-12534 TA-2 Anaheim"
+    },
+    "ta3": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a3@softxpertdev.com",
+      "password": "12345678",
+      "account": 814097,
+      "mailbox": 23221,
+      "subscription": 467231,
+      "notes": "PSM-12534 TA-3 Anaheim"
+    },
+    "ta4": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a4@softxpertdev.com",
+      "password": "12345678",
+      "account": 814102,
+      "mailbox": 29657,
+      "subscription": 467237,
+      "notes": "PSM-12534 TA-4 Anaheim — MAIN direct-closure account"
+    },
+    "ta5": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a5@softxpertdev.com",
+      "password": "12345678",
+      "account": 814104,
+      "mailbox": 17926,
+      "subscription": 467239,
+      "notes": "PSM-12534 TA-5 Anaheim (self-closure)"
+    },
+    "ta6": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a6@softxpertdev.com",
+      "password": "12345678",
+      "account": 814103,
+      "mailbox": 14913,
+      "subscription": 467238,
+      "notes": "PSM-12534 TA-6 Anaheim (reopen)"
+    },
+    "tam": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.m1@softxpertdev.com",
+      "password": "12345678",
+      "account": 814100,
+      "mailbox": "18182 (Anaheim) / 52 (Albuquerque)",
+      "subscription": "467234 / 467235",
+      "notes": "PSM-12534 TA-M multi-store"
+    },
+    "tat1": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.t1@softxpertdev.com",
+      "password": "12345678",
+      "account": 814096,
+      "mailbox": 118,
+      "subscription": 467230,
+      "notes": "PSM-12534 TA-T1 Atlanta (request mode)"
+    },
+    "tat2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.t2@softxpertdev.com",
+      "password": "12345678",
+      "account": 814098,
+      "mailbox": 128,
+      "subscription": 467232,
+      "notes": "PSM-12534 TA-T2 Atlanta (request mode)"
+    },
+    "tad": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.d1@softxpertdev.com",
+      "password": "12345678",
+      "account": 814101,
+      "mailbox": 3629,
+      "subscription": 467236,
+      "notes": "PSM-12534 TA-D DEMO (brand 8 — customer login needs brand_id 8). Items 133956 manual shipment pending, 133957 Discard, 133958 none"
+    },
+    "ta7": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12534.a7@softxpertdev.com",
+      "password": "12345678",
+      "account": 814105,
+      "mailbox": 35778,
+      "subscription": 467240,
+      "notes": "PSM-12534 TA-7 Anaheim (in-progress lock, TC-07)"
+    },
+    "operator_demo": {
+      "app": "operator",
+      "url": "https://operatorbeta.postscanmail.com/",
+      "email": "abdelrahman.gaber@softxpertdev.com",
+      "password": "12345678",
+      "notes": "DEMO store (instore 8, brand 8, site 111, manual shipment) Admin; password set via Manager 2026-11-12"
+    },
+    "qa12707_a1": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a1@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b2@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b3": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b3@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_a4": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a4@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_a5": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a5@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b5": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b5@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_a6": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a6@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_a7": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.a7@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b8": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b8@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12707_b9": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/login",
+      "email": "qa.psm12707.b9@softxpertdev.com",
+      "notes": "PSM-12707 QA account (created 2026-11-12/22)"
+    },
+    "qa12734_multi": {
+      "email": "qa.psm12734.multi@softxpertdev.com",
+      "note": "PSM-12734 main: account 814092, Store A Albuquerque mbx 15 Active, Store B Anaheim mbx 27199 Unsubscribed by customer 2026-11-12, Cleveland mbx 537 Active"
+    },
+    "qa12734_single": {
+      "email": "qa.psm12734.single@softxpertdev.com",
+      "note": "PSM-12734 single-address account 814091, Anaheim mbx 25533"
+    },
+    "qa12734_close": {
+      "email": "qa.psm12734.close@softxpertdev.com",
+      "note": "PSM-12734 disposable account 814126 for account-closure cases; Anaheim mbx 41922 deactivated by customer 2026-11-25 12:29:42, Albuquerque mbx 219 Active"
+    },
+    "qa12734_opclose": {
+      "email": "qa.psm12734.opclose@softxpertdev.com",
+      "note": "PSM-12734 account 814127; Anaheim mbx 37136 closed by Operator 2026-11-25 12:29:18, Albuquerque mbx 229 Active"
+    },
+    "qa12661_main": {
+      "email": "qa.psm12661.main@softxpertdev.com",
+      "note": "R95 main QA customer, account 663525, acct no 329201, user 652265, mbx 25307 (Anaheim)"
+    },
+    "qa12661_hipaa": {
+      "email": "qa.psm12661.hipaa@softxpertdev.com",
+      "note": "account 663526, acct no 340714, mbx 26035; HIPAA enabled by the user 2026-12-16"
+    },
+    "qa12661_multi": {
+      "email": "qa.psm12661.multi@softxpertdev.com",
+      "note": "account 663527, acct no 291841, Anaheim 90371 + Albuquerque 66"
+    },
+    "qa12679_fresh": {
+      "email": "qa.psm12679.fresh@softxpertdev.com",
+      "note": "PSM-12679 never-used-dialog user, account 670074, acct no 341300, user 660359"
+    },
+    "qa12679_close": {
+      "email": "qa.psm12679.close@softxpertdev.com",
+      "note": "PSM-12679 DISPOSABLE (closed with data deletion in TC-58), account 670075, acct no 316585, user 660360"
+    },
+    "qa12679_fresh2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12679.fresh2@softxpertdev.com",
+      "password": "12345678",
+      "notes": "PSM-12679 re-run 12-22: never used the Download dialog (TC-03)"
+    },
+    "qa12679_close2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12679.close2@softxpertdev.com",
+      "password": "12345678",
+      "notes": "PSM-12679 re-run 12-22: DISPOSABLE, closed in TC-58"
+    },
+    "qa12679_sub": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12679.sub@softxpertdev.com",
+      "password": "12345678",
+      "notes": "regular access user of account 663525 (qa12661_main)"
+    },
+    "manager_support": {
+      "app": "manager",
+      "url": "https://managerbeta.postscanmail.com/",
+      "username": "qa.psm12679.support",
+      "password": "12345678",
+      "role": "Support (non-admin)",
+      "notes": "PSM-12679 HIPAA cases"
+    },
+    "catchall_inbox": {
+      "app": "webmail",
+      "url": {
+        "envSecret": "CATCHALL_WEBMAIL_URL"
+      },
+      "email": {
+        "envSecret": "CATCHALL_EMAIL"
+      },
+      "password": {
+        "envSecret": "CATCHALL_PASSWORD"
+      },
+      "notes": "Roundcube catch-all for every @softxpertdev.com email; app emails often land in Junk — search all folders"
+    }
+  }
+}
+# PSM-12679 — Test data (beta, PREPARED 2026-12-16)
+
+The plan below (written 12-15) used accounts that no longer exist after the ~12-10 beta DB refresh. **Actual data used in the 12-16 run** (also in `test/psm-12679/00-common.md`):
+
+| Handle | Mail ID | item id | Account | Content | Notes |
+|---|---|---|---|---|---|
+| S1 | 876637 | 6519566 | qa.psm12661.main@ (663525 / acct 329201) | cover + PDF 3 p ORCHIDVALE p2 | |
+| PH | 876678 | 6519616 | main | PDF 8 p REDCOMET | |
+| AR | 876679 | 6519617 | main | PDF 3 p Arabic | PSM-12833 |
+| IMG | 876680 | 6519618 | main | JPG GREENLANTERN | |
+| MX | 876681 | 6519619 | main | PDF 4 p COPPERFIELD + blank 2 p | blank = OCR done, no text |
+| NF | 876682 | 6519620 | main | blank 2 p | encrypted PDFs are rejected at upload ("Pdf info error") |
+| M2 | 876683 | 6519621 | main | PDF 3 p + PDF 5 p SILVERMAPLE | |
+| RS | 876684 | 6519622 | main | PDF 3 p OLDWILLOW/WILLOWBROOK | rescan RS_new_4p.pdf |
+| R2 | 876685 | 6519623 | main | KESTRELPOINT 3 p + MOSSRIDGE 3 p | rescan RS2_rescan_1p.pdf |
+| SA | 876686 | 6519624 | main | LIMESTONE 5 p | Scan Archive |
+| FD | 876687 | 6519625 | main | PINECREST 6 p | My Folders → QA-12661 |
+| TR | 876688 | 6519626 | main | FROSTLINE 4 p | moved to Trash in TC-40 |
+| DD | 876689 | 6519627 | main | STONEBRIDGE 2 p | discarded + digital deleted in TC-58 |
+| LG | 876690 | 6519628 | main | 100 p (test-files/LG_100p.pdf) | OCR'd despite the limit (PSM-12832?) |
+| S2 | 876691 | 6519629 | main | Tidewater 2 p | bulk / email |
+| PN / OFF | 876638 / 876639 | 6519567 / 6519568 | main | scanned during TC-27 / TC-29 | |
+| NX | 876504… | 6515522… | main | scanned 15-Dec (before the deploy) | no searchable version |
+| FR1 | 876692 | 6519630 | qa.psm12679.fresh@ (670074 / acct 341300) | IRONWOOD 2 p | |
+| CL | 876693 | 6519631 | qa.psm12679.close@ (670075 / acct 316585) | AMBERGATE 3 p | account closed in TC-58 |
+| HP | 876694 | 6519632 | qa.psm12661.hipaa@ (663526) | HELIOSTAT 2 p | HIPAA enabled by the user 12-16 |
+| AN | 876695 | 6519633 | qa.psm12661.multi@ (663527) | ANAHEIMOAK 2 p | Anaheim |
+
+## Re-run data 2026-12-22
+
+Prepared 2026-12-22 (~11:30-12:00 UTC) on beta, store Anaheim, by anaheim-admin@. Scans through the Operator UI (psm_scan.js). OCR checked in `item_content_ocr` (status 2 = done) and `GET /items/{id}/actions/download-file-name`.
+
+| Handle | Mail ID | item id | Account | Content | OCR status |
+|---|---|---|---|---|---|
+| PN2 | 876750 | 6555541 | qa.psm12661.main@ (663525 / acct 329201) | Open & Scan requested, NOT scanned | none (has_searchable_pdf false) |
+| OFF2 | 876751 | 6555542 | main | Open & Scan requested, NOT scanned | none (has_searchable_pdf false) |
+| RSB | 876752 | 6555543 | main | RS_old_3p.pdf | 2 (done), has_searchable_pdf true |
+| R2B | 876753 | 6555544 | main | KP_kestrelpoint_3p.pdf + MR_mossridge_3p.pdf | 2 (done, 2 files), true |
+| TR2 | 876754 | 6555545 | main | TR_frostline_4p.pdf (in Inbox) | 2 (done), true |
+| DD2 | 876755 | 6555546 | main | DD_stonebridge_2p.pdf | 2 (done), true |
+| BK | 876756 | 6555547 | main | ONE Open & Scan: C1a_plain_3p.pdf + C1_image.jpg + C1b_silvermaple_5p.pdf | 2 (done, 3 OCR rows), true |
+| FR2 | 876757 | 6555548 | qa.psm12679.fresh2@ (user 734302, Manager customer id 729983, acct 306069) | IW_ironwood_2p.pdf | 2 (done), true |
+| CL2 | 876758 | 6555549 | qa.psm12679.close2@ (user 734303, Manager customer id 729984, acct 155030) | OG_ambergate_3p.pdf | 2 (done), true |
+
+- fresh2 / close2: created in Manager (store 6 - PostScan Mail, Anaheim, Free plan, no billing), password 12345678 set by psm_mgr_pw.js, 1583 accepted. Only API calls were made as these users (open request, download-file-name); never logged in to the Mailbox web UI, no Download dialog, no settings endpoint.
+- Item OPs created by bulk upload: 22259978-22259986 (envelope image, 9 items 876750-876758).
+- Mailbox web bundle on 2026-12-22: **main-2XHDIUES.js** (the 12-16 run used main.0d8c6f3e3f966271.js, so the web app was redeployed - re-read the dialog texts/labels).
+- Sub-user qa.psm12679.sub@ (account 663525): the 12-16 invite was never sent (resend/invite fails with 9488 "Email address is not verified to receive email notifications"). Old row 660361 deleted, re-invited -> new user 734305; the invitation e-mail did not arrive (catch-all Junk folder has no mail for it). Activated by building the link from the DB key: `https://reset-password-beta.postscanmail.com/access-users/accept-invitation?token=<forgot_password.user_link_random_key>` -> page "Activate Your Account", password 12345678, POST /accounts/663525/access-users/734305/actions/activate 200, `active = 1`. **BUT login `POST /users/actions/auth` still returns 404 "User not found"** (suspected: soft-deleted old row 660361 with the same username shadows the lookup; also is_email_verified = 0). Sub-user NOT confirmed loginable -> TC-21 / TC-52 still blocked unless the dev/PO clears this.
+- Manager user qa.psm12679.support (admin id 19742, role Support): password was NULL (invite link of 12-16 expired). Requested a new reset (POST /admins/actions/forgot-password), the e-mail did not arrive, built the link from `admin_forgot_password` key: `https://reset-password-beta.postscanmail.com/admins/reset-password?resetToken=<key>` (note: e-mails use reset-password-STAGE.postscanmail.com, which says "Invalid URL" for beta tokens), set password 12345678 (POST /admins/actions/reset-password 200). **Login to https://managerbeta.postscanmail.com/ works** (POST /admins/actions/auth 200, lands on /dashboard/stores-list).
+- Catch-all note: app e-mails land in the **Junk** folder of the Roundcube catch-all (INBOX search finds nothing); search with scope "all folders".
+
+Out of scope (user, 12-16): historical items (TC-37..39). TC-43 (mobile app) skipped by the user.
+
+---
+
+# PSM-12679 — Test data plan (beta)
+
+Prepare once PSM-12643 extraction + the searchable-PDF build are deployed and both Dashboard switches are On.
+Content goes in through Operator Open & Scan (anaheim-admin@softxpertdev.com) with our own test PDFs; wait for the stated OCR result in the Dashboard log. Fill the Mail ID / item id column after creation.
+
+## Main customer: abdelrhman@softxpertdev.com (account 600811, pw 12345678)
+
+| Item | Content | OCR result | Location | Used by | Mail ID / id |
+|---|---|---|---|---|---|
+| S1 | cover image + `S1_orchidvale_3p.pdf` (ORCHIDVALE p2) | Completed | Inbox | TC-01, 02, 04–06, 08–16, 19–24, 28, 30, 36, 40–42, 46, 47, 53, 56, 61–63 | |
+| NX | 2-page PDF scanned before release, never processed | none | Inbox | TC-07, 22, 55 | |
+| PH | 5 pages with photos, table, stamp | Completed | Inbox | TC-10, 19, 36 | |
+| AR | p1 "مستند اختبار التحميل", p2 "Invoice رقم 4521 للعميل" | Completed | Inbox | TC-17 | |
+| IMG | JPG with "GREENLANTERN" | Completed | Inbox | TC-18 | |
+| MX | PDF 1 2 p "NORTHWIND" + PDF 2 encrypted 3 p | PDF 1 Completed, PDF 2 Failed | Inbox | TC-25 | |
+| NF | single PDF that Foxit fails | Failed | Inbox | TC-26, 30 | |
+| PN | `PN_10p.pdf`, created during the test | Pending → Completed | Inbox | TC-27 | |
+| OFF | `OFF_2p.pdf`, scanned while "New scans & rescans" Off | none | Inbox | TC-29 | |
+| LG | PDF above the PSM-12643 limit | Excluded | Inbox | TC-31 | |
+| M2 | PDF 1 2 p "NORTHGATE" + PDF 2 4 p "SOUTHGATE" | Completed | Inbox | TC-32, 36 | |
+| RS | 3 p "OLDWILLOW"; rescan file `RS_rescan_4p.pdf` "NEWBIRCH" | Completed | Inbox | TC-33, 34, 57 | |
+| R2 | PDF 1 2 p "KEEPOAK" + PDF 2 3 p "SWAPELM"; rescan `R2_new_2p.pdf` "NEWELM" | Completed | Inbox | TC-35 | |
+| HS | historical, processed by PSM-12670 migration | Completed | any | TC-37 | |
+| HN | historical, not processed | none | any | TC-38 | |
+| HD / HSH / HPK | historical processed: discarded (copy kept) / shipped / picked up | Completed | All Mail Items | TC-39 | |
+| SA / FD / TR | processed items in Scan Archive / My Folders → QA-12679 / Trash | Completed | as named | TC-40 | |
+| EM | `EM_2p.pdf` "EMAILCHECK", created during the test | Completed | Inbox | TC-45 | |
+| DD | 2 p, discarded with "delete digital copy" during the test | Completed | Inbox | TC-58 | |
+
+## Account 377 (tj@softxpertdev.com owner, mollylgreene@softxpertdev.com regular sub-user)
+
+| Item | Owner | Used by |
+|---|---|---|
+| KP | tj@ only (sub-user has no access) | TC-21, 52, 54, 60 |
+| MR | mollylgreene@ | TC-21, 60 |
+
+## New accounts (create in Manager without billing, pw 12345678, emails @softxpertdev.com)
+
+| Account | Setup | Items | Used by |
+|---|---|---|---|
+| qa.psm12679.fresh@ | never used the dialog | FR1 (Completed) | TC-03, 24 |
+| qa.psm12679.hipaa@ | HIPAA subscription on its mailbox | HP "HELIOSTAT" (Completed) | TC-48, 49, 59 |
+| qa.psm12679.multi@ | addresses at Anaheim (store 6) + Albuquerque (store 1022) | AN (Anaheim), AQ (Albuquerque), both Completed | TC-50 |
+| qa.psm12679.close@ | closed with data deletion during TC-58 | CL (Completed) | TC-58 |
+| Manager user qa.psm12679.support | non-admin role, created by helmy | — | TC-48, 51, 59 |
+
+## Notes
+
+- TC-28/29 toggle the Developer Dashboard switch: the user's OK is needed per run.
+- TC-43 runs on BrowserStack (iOS test build) or an Android build.
+- Placeholders filled at execution: `<DOWNLOAD_REQUEST>` (download endpoint, captured from DevTools), item/file ids, `<limit from PSM-12643>`.
+- Open with PO (Jira): Download button state with no version selected (TC-03); "Include AI Summary" with the searchable PDF (not covered). Developers: where the remembered choice is stored (TC-23, TC-60).
+[
+ {
+  "id": "TC-21",
+  "covers": [
+   "AC-1.8"
+  ],
+  "type": "Functional",
+  "title": "[Mailbox][Functional] check that the remembered version should be kept per user, not per account (owner vs sub-user)",
+  "preconditions": "Beta with PSM-12643 (extraction) and PSM-12679 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On. Test items from 02_Test-Cases/PSM-12679_test-data.md are prepared (Dashboard OCR log shows the stated result per file). Account 377: owner tj@softxpertdev.com and regular sub-user mollylgreene@softxpertdev.com; items KP (owner) and MR (sub-user) have searchable versions.",
+  "priority": "High",
+  "status": "Draft",
+  "component": "Download PDF",
+  "labels": "Functional, Positive",
+  "steps": [
+   {
+    "action": "Open the Mailbox web app",
+    "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+    "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+   },
+   {
+    "action": "Log in as the customer",
+    "data": "email: tj@softxpertdev.com, password: 12345678",
+    "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+   },
+   {
+    "action": "In Inbox tick item KP → \"Digital & Scan Settings ▾\" → \"Download\"",
+    "data": "item: KP",
+    "expected": "The \"Download PDF\" dialog opens"
+   },
+   {
+    "action": "Select \"Download searchable PDF\" under \"1 PDF version\"",
+    "data": "N/A",
+    "expected": "\"Download searchable PDF\" is selected"
+   },
+   {
+    "action": "Click \"Download PDF\"",
+    "data": "N/A",
+    "expected": "Searchable file downloads; log out"
+   },
+   {
+    "action": "Open the Mailbox web app",
+    "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+    "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+   },
+   {
+    "action": "Log in as the customer",
+    "data": "email: mollylgreene@softxpertdev.com, password: 12345678",
+    "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+   },
+   {
+    "action": "In Inbox tick item MR → \"Digital & Scan Settings ▾\" → \"Download\"",
+    "data": "item: MR",
+    "expected": "The \"Download PDF\" dialog opens"
+   },
+   {
+    "action": "Select \"Download original\" under \"1 PDF version\"",
+    "data": "N/A",
+    "expected": "\"Download original\" is selected"
+   },
+   {
+    "action": "Click \"Download PDF\"",
+    "data": "N/A",
+    "expected": "Original file downloads; log out"
+   },
+   {
+    "action": "Log in as tj@ and open the Download dialog of KP",
+    "data": "email: tj@softxpertdev.com, password: 12345678",
+    "expected": "\"Download searchable PDF\" is preselected (not the sub-user's choice)"
+   },
+   {
+    "action": "Log in as mollylgreene@ and open the Download dialog of MR",
+    "data": "email: mollylgreene@softxpertdev.com, password: 12345678",
+    "expected": "\"Download original\" is preselected"
+   }
+  ]
+ },
+ {
+  "id": "TC-52",
+  "covers": [
+   "AC-7.1"
+  ],
+  "type": "Authorization",
+  "title": "[Mailbox][Authorization] check that a sub-user should not download either version of items they can't access",
+  "preconditions": "Beta with PSM-12643 (extraction) and PSM-12679 deployed; Developer Dashboard switches \"New scans & rescans\" and \"Historical items\" = On. Test items from 02_Test-Cases/PSM-12679_test-data.md are prepared (Dashboard OCR log shows the stated result per file). Account 377: item KP belongs to owner tj@ only; sub-user mollylgreene@ has no access to it.",
+  "priority": "High",
+  "status": "Draft",
+  "component": "Download PDF",
+  "labels": "Authorization, Negative",
+  "steps": [
+   {
+    "action": "Open the Mailbox web app",
+    "data": "URL: https://appbeta.postscanmail.com/mail/inbox",
+    "expected": "The Mailbox login page is displayed with Email and Password fields and the Log In button"
+   },
+   {
+    "action": "Log in as the customer",
+    "data": "email: mollylgreene@softxpertdev.com, password: 12345678",
+    "expected": "Login succeeds and the Inbox is displayed; close the 2FA recommendation (Cancel) and \"Share Your Feedback\" (X) popups if shown"
+   },
+   {
+    "action": "Search the Inbox and All Mail Items for KP",
+    "data": "search: <KP Mail ID>",
+    "expected": "KP is not listed; no Download action for it"
+   },
+   {
+    "action": "In DevTools replay the owner's download request for KP with the sub-user's session",
+    "data": "<DOWNLOAD_REQUEST> with item KP, version searchable and original",
+    "expected": "403 (or 404) for both; no file returned"
+   }
+  ]
+ }
+]
+bs_ios.js
+build_12419.js
+build_12437.js
+build_12484.js
+build_12534.js
+build_12561.js
+build_12670_cases.js
+build_12670_rtm.js
+build_12679.js
+build_12679_cases.js
+build_12679_r2.js
+build_12679_rtm.js
+build_12716.js
+build_12725.js
+build_12734.js
+build_12734_cases.js
+build_12734_postman.js
+build_12734_prestage_evidence.js
+build_12734_progress.js
+build_12734_rtm.js
+build_12773.js
+build_12773_cases.js
+build_12791.js
+build_12791_cases.js
+build_psm_csv.js
+build_r94reg_specs.js
+build_regression_prestage.js
+build_regression_r94s23.py
+build_regression_r94s23_beta.js
+build_regression_r94s23_prestage.js
+build_regression_r94s23_stage.js
+build_regression_stage.js
+chat-sync.ps1
+pdf_text.py
+pma.js
+pma_pre.js
+psm12534_setup.js
+psm12670_files.js
+psm12679_dl.js
+psm12734_data.js
+psm12734_results.js
+psm12773_reg.js
+psm_assign.js
+psm_bulk_upload.js
+psm_bulk_upload_pre.js
+psm_devdash.js
+psm_filter_check.js
+psm_mgr.js
+psm_mgr_add.js
+psm_mgr_api.js
+psm_mgr_close_sub.js
+psm_mgr_form.js
+psm_mgr_oppw_pre.js
+psm_mgr_pw.js
+psm_op.js
+psm_register.js
+psm_register_gamma.js
+psm_register_pre.js
+psm_scan.js
+r94reg_prep.js
+r94reg_record.js
+r94reg_rules_prestage.md
+r94reg_rules_stage.md
+r94reg_specs_def.js
+r94reg_specs_def2.js
+r94reg_specs_pre_def.js
+r94reg_specs_stage_def.js
+recon_portals.js
+render_run_page.js
+zephyr.js

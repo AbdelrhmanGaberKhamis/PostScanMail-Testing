@@ -1,0 +1,7 @@
+2026-12-22T12:46:11.004Z "abc" 422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"a970ec70-fe05-11f1-86a3-2df6b410fd0c"}],"validation":{"searchable_pdf":["The searchable pdf fiel
+2026-12-22T12:46:11.419Z null 422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"a9b00670-fe05-11f1-a71c-7956adde0492"}],"validation":{"searchable_pdf":["The searchable pdf fiel
+2026-12-22T12:46:11.571Z 2 422 {"status":0,"errors":[{"code":19,"msg":"Invalid inputs","uuid":"a9c78570-fe05-11f1-bce2-0bbfc0a01f98"}],"validation":{"searchable_pdf":["The searchable pdf fiel
+GET dfn other 403 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"a9df86f0-fe05-11f1-956a-f3a8976fdb57"}]}
+GET download 405
+logout 200
+after logout 404 {"status":0,"errors":[{"code":12,"msg":"Invalid token","uuid":"aa2931d0-fe05-11f1-b1f5-3ddc49e0897c"}]}

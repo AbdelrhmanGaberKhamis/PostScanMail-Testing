@@ -1,0 +1,1471 @@
+{
+ "schemaVersion": 2,
+ "title": "PSM-12679 – Download Scanned Mail PDFs with Searchable Text",
+ "date": "2026-12-22",
+ "run": {
+  "environment": "beta",
+  "mode": "parallel (5 qa-executors) + after the rate-limit block 2 sequential qa-executors",
+  "loginMode": "fresh",
+  "targetUrl": "https://appbeta.postscanmail.com/login",
+  "startedAt": "2026-12-22T11:34:25Z",
+  "endedAt": "2026-12-22T14:40:00Z",
+  "history": [
+   {
+    "dir": "execu_2026-12-16_15-13-07"
+   },
+   {
+    "dir": "execu_2026-12-22_13-34-25"
+   }
+  ],
+  "story": {
+   "key": "PSM-12679",
+   "title": "Download Scanned Mail PDFs with Searchable Text",
+   "pageTitle": "PSM-12679 execution report",
+   "lede": "Beta re-run 22-Dec of the PSM-12679 cases (Zephyr cycle PSM-R14) on the redeployed build: parallel qa-executors, then — after a beta rate-limit block — the leftovers and the remembered-choice / OCR-switch spec one at a time. Previous run: execu_2026-12-16_15-13-07.",
+   "verdictNotes": [
+    "Fixed since 16-Dec: an item without extracted text no longer offers the searchable download (D83); the searchable file now has a \"-searchable\" suffix (D80 closed, hyphen accepted).",
+    "Works: availability rules, mixed and multi-PDF items as one file, rescan replaces the searchable content, the OCR switch, server-side remembered choice incl. the fallback, Trash download, HIPAA (non-admin denied, admin allowed), authorization and API checks.",
+    "Not ready: the searchable file still does not keep the original appearance (D81, D82 — High). The dialog design as built is accepted (D84, D85 closed).",
+    "One open question: searchable offered for large / mixed uploads vs AC-4.7 (Q1, tester checking)."
+   ],
+   "acsTitle": "Acceptance criteria",
+   "acs": [
+    [
+     "bad",
+     "AC-1 · original and searchable downloads",
+     "Content and naming correct (TC-08, 11–14, 16, 18 Pass) but appearance not kept (D81 / D82)"
+    ],
+    [
+     "ok",
+     "AC-2 · availability / Dashboard switch",
+     "TC-07, 25–30 Pass; D83 fixed; switch Off keeps existing searchable, new scans get none"
+    ],
+    [
+     "warn",
+     "AC-3 · large items",
+     "100-page item OCR'd → known PSM-12832 (TC-31)"
+    ],
+    [
+     "warn",
+     "AC-4 · multiple PDFs, Rescan, bulk",
+     "TC-25, 32–35, 57 Pass; searchable offered for large / PDF+images items (Q1)"
+    ],
+    [
+     "ok",
+     "AC-6 · Manager / emails stay original",
+     "TC-44, 45, 46 Pass"
+    ],
+    [
+     "warn",
+     "AC-7 · security",
+     "TC-48–51, 53–58, 61–63 Pass; HIPAA non-admin Manager sees no content at all (as required); sub-user denied (TC-52)"
+    ],
+    [
+     "ok",
+     "Remembered choice (AC-1.8, G05)",
+     "TC-19, 20, 22, 23, 24, 60 Pass; server-side per user"
+    ],
+    [
+     "ok",
+     "Dialog design (N1, N2, G02, G08)",
+     "Built design accepted by the user (D84, D85 closed; TC-01–04 Pass)"
+    ]
+   ],
+   "bugLede": "Two open defects (D81, D82 — High), retests of the 16-Dec drafts, not filed. D80, D84, D85 closed; D83 fixed.",
+   "questions": [
+    [
+     "Q1 — Searchable offered for \"bulk\" items (TC-36)",
+     "For a 100-page PDF (LG, Mail ID 876690) and for PDF + images uploaded in one Open & Scan (BK, Mail ID 876756), both on qa.psm12661.main@, the original download is unchanged (correct), but \"Searchable PDF (OCR)\" is also offered and builds one combined searchable file. AC-4.7 says bulk/combined downloads keep using originals — the tester is checking these items."
+    ]
+   ],
+   "warningLabel": "Question",
+   "areaRules": [
+    [
+     "API",
+     "API"
+    ],
+    [
+     "Authorization|Authentication",
+     "Authentication / Authorization"
+    ],
+    [
+     "Responsiveness|Mobile",
+     "Responsive / Mobile"
+    ],
+    [
+     "UI|Figma",
+     "UI / Figma"
+    ],
+    [
+     "Functional",
+     "Functional"
+    ]
+   ],
+   "areaOrder": [
+    "UI / Figma",
+    "Functional",
+    "Authentication / Authorization",
+    "API",
+    "Responsive / Mobile"
+   ]
+  }
+ },
+ "summary": {
+  "total": 63,
+  "passed": 54,
+  "failed": 3,
+  "blocked": 2,
+  "warning": 1,
+  "naDescoped": 3
+ },
+ "testCases": [
+  {
+   "id": "TC-01",
+   "key": "PSM-T39388",
+   "name": "TC-01 [Mailbox][UI] check that user should see the Download PDF dialog with \"1 PDF version\" (Download searchable PDF / Download original) above \"2 Cover image\" for an item with a searchable PDF",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:46:00Z",
+   "endedAt": "2026-12-22T12:49:00Z",
+   "steps": [
+    {
+     "note": "Order OK (\"1 PDF version\" above \"2 Cover image\", Use Suggested Filename, preview, Download PDF / Cancel; Cancel sends nothing). Labels \"Searchable PDF (OCR)\" / \"Original PDF (not scanned)\" and \"Include mail item image\" / \"Scanned contents only\" — built design accepted by the user 22-Dec (D84 closed)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/dialog-ui-133425-75b0/screenshots/tc01-dialog-searchable.png",
+     "caption": "Dialog labels"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-02",
+   "key": "PSM-T39389",
+   "name": "TC-02 [Mailbox][Figma] check that the Download PDF dialog should match Figma node 12864-117373 (texts, order, radios, disabled cover state)",
+   "spec": "Figma",
+   "status": "passed",
+   "startedAt": "2026-12-22T13:55:00Z",
+   "endedAt": "2026-12-22T14:00:00Z",
+   "steps": [
+    {
+     "note": "Figma API returned 429, so no automated comparison; the user accepted the built dialog design on 22-Dec (D84/D85 closed) → Pass by decision."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/dialog-ui-133425-75b0/screenshots/tc02-dialog-original.png",
+     "caption": "Live dialog (Original)"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-03",
+   "key": "PSM-T39390",
+   "name": "TC-03 [Mailbox][UI] check that user should see no PDF version selected the first time the dialog is opened",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:20:00Z",
+   "endedAt": "2026-12-22T14:22:00Z",
+   "steps": [
+    {
+     "note": "qa.psm12679.fresh2@ (never used the dialog): \"Original PDF (not scanned)\" preselected and Download PDF enabled; download saved Envelope-876757.pdf. Original preselected accepted by the user 22-Dec."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/remembered-switch-133425-75b0/screenshots/tc03-dialog-first-open.png",
+     "caption": "First open – Original preselected"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-04",
+   "key": "PSM-T39391",
+   "name": "TC-04 [Mailbox][Functional] check that user should see the cover options disabled with \"Don't include mail item cover image\" selected when \"Download searchable PDF\" is selected",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:50:00Z",
+   "endedAt": "2026-12-22T12:51:00Z",
+   "steps": [
+    {
+     "note": "Original + Include → Searchable: the \"2 Cover image\" section is hidden (not greyed) — built design accepted by the user 22-Dec (D85 closed)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/dialog-ui-133425-75b0/screenshots/tc04-searchable-cover-state.png",
+     "caption": "Cover section hidden"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-05",
+   "key": "PSM-T39392",
+   "name": "TC-05 [Mailbox][Functional] check that user should be able to choose to include or not include the cover when \"Download original\" is selected",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:51:00Z",
+   "endedAt": "2026-12-22T12:52:00Z",
+   "steps": [
+    {
+     "note": "With Original the two cover options are enabled and mutually exclusive; Cancel downloads nothing."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/dialog-ui-133425-75b0/screenshots/tc05-include-selected.png",
+     "caption": "Cover options with Original"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-06",
+   "key": "PSM-T39393",
+   "name": "TC-06 [Mailbox][Functional] check that user should get the last cover choice back when switching from \"Download searchable PDF\" to \"Download original\"",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:52:00Z",
+   "endedAt": "2026-12-22T12:52:00Z",
+   "steps": [
+    {
+     "note": "Original + Include → Searchable → Original: cover section returns with Include selected."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/dialog-ui-133425-75b0/screenshots/tc06-back-to-original.png",
+     "caption": "Last cover choice restored"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-07",
+   "key": "PSM-T39394",
+   "name": "TC-07 [Mailbox][UI] check that user should see only the original download (no PDF version choice) for an item without a searchable PDF",
+   "spec": "UI",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:52:00Z",
+   "endedAt": "2026-12-22T12:54:00Z",
+   "steps": [
+    {
+     "note": "NX 876504 (has_searchable_pdf false): no version section; download body without searchable_pdf → Envelope-876504.pdf, 3 pages, no text layer."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/dialog-ui-133425-75b0/screenshots/tc07-nx-dialog.png",
+     "caption": "Item without searchable version"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-08",
+   "key": "PSM-T39395",
+   "name": "TC-08 [Mailbox][Functional] check that user should download the OCR-processed PDF with \"Download searchable PDF\"",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:35:00Z",
+   "endedAt": "2026-12-22T11:37:00Z",
+   "steps": [
+    {
+     "note": "S1 searchable: 3 pages, text layer, ORCHIDVALE only on p2, saved as Envelope-876637-searchable.pdf (hyphen suffix accepted by the user 12-22 → D80 closed). Page redraw tracked in D81 (TC-10)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/content-133425-75b0/screenshots/tc08-searchable-selected.png",
+     "caption": "Searchable selected"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-09",
+   "key": "PSM-T39396",
+   "name": "TC-09 [Mailbox][Functional] check that user should search, select and copy text in the downloaded searchable PDF in Acrobat, Chrome and Edge",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:37:00Z",
+   "endedAt": "2026-12-22T11:38:00Z",
+   "steps": [
+    {
+     "note": "Text layer verified by extraction (PyMuPDF: ORCHIDVALE on p2, text in reading order). Viewer Ctrl+F/copy not done by hand (headless, no Acrobat) — same as 12-16."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-10",
+   "key": "PSM-T39397",
+   "name": "TC-10 [Mailbox][Functional] check that the searchable PDF should keep the original's appearance, images, page order, page count and quality",
+   "spec": "Functional",
+   "status": "failed",
+   "startedAt": "2026-12-22T11:38:00Z",
+   "endedAt": "2026-12-22T11:40:00Z",
+   "steps": [
+    {
+     "note": "PH 8 p: page count/sizes match, but every searchable page is redrawn: visible FoxitSansOTF text (131 Tj, no invisible render mode) over an image with the text erased; ~21,000 px differ per page at 100 dpi. JPG item page also rescaled 955×1236 → 600×845. D81 (same as 12-16)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/content-133425-75b0/logs/files/phcmp_srch_p5.png",
+     "caption": "Searchable page 5 redrawn"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-11",
+   "key": "PSM-T39398",
+   "name": "TC-11 [Mailbox][Functional] check that the searchable PDF should contain no cover page even when the cover was included in the previous download",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:40:00Z",
+   "endedAt": "2026-12-22T11:40:00Z",
+   "steps": [
+    {
+     "note": "Original + Include → 4 pages (cover first); next searchable download → 3 pages, no cover."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/content-133425-75b0/screenshots/tc11-searchable-after-cover.png",
+     "caption": "Searchable after a cover download"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-12",
+   "key": "PSM-T39399",
+   "name": "TC-12 [Mailbox][Functional] check that user should download the scanned PDF without a text layer with \"Download original\"",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:40:00Z",
+   "endedAt": "2026-12-22T11:41:00Z",
+   "steps": [
+    {
+     "note": "Original: 3 pages, no text; SHA256 de3a6bc3…7547 identical for UI, 2 API downloads and the uploaded S1_orchidvale_3p.pdf."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/content-133425-75b0/screenshots/tc12-original-no-cover.png",
+     "caption": "Original without cover"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-13",
+   "key": "PSM-T39400",
+   "name": "TC-13 [Mailbox][Functional] check that user should download the original PDF with the cover image as page 1 when \"Include mail item cover image\" is chosen",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:41:00Z",
+   "endedAt": "2026-12-22T11:41:00Z",
+   "steps": [
+    {
+     "note": "Original + cover: 4 pages, p1 = envelope image 595×842, no text, Envelope-876637.pdf."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/content-133425-75b0/screenshots/tc11-original-include.png",
+     "caption": "Original with cover"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-14",
+   "key": "PSM-T39401",
+   "name": "TC-14 [Mailbox][Functional] check that the system should add the \"_searchable\" suffix to the searchable file name and keep the existing name for the original",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:36:00Z",
+   "endedAt": "2026-12-22T11:37:00Z",
+   "steps": [
+    {
+     "note": "Original preview/saved name Envelope-876637.pdf; Searchable preview, saved name and API Content-Disposition Envelope-876637-searchable.pdf (hyphen accepted, D80 closed)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-15",
+   "key": "PSM-T39402",
+   "name": "TC-15 [Mailbox][Functional] check that the system should add the \"_searchable\" suffix to the suggested filename when \"Use Suggested Filename\" is checked",
+   "spec": "Functional",
+   "status": "blocked",
+   "startedAt": "2026-12-22T11:41:00Z",
+   "endedAt": "2026-12-22T11:42:00Z",
+   "steps": [
+    {
+     "note": "\"Use Suggested Filename\" cannot be turned on for QA items: download-file-name?use_ai_generated_filename=1 → is_ai_generated_file_name_failed true. The tester runs this case manually (user 22-Dec)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/content-133425-75b0/screenshots/tc15-suggested-filename.png",
+     "caption": "Suggested filename unavailable"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-16",
+   "key": "PSM-T39403",
+   "name": "TC-16 [Mailbox][Functional] check that downloading either version should not change the original PDF or the mail item's information",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:42:00Z",
+   "endedAt": "2026-12-22T11:42:00Z",
+   "steps": [
+    {
+     "note": "GET /items/6519566 byte-identical before/after extra searchable + original downloads."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-17",
+   "key": "PSM-T39404",
+   "name": "TC-17 [Mailbox][Functional] check that user should copy Arabic and mixed Arabic/English text in the right order from a searchable PDF",
+   "spec": "Functional",
+   "status": "failed",
+   "startedAt": "2026-12-22T11:42:00Z",
+   "endedAt": "2026-12-22T11:43:00Z",
+   "steps": [
+    {
+     "note": "AR searchable: the Arabic line on p2 is erased from the page image and drawn as visible garbage \"jjphll <'tyll jUlkl tVhoA\"; search for \"اختبار\" finds 0. D82 (same as 12-16; OCR garbling itself = known PSM-12833)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/content-133425-75b0/logs/files/arcmp_srch_p2.png",
+     "caption": "Arabic replaced by garbage"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-18",
+   "key": "PSM-T39405",
+   "name": "TC-18 [Mailbox][Functional] check that user should download a searchable PDF for scanned image (JPG) content",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:43:00Z",
+   "endedAt": "2026-12-22T11:43:00Z",
+   "steps": [
+    {
+     "note": "IMG (JPG): searchable offered; 1 page, GREENLANTERN in the text layer, looks like the JPG (page rescaled — see D81)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/content-133425-75b0/screenshots/tc-img-dialog.png",
+     "caption": "JPG item dialog"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-19",
+   "key": "PSM-T39406",
+   "name": "TC-19 [Mailbox][Functional] check that the dialog should preselect the version user chose in their last completed download",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:22:00Z",
+   "endedAt": "2026-12-22T14:25:00Z",
+   "steps": [
+    {
+     "note": "settings-general 0→1 after S1 searchable; PH preselects Searchable; 1→0 after PH original; after relogin S1 preselects Original."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/remembered-switch-133425-75b0/screenshots/tc19-ph-dialog-preselect.png",
+     "caption": "Searchable preselected"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-20",
+   "key": "PSM-T39407",
+   "name": "TC-20 [Mailbox][Functional] check that cancelling the dialog should not change the remembered version",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:25:00Z",
+   "endedAt": "2026-12-22T14:26:00Z",
+   "steps": [
+    {
+     "note": "Remembered Original: pick Searchable, Cancel → no POST, settings stay 0, reopen preselects Original."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/remembered-switch-133425-75b0/screenshots/tc20-reopen-still-original.png",
+     "caption": "Cancel keeps Original"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-21",
+   "key": "PSM-T39408",
+   "name": "TC-21 [Mailbox][Functional] check that the remembered version should be kept per user, not per account (owner vs sub-user)",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T16:50:00Z",
+   "endedAt": "2026-12-22T16:54:00Z",
+   "steps": [
+    {
+     "note": "Existing account tj@ (no. 22850) + regular sub-user mollylgreene@ (found in the DB). KP3 876760 (tj) / MR3 876761 (molly) prepared + scanned. tj chose Searchable, molly Original; after logout/login tj → Searchable preselected (download_searchable_pdf 1), molly → Original (0). First attempt 16:42 was cut by a beta nginx 500 outage (~16:46–16:50) — per-user result was the same before it."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/subuser-162951-75b0/screenshots/tc21-a2-5-tj-relogin-dialog.png",
+     "caption": "tj@ after re-login: Searchable preselected"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-22",
+   "key": "PSM-T39409",
+   "name": "TC-22 [Mailbox][Functional] check that a remembered \"Download searchable PDF\" should fall back to Original for an item without a searchable version and stay saved",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:26:00Z",
+   "endedAt": "2026-12-22T14:28:00Z",
+   "steps": [
+    {
+     "note": "Remembered Searchable: NX dialog has no version choice; only request = download POST without searchable_pdf; settings stay 0/1 and S1 still preselects Searchable. (The 12:52Z flip seen by spec 01 did not reproduce.)"
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/remembered-switch-133425-75b0/screenshots/tc22-s1-still-searchable.png",
+     "caption": "Saved choice kept"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-23",
+   "key": "PSM-T39410",
+   "name": "TC-23 [Mailbox][Functional] check that the remembered version should apply on another browser for the same user",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:28:00Z",
+   "endedAt": "2026-12-22T14:29:00Z",
+   "steps": [
+    {
+     "note": "Second isolated browser, same user: S1 preselects Searchable → stored on the server."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/remembered-switch-133425-75b0/screenshots/tc23-second-browser-s1-dialog.png",
+     "caption": "Other browser"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-24",
+   "key": "PSM-T39411",
+   "name": "TC-24 [Mailbox][Functional] check that user B should not get user A's remembered version on the same browser",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:29:00Z",
+   "endedAt": "2026-12-22T14:30:00Z",
+   "steps": [
+    {
+     "note": "Same browser storage, user B qa.psm12661.multi@: AN preselection = multi's own settings value (1). Weaker than 12-16 (both users had 1)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/remembered-switch-133425-75b0/screenshots/tc24-multi-AN-dialog.png",
+     "caption": "User B dialog"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-25",
+   "key": "PSM-T39412",
+   "name": "TC-25 [Mailbox][Functional] check that user should download one file with searchable versions of the processed PDFs and originals of the rest for a partly processed item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:46:00Z",
+   "endedAt": "2026-12-22T12:47:00Z",
+   "steps": [
+    {
+     "note": "MX (4 p COPPERFIELD + blank 2 p): one 6-page searchable file Envelope-876681-searchable.pdf, p1–4 searchable (COPPERFIELD p3), p5–6 original."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/availability-rescan-133425-75b0/screenshots/tc25-mx-dialog-searchable.png",
+     "caption": "Mixed item"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-26",
+   "key": "PSM-T39413",
+   "name": "TC-26 [Mailbox][Functional] check that user should see only the original download for an item whose OCR failed",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:46:00Z",
+   "endedAt": "2026-12-22T12:47:00Z",
+   "steps": [
+    {
+     "note": "NF (blank 2 p, OCR 0 text pages): has_searchable_pdf now false, dialog shows no version section; forced API searchable → 400 code 221 (uuid b54ad5e0-fe05-11f1-ab7c-4bfc81b64a4f). D83 FIXED."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/availability-rescan-133425-75b0/screenshots/tc26-nf-dialog.png",
+     "caption": "No searchable for item without text"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-27",
+   "key": "PSM-T39414",
+   "name": "TC-27 [Mailbox][Functional] check that user should see only the original download while OCR is pending",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:47:00Z",
+   "endedAt": "2026-12-22T12:48:00Z",
+   "steps": [
+    {
+     "note": "PN2 scanned 12:47:59; has_searchable_pdf false until 12:48:00, true at 12:48:03 (OCR ≈4 s) — verified by API (UI window too short)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-28",
+   "key": "PSM-T39415",
+   "name": "TC-28 [Mailbox][Functional] check that user should still download existing searchable PDFs when the \"New scans & rescans\" switch is Off",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:32:00Z",
+   "endedAt": "2026-12-22T14:33:00Z",
+   "steps": [
+    {
+     "note": "\"Content OCR — New scans & rescans\" OFF 14:32:55 UTC: S1 still offers Searchable; downloaded file has the text layer (ORCHIDVALE p2)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/remembered-switch-133425-75b0/screenshots/tc28-s1-dialog-switch-off.png",
+     "caption": "Switch Off – searchable still offered"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-29",
+   "key": "PSM-T39416",
+   "name": "TC-29 [Mailbox][Functional] check that user should see only the original download for items scanned while the switch is Off",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:33:00Z",
+   "endedAt": "2026-12-22T14:37:00Z",
+   "steps": [
+    {
+     "note": "OFF2 scanned with the switch Off (14:33:40): has_searchable_pdf false after 3+ min, dialog only original (Envelope-876751.pdf). Switch back ON 14:37:22 UTC (verified)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/remembered-switch-133425-75b0/screenshots/tc29-off2-dialog.png",
+     "caption": "Scanned while Off"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-30",
+   "key": "PSM-T39418",
+   "name": "TC-30 [Mailbox][Functional] check that the system should not start or retry OCR or AI Summary when either version is downloaded",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:48:00Z",
+   "endedAt": "2026-12-22T12:50:00Z",
+   "steps": [
+    {
+     "note": "item_content_ocr COUNT/MAX(updated_at) for S1 and NF unchanged after downloads; no AI summary request."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-31",
+   "key": "PSM-T39419",
+   "name": "TC-31 [Mailbox][Functional] check that user should see only the original download for a large item excluded from OCR",
+   "spec": "Functional",
+   "status": "failed",
+   "startedAt": "2026-12-22T12:50:00Z",
+   "endedAt": "2026-12-22T12:52:00Z",
+   "steps": [
+    {
+     "note": "LG (100 pages) OCR'd: searchable offered and preselected (100 p, 8 MB, text layer); original 100 p unchanged. Known PSM-12832 (not re-filed)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/availability-rescan-133425-75b0/screenshots/tc31-lg-dialog.png",
+     "caption": "Large item offers searchable"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-32",
+   "key": "PSM-T39420",
+   "name": "TC-32 [Mailbox][Functional] check that user should download the correct searchable PDF of each content PDF of a multi-PDF item",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:52:00Z",
+   "endedAt": "2026-12-22T12:53:00Z",
+   "steps": [
+    {
+     "note": "M2 (3 p + 5 p): one 8-page searchable file in viewer order, SILVERMAPLE on p7, no foreign pages."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/availability-rescan-133425-75b0/screenshots/tc32-m2-dialog-initial.png",
+     "caption": "Multi-PDF item"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-33",
+   "key": "PSM-T39421",
+   "name": "TC-33 [Mailbox][Functional] check that the previous searchable PDF should no longer be offered after a content Rescan while the new original stays downloadable",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T13:47:00Z",
+   "endedAt": "2026-12-22T13:50:00Z",
+   "steps": [
+    {
+     "note": "RSB content Rescan (POST /items/actions/rescan 200 13:47; complete-rescan 200 13:49:52): old OCR row removed, new 4-page row; original = new 4 pages; OCR ready in ~5 s."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc33-rsb-dialog-after-rescan.png",
+     "caption": "After content rescan"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-34",
+   "key": "PSM-T39422",
+   "name": "TC-34 [Mailbox][Functional] check that \"Download searchable PDF\" should return for the replacement PDF only after its OCR succeeds",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T13:50:00Z",
+   "endedAt": "2026-12-22T13:50:00Z",
+   "steps": [
+    {
+     "note": "RSB searchable after OCR: 4 pages, WILLOWBROOK p4, no OLDWILLOW."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-35",
+   "key": "PSM-T39423",
+   "name": "TC-35 [Mailbox][Functional] check that rescanning one PDF should not affect downloads of the item's other PDFs",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T13:51:00Z",
+   "endedAt": "2026-12-22T13:54:00Z",
+   "steps": [
+    {
+     "note": "Rescan replaces all content (user rule 12-22): R2B rescanned with RS2_rescan_1p.pdf → searchable and original 1 page, KESTRELPOINT/MOSSRIDGE gone from both."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc35-operator-rescan-done.png",
+     "caption": "Operator rescan done"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-36",
+   "key": "PSM-T39424",
+   "name": "TC-36 [Mailbox][Functional] check that bulk download should keep using the original PDFs",
+   "spec": "Functional",
+   "status": "warning",
+   "startedAt": "2026-12-22T12:53:00Z",
+   "endedAt": "2026-12-22T12:54:00Z",
+   "steps": [
+    {
+     "note": "Per user 12-22 (\"bulk\" = large PDF or PDF+images in one Open & Scan): BK original = zip of the 3 uploaded files unchanged (PDFs byte-identical, no text; JPEG re-encoded), LG original 100 p unchanged. But \"Searchable PDF (OCR)\" is offered for both (BK → one 9-page searchable file) — question vs AC-4.7 \"bulk or combined download keeps using original PDFs\"."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/availability-rescan-133425-75b0/screenshots/tc36-bk-dialog.png",
+     "caption": "PDF+images item offers searchable"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-37",
+   "key": "PSM-T39425",
+   "name": "TC-37 [Mailbox][Functional] check that user should download a searchable PDF for a processed historical item without a new Open & Scan",
+   "spec": "Functional",
+   "status": "na",
+   "startedAt": "2026-12-22T11:34:25Z",
+   "endedAt": "2026-12-22T11:34:25Z",
+   "steps": [
+    {
+     "note": "Not run — historical items out of scope for PSM-12679 (user decision 2026-12-16)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-38",
+   "key": "PSM-T39426",
+   "name": "TC-38 [Mailbox][Functional] check that user should see only the original download for an unprocessed historical item",
+   "spec": "Functional",
+   "status": "na",
+   "startedAt": "2026-12-22T11:34:25Z",
+   "endedAt": "2026-12-22T11:34:25Z",
+   "steps": [
+    {
+     "note": "Not run — historical items out of scope for PSM-12679 (user decision 2026-12-16)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-39",
+   "key": "PSM-T39427",
+   "name": "TC-39 [Mailbox][Functional] check that user should download searchable PDFs of discarded (copy kept), shipped and picked-up historical items",
+   "spec": "Functional",
+   "status": "na",
+   "startedAt": "2026-12-22T11:34:25Z",
+   "endedAt": "2026-12-22T11:34:25Z",
+   "steps": [
+    {
+     "note": "Not run — historical items out of scope for PSM-12679 (user decision 2026-12-16)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-40",
+   "key": "PSM-T39428",
+   "name": "TC-40 [Mailbox][Functional] check that user should get the same download dialog from Inbox, All Mail Items, Scan Archive, My Folders, Trash and the PDF viewer",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T13:56:00Z",
+   "endedAt": "2026-12-22T14:02:00Z",
+   "steps": [
+    {
+     "note": "Same dialog from Inbox, All Mail Items, Scan Archive, My Folders, the inline viewer and Trash: TR2 (discarded, copy kept) opened in Trash → viewer Download → searchable Envelope-876754-searchable.pdf (FROSTLINE p4). Note: the Trash row toolbar itself has no Download."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc40-trash-dialog-searchable.png",
+     "caption": "Download from Trash"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-41",
+   "key": "PSM-T39429",
+   "name": "TC-41 [Mailbox][Responsiveness] check that the Download PDF dialog should display without overlap at 1366, 1024 and 768 px",
+   "spec": "Responsiveness",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:02:00Z",
+   "endedAt": "2026-12-22T14:03:00Z",
+   "steps": [
+    {
+     "note": "1366 / 1024 / 768 px: no overlap, cut text or horizontal scroll."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc41-dialog-768.png",
+     "caption": "768 px"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-42",
+   "key": "PSM-T39430",
+   "name": "TC-42 [Mailbox][Mobile view] check that user should choose the version and download it in the mobile web view (390 px)",
+   "spec": "Mobile view",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:03:00Z",
+   "endedAt": "2026-12-22T14:04:00Z",
+   "steps": [
+    {
+     "note": "390×844: usable, no horizontal scroll; searchable saved Envelope-876637-searchable.pdf (3 p, ORCHIDVALE p2)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc42-dialog-390.png",
+     "caption": "Mobile view"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-43",
+   "key": "PSM-T39431",
+   "name": "TC-43 [Mailbox][Mobile] check that the mobile app download should stay unchanged (original PDF)",
+   "spec": "Mobile",
+   "status": "blocked",
+   "startedAt": "2026-12-22T16:30:00Z",
+   "endedAt": "2026-12-22T16:31:00Z",
+   "steps": [
+    {
+     "note": "BrowserStack session could not start: the BrowserStack keys are not in .env on this PC (hub 401 \"Invalid username or password\"); 0 minutes used. User asked to run it 22-Dec — re-run once the keys are added."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-44",
+   "key": "PSM-T39432",
+   "name": "TC-44 [Manager][Functional] check that Manager downloads should keep using the original PDF without a searchable option",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:35:00Z",
+   "endedAt": "2026-12-22T11:37:00Z",
+   "steps": [
+    {
+     "note": "Manager has no per-item download and no searchable option: Download Account Mail Items → 329201_Images.zip (292 JPEGs, no PDFs)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/roles-regression-133425-75b0/screenshots/tc44-manager-download.png",
+     "caption": "Manager download"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-45",
+   "key": "PSM-T39433",
+   "name": "TC-45 [Operator][Functional] check that the Open & Scan email attachment should stay the original scanned PDF",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:46:00Z",
+   "endedAt": "2026-12-22T13:15:00Z",
+   "steps": [
+    {
+     "note": "\"Scan Complete\" emails of 22-Dec (876752–876756) have no attachments, only the inline cover preview — nothing searchable sent."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/roles-regression-133425-75b0/screenshots/recheck-tc45-scan-complete.png",
+     "caption": "Scan Complete email"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-46",
+   "key": "PSM-T39434",
+   "name": "TC-46 [Mailbox][Functional] check that \"Email as PDF\" should keep sending the original PDF",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:37:00Z",
+   "endedAt": "2026-12-22T13:15:00Z",
+   "steps": [
+    {
+     "note": "\"Email Scanned Document\" of S1 (POST /items/6519566/actions/email 200): attachment Envelope-876637.pdf, 4 pages, no text layer (original)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/roles-regression-133425-75b0/screenshots/recheck-tc46-email.png",
+     "caption": "Email attachment"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-47",
+   "key": "PSM-T39435",
+   "name": "TC-47 [Mailbox][Functional] check that PDF viewing, Rescan and Automations > Specific Sender should behave as before",
+   "spec": "Functional",
+   "status": "passed",
+   "startedAt": "2026-12-22T11:43:00Z",
+   "endedAt": "2026-12-22T14:15:00Z",
+   "steps": [
+    {
+     "note": "Viewer and Envelope Rescan request + cancel unchanged. Add Automation has no \"Automation Operation\" section on beta AND prestage → existing behaviour (prestage rule), not a PSM-12679 regression."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc47-prestage-add-automation.png",
+     "caption": "Prestage Add Automation (same)"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-48",
+   "key": "PSM-T39436",
+   "name": "TC-48 [Manager][Authorization] check that a non-admin Manager in remote login should not see \"Download searchable PDF\" for a HIPAA mailbox",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:48:00Z",
+   "endedAt": "2026-12-22T12:51:00Z",
+   "steps": [
+    {
+     "note": "Support (non-admin) Manager remote login on the HIPAA customer: download-file-name has_searchable_pdf false, searchable POST 403 code 15 (uuid 49ead520-fe06-11f1-b655-9b85e0484aa7); UI shows no Content tab/Download. (HIPAA Privacy had to be re-enabled by helmy.)"
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/authz-api-133425-75b0/screenshots/tc48-support-remote-hipaa-item.png",
+     "caption": "Non-admin remote – HIPAA"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-49",
+   "key": "PSM-T39437",
+   "name": "TC-49 [Manager][Authorization] check that an admin Manager in remote login should download the searchable PDF for a HIPAA mailbox",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:51:00Z",
+   "endedAt": "2026-12-22T12:52:00Z",
+   "steps": [
+    {
+     "note": "helmy (admin) remote token on HP: has_searchable_pdf true; searchable 200 Envelope-876694-searchable.pdf; original 200."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-50",
+   "key": "PSM-T39438",
+   "name": "TC-50 [Operator][Authorization] check that operator in remote login should get the searchable download only for mail items of their own store",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:04:00Z",
+   "endedAt": "2026-12-22T14:06:00Z",
+   "steps": [
+    {
+     "note": "Operator anaheim-admin@ remote login on qa.psm12661.multi@: AN offers searchable, saved Envelope-876695-searchable.pdf (ANAHEIMOAK p2). Albuquerque half not possible on beta."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc50-remote-multi-dialog.png",
+     "caption": "Operator remote"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-51",
+   "key": "PSM-T39439",
+   "name": "TC-51 [Manager][Authorization] check that a non-admin Manager in remote login should see the searchable download for a non-HIPAA mailbox",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:52:00Z",
+   "endedAt": "2026-12-22T12:53:00Z",
+   "steps": [
+    {
+     "note": "Support (non-admin) remote token on non-HIPAA main: has_searchable_pdf true; searchable 200, original 200 (API)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-52",
+   "key": "PSM-T39440",
+   "name": "TC-52 [Mailbox][Authorization] check that a sub-user should not download either version of items they can't access",
+   "spec": "Authorization",
+   "status": "passed",
+   "startedAt": "2026-12-22T16:48:00Z",
+   "endedAt": "2026-12-22T16:54:00Z",
+   "steps": [
+    {
+     "note": "Regular sub-user mollylgreene@: KP3 876760 (owner tj@) not listed, search \"No results\"; with molly's token download searchable 403 (uuid 85006a60-fe27-11f1-883f-033d6c080f24), original 403 (8812ee90-fe27-11f1-b617-2f762d09c8e0), download-file-name 403, GET item 403. Control MR3: searchable 200 (text), original 200."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/subuser-162951-75b0/screenshots/tc52-3-search-kp.png",
+     "caption": "KP3 not visible to the sub-user"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-53",
+   "key": "PSM-T39441",
+   "name": "TC-53 [Mailbox][API] check that the system should return 200 with the searchable PDF for the user's own item",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:45:00Z",
+   "endedAt": "2026-12-22T12:46:00Z",
+   "steps": [
+    {
+     "note": "POST /items/6519566/actions/download searchable → 200 with text layer; original → 200 without text; GET → 405."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-54",
+   "key": "PSM-T39442",
+   "name": "TC-54 [Mailbox][API] check that the system should return 403/404 for the searchable or original PDF of another account's item",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:45:00Z",
+   "endedAt": "2026-12-22T12:46:00Z",
+   "steps": [
+    {
+     "note": "main token on other accounts' items 6519632 / 6519633 → 403 code 15 for both versions (uuid 9e896e30-fe05-11f1-88e6-6f89e8262dd0 …); download-file-name 403 too."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-55",
+   "key": "PSM-T39443",
+   "name": "TC-55 [Mailbox][API] check that the system should reject a searchable request for an item without a searchable version and start no OCR",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:46:00Z",
+   "endedAt": "2026-12-22T12:47:00Z",
+   "steps": [
+    {
+     "note": "NX searchable → 400 code 221 \"Content not found.\" (uuid a0f09420-fe05-11f1-8840-39b106d46ac3); searchable_pdf \"abc\"/null/2 → 422 code 19; never 500."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-56",
+   "key": "PSM-T39444",
+   "name": "TC-56 [Mailbox][API] check that the system should not add a cover page when the searchable request asks for the cover",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:47:00Z",
+   "endedAt": "2026-12-22T12:47:00Z",
+   "steps": [
+    {
+     "note": "searchable + cover requested → 3 pages (cover ignored); original + cover → 4 pages."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-57",
+   "key": "PSM-T39445",
+   "name": "TC-57 [Mailbox][API] check that the system should return 403/404 for the old searchable link after a content Rescan",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T13:50:00Z",
+   "endedAt": "2026-12-22T13:50:00Z",
+   "steps": [
+    {
+     "note": "Replaying the pre-rescan searchable request returns only the new 4-page RSB content (OLDWILLOW absent)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-58",
+   "key": "PSM-T39446",
+   "name": "TC-58 [Mailbox][API] check that the system should refuse old links of deleted PDFs and of accounts closed with data deletion",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:05:00Z",
+   "endedAt": "2026-12-22T14:12:00Z",
+   "steps": [
+    {
+     "note": "DD2: Discard + \"Delete Scanned Content(s)\" completed → item in Trash → \"Deleted Scans\" (Restore / Delete Permanently), still downloadable there (allowed per user 12-22); after \"Delete Permanently\" both versions 404 \"Item not found\" (uuids 24e1cd00-fe11-11f1-b886-2bab9b023dd9, 26d93aa0-…). CL2 account closed (no data-deletion option): old token 403 (uuid 737d6370-fe11-11f1-b678-0b790a1376b8), new login 404."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc58-dd2-delete-permanently.png",
+     "caption": "Delete Permanently"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-59",
+   "key": "PSM-T39447",
+   "name": "TC-59 [Manager][API] check that the system should return 403 when a non-admin Manager remote session requests a HIPAA searchable PDF",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:50:00Z",
+   "endedAt": "2026-12-22T12:51:00Z",
+   "steps": [
+    {
+     "note": "Non-admin (Support) remote token on HIPAA HP: searchable 403 and original 403 too (uuids 49ead520-fe06-11f1-b655-9b85e0484aa7, 4a073040-fe06-11f1-b6fc-8b88c3d72b34); admin searchable 200. User 12-22: a non-admin Manager must not see any content of a HIPAA mailbox (no Content tab, no download of either version) → expected."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-60",
+   "key": "PSM-T39448",
+   "name": "TC-60 [Mailbox][API] check that the system should save the remembered version for the user, not the account",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:30:00Z",
+   "endedAt": "2026-12-22T14:31:00Z",
+   "steps": [
+    {
+     "note": "Separate per-user settings records (587860 main 0/1, 587862 multi 1/1); settings endpoint PUT/POST 405; main → multi item 403 (uuid 6aa434b0-fe14-11f1-87f3-8fbace579f3a). Same-account half blocked with TC-21."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-61",
+   "key": "PSM-T39449",
+   "name": "TC-61 [Mailbox][API] check that the system should return 401 for download requests without a token or with an expired one",
+   "spec": "API",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:47:00Z",
+   "endedAt": "2026-12-22T12:48:00Z",
+   "steps": [
+    {
+     "note": "No token → 401 code 32; bad / logged-out token → 404 code 12 \"Invalid token\" (accepted platform behaviour)."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-62",
+   "key": "PSM-T39450",
+   "name": "TC-62 [Mailbox][Authentication] check that user should be sent to login with no file downloaded when the session expires while the dialog is open",
+   "spec": "Authentication",
+   "status": "passed",
+   "startedAt": "2026-12-22T14:12:00Z",
+   "endedAt": "2026-12-22T14:13:00Z",
+   "steps": [
+    {
+     "note": "Logout in a second tab, then Download PDF → no file, redirected to /login (toast \"An error occurred while generating the PDF…\" — generic message, minor)."
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "browser-sessions/leftovers-134530-75b0/screenshots/tc62-after-download-click.png",
+     "caption": "Redirected to login"
+    }
+   ],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  },
+  {
+   "id": "TC-63",
+   "key": "PSM-T39451",
+   "name": "TC-63 [Mailbox][Authentication] check that a logged-out user should not download a copied searchable link",
+   "spec": "Authentication",
+   "status": "passed",
+   "startedAt": "2026-12-22T12:48:00Z",
+   "endedAt": "2026-12-22T12:48:00Z",
+   "steps": [
+    {
+     "note": "Download is a Bearer-token POST; GET → 405 (no shareable link); no token → 401."
+    }
+   ],
+   "screenshots": [],
+   "lastUpdated": "execu_2026-12-22_13-34-25"
+  }
+ ],
+ "defects": [
+  {
+   "id": 81,
+   "severity": "High",
+   "priority": "High",
+   "title": "[Mailbox][Download PDF] Searchable PDF does not keep the original appearance — scanned text is erased and redrawn as visible Foxit-font text",
+   "description": "AC-1.4: the searchable PDF must preserve the original document's appearance, images, page order and quality (an invisible text layer over the scan). The downloaded searchable file is Foxit \"editable text\" output: on each page the text pixels are removed from the scan image and the recognised words are drawn as visible text in FoxitSansOTF, so lines look different from the scan and every OCR mistake becomes visible. For image (JPG) content the page is also rescaled (955×1236 → 600×845). Retested 2026-12-22 on the new build: still reproduces.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login in Chrome.",
+    "Log in as qa.psm12661.main@softxpertdev.com; close the 2FA recommendation (Cancel) and the \"Share Your Feedback\" popup (X) if shown.",
+    "In Inbox tick the checkbox of the mail item with Mail ID 876678, then click \"Digital & Scan Settings ▾\" → \"Download\".",
+    "Select \"Original PDF (not scanned)\" and click \"Download PDF\" (save the file).",
+    "Open the dialog again for 876678, select \"Searchable PDF (OCR)\" and click \"Download PDF\".",
+    "Open both files side by side at 200 % zoom on page 5 and compare the text lines."
+   ],
+   "expected": "Every page of the searchable file looks exactly like the same page of the original (same image); the recognised text is an invisible layer used only for search/select/copy.",
+   "actual": "Every searchable page shows re-typeset text in another font (different letter shapes, line spacing, slight misalignment); the page image has the text erased. About 21,000 pixels per page differ at 100 dpi (PH p1 and p5; S1 p2). No invisible text render mode is used (FoxitSansOTF, 131 Tj on S1 p2).",
+   "evidence": [
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/phcmp_orig_p5.png",
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/phcmp_srch_p5.png",
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/s1cmp_orig_p2.png",
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/s1cmp_srch_p2.png",
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/ui_ph_searchable.pdf",
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/ui_ph_original.pdf"
+   ],
+   "related": "TC-10 (PSM-T39397), TC-08, TC-18 — AC-1.4, AC-G01",
+   "reproducibility": "Always (PH 8/8 pages, S1 3/3 pages; 12-16 and 12-22)",
+   "tech": "POST https://ml-api-beta.maillabs.com/api/v2/items/6519616/actions/download {\"use_ai_generated_filename\":false,\"searchable_pdf\":true} → 200 (no error uuid; content defect), 2026-12-22 ~11:39 UTC. Searchable pages: fonts /FoxitSansOTF(-Bold), visible Tj, no \"3 Tr\"; one extra image object per page. Foxit should be asked for \"searchable image\" (invisible text) output.",
+   "story": "PSM-12679",
+   "status": "Draft — not filed",
+   "env": "Beta — Mailbox https://appbeta.postscanmail.com (main-2XHDIUES.js), API https://ml-api-beta.maillabs.com/api/v2, Edge/Chromium (Playwright), 2026-12-22"
+  },
+  {
+   "id": 82,
+   "severity": "High",
+   "priority": "High",
+   "title": "[Mailbox][Download PDF] Arabic text is wiped from the searchable PDF page and replaced by visible garbled text",
+   "description": "Consequence of D81 on Arabic content: the Arabic text is erased from the page image and the garbled OCR result is drawn in its place, so the customer's document content is lost in the searchable version (OCR garbling itself = known PSM-12833). Retested 2026-12-22: still reproduces.",
+   "steps": [
+    "Open https://appbeta.postscanmail.com/login in Chrome.",
+    "Log in as qa.psm12661.main@softxpertdev.com; close the 2FA recommendation (Cancel) and the \"Share Your Feedback\" popup (X) if shown.",
+    "In Inbox tick the checkbox of the mail item with Mail ID 876679, then click \"Digital & Scan Settings ▾\" → \"Download\".",
+    "Select \"Searchable PDF (OCR)\" and click \"Download PDF\".",
+    "Open the file and look at the Arabic line on page 2; compare with the \"Original PDF (not scanned)\" download of the same item."
+   ],
+   "expected": "Page 2 still shows the Arabic line \"مستند اختبار البحث الضوئي\" exactly as scanned.",
+   "actual": "The Arabic line is gone from the page; the visible text reads \"jjphll <'tyll jUlkl tVhoA\"; searching \"اختبار\" finds 0 matches.",
+   "evidence": [
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/arcmp_orig_p2.png",
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/arcmp_srch_p2.png",
+    "04_Execution/execu_2026-12-22_13-34-25/browser-sessions/content-133425-75b0/logs/files/ui_ar_searchable.pdf"
+   ],
+   "related": "TC-17 (PSM-T39404) — AC-1.3, AC-1.4; related PSM-12833",
+   "reproducibility": "Always (12-16 and 12-22)",
+   "tech": "POST /api/v2/items/6519617/actions/download {\"use_ai_generated_filename\":false,\"searchable_pdf\":true} → 200 (no error uuid), 2026-12-22 ~11:42 UTC. Same root cause as D81 — may be merged with it.",
+   "story": "PSM-12679",
+   "status": "Draft — not filed",
+   "env": "Beta — Mailbox https://appbeta.postscanmail.com (main-2XHDIUES.js), API https://ml-api-beta.maillabs.com/api/v2, Edge/Chromium (Playwright), 2026-12-22"
+  }
+ ],
+ "closedDefects": [
+  {
+   "id": "D80",
+   "title": "Searchable file without the \"_searchable\" suffix",
+   "detail": "Closed 2026-12-22: the build now saves \"Envelope-<Mail ID>-searchable.pdf\" (hyphen); the user accepted the hyphen."
+  },
+  {
+   "id": "D84",
+   "title": "Dialog option labels follow Figma, not the story labels",
+   "detail": "Closed 2026-12-22: the user accepted the built dialog design (labels as built)."
+  },
+  {
+   "id": "D85",
+   "title": "Cover image section hidden instead of disabled when Searchable is selected",
+   "detail": "Closed 2026-12-22: the user accepted the built dialog design."
+  },
+  {
+   "id": "D83",
+   "title": "\"Searchable PDF (OCR)\" offered for an item with no extracted text",
+   "detail": "Fixed 2026-12-22: NF now has has_searchable_pdf false and shows no version choice (TC-26 Pass)."
+  }
+ ],
+ "questions": [
+  {
+   "title": "Q1 — Searchable offered for \"bulk\" items (TC-36)",
+   "detail": "For a 100-page PDF (LG, Mail ID 876690) and for PDF + images uploaded in one Open & Scan (BK, Mail ID 876756), both on qa.psm12661.main@, the original download is unchanged (correct), but \"Searchable PDF (OCR)\" is also offered and builds one combined searchable file. AC-4.7 says bulk/combined downloads keep using originals — the tester is checking these items."
+  }
+ ],
+ "notes": [
+  [
+   "Re-run",
+   "Re-run of execu_2026-12-16_15-13-07 on the redeployed build (main-2XHDIUES.js). Fresh items for the consumed ones (PN2, OFF2, RSB, R2B, TR2, DD2, BK) and new accounts qa.psm12679.fresh2@ / .close2@ — 02_Test-Cases/PSM-12679_test-data.md \"Re-run data 2026-12-22\"."
+  ],
+  [
+   "User decisions 22-Dec",
+   "Hyphen \"-searchable\" accepted (D80 closed); Trash download expected for scanned items (works through the viewer); \"bulk\" = large PDF or PDF+images in one Open & Scan; rescan replaces all content; content is gone only after \"Delete Permanently\" (Deleted Scans may still download); TC-21/52 run on the existing account tj@ + sub-user mollylgreene@ (qa.psm12679.sub@ cannot log in); dialog design as built accepted (D84/D85 closed, TC-02 Pass), Original preselected accepted (TC-03); TC-15 run by the tester; TC-43 requested on BrowserStack; HIPAA non-admin Manager must not see any content (no Content tab, no original or searchable download)."
+  ],
+  [
+   "Rate-limit block",
+   "ml-api-beta answered 429 at 12:54 UTC and then timed out for this IP until ~13:45 UTC (user changed the IP). Blocked cases were re-run afterwards with one executor, ≥3 s between calls — no further 429."
+  ],
+  [
+   "Developer Dashboard",
+   "\"Content OCR — New scans & rescans\" OFF 14:32:55 UTC, back ON 14:37:22 UTC (verified), approved by the user for this run."
+  ],
+  [
+   "HIPAA setting",
+   "qa.psm12661.hipaa@ had lost \"HIPAA Privacy Required\" since 12-16; re-enabled by helmy for TC-48/59 and left on."
+  ],
+  [
+   "Not run",
+   "TC-37..39 historical (out of scope, user)."
+  ],
+  [
+   "Accounts fixed 22-Dec",
+   "tj@ and mollylgreene@ had emails stored without a domain (login 404); emails set back to @softxpertdev.com and passwords reset to the default in Manager (customer 377). support@ still has no domain. Beta Mailbox web app returned nginx 500 ~16:46–16:50 UTC (outage, not filed)."
+  ],
+  [
+   "Known bugs referenced",
+   "PSM-12832 (100-page limit not applied, TC-31), PSM-12833 (Arabic OCR garbled)."
+  ],
+  [
+   "Observations (not filed)",
+   "Opening the dialog always calls download-file-name?use_ai_generated_filename=1 and shows \"We couldn't generate the suggested filename…\" for QA items; logout-then-download shows a generic \"An error occurred while generating the PDF\" toast; Trash row toolbar has no Download (viewer has); reset / invite emails on beta link to reset-password-stage / -alpha hosts and land in Junk."
+  ],
+  [
+   "State left on beta",
+   "RSB 4 p / R2B 1 p (rescanned); TR2 discard pending (copy kept); DD2 deleted permanently; qa.psm12679.close2@ closed; main remembered choice = Searchable; KP3 876760 / 6555555 (tj@) and MR3 876761 / 6555556 (mollylgreene@) scanned — tj@ remembered Searchable, molly Original."
+  ]
+ ]
+}

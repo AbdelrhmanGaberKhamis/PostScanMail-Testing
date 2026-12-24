@@ -1,0 +1,297 @@
+[
+ {
+  "key": "PSM-T39388",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Order OK (\"1 PDF version\" above \"2 Cover image\", Use Suggested Filename, preview, Download PDF / Cancel; Cancel sends nothing). Labels \"Searchable PDF (OCR)\" / \"Original PDF (not scanned)\" and \"Include mail item image\" / \"Scanned contents only\" — built design accepted by the user 22-Dec (D84 closed)."
+ },
+ {
+  "key": "PSM-T39389",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Figma API returned 429, so no automated comparison; the user accepted the built dialog design on 22-Dec (D84/D85 closed) → Pass by decision."
+ },
+ {
+  "key": "PSM-T39390",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. qa.psm12679.fresh2@ (never used the dialog): \"Original PDF (not scanned)\" preselected and Download PDF enabled; download saved Envelope-876757.pdf. Original preselected accepted by the user 22-Dec."
+ },
+ {
+  "key": "PSM-T39391",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Original + Include → Searchable: the \"2 Cover image\" section is hidden (not greyed) — built design accepted by the user 22-Dec (D85 closed)."
+ },
+ {
+  "key": "PSM-T39392",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. With Original the two cover options are enabled and mutually exclusive; Cancel downloads nothing."
+ },
+ {
+  "key": "PSM-T39393",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Original + Include → Searchable → Original: cover section returns with Include selected."
+ },
+ {
+  "key": "PSM-T39394",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. NX 876504 (has_searchable_pdf false): no version section; download body without searchable_pdf → Envelope-876504.pdf, 3 pages, no text layer."
+ },
+ {
+  "key": "PSM-T39395",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. S1 searchable: 3 pages, text layer, ORCHIDVALE only on p2, saved as Envelope-876637-searchable.pdf (hyphen suffix accepted by the user 12-22 → D80 closed). Page redraw tracked in D81 (TC-10)."
+ },
+ {
+  "key": "PSM-T39396",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Text layer verified by extraction (PyMuPDF: ORCHIDVALE on p2, text in reading order). Viewer Ctrl+F/copy not done by hand (headless, no Acrobat) — same as 12-16."
+ },
+ {
+  "key": "PSM-T39397",
+  "status": "Fail",
+  "comment": "Re-run 2026-12-22. D81 (draft). PH 8 p: page count/sizes match, but every searchable page is redrawn: visible FoxitSansOTF text (131 Tj, no invisible render mode) over an image with the text erased; ~21,000 px differ per page at 100 dpi. JPG item page also rescaled 955×1236 → 600×845. D81 (same as 12-16)."
+ },
+ {
+  "key": "PSM-T39398",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Original + Include → 4 pages (cover first); next searchable download → 3 pages, no cover."
+ },
+ {
+  "key": "PSM-T39399",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Original: 3 pages, no text; SHA256 de3a6bc3…7547 identical for UI, 2 API downloads and the uploaded S1_orchidvale_3p.pdf."
+ },
+ {
+  "key": "PSM-T39400",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Original + cover: 4 pages, p1 = envelope image 595×842, no text, Envelope-876637.pdf."
+ },
+ {
+  "key": "PSM-T39401",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Original preview/saved name Envelope-876637.pdf; Searchable preview, saved name and API Content-Disposition Envelope-876637-searchable.pdf (hyphen accepted, D80 closed)."
+ },
+ {
+  "key": "PSM-T39402",
+  "status": "Blocked",
+  "comment": "Re-run 2026-12-22. \"Use Suggested Filename\" cannot be turned on for QA items: download-file-name?use_ai_generated_filename=1 → is_ai_generated_file_name_failed true. The tester runs this case manually (user 22-Dec)."
+ },
+ {
+  "key": "PSM-T39403",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. GET /items/6519566 byte-identical before/after extra searchable + original downloads."
+ },
+ {
+  "key": "PSM-T39404",
+  "status": "Fail",
+  "comment": "Re-run 2026-12-22. D82 (draft). AR searchable: the Arabic line on p2 is erased from the page image and drawn as visible garbage \"jjphll <'tyll jUlkl tVhoA\"; search for \"اختبار\" finds 0. D82 (same as 12-16; OCR garbling itself = known PSM-12833)."
+ },
+ {
+  "key": "PSM-T39405",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. IMG (JPG): searchable offered; 1 page, GREENLANTERN in the text layer, looks like the JPG (page rescaled — see D81)."
+ },
+ {
+  "key": "PSM-T39406",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. settings-general 0→1 after S1 searchable; PH preselects Searchable; 1→0 after PH original; after relogin S1 preselects Original."
+ },
+ {
+  "key": "PSM-T39407",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Remembered Original: pick Searchable, Cancel → no POST, settings stay 0, reopen preselects Original."
+ },
+ {
+  "key": "PSM-T39408",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Existing account tj@ (no. 22850) + regular sub-user mollylgreene@ (found in the DB). KP3 876760 (tj) / MR3 876761 (molly) prepared + scanned. tj chose Searchable, molly Original; after logout/login tj → Searchable preselected (download_searchable_pdf 1), molly → Original (0). First attempt 16:42 was cut by a beta nginx 500 outage (~16:46–16:50) — per-user result was the same before it."
+ },
+ {
+  "key": "PSM-T39409",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Remembered Searchable: NX dialog has no version choice; only request = download POST without searchable_pdf; settings stay 0/1 and S1 still preselects Searchable. (The 12:52Z flip seen by spec 01 did not reproduce.)"
+ },
+ {
+  "key": "PSM-T39410",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Second isolated browser, same user: S1 preselects Searchable → stored on the server."
+ },
+ {
+  "key": "PSM-T39411",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Same browser storage, user B qa.psm12661.multi@: AN preselection = multi's own settings value (1). Weaker than 12-16 (both users had 1)."
+ },
+ {
+  "key": "PSM-T39412",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. MX (4 p COPPERFIELD + blank 2 p): one 6-page searchable file Envelope-876681-searchable.pdf, p1–4 searchable (COPPERFIELD p3), p5–6 original."
+ },
+ {
+  "key": "PSM-T39413",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. NF (blank 2 p, OCR 0 text pages): has_searchable_pdf now false, dialog shows no version section; forced API searchable → 400 code 221 (uuid b54ad5e0-fe05-11f1-ab7c-4bfc81b64a4f). D83 FIXED."
+ },
+ {
+  "key": "PSM-T39414",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. PN2 scanned 12:47:59; has_searchable_pdf false until 12:48:00, true at 12:48:03 (OCR ≈4 s) — verified by API (UI window too short)."
+ },
+ {
+  "key": "PSM-T39415",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. \"Content OCR — New scans & rescans\" OFF 14:32:55 UTC: S1 still offers Searchable; downloaded file has the text layer (ORCHIDVALE p2)."
+ },
+ {
+  "key": "PSM-T39416",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. OFF2 scanned with the switch Off (14:33:40): has_searchable_pdf false after 3+ min, dialog only original (Envelope-876751.pdf). Switch back ON 14:37:22 UTC (verified)."
+ },
+ {
+  "key": "PSM-T39418",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. item_content_ocr COUNT/MAX(updated_at) for S1 and NF unchanged after downloads; no AI summary request."
+ },
+ {
+  "key": "PSM-T39419",
+  "status": "Fail",
+  "comment": "Re-run 2026-12-22. PSM-12832 (draft). LG (100 pages) OCR'd: searchable offered and preselected (100 p, 8 MB, text layer); original 100 p unchanged. Known PSM-12832 (not re-filed)."
+ },
+ {
+  "key": "PSM-T39420",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. M2 (3 p + 5 p): one 8-page searchable file in viewer order, SILVERMAPLE on p7, no foreign pages."
+ },
+ {
+  "key": "PSM-T39421",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. RSB content Rescan (POST /items/actions/rescan 200 13:47; complete-rescan 200 13:49:52): old OCR row removed, new 4-page row; original = new 4 pages; OCR ready in ~5 s."
+ },
+ {
+  "key": "PSM-T39422",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. RSB searchable after OCR: 4 pages, WILLOWBROOK p4, no OLDWILLOW."
+ },
+ {
+  "key": "PSM-T39423",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Rescan replaces all content (user rule 12-22): R2B rescanned with RS2_rescan_1p.pdf → searchable and original 1 page, KESTRELPOINT/MOSSRIDGE gone from both."
+ },
+ {
+  "key": "PSM-T39428",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Same dialog from Inbox, All Mail Items, Scan Archive, My Folders, the inline viewer and Trash: TR2 (discarded, copy kept) opened in Trash → viewer Download → searchable Envelope-876754-searchable.pdf (FROSTLINE p4). Note: the Trash row toolbar itself has no Download."
+ },
+ {
+  "key": "PSM-T39429",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. 1366 / 1024 / 768 px: no overlap, cut text or horizontal scroll."
+ },
+ {
+  "key": "PSM-T39430",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. 390×844: usable, no horizontal scroll; searchable saved Envelope-876637-searchable.pdf (3 p, ORCHIDVALE p2)."
+ },
+ {
+  "key": "PSM-T39431",
+  "status": "Blocked",
+  "comment": "Re-run 2026-12-22. BrowserStack session could not start: the BrowserStack keys are not in .env on this PC (hub 401 \"Invalid username or password\"); 0 minutes used. User asked to run it 22-Dec — re-run once the keys are added."
+ },
+ {
+  "key": "PSM-T39432",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Manager has no per-item download and no searchable option: Download Account Mail Items → 329201_Images.zip (292 JPEGs, no PDFs)."
+ },
+ {
+  "key": "PSM-T39433",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. \"Scan Complete\" emails of 22-Dec (876752–876756) have no attachments, only the inline cover preview — nothing searchable sent."
+ },
+ {
+  "key": "PSM-T39434",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. \"Email Scanned Document\" of S1 (POST /items/6519566/actions/email 200): attachment Envelope-876637.pdf, 4 pages, no text layer (original)."
+ },
+ {
+  "key": "PSM-T39435",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Viewer and Envelope Rescan request + cancel unchanged. Add Automation has no \"Automation Operation\" section on beta AND prestage → existing behaviour (prestage rule), not a PSM-12679 regression."
+ },
+ {
+  "key": "PSM-T39436",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Support (non-admin) Manager remote login on the HIPAA customer: download-file-name has_searchable_pdf false, searchable POST 403 code 15 (uuid 49ead520-fe06-11f1-b655-9b85e0484aa7); UI shows no Content tab/Download. (HIPAA Privacy had to be re-enabled by helmy.)"
+ },
+ {
+  "key": "PSM-T39437",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. helmy (admin) remote token on HP: has_searchable_pdf true; searchable 200 Envelope-876694-searchable.pdf; original 200."
+ },
+ {
+  "key": "PSM-T39438",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Operator anaheim-admin@ remote login on qa.psm12661.multi@: AN offers searchable, saved Envelope-876695-searchable.pdf (ANAHEIMOAK p2). Albuquerque half not possible on beta."
+ },
+ {
+  "key": "PSM-T39439",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Support (non-admin) remote token on non-HIPAA main: has_searchable_pdf true; searchable 200, original 200 (API)."
+ },
+ {
+  "key": "PSM-T39440",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Regular sub-user mollylgreene@: KP3 876760 (owner tj@) not listed, search \"No results\"; with molly's token download searchable 403 (uuid 85006a60-fe27-11f1-883f-033d6c080f24), original 403 (8812ee90-fe27-11f1-b617-2f762d09c8e0), download-file-name 403, GET item 403. Control MR3: searchable 200 (text), original 200."
+ },
+ {
+  "key": "PSM-T39441",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. POST /items/6519566/actions/download searchable → 200 with text layer; original → 200 without text; GET → 405."
+ },
+ {
+  "key": "PSM-T39442",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. main token on other accounts' items 6519632 / 6519633 → 403 code 15 for both versions (uuid 9e896e30-fe05-11f1-88e6-6f89e8262dd0 …); download-file-name 403 too."
+ },
+ {
+  "key": "PSM-T39443",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. NX searchable → 400 code 221 \"Content not found.\" (uuid a0f09420-fe05-11f1-8840-39b106d46ac3); searchable_pdf \"abc\"/null/2 → 422 code 19; never 500."
+ },
+ {
+  "key": "PSM-T39444",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. searchable + cover requested → 3 pages (cover ignored); original + cover → 4 pages."
+ },
+ {
+  "key": "PSM-T39445",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Replaying the pre-rescan searchable request returns only the new 4-page RSB content (OLDWILLOW absent)."
+ },
+ {
+  "key": "PSM-T39446",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. DD2: Discard + \"Delete Scanned Content(s)\" completed → item in Trash → \"Deleted Scans\" (Restore / Delete Permanently), still downloadable there (allowed per user 12-22); after \"Delete Permanently\" both versions 404 \"Item not found\" (uuids 24e1cd00-fe11-11f1-b886-2bab9b023dd9, 26d93aa0-…). CL2 account closed (no data-deletion option): old token 403 (uuid 737d6370-fe11-11f1-b678-0b790a1376b8), new login 404."
+ },
+ {
+  "key": "PSM-T39447",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Non-admin (Support) remote token on HIPAA HP: searchable 403 and original 403 too (uuids 49ead520-fe06-11f1-b655-9b85e0484aa7, 4a073040-fe06-11f1-b6fc-8b88c3d72b34); admin searchable 200. User 12-22: a non-admin Manager must not see any content of a HIPAA mailbox (no Content tab, no download of either version) → expected."
+ },
+ {
+  "key": "PSM-T39448",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Separate per-user settings records (587860 main 0/1, 587862 multi 1/1); settings endpoint PUT/POST 405; main → multi item 403 (uuid 6aa434b0-fe14-11f1-87f3-8fbace579f3a). Same-account half blocked with TC-21."
+ },
+ {
+  "key": "PSM-T39449",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. No token → 401 code 32; bad / logged-out token → 404 code 12 \"Invalid token\" (accepted platform behaviour)."
+ },
+ {
+  "key": "PSM-T39450",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Logout in a second tab, then Download PDF → no file, redirected to /login (toast \"An error occurred while generating the PDF…\" — generic message, minor)."
+ },
+ {
+  "key": "PSM-T39451",
+  "status": "Pass",
+  "comment": "Re-run 2026-12-22. Download is a Bearer-token POST; GET → 405 (no shareable link); no token → 401."
+ }
+]

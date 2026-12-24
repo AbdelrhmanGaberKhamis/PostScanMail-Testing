@@ -1,0 +1,3 @@
+2026-12-22T13:50:08.153Z GET /items/6555543/actions/download-file-name?use_ai_generated_filename=0  -> 200 type=application/json disp=null bytes=219
+{"status":1,"data":{"with_cover_image":"Envelope-876752.pdf","without_cover_image":"Envelope-876752.pdf","searchable":"Envelope-876752-searchable.pdf","is_ai_generated_file_name_failed":false,"has_searchable_pdf":true}}
+2026-12-22T13:50:11.438Z POST /items/6555543/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876752-searchable.pdf bytes=470955

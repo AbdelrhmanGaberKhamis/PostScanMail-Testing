@@ -1,0 +1,13 @@
+--- 14:31:29 user:qa.psm12661.main@softxpertdev.com GET /users/actions/settings-general
+200 {"status":1,"data":{"id":587860,"user_id":652265,"receive_notification_type":null,"notify_content_check":0,"auto_deposit":0,"account_bank_acount_id":null,"include_cover_image_in_pdf":0,"download_searchable_pdf":1}}
+
+--- 14:31:32 user:qa.psm12661.multi@softxpertdev.com GET /users/actions/settings-general
+200 {"status":1,"data":{"id":587862,"user_id":652267,"receive_notification_type":null,"notify_content_check":0,"auto_deposit":0,"account_bank_acount_id":null,"include_cover_image_in_pdf":1,"download_searchable_pdf":1}}
+
+--- 14:31:36 user:qa.psm12661.main@softxpertdev.com PUT /users/actions/settings-general {"download_searchable_pdf":0,"user_id":0}
+405 {"status":0,"errors":[{"code":168,"msg":"Method not allowed","uuid":"6407a770-fe14-11f1-9190-03074b0212a9"}]}
+
+--- 14:31:40 user:qa.psm12661.main@softxpertdev.com POST /users/actions/settings-general {"download_searchable_pdf":0}
+405 {"status":0,"errors":[{"code":168,"msg":"Method not allowed","uuid":"662bc8c0-fe14-11f1-9a48-6fa89a5b6b89"}]}
+
+2026-12-22T14:31:47.901Z POST /items/6519633/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"6aa434b0-fe14-11f1-87f3-8fbace579f3a"}]}

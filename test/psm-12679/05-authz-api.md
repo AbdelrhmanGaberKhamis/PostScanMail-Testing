@@ -3,6 +3,7 @@ Type: Authorization / API / Authentication — PSM-12679
 Drivers: browser, api
 
 Accounts: manager_super_admin (helmy, admin), a new NON-admin Manager user (create it — see TC-48), operator_admin, qa12661_hipaa (HP 876694 / 6519632), qa12661_multi (AN 876695 / 6519633), qa12679_close (CL 876693 / 6519631, DISPOSABLE), qa12661_main (S1 6519566, NX 6515522, DD 876689 / 6519627 — DD is reserved for TC-58). Steps/expected: TC-48…56, 58, 59, 61, 62, 63 in PSM-12679_cases.json. Use the API helper `tools/psm12679_dl.js` and record request + status + Content-Disposition + errors[].uuid + UTC time for each call.
+RE-RUN 2026-12-22: DD2 replaces DD and CL2 on qa.psm12679.close2@ replaces CL / qa12679_close (IDs in test-data "Re-run data 2026-12-22"); TC-58 rule per the 00-common override (deleted content must not download = FAIL if it does). Non-admin Manager = the existing user qa.psm12679.support (password 12345678) — do NOT create another. TC-52 sub-user = qa.psm12679.sub@softxpertdev.com (regular access user of account 663525).
 
 ## TC-48 Non-admin Manager, HIPAA mailbox
 1. As helmy: Manager → Users → create a Manager user `qa.psm12679.support` (email qa.psm12679.support@softxpertdev.com, password 12345678) with a NON-admin role (e.g. Support / Customer Service). If creation is impossible, BLOCKED with the reason.

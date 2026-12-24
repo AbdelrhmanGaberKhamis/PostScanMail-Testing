@@ -9,7 +9,7 @@ Source files: `test-files/` in this folder. All PDFs are image-only (no text lay
 | Handle | Email | User / Account id / Acct no. | Mailbox | Notes |
 |---|---|---|---|---|
 | main | qa.psm12661.main@softxpertdev.com | user 652265 / account 663525 / 329201 | 25307 | Startup Mailroom, 1583 Accepted, Users limit set to 1 in Manager (+$5/user) |
-| hipaa | qa.psm12661.hipaa@softxpertdev.com | 652266 / 663526 / 340714 | 26035 | **HIPAA NOT enabled** — Manager API → 403 "Action not permitted" (code 48) |
+| hipaa | qa.psm12661.hipaa@softxpertdev.com | 652266 / 663526 / 340714 | 26035 | HIPAA enabled by the user in Manager on 2026-12-22 (hipaa_subscription 991, sub 319806) |
 | multi | qa.psm12661.multi@softxpertdev.com | 652267 / 663527 / 291841 | Anaheim 90371 (sub 319807) + Albuquerque 66 (sub 319808) | 1583 Accepted on both |
 
 ## Items — main account (all scanned 2026-12-15 by anaheim-admin@, OCR status 2 = extracted, page text checked in item_content_ocr_page)
@@ -47,17 +47,29 @@ Bulk "notice" (TC-24): all 22 items above contain "notice" on every page.
 |---|---|---|---|---|---|
 | HP | 876526 | 6515544 | hipaa | HELIOSTAT → p2 | Scanned + OCR done; HIPAA still off |
 | AN | 876527 | 6515545 | multi (Anaheim) | ANAHEIMOAK → p2 | Scanned + OCR done |
-| AQ | — | — | multi (Albuquerque) | MESAROCK → p3 | **Not created**: all Albuquerque operator logins return 500 after the refresh |
+| AQ | 118363 | 6555550 | multi (Albuquerque, site 1022) | MESAROCK → p3 | Scanned 2026-12-22 by albuquerque-admin@ (pw reset to 12345678 via Manager API PUT /operators/3724), OCR done (3 pages) |
 
-## Not ready (waiting for decisions)
+## Staff accounts
 
-- **Regular sub-user (TC-36, TC-37):** POST /accounts/663525/users → 403; "Add Mailbox" stays disabled even after Users limit = 1.
-- **HIPAA (TC-38, TC-39):** enabling via Manager → 403 code 48.
-- **Albuquerque item AQ (TC-40 negative half).**
-- **Manager non-admin user qa.psm12661.support (TC-38):** not created yet.
-- **Search UI (PSM-12652) not deployed on beta yet:** the box still shows "Search by Sender Name or Mail ID".
+- **Manager (user decision 2026-12-22):** Stephanie / 1234 (https://managerbeta.postscanmail.com/dashboard/admins/289). Change her role per case: a non-admin role for TC-38, an admin role for TC-39. Restore the original role afterwards.
+- **Operators:** anaheim-admin@ (store 6) and albuquerque-admin@ (store 920 / site 1022), both pw 12345678.
+
+## Execution decisions (user, 2026-12-22)
+
+- **TC-36 and TC-37 run as Blocked:** the Access User can't be activated on beta (reason below).
+- **Test cases in Zephyr stay as written:** executors take accounts, Mail IDs and items from this file, not from the old account names in the steps (abdelrhman@ → qa.psm12661.main@; tj@ → qa.psm12661.main@; mollylgreene@ → Access User, blocked).
+
+## Not ready
+
+- **Access User (TC-36, TC-37; user chose Access User instead of a sub-mailbox):** qa.psm12661.sub@softxpertdev.com was invited on 2026-12-22 (user 734304, role User = 3, account 663525). It stays "Invited" / active 0: no invite email in the catch-all or in the Dev Dashboard email log; Manager PUT /users/734304 {active:1} is ignored; login → 404 "User not found". PSM-12679 hit the same issue (qa.psm12679.sub@, same account).
+- **Shared account:** the PSM-12679 run (other device) also uses qa.psm12661.main@ / account 663525 and adds its own items. Our 22 items were checked on 2026-12-22 and were not rescanned.
+- **Search UI (PSM-12652) not deployed on beta yet** (checked 2026-12-15).
 
 ## Open placeholders (filled at execution)
 
 - `<OPEN_MATCH_REQUEST>`: endpoint not built yet.
 - `<KP PDF ID>`, `<RS old PDF ID>`: from item_mail_content when needed.
+
+## Bulk search data (2026-12-22)
+
+qa.psm12661.main@: 1,050 extra items, Mail IDs 876762–877812 (item ids from 6555557), 1–3 pages each, 1,788 pages, all scanned. Each page has a unique code (`SRCH<nnnn>P<page>`) and keyword; list in `PSM-12661_bulk-search-terms.csv`. Search them with the "Mail Content (OCR)" filter. Tools: `tools/psm_search_gen.js`, `psm_search_load.js`, `psm_search_verify.js`, `psm_search_try.js`.

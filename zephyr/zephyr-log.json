@@ -9702,5 +9702,538 @@
       "PSM-T39458",
       "PSM-T39459"
     ]
+  },
+  {
+    "at": "2026-12-24T17:27:43.303Z",
+    "action": "push",
+    "csv": "releases/R95/R95 S2/PSM-13001 - Deletion of extracted text/02_Test-Cases/PSM-13001_OCR-Deletion_Zephyr.csv",
+    "story": "PSM-13001",
+    "folder": "Stories/PSM-13001 OCR-Deletion",
+    "created": [
+      {
+        "key": "PSM-T39513",
+        "name": "[Mailbox][Functional] check that user should not find or download a discarded item after its unsaved content is permanently deleted"
+      },
+      {
+        "key": "PSM-T39514",
+        "name": "[Mailbox][Functional] check that user should not find or download a shredded item after its unsaved content is permanently deleted"
+      },
+      {
+        "key": "PSM-T39515",
+        "name": "[Mailbox][Functional] check that user should not find or download a picked-up item after its scanned copy is permanently deleted"
+      },
+      {
+        "key": "PSM-T39516",
+        "name": "[Mailbox][Functional] check that user should not find or download a shipped item after its unsaved content is permanently deleted"
+      },
+      {
+        "key": "PSM-T39517",
+        "name": "[Mailbox][Functional] check that user should find and download the saved content of a discarded item"
+      },
+      {
+        "key": "PSM-T39518",
+        "name": "[Mailbox][Functional] check that user should find and download the saved content of a shredded item"
+      },
+      {
+        "key": "PSM-T39519",
+        "name": "[Mailbox][Functional] check that user should find and download the saved content of a picked-up item"
+      },
+      {
+        "key": "PSM-T39520",
+        "name": "[Mailbox][Functional] check that user should find and download the saved content of a shipped item"
+      },
+      {
+        "key": "PSM-T39521",
+        "name": "[Mailbox][Functional] check that the system should keep the text of an item held at the store for an Active account"
+      },
+      {
+        "key": "PSM-T39522",
+        "name": "[Mailbox][Functional] check that the system should keep the text of an item held at the store for a Suspended account"
+      },
+      {
+        "key": "PSM-T39523",
+        "name": "[Mailbox][Functional] check that user should not find an item after the content deleted by an automation rule is permanently deleted"
+      },
+      {
+        "key": "PSM-T39524",
+        "name": "[Operator][Functional] check that the system should remove an item returned to the mail room from the mailbox, search and download"
+      },
+      {
+        "key": "PSM-T39525",
+        "name": "[Operator][Functional] check that the system should show no earlier content on a returned item reassigned to another customer"
+      },
+      {
+        "key": "PSM-T39526",
+        "name": "[Operator][Functional] check that the new customer should find and download only the new content after a reassigned item is scanned again"
+      },
+      {
+        "key": "PSM-T39527",
+        "name": "[Operator][Functional] check that the system should not bring back earlier content when a returned item is reassigned to the same customer"
+      },
+      {
+        "key": "PSM-T39528",
+        "name": "[Mailbox][Functional] check that the system should delete the scanned copy at once without sending a request to the Operator"
+      },
+      {
+        "key": "PSM-T39529",
+        "name": "[Mailbox][Functional] check that user should not delete the scanned copy of an item that is still held at the store"
+      },
+      {
+        "key": "PSM-T39530",
+        "name": "[Mailbox][Functional] check that user should find and download content in Deleted Scans before it is permanently deleted"
+      },
+      {
+        "key": "PSM-T39531",
+        "name": "[Mailbox][Functional] check that user should find and download an item again after restoring it from Deleted Scans"
+      },
+      {
+        "key": "PSM-T39532",
+        "name": "[Mailbox][Functional] check that user should not find, open or download an item after \"Delete Permanently\""
+      },
+      {
+        "key": "PSM-T39533",
+        "name": "[Mailbox][Functional] check that the system should delete the text of every PDF when an item with several PDFs is permanently deleted"
+      },
+      {
+        "key": "PSM-T39534",
+        "name": "[Mailbox][Functional] check that user should see the cannot-open message when an open result is permanently deleted in another tab"
+      },
+      {
+        "key": "PSM-T39535",
+        "name": "[Operator][Authorization] check that operator in remote login should view the content and download both PDF versions of a non-HIPAA item"
+      },
+      {
+        "key": "PSM-T39536",
+        "name": "[Manager][Authorization] check that a Manager in remote login should view the content and download both PDF versions of a non-HIPAA item"
+      },
+      {
+        "key": "PSM-T39537",
+        "name": "[Operator][Authorization] check that operator in remote login should view the content and download both PDF versions of a HIPAA item"
+      },
+      {
+        "key": "PSM-T39538",
+        "name": "[Manager][Authorization] check that an admin Manager in remote login should view the content and download both PDF versions of a HIPAA item"
+      },
+      {
+        "key": "PSM-T39539",
+        "name": "[Manager][Authorization] check that a non-admin Manager should not view or download a HIPAA item through Operator remote login"
+      },
+      {
+        "key": "PSM-T39540",
+        "name": "[Mailbox][Functional] check that a HIPAA customer should delete their own digital copy"
+      },
+      {
+        "key": "PSM-T39541",
+        "name": "[Mailbox][Functional] check that the system should remove the old text and searchable PDF when a Rescan takes the item over the 100-page limit"
+      },
+      {
+        "key": "PSM-T39542",
+        "name": "[Mailbox][Functional] check that the system should remove the old text and searchable PDF when a Rescan takes the item over the 40 MB limit"
+      },
+      {
+        "key": "PSM-T39543",
+        "name": "[Mailbox][Functional] check that the system should process a Rescan of 99 pages and replace the old text"
+      },
+      {
+        "key": "PSM-T39544",
+        "name": "[Mailbox][Functional] check that user should find the new text after a second Rescan brings the item back under the limit"
+      },
+      {
+        "key": "PSM-T39545",
+        "name": "[Mailbox][Functional] check that user should find only the new text after a normal content Rescan"
+      },
+      {
+        "key": "PSM-T39546",
+        "name": "[Mailbox][Functional] check that a cover-only Rescan should replace only the cover image and keep the content and its text"
+      },
+      {
+        "key": "PSM-T39547",
+        "name": "[Operator][Functional] check that the system should remove the text and both PDF versions when an Open & Scan is undone"
+      },
+      {
+        "key": "PSM-T39548",
+        "name": "[Operator][Functional] check that user should see no scanned content and find neither the first nor the new text after a Rescan is undone"
+      },
+      {
+        "key": "PSM-T39549",
+        "name": "[Operator][Functional] check that user should find and download the restored content with no new OCR after a discard with saved content is undone"
+      },
+      {
+        "key": "PSM-T39550",
+        "name": "[Operator][Functional] check that operator should undo a discard while the deleted content is still in Deleted Scans"
+      },
+      {
+        "key": "PSM-T39551",
+        "name": "[Operator][Functional] check that user should find and download the restored content with no new OCR after a shred with saved content is undone"
+      },
+      {
+        "key": "PSM-T39552",
+        "name": "[Operator][Functional] check that user should find and download the content again after a pickup is undone"
+      },
+      {
+        "key": "PSM-T39553",
+        "name": "[Operator][Functional] check that operator should not undo a discard after the content was removed with \"Delete Permanently\""
+      },
+      {
+        "key": "PSM-T39554",
+        "name": "[Mailbox][Functional] check that user should still find and download each item inside a consolidated item"
+      },
+      {
+        "key": "PSM-T39555",
+        "name": "[Operator][Functional] check that user should find and download each item after a consolidation is undone"
+      },
+      {
+        "key": "PSM-T39556",
+        "name": "[Mailbox][Functional] check that user should not find any inner item after a discarded consolidated item is permanently deleted"
+      },
+      {
+        "key": "PSM-T39557",
+        "name": "[Mailbox][Functional] check that user should find the text of every inner item when a consolidated item is picked up"
+      },
+      {
+        "key": "PSM-T39558",
+        "name": "[Mailbox][Authorization] check that only the new user should find and download an item transferred inside the same account"
+      },
+      {
+        "key": "PSM-T39559",
+        "name": "[Mailbox][Authorization] check that owner, admin sub-user and regular sub-user should find only the items they can access"
+      },
+      {
+        "key": "PSM-T39560",
+        "name": "[Mailbox][Authorization] check that an Access User should no longer find or download items after their access is removed"
+      },
+      {
+        "key": "PSM-T39561",
+        "name": "[Mailbox][Authorization] check that a removed sub-user should no longer reach any searchable content"
+      },
+      {
+        "key": "PSM-T39562",
+        "name": "[Manager][Authorization] check that every Manager role with remote login should find active content and no permanently deleted content"
+      },
+      {
+        "key": "PSM-T39563",
+        "name": "[Operator][Authorization] check that Admin and Operator roles should see no permanently deleted or returned content in remote login"
+      },
+      {
+        "key": "PSM-T39564",
+        "name": "[Manager][Functional] check that the system should delete all extracted text right away when an account is closed with data deletion"
+      },
+      {
+        "key": "PSM-T39565",
+        "name": "[Manager][Functional] check that the system should keep the extracted text when an account is closed without data deletion"
+      },
+      {
+        "key": "PSM-T39566",
+        "name": "[Manager][Functional] check that user should find the kept text again after a closed account is reopened"
+      },
+      {
+        "key": "PSM-T39567",
+        "name": "[Mailbox][Functional] check that the system should delete all extracted text when the customer closes the account with data deletion"
+      },
+      {
+        "key": "PSM-T39568",
+        "name": "[Mailbox][UI] check that user should see no failure or deletion message about extracted text"
+      },
+      {
+        "key": "PSM-T39569",
+        "name": "[Mailbox][Functional] check that the system should create no text when the content is deleted while OCR is pending"
+      },
+      {
+        "key": "PSM-T39570",
+        "name": "[Manager][Functional] check that \"Download Account Mail Items\" should contain only original PDFs and no permanently deleted content"
+      },
+      {
+        "key": "PSM-T39571",
+        "name": "[Mailbox][UI] check that user should see the Deleted Scans page correctly at desktop, tablet and mobile widths"
+      },
+      {
+        "key": "PSM-T39572",
+        "name": "[Mailbox][API] check that the system should return no search match for permanently deleted, returned or replaced content"
+      },
+      {
+        "key": "PSM-T39573",
+        "name": "[Mailbox][API] check that the system should refuse both versions of a permanently deleted item"
+      },
+      {
+        "key": "PSM-T39574",
+        "name": "[Mailbox][API] check that the system should refuse the previous customer's download of a returned and reassigned item"
+      },
+      {
+        "key": "PSM-T39575",
+        "name": "[Mailbox][API] check that the system should refuse the searchable version after a Rescan over the limit"
+      },
+      {
+        "key": "PSM-T39576",
+        "name": "[Mailbox][API] check that the system should return both PDF versions of a HIPAA item to operators and admin Managers and refuse a non-admin Manager"
+      },
+      {
+        "key": "PSM-T39577",
+        "name": "[Mailbox][API] check that the system should return 401 for deletion and restore requests without a valid token"
+      },
+      {
+        "key": "PSM-T39578",
+        "name": "[Mailbox][API] check that the system should not let a customer permanently delete another customer's item"
+      },
+      {
+        "key": "PSM-T39579",
+        "name": "[Mailbox][Authentication] check that user should be sent to login when the session expires before \"Delete Permanently\" is confirmed"
+      },
+      {
+        "key": "PSM-T39580",
+        "name": "[Mailbox][DB] check that the system should keep no OCR records for a permanently deleted item"
+      },
+      {
+        "key": "PSM-T39581",
+        "name": "[Mailbox][DB] check that the system should keep no OCR records for an item returned to the store"
+      },
+      {
+        "key": "PSM-T39582",
+        "name": "[Mailbox][DB] check that the system should keep no OCR records of the first customer after an item is reassigned and scanned again"
+      },
+      {
+        "key": "PSM-T39583",
+        "name": "[Mailbox][DB] check that the system should keep no OCR records after a Rescan takes the item over the limit"
+      },
+      {
+        "key": "PSM-T39584",
+        "name": "[Mailbox][DB] check that the system should keep only the current version after a Rescan and none after an undone scan"
+      },
+      {
+        "key": "PSM-T39585",
+        "name": "[Mailbox][DB] check that the system should keep the OCR records of items with saved content"
+      },
+      {
+        "key": "PSM-T39586",
+        "name": "[Operator][Functional] check that operator should undo a shred while the deleted content is still in Deleted Scans"
+      },
+      {
+        "key": "PSM-T39587",
+        "name": "[Operator][Functional] check that operator should not undo a shred after the content was removed with \"Delete Permanently\""
+      },
+      {
+        "key": "PSM-T39588",
+        "name": "[Operator][Functional] check that operator should undo a discard after its deleted content was restored from Deleted Scans"
+      },
+      {
+        "key": "PSM-T39589",
+        "name": "[Operator][API] check that the system should refuse the undo of a discard or shred when the scanned content was permanently deleted"
+      },
+      {
+        "key": "PSM-T39590",
+        "name": "[Mailbox][Authorization] check that an Access User with the Admin role should see, find and download all items of every mailbox in the account"
+      },
+      {
+        "key": "PSM-T39591",
+        "name": "[Mailbox][Authorization] check that an Access User with the Manager role should see, find and download all items of every mailbox in the account"
+      },
+      {
+        "key": "PSM-T39592",
+        "name": "[Mailbox][Authorization] check that an Access User with the User role should see, find and download all items of every mailbox in the account"
+      },
+      {
+        "key": "PSM-T39593",
+        "name": "[Mailbox][Authorization] check that Access Users should not see permanently deleted or returned content"
+      },
+      {
+        "key": "PSM-T39594",
+        "name": "[Mailbox][API] check that the system should return all items of every mailbox in the account to an Access User and none of another account"
+      },
+      {
+        "key": "PSM-T39595",
+        "name": "[Manager][Authorization] check that a Notary should not be offered Remote Login to a customer mailbox"
+      },
+      {
+        "key": "PSM-T39596",
+        "name": "[Manager][API] check that the system should refuse a remote login token to a Notary"
+      },
+      {
+        "key": "PSM-T39597",
+        "name": "[Mailbox][Functional] check that user should find and download an item again after its discard with content deletion is cancelled"
+      },
+      {
+        "key": "PSM-T39598",
+        "name": "[Mailbox][DB] check that the system should keep the OCR records while content is in Deleted Scans"
+      },
+      {
+        "key": "PSM-T39599",
+        "name": "[Manager][Authorization] check that a non-admin Manager should see no Content tab and no download for mail of a HIPAA store subscription"
+      },
+      {
+        "key": "PSM-T39600",
+        "name": "[Manager][Authorization] check that a non-admin Manager should get no content search results for mail of a HIPAA store subscription"
+      },
+      {
+        "key": "PSM-T39601",
+        "name": "[Manager][Authorization] check that a non-admin Manager should be blocked only for the store subscription that has HIPAA enabled"
+      },
+      {
+        "key": "PSM-T39602",
+        "name": "[Manager][Authorization] check that a non-admin Manager should not open a search result when HIPAA is enabled after the results are shown"
+      },
+      {
+        "key": "PSM-T39603",
+        "name": "[Manager][Authorization] check that a non-admin Manager should not continue viewing content when HIPAA is enabled while the viewer is open"
+      },
+      {
+        "key": "PSM-T39604",
+        "name": "[Manager][Authorization] check that a non-admin Manager should not download content when HIPAA is enabled while the Download dialog is open"
+      },
+      {
+        "key": "PSM-T39605",
+        "name": "[Manager][API] check that the system should refuse content, search and downloads to a non-admin Manager token issued before HIPAA was enabled"
+      },
+      {
+        "key": "PSM-T39606",
+        "name": "[Mailbox][Functional] check that a customer should keep searching, viewing and downloading their own mail after HIPAA is enabled"
+      },
+      {
+        "key": "PSM-T39607",
+        "name": "[Manager][Authorization] check that a non-admin Manager should find, open and download content again after HIPAA is disabled"
+      },
+      {
+        "key": "PSM-T39608",
+        "name": "[Manager][API] check that the system should return no HIPAA item in the content search response to a non-admin Manager"
+      },
+      {
+        "key": "PSM-T39609",
+        "name": "[Manager][Authorization] check that operators and admin Managers should keep searching, viewing and downloading content after HIPAA is enabled during their session"
+      },
+      {
+        "key": "PSM-T39610",
+        "name": "[Operator][Authorization] check that operator in remote login should find HIPAA items in content search and open the result"
+      },
+      {
+        "key": "PSM-T39611",
+        "name": "[Manager][Authorization] check that an admin Manager in remote login should find HIPAA items in content search and open the result"
+      },
+      {
+        "key": "PSM-T39612",
+        "name": "[Mailbox][API] check that the system should return HIPAA items in the content search response to operators and admin Managers"
+      },
+      {
+        "key": "PSM-T39613",
+        "name": "[Operator][Functional] check that the system should keep the extracted text when the operator cancels Undo Scan"
+      },
+      {
+        "key": "PSM-T39614",
+        "name": "[Operator][Functional] check that the system should keep the extracted text when Undo Scan fails"
+      },
+      {
+        "key": "PSM-T39615",
+        "name": "[Manager][Functional] check that the system should delete the extracted text when a Manager in Operator remote login confirms Undo Scan for a non-HIPAA item"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-24T17:29:08.139Z",
+    "action": "cycle",
+    "cycle": "PSM-R16",
+    "name": "PSM-13001 - Deletion of extracted text",
+    "story": "PSM-13001",
+    "added": [
+      "PSM-T39591",
+      "PSM-T39592",
+      "PSM-T39590",
+      "PSM-T39599",
+      "PSM-T39597",
+      "PSM-T39598",
+      "PSM-T39595",
+      "PSM-T39596",
+      "PSM-T39593",
+      "PSM-T39594",
+      "PSM-T39522",
+      "PSM-T39523",
+      "PSM-T39520",
+      "PSM-T39521",
+      "PSM-T39519",
+      "PSM-T39517",
+      "PSM-T39518",
+      "PSM-T39515",
+      "PSM-T39516",
+      "PSM-T39513",
+      "PSM-T39514",
+      "PSM-T39533",
+      "PSM-T39534",
+      "PSM-T39531",
+      "PSM-T39532",
+      "PSM-T39530",
+      "PSM-T39528",
+      "PSM-T39529",
+      "PSM-T39526",
+      "PSM-T39527",
+      "PSM-T39524",
+      "PSM-T39525",
+      "PSM-T39544",
+      "PSM-T39545",
+      "PSM-T39542",
+      "PSM-T39543",
+      "PSM-T39540",
+      "PSM-T39541",
+      "PSM-T39539",
+      "PSM-T39537",
+      "PSM-T39538",
+      "PSM-T39535",
+      "PSM-T39536",
+      "PSM-T39555",
+      "PSM-T39556",
+      "PSM-T39553",
+      "PSM-T39554",
+      "PSM-T39551",
+      "PSM-T39552",
+      "PSM-T39550",
+      "PSM-T39548",
+      "PSM-T39549",
+      "PSM-T39546",
+      "PSM-T39547",
+      "PSM-T39566",
+      "PSM-T39600",
+      "PSM-T39567",
+      "PSM-T39564",
+      "PSM-T39565",
+      "PSM-T39562",
+      "PSM-T39563",
+      "PSM-T39560",
+      "PSM-T39561",
+      "PSM-T39559",
+      "PSM-T39557",
+      "PSM-T39558",
+      "PSM-T39570",
+      "PSM-T39610",
+      "PSM-T39577",
+      "PSM-T39611",
+      "PSM-T39578",
+      "PSM-T39575",
+      "PSM-T39576",
+      "PSM-T39573",
+      "PSM-T39574",
+      "PSM-T39571",
+      "PSM-T39572",
+      "PSM-T39607",
+      "PSM-T39608",
+      "PSM-T39605",
+      "PSM-T39606",
+      "PSM-T39603",
+      "PSM-T39604",
+      "PSM-T39601",
+      "PSM-T39568",
+      "PSM-T39602",
+      "PSM-T39569",
+      "PSM-T39609",
+      "PSM-T39580",
+      "PSM-T39581",
+      "PSM-T39588",
+      "PSM-T39589",
+      "PSM-T39586",
+      "PSM-T39587",
+      "PSM-T39584",
+      "PSM-T39585",
+      "PSM-T39582",
+      "PSM-T39583",
+      "PSM-T39614",
+      "PSM-T39615",
+      "PSM-T39612",
+      "PSM-T39579",
+      "PSM-T39613"
+    ]
   }
 ]

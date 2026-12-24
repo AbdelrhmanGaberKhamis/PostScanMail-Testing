@@ -345,6 +345,48 @@
     "qa12679_close": {
       "email": "qa.psm12679.close@softxpertdev.com",
       "note": "PSM-12679 DISPOSABLE (closed with data deletion in TC-58), account 670075, acct no 316585, user 660360"
+    },
+    "qa12679_fresh2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12679.fresh2@softxpertdev.com",
+      "password": "12345678",
+      "notes": "PSM-12679 re-run 12-22: never used the Download dialog (TC-03)"
+    },
+    "qa12679_close2": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12679.close2@softxpertdev.com",
+      "password": "12345678",
+      "notes": "PSM-12679 re-run 12-22: DISPOSABLE, closed in TC-58"
+    },
+    "qa12679_sub": {
+      "app": "mailbox",
+      "url": "https://appbeta.postscanmail.com/mail/inbox",
+      "email": "qa.psm12679.sub@softxpertdev.com",
+      "password": "12345678",
+      "notes": "regular access user of account 663525 (qa12661_main)"
+    },
+    "manager_support": {
+      "app": "manager",
+      "url": "https://managerbeta.postscanmail.com/",
+      "username": "qa.psm12679.support",
+      "password": "12345678",
+      "role": "Support (non-admin)",
+      "notes": "PSM-12679 HIPAA cases"
+    },
+    "catchall_inbox": {
+      "app": "webmail",
+      "url": {
+        "envSecret": "CATCHALL_WEBMAIL_URL"
+      },
+      "email": {
+        "envSecret": "CATCHALL_EMAIL"
+      },
+      "password": {
+        "envSecret": "CATCHALL_PASSWORD"
+      },
+      "notes": "Roundcube catch-all for every @softxpertdev.com email; app emails often land in Junk — search all folders"
     }
   }
 }

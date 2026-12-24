@@ -1,0 +1,10 @@
+TC-52 start 2026-12-22T16:48:31Z
+2026-12-22T16:48:32.547Z POST /items/6555555/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"85006a60-fe27-11f1-883f-033d6c080f24"}]}
+2026-12-22T16:48:37.703Z POST /items/6555555/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"8812ee90-fe27-11f1-b617-2f762d09c8e0"}]}
+download-file-name KP3:
+403 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"8ac8ee60-fe27-11f1-8738-0f260e07cb85"}]}
+control MR3:
+2026-12-22T16:48:47.444Z POST /items/6555556/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876761-searchable.pdf bytes=356017
+2026-12-22T16:48:53.204Z POST /items/6555556/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876761.pdf bytes=346416
+200 {"status":1,"data":{"with_cover_image":"Envelope-876761.pdf","without_cover_image":"Envelope-876761.pdf","searchable":"Envelope-876761-searchable.pdf","is_ai_generated_file_name_failed":false,"has_searchable_pdf":true}}
+403 {"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"971fb850-fe27-11f1-94d5-f59ca6e8d66a"}]}

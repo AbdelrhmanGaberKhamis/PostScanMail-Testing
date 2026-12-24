@@ -1,0 +1,4 @@
+2026-12-22T14:06:31.497Z POST /items/6555546/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876755-searchable.pdf bytes=241356
+2026-12-22T14:06:34.729Z POST /items/6555546/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 200 type=application/pdf disp=attachment; filename=Envelope-876755.pdf bytes=233973
+2026-12-22T14:06:37.957Z GET /items/6555546/actions/download-file-name?use_ai_generated_filename=0  -> 200 type=application/json disp=null bytes=219
+{"status":1,"data":{"with_cover_image":"Envelope-876755.pdf","without_cover_image":"Envelope-876755.pdf","searchable":"Envelope-876755-searchable.pdf","is_ai_generated_file_name_failed":false,"has_searchable_pdf":true}}

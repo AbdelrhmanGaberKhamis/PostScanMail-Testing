@@ -1,0 +1,8 @@
+2026-12-22T14:08:41.104Z login close2 (pre-close) -> 200 token=yes 
+2026-12-22T14:08:43.545Z [pre-close searchable] POST /items/6555549/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 200 type=application/pdf disp=attachment; filename=Envelope-876758-searchable.pdf bytes=355969
+READY
+GO received
+2026-12-22T14:10:34.442Z [old token searchable after close] POST /items/6555549/actions/download {"use_ai_generated_filename":0,"searchable_pdf":true} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"737d6370-fe11-11f1-b678-0b790a1376b8"}]}
+2026-12-22T14:10:37.466Z [old token original after close] POST /items/6555549/actions/download {"use_ai_generated_filename":0,"include_cover_image":false,"searchable_pdf":false} -> 403 type=application/json disp=null bytes=109 body={"status":0,"errors":[{"code":15,"msg":"Unauthorized access","uuid":"754ac0c0-fe11-11f1-9311-27e55a46733f"}]}
+2026-12-22T14:10:42.596Z fresh login close2 after close -> 404 token=no [{"code":5,"msg":"User not found","uuid":"7859a1b0-fe11-11f1-9ba1-1bdab94b6b9f"}]
+DONE
